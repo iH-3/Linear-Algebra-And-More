@@ -1,0 +1,329 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={线性空间基础}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}线性空间基础\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\begin{document}
+\unitpage{线性空间基础}
+{\large 从坐标选择到标量扩张}
+
+在复数集 $\C$ 中，$1$ 和 $\mathrm i$ 是否线性无关？如果系数只许取实数，$a+b\mathrm i=0$ 迫使 $a=b=0$。如果系数允许取复数，则
+\[
+ \mathrm i\cdot 1+(-1)\cdot\mathrm i=0
+\]
+已经是非平凡关系。同一个集合配上不同的标量作用，维数也不同，$\dim_{\R}\C=2$ 而 $\dim_{\C}\C=1$。
+
+再看实线性变换 $J:\C\to\C$，$J(z)=\mathrm i z$。在实基 $(1,\mathrm i)$ 上，它由矩阵
+\[
+ A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\]
+表示。若要在复数域上研究 $A$ 的两个特征值，必须允许两维坐标各自取复数。所得空间是 $\C^2$，维数与把原来的 $\C$ 直接视为一维复空间时不同。第 8 节计算特征向量，第 10 节用张量积解释两个空间的关系。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 要回答的问题\\[3pt]
+2 & 1\quad 线性空间与子空间 & 哪些集合对线性组合封闭？\\
+3 & 2\quad 生成、无关与基 & 如何从一组向量选出基？\\
+4 & 3\quad 维数与直和 & 如何计算两个子空间之和的维数？\\
+5 & 4\quad 商空间 & 怎样忽略沿给定子空间的差别？\\
+6 & 5\quad 线性映射 & 核与像如何决定方程的解？\\
+7 & 6\quad 矩阵与换基 & 哪些量与坐标选择无关？\\
+8 & 7\quad 对偶空间 & 如何用线性方程描述子空间？\\
+9 & 8\quad 不变子空间与特征值 & 何时存在特征向量基？\\
+10 & 9\quad 张量积 & 如何将双线性问题转化为线性问题？\\
+11 & 10\quad 限制与扩张标量 & 更换基域如何影响维数？\\
+12 & 11\quad 练习与解答 & 怎样区分相近的概念？
+\end{tabular}
+
+\subt{约定}
+$k$ 表示任意域。除非明确要求有限维，线性组合只允许有限多个非零系数，基均指代数基。向量坐标写作列，复合 $ST=S\circ T$ 先作用 $T$。对偶只涉及线性泛函，不预设内积或拓扑。
+
+\unitpage{1\quad 线性空间与子空间}
+\key{定义}$k$ 线性空间（向量空间）是阿贝尔群 $(V,+)$ 连同数乘 $k\times V\to V$，使任意 $a,b\in k$ 和 $v,w\in V$ 满足
+\[
+ a(v+w)=av+aw,\quad (a+b)v=av+bv,\quad
+ (ab)v=a(bv),\quad 1v=v.
+\]
+由分配律和加法消去得 $0v=0$、$a0=0$ 及 $(-1)v=-v$。若 $a\ne0$ 且 $av=0$，则 $v=a^{-1}(av)=0$。最后一步使用了域中非零元的可逆性。
+
+\subt{向量可以是函数或矩阵}
+$k^n$ 逐坐标运算，$M_{m,n}(k)$ 逐项运算，$k[X]$ 逐系数运算，都是 $k$ 线性空间。更一般地，对集合 $I$，令 $k^I$ 为所有函数 $I\to k$，逐点加法与数乘使它成为线性空间。其中
+\[
+ k^{(I)}=\{x\in k^I:x_i\ne0\text{ 的指标只有有限多个}\}
+\]
+称为有限支撑向量组成的空间。若 $I$ 无限，常值 $1$ 函数属于 $k^I$ 却不属于 $k^{(I)}$。例如多项式的系数序列只占全部数列的一部分。
+
+\subt{子空间判别}
+非空子集 $U\subseteq V$ 是子空间，当且仅当对任意 $u,v\in U$ 和 $a,b\in k$ 都有 $au+bv\in U$。必要性显然。反之，令系数都为零得到零向量在 $U$ 中，再分别得到加法、取负与数乘封闭，其余公理由 $V$ 继承。
+
+\key{方程的例子}在 $k^3$ 中，$x+y+z=0$ 定义子空间，因为两个解的线性组合仍是解。$x+y+z=1$ 定义的集合不含零向量，但它恰好是前一子空间沿 $(1,0,0)$ 的平移。第 5 节把这个观察推广到任意相容线性方程组。
+
+\key{交与并}任意一族子空间的交对线性组合封闭。两个子空间的并为子空间当且仅当二者有包含关系。若互不包含，取 $u\in U\setminus W$ 和 $w\in W\setminus U$。若 $u+w$ 落在某一个子空间中，减去该空间中的加数就得到矛盾。
+
+\unitpage{2\quad 生成、线性无关与基}
+向量族 $(v_i)_{i\in I}$ 的张成空间 $\Span_k\{v_i\}$ 由所有有限线性组合组成，是包含全部 $v_i$ 的最小子空间。若它等于 $V$，称该族生成 $V$。若每个有限关系 $\sum_i a_i v_i=0$ 都迫使所有系数为零，称该族线性无关。
+
+\key{基}同时生成且线性无关的向量族称为基。生成性保证每个向量都有展开，无关性保证两个展开相减后系数逐项相等。等价地，一族向量是基当且仅当每个向量都有唯一的有限展开。零空间以空族为基。
+
+\subt{交换引理}
+设 $u_1,\ldots,u_r$ 线性无关，$v_1,\ldots,v_m$ 生成 $V$。则 $r\le m$，并且可以用这些 $u_i$ 依次替换 $r$ 个 $v_j$ 而保持生成性。
+
+\key{证明}设已经换入 $u_1,\ldots,u_s$ 且 $s<r$。将 $u_{s+1}$ 用当前生成族展开。若所有剩余 $v_j$ 的系数都为零，则 $u_{s+1}$ 被前面的 $u_i$ 生成，矛盾。故有某一 $v_j$ 的系数非零。解出该 $v_j$，即可用 $u_{s+1}$ 替换它而保持生成性。每步都需要一个尚未替换的位置，故 $r\le m$。
+
+由此，有限生成空间中任意两组基长度相同，称为维数。若一组基有 $n$ 个元素，任何含 $n$ 个元素的无关族都是基。任何含 $n$ 个元素的生成族也是基，否则删去冗余项便有少于 $n$ 个元素的生成族。
+
+\subt{如何构造一组基}
+从无关族开始，只要尚未张成整个空间，就加入一个不在现有张成空间中的向量。新族仍无关，因为若关系中新向量系数非零，就可用旧向量表示它。有限维时过程必停止。反向操作是从有限生成族中逐个删除可由其余向量表示的向量。
+
+一般情形使用佐恩引理。将包含给定无关集的无关集按包含排序，非空链的并仍无关，因为每个有限关系都落在链的某一项内。空链也有上界。极大无关集必生成，故每个无关集都能扩充为基。例如 $k[X]$ 的一组基是 $1,X,X^2,\ldots$，每个多项式只用其中有限项。
+
+\key{无限维数}若 $B,C$ 是同一空间的两组无限基，把每个 $b\in B$ 按 $C$ 展开。所用有限支撑的并必须覆盖 $C$，否则 $B$ 无法生成遗漏的基向量。因此 $|C|\le |B|\cdot\aleph_0=|B|$，其中使用无限基数乘法。交换两组基即得等势。
+
+\unitpage{3\quad 维数、子空间的和与直和}
+对 $U,W\le V$，定义 $U+W=\{u+w:u\in U,w\in W\}$。它是包含二者的最小子空间。若 $u+w=u'+w'$，则
+\[
+ u-u'=w'-w\in U\cap W.
+\]
+因此和中每个向量的分解唯一当且仅当 $U\cap W=0$，此时记为 $U\oplus W$。若 $V=U\oplus W$，称 $W$ 是 $U$ 在 $V$ 中的一个补空间。
+
+\subt{维数公式}
+若 $U,W$ 有限维，先取 $U\cap W$ 的基 $c_1,\ldots,c_s$。分别添加向量 $u_1,\ldots,u_r$ 和 $w_1,\ldots,w_t$，将它扩充为 $U$ 和 $W$ 的基。合并后的向量族显然生成 $U+W$。
+
+若合并族中有线性关系，则全部 $w_j$ 项之和同时落在 $U,W$ 中，可以用 $c_i$ 表示。由 $W$ 的基的无关性，所有 $w_j$ 的系数为零。再用 $U$ 的基得其余系数也为零。数基向量即得
+\[
+ \dim(U+W)+\dim(U\cap W)=\dim U+\dim W.
+\]
+例如三维空间中两个不同的二维子空间之和为整个空间，交恰为一维。
+
+\subt{多个子空间的直和}
+$U_1+\cdots+U_m$ 为内直和，指 $\sum_i u_i=0$、$u_i\in U_i$ 只能有全零解。等价地，每个 $U_i$ 与其余子空间之和的交均为零。只要求两两交为零则不够。在 $k^2$ 中，$ke_1,ke_2,k(e_1+e_2)$ 两两交为零，但
+\[
+ e_1+e_2-(e_1+e_2)=0
+\]
+给出了三个子空间各取一个非零向量的关系。
+
+\key{补空间的选择}把 $U$ 的基扩充为 $V$ 的基，新添向量张成一个补空间。它通常不唯一。例如 $k^2$ 中 $ke_1$ 的补空间恰为 $k(e_2+ae_1)$，$a\in k$。这是因为任一补直线的非零向量的第二坐标非零，可以归一化成 $1$。
+
+\unitpage{4\quad 商空间与余维数}
+设 $U\le V$。规定 $v\sim w$ 当且仅当 $v-w\in U$。等价类 $v+U$ 是沿 $U$ 方向的仿射子空间。全体等价类构成商空间 $V/U$，其运算为
+\[
+ (v+U)+(w+U)=(v+w)+U,\qquad a(v+U)=av+U.
+\]
+改变代表元只会使结果相差 $U$ 中的向量，因此运算良定义。零向量是类 $U$。自然投影 $\pi(v)=v+U$ 保持线性组合，即为线性映射。
+
+\subt{商空间的泛性质}
+线性映射 $T:V\to W$ 可唯一分解为 $T=\bar T\pi$ 当且仅当它在 $U$ 上为零。必要性由 $\pi(U)=0$ 得到。反过来，若 $v-w\in U$，则 $T(v)=T(w)$，故可以规定 $\bar T(v+U)=T(v)$。这个公式给出线性映射，且由投影满射知唯一。
+\[
+ \begin{tikzcd}[column sep=large]
+ V\arrow[r,"T"]\arrow[d,"\pi"']&W\\
+ V/U\arrow[ur,dashed,"\bar T"']&
+ \end{tikzcd}
+\]
+
+\subt{商空间与补空间的区别}
+若 $V=U\oplus C$，则 $\pi|_C:C\to V/U$ 是同构。每个类至少有一个 $C$ 中的代表，因为 $u+c+U=c+U$。两个这样的代表之差在 $U\cap C=0$ 中，故代表唯一。因此 $C$ 的一组基投影后成为商空间的基。
+
+定义 $\operatorname{codim}_V U=\dim(V/U)$，称为余维数。有限维时 $\dim(V/U)=\dim V-\dim U$。商空间由 $V,U$ 确定，而要为每个类按线性方式选取 $V$ 中的代表，就等于选择一个补空间。
+
+\key{例}令 $V=k^2,U=k(1,1)$。映射 $(x,y)\mapsto x-y$ 在 $U$ 上为零，诱导 $V/U\cong k$。对于差值 $t$，可选代表 $(t,0)$，也可选 $(0,-t)$。两者之差为 $(t,t)$。这一计算在特征 $2$ 下同样成立。
+
+\unitpage{5\quad 线性映射、核与像}
+映射 $T:V\to W$ 称为 $k$ 线性映射，若 $T(av+bw)=aT(v)+bT(w)$ 对任意 $v,w\in V$、$a,b\in k$ 成立。全体线性映射按点相加与数乘，构成 $\Hom_k(V,W)$。双射线性映射称为同构，其逆由原映射的线性及双射性可知也线性。
+
+\key{在基上指定像}若 $(e_i)$ 是 $V$ 的基，任取 $w_i\in W$，就有唯一线性映射满足 $T(e_i)=w_i$。规定 $T(\sum a_i e_i)=\sum a_iw_i$ 即可。若只给出生成族，则必须保证原生成族的每条线性关系都被指定的像满足。
+
+\subt{第一同构定理}
+核 $\ker T=\{v:T(v)=0\}$ 和像 $\im T=\{T(v):v\in V\}$ 分别是 $V,W$ 的子空间。因为 $T(v)=T(w)$ 当且仅当 $v-w\in\ker T$，第 4 节的分解给出同构
+\[
+ V/\ker T\xrightarrow{\ \sim\ }\im T,\qquad [v]\longmapsto T(v).
+\]
+因此 $T$ 单射当且仅当核为零。称 $\dim\im T$ 为秩。若 $V$ 有限维，应用商空间维数公式得到秩与零度定理
+\[
+ \dim V=\dim\ker T+\rank T.
+\]
+当 $V,W$ 有限维且等维时，单射、满射和同构三者等价。
+
+\subt{线性方程的全部解}
+$T(v)=b$ 有解当且仅当 $b\in\im T$。若 $v_0$ 是一个解，则 $v$ 为解等价于 $T(v-v_0)=0$，故全部解为 $v_0+\ker T$。例如在 $k[X]$ 中，$T(f)=f(1)$ 的核为 $(X-1)k[X]$，故 $f(1)=b$ 的解恰为 $b+(X-1)g(X)$，其中 $g$ 任意。
+
+\key{无限维反例}在 $k[X]$ 上定义 $S(f)=Xf$，$D(f)=(f-f(0))/X$。则 $DS$ 是恒等，而 $SD$ 消去了常数项。前者的关系给出 $S$ 单射、$D$ 满射，但 $1$ 不在 $S$ 的像中且 $D(1)=0$。这说明同一空间上的线性自映射也可能只有单侧逆。
+
+\unitpage{6\quad 矩阵、换基与秩标准形}
+令 $\mathcal B=(e_1,\ldots,e_n)$、$\mathcal C=(f_1,\ldots,f_m)$ 分别为 $V,W$ 的有序基。对 $T:V\to W$，令 $A$ 的第 $j$ 列为 $T(e_j)$ 在 $\mathcal C$ 下的坐标。按基展开可得
+\[
+ [T(v)]_{\mathcal C}=A[v]_{\mathcal B}.
+\]
+任意 $m\times n$ 矩阵都唯一确定这样的线性映射，故 $\Hom_k(V,W)\cong M_{m,n}(k)$，维数为 $mn$。若 $S:W\to U$ 的矩阵为 $B$，且 $W$ 上使用同一组基，则复合 $ST$ 的矩阵为 $BA$。
+
+\subt{独立换基与同时换基}
+设新基向量在旧基下的坐标依次构成矩阵 $P,Q$ 的列。若旧坐标与新坐标分别满足 $x=Px'$、$y=Qy'$，把它们代入 $y=Ax$ 即得
+\[
+ y'=Q^{-1}APx',\qquad A'=Q^{-1}AP.
+\]
+若 $V=W$ 且定义域、陪域始终用同一组基，则 $P=Q$，得到相似变换 $A'=P^{-1}AP$。此时 $\det(XI-A')=\det(XI-A)$，所以特征多项式保持不变。若允许独立换基，一般只保留秩这一分类信息。
+
+\subt{用核与像构造标准形}
+取 $\im T$ 的基 $w_1,\ldots,w_r$，对每个 $w_i$ 选原像 $v_i$。在 $v_1,\ldots,v_r$ 后添上 $\ker T$ 的基，就得到 $V$ 的一组基。因为每个向量都可减去适当的 $v_i$ 组合落入核，而对线性关系施加 $T$ 就能先消去所有 $v_i$ 的系数。
+
+将 $w_1,\ldots,w_r$ 扩充为 $W$ 的基，则在上述两组基下矩阵为
+\[
+ \begin{pmatrix}I_r&0\\0&0\end{pmatrix}_{m\times n}.
+\]
+所以两个同型矩阵能通过左右乘可逆矩阵互化当且仅当它们秩相同。转置这个标准形也说明行秩等于列秩，因为转置后左右因子仍然可逆。
+
+\key{例}单位矩阵与 $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 都有秩二，故可独立换基互化。但单位矩阵的每个相似矩阵都是自身，故二者不相似。
+
+\unitpage{7\quad 对偶空间、对偶映射与零化子}
+$V^*=\Hom_k(V,k)$ 称为代数对偶空间，其中元素称为线性泛函。若 $(e_1,\ldots,e_n)$ 为基，定义 $e^i(\sum_j a_j e_j)=a_i$。因 $e^i(e_j)=\delta_{ij}$，每个泛函都唯一写成 $\lambda=\sum_i\lambda(e_i)e^i$。故 $(e^1,\ldots,e^n)$ 为对偶基。
+
+无限基时，泛函可在基上任意指定值，所以 $(k^{(I)})^*\cong k^I$。当 $I$ 无限，取在每个基向量上均为 $1$ 的泛函，就能看出坐标泛函的有限线性组合并未穷尽对偶空间。
+
+\subt{对偶映射反转箭头}
+给定 $T:V\to W$，定义 $T^*:W^*\to V^*$，$\mu\mapsto\mu\circ T$。复合满足 $(ST)^*=T^*S^*$。若 $T$ 的矩阵为 $A=(a_{ij})$，则
+\[
+ (T^*f^i)(e_j)=f^i(T(e_j))=a_{ij}.
+\]
+故在对偶基下矩阵为 $A^{\mathsf T}$。即使在复数域上，此处也不取共轭，因为泛函按复线性定义。
+
+\subt{将子空间写成方程组}
+定义 $U$ 的零化子 $U^\circ=\{\lambda\in V^*:\lambda|_U=0\}$。由商空间的泛性质，沿投影预合成给出 $(V/U)^*\cong U^\circ$。有限维时，
+\[
+ \dim U^\circ=\dim V-\dim U,\qquad
+ \ker T^*=(\im T)^\circ .
+\]
+第二个等式由定义立即成立，也适用于无限维。若 $v\notin U$，把 $v$ 加到 $U$ 的基中再扩充为 $V$ 的基，令泛函在 $v$ 上取 $1$ 而在其余基向量上取零，便得到 $\lambda\in U^\circ$ 使 $\lambda(v)\ne0$。故 $U$ 恰为这些泛函的公共零点集。
+
+\subt{双对偶评价}
+定义 $\eta_V(v)(\lambda)=\lambda(v)$。上述分离论证取 $U=0$ 即知 $\eta_V:V\to V^{**}$ 单射。有限维时两边等维，故为同构。对 $\mu\in W^*$ 有
+\[
+ (T^{**}\eta_V(v))(\mu)=(T^*\mu)(v)=\mu(Tv),
+\]
+即 $T^{**}\eta_V=\eta_W T$。这个同构在有限维情形不依赖选基，而用基把 $V$ 与 $V^*$ 对应通常依赖选择。
+
+\unitpage{8\quad 不变子空间与特征值}
+对线性自映射 $T:V\to V$，若 $T(U)\subseteq U$，称 $U$ 为不变子空间。此时既可限制到 $U$，也可在商空间上定义 $[v]\mapsto[Tv]$。有限维时，先取 $U$ 的基再扩充为 $V$ 的基，所得矩阵有分块形式
+\[
+ \begin{pmatrix}B&C\\0&D\end{pmatrix}.
+\]
+其中 $B$ 表示限制，$D$ 表示商映射。若所选补空间也不变，则 $C=0$。反之 $C=0$ 也保证该补空间不变。
+
+\subt{特征空间与对角化}
+若 $Tv=\lambda v$ 对某个 $v\ne0$ 成立，称 $\lambda\in k$ 为特征值。特征空间 $E_\lambda=\ker(T-\lambda I)$ 包括零向量。有限维时，特征值恰为特征多项式 $\det(XI-T)$ 在 $k$ 中的根，因为方阵不可逆等价于核非零。
+
+不同特征值的特征空间之和为直和。事实上，设 $\sum_{i=1}^s v_i=0$，$v_i\in E_{\lambda_i}$。固定 $j$，对两端作用 $\prod_{i\ne j}(T-\lambda_i I)$，只剩
+\[
+ \Bigl(\prod_{i\ne j}(\lambda_j-\lambda_i)\Bigr)v_j=0.
+\]
+系数非零，故每个 $v_j=0$。因此有限维时，$T$ 有一组特征向量基当且仅当所有特征空间维数之和等于 $\dim V$，此时称 $T$ 可对角化。
+
+\subt{两种不同的障碍}
+首页矩阵 $A$ 的特征多项式为 $X^2+1$。在 $\R$ 上没有特征值，在 $\C$ 上却有
+\[
+ A\binom{1}{-\mathrm i}=\mathrm i\binom{1}{-\mathrm i},
+ \qquad A\binom{1}{\mathrm i}=-\mathrm i\binom{1}{\mathrm i}.
+\]
+两个特征值不同，故这两个向量构成 $\C^2$ 的一组基。
+
+另一方面，$B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 的特征多项式为 $(X-1)^2$，但 $E_1=ke_1$ 只有一维。无论怎样扩大域，第二坐标必须为零这一方程都不变，故它始终不可对角化。这里的障碍是特征向量不足。
+
+\unitpage{9\quad 张量积与双线性映射}
+映射 $b:V\times W\to U$ 若对每个变量分别线性，称为双线性。例如 $(x,y)\mapsto xy$ 是 $k\times k\to k$ 的双线性映射，但它不保持向量加法，因为 $(1,0)$ 和 $(0,1)$ 的像都是零，而两者之和的像为 $1$。
+
+\subt{泛性质与构造}
+张量积由线性空间 $V\otimes_k W$ 和双线性映射 $(v,w)\mapsto v\otimes w$ 组成，要求每个双线性映射 $b$ 都唯一分解为
+\[
+ V\times W\xrightarrow{\ \otimes\ }V\otimes_k W
+ \xrightarrow{\ \widetilde b\ }U,\qquad
+ \widetilde b(v\otimes w)=b(v,w),
+\]
+其中 $\widetilde b$ 线性。两个满足要求的空间之间各有唯一保持纯张量的线性映射，复合由唯一性为恒等，故二者典范同构。
+
+为构造它，取以全部符号 $[v,w]$ 为基的自由线性空间，商去由下列两类元素张成的子空间，其中 $a,b\in k$，
+\[
+ \begin{aligned}
+ &[av+bv',w]-a[v,w]-b[v',w],\\
+ &[v,aw+bw']-a[v,w]-b[v,w'].
+ \end{aligned}
+\]
+记 $[v,w]$ 的类为 $v\otimes w$。给定双线性映射，先在自由空间的基上指定像，上述关系都被送到零，故由商空间泛性质得到唯一分解。
+
+\subt{基与维数}
+若 $(e_i)$、$(f_j)$ 分别是 $V,W$ 的基，则 $(e_i\otimes f_j)_{i,j}$ 是张量积的基。由双线性展开可知它们生成。为证明无关，用坐标泛函构成双线性映射 $(v,w)\mapsto e^i(v)f^j(w)$。诱导的线性泛函正好提取第 $(i,j)$ 项系数，故任一零关系中各系数均为零。有限维时
+\[
+ \dim(V\otimes_k W)=\dim V\,\dim W.
+\]
+\key{纯张量未必封闭于加法}在 $k^2\otimes k^2$ 中，映射 $v\otimes w\mapsto vw^{\mathsf T}$ 把张量基送到矩阵单位，故为同构。纯张量对应秩至多为一的矩阵，而 $e_1\otimes e_1+e_2\otimes e_2$ 对应单位矩阵，所以它不能写成单个纯张量。
+
+\unitpage{10\quad 限制标量与扩张标量}
+给定域扩张 $L/k$。若 $W$ 原为 $L$ 线性空间，保留加法并只用 $k$ 中的标量作用，就得到限制标量后的空间 $W|_k$。若 $(a_i)$ 是 $L/k$ 的基，$(w_j)$ 是 $W$ 的 $L$ 基，则 $(a_iw_j)$ 是 $W|_k$ 的 $k$ 基。先按 $w_j$ 展开，再展开每个系数即可证明存在性和唯一性。有限维且扩张有限时
+\[
+ \dim_k(W|_k)=[L:k]\dim_L W.
+\]
+
+\subt{从小域到大域}
+若 $V$ 是 $k$ 线性空间，定义 $V_L=L\otimes_k V$，令 $c(a\otimes v)=ca\otimes v$。对固定的 $c$，此式来自双线性映射 $(a,v)\mapsto ca\otimes v$，故良定义。逐个纯张量检验即可得到 $L$ 线性空间公理。
+
+若 $(e_i)$ 为 $V$ 的 $k$ 基，则 $(1\otimes e_i)$ 为 $V_L$ 的 $L$ 基。它们生成，因为 $a\otimes\sum_i x_i e_i=\sum_i ax_i(1\otimes e_i)$。由 $a\otimes v\mapsto a e^j(v)$ 得到提取第 $j$ 个系数的 $L$ 线性映射，故线性无关。于是
+\[
+ \dim_L V_L=\dim_k V.
+\]
+特别地 $v\mapsto1\otimes v$ 是 $k$ 线性单射。每个 $k$ 线性映射 $f:V\to W|_k$ 唯一延拓为 $L$ 线性映射 $V_L\to W$，公式为 $a\otimes v\mapsto af(v)$。存在性来自双线性，唯一性来自纯张量生成性。
+
+\subt{回到复数乘法}
+令 $V=\C$ 视为实空间。扩张标量后 $\C\otimes_{\R}\C$ 是二维复空间，复标量作用在第一因子上。映射
+\[
+ z\otimes w\longmapsto(zw,z\overline w)
+\]
+由实双线性诱导，且对第一因子复线性。它将复基 $1\otimes1,1\otimes\mathrm i$ 送到 $(1,1),(\mathrm i,-\mathrm i)$，两者无关，故为同构。
+
+在这个同构下，$1\otimes J$ 把 $(x,y)$ 送到 $(\mathrm i x,-\mathrm i y)$。原来的乘法映射 $z\otimes w\mapsto zw$ 只取第一坐标，它有非零核。这说明将复空间先限制再扩张标量，通常不会恢复原空间。
+
+\unitpage{11\quad 练习与解答}
+\subt{一\quad 特征会改变线性无关性吗}
+在 $k^3$ 中取 $u=(1,1,0)$、$v=(1,0,1)$、$w=(0,1,1)$。它们何时构成一组基？
+
+\key{解}以这三个向量为列的矩阵行列式为 $-2$，故特征不为 $2$ 时构成基。特征为 $2$ 时，$u+v+w=0$，而 $u,v$ 仍线性无关，故张成空间维数恰为二。这里在不同特征的域中分别解释同一组整数坐标。域扩张始终保持特征。
+
+\subt{二\quad 计算一个自然的商空间}
+设 $U,W$ 是 $V$ 的子空间。构造同构 $U/(U\cap W)\cong(U+W)/W$，并说明它是否依赖补空间的选择。
+
+\key{解}取 $T:U\to(U+W)/W$，$u\mapsto u+W$。因 $u+w+W=u+W$，它满射，核恰为 $U\cap W$。由第一同构定理，所得同构将 $u+(U\cap W)$ 送到 $u+W$。构造只使用包含映射和商投影，无须选取补空间或基。
+
+\subt{三\quad 投影与直和}
+若 $P:V\to V$ 满足 $P^2=P$，证明 $V=\im P\oplus\ker P$，并说明特征为 $2$ 时是否成立。
+
+\key{解}每个 $v$ 可写成 $Pv+(v-Pv)$，后一个向量被 $P$ 送到零。若 $x=Pv$ 又满足 $Px=0$，则 $x=P^2v=Px=0$。所以和是直和。整个论证未除以 $2$，故适用于任意特征。反过来，给定有序直和分解 $V=U\oplus W$，令 $P(u+w)=u$ 就得到以 $U$ 为像、$W$ 为核的唯一投影。
+
+\subt{四\quad 扩域能否使无解的线性方程组有解}
+给定 $A\in M_{m,n}(k)$、$b\in k^m$ 与扩张 $L/k$。若 $Ax=b$ 在 $L^n$ 中有解，是否必在 $k^n$ 中有解？
+
+\key{解}是。对增广矩阵 $[A\mid b]$ 在 $k$ 上作高斯消元，所用初等行变换在 $L$ 上仍可逆。若出现左侧全零而右侧非零的行，则在 $L$ 上也无解，矛盾。因此令所有自由变量为零并回代，即得一个 $k$ 上的解。扩域可为多项式添加新根，却不会改变这组线性方程的相容性。
+\end{document}
