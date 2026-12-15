@@ -12,6 +12,7 @@
 | 域论基础 | 从两个平方根的和出发，介绍扩张次数、分裂域、可分性、有限域、伽罗瓦对应、迹与范数。末附四道练习及解答。 | [阅读 PDF](raw-data/field-theory/field-basics.pdf) · [查看 TeX](raw-data/field-theory/field-basics.tex) |
 | 线性空间基础 | 从实数与复数上的线性无关性出发，介绍基与维数、商空间、线性映射、对偶、特征空间、张量积与标量扩张。末附四道练习及解答。 | [阅读 PDF](raw-data/vector-spaces/vector-basics.pdf) · [查看 TeX](raw-data/vector-spaces/vector-basics.tex) |
 | 线性映射相对于直和分解的分块表示 | 用嵌入与投影定义分块，推导复合、换基、不变补空间判据、秩公式与舒尔补，讨论无限直和。末附四道练习及解答。 | [阅读 PDF](raw-data/block-maps/block-maps.pdf) · [查看 TeX](raw-data/block-maps/block-maps.tex) |
+| 模论基础 | 从整数格的子模出发，介绍生成元与关系、正合列、投射模与内射模、张量积、平坦性、局部化、中山引理及主理想整环上的结构定理。末附四道练习及解答。 | [阅读 PDF](raw-data/module-theory/module-basics.pdf) · [查看 TeX](raw-data/module-theory/module-basics.tex) |
 
 ## 编译
 
@@ -29,6 +30,10 @@ xelatex -halt-on-error vector-basics.tex
 cd ../block-maps
 xelatex -halt-on-error block-maps.tex
 xelatex -halt-on-error block-maps.tex
+
+cd ../module-theory
+xelatex -halt-on-error module-basics.tex
+xelatex -halt-on-error module-basics.tex
 
 cd ../ring-theory
 xelatex -halt-on-error ring-basics.tex

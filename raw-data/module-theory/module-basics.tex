@@ -1,0 +1,450 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={模论基础}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}模论基础\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\p}{\mathfrak p}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\unitpage{模论基础}
+{\large 从整数格中的子模到线性算子的分类}
+
+把 $\Z^2$ 中的向量 $(2,0)$ 和 $(0,3)$ 作为生成元，得到子模
+\[
+ N=2\Z\oplus3\Z\subseteq\Z^2.
+\]
+这两个向量线性无关。若允许有理系数，它们张成 $\Q^2$。若只许整数系数，$(1,0)$ 和 $(0,1)$ 都无法由它们生成。究竟还差多少？同时记录第一坐标模 $2$、第二坐标模 $3$ 的余数，得到
+\[
+ \Z^2/N\cong\Z/2\Z\oplus\Z/3\Z\cong\Z/6\Z .
+\]
+最后一步来自中国剩余定理。这个商有六个元素，却不能作为补模嵌回 $\Z^2$。因为 $\Z^2$ 中只有零向量被 $6$ 消去，而商中的每个元素都被 $6$ 消去。
+
+要理解这个例子，需要分开处理三件事。如何用生成元和关系描述一个模？何时子模有直和补模？怎样计算商中被非零标量消去的元素？第 12 节将用整数矩阵运算重新得到上述商模，并将这种方法推广到主理想整环。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 要回答的问题\\[3pt]
+2--4 & 作用、子模、商模与同态 & 环的作用给加法群增加了什么？\\
+5--7 & 直和、自由模与正合列 & 何时可以选基或取补模？\\
+8 & 单模、链条件与有限长度 & 如何控制子模链？\\
+9 & Hom、投射模与内射模 & 何时可以提升或延拓同态？\\
+10--11 & 张量积、平坦性与局部化 & 换环后单射是否保持？\\
+12 & 局部环上的有限生成模 & 如何从剩余域上的基提升生成元？\\
+13--14 & 主理想整环与多项式模 & 整数矩阵和线性算子怎样统一处理？\\
+15 & 标量扩张与对偶 & 对偶何时保留原模的全部信息？\\
+16 & 练习与解答 & 如何检查常见命题的边界？
+\end{tabular}
+
+\subt{约定}
+$R$ 为结合幺环，模为幺模，未注明时取左模。第 5 节起默认 $R$ 为非零交换幺环。$k$ 为域，$p$ 为素数。线性组合只含有限多个非零项，复合 $gf$ 表示先做 $f$。$0$ 依上下文表示零元、零模或零同态。
+
+\unitpage{1\quad 环的作用与模}
+\key{定义}左 $R$ 模是阿贝尔群 $(M,+)$ 连同数乘 $R\times M\to M$，满足对任意 $r,s\in R$ 和 $x,y\in M$ 有
+\[
+ r(x+y)=rx+ry,\quad (r+s)x=rx+sx,\quad
+ (rs)x=r(sx),\quad 1x=x.
+\]
+由分配律与加法消去律得 $0x=0$、$r0=0$ 和 $(-r)x=-(rx)$。若 $r$ 可逆，则 $rx=0$ 蕴含 $x=0$。只知道 $r\ne0$ 时，结论可能失败。例如在 $\Z/6\Z$ 上有 $2\cdot[3]=[0]$。
+
+\subt{从自同态环理解数乘}
+记 $\End_{\Z}(M)$ 为加法群的自同态环，乘法为复合。给定左模结构等价于给定保幺环同态
+\[
+ \rho:R\to\End_{\Z}(M),\qquad \rho(r)(x)=rx.
+\]
+第一条分配律说明每个 $\rho(r)$ 都是加法群同态。其余三式正好表示 $\rho$ 保持加法、乘法与单位元。反向用上述公式定义数乘即可。
+
+右模的结合律写成 $(xr)s=x(rs)$，它等价于反环 $R^{\mathrm{op}}$ 上的左模。非交换环中，固定 $r$ 的映射 $x\mapsto rx$ 未必是左 $R$ 模同态，因为 $r(sx)$ 与 $s(rx)$ 可能不同。在以左乘为作用的正则模 $R$ 上，右乘任意固定元素却总是左线性的。
+
+\subt{三个贯穿全文的例子}
+\key{整数环}每个阿贝尔群唯一地成为 $\Z$ 模。正整数作用为重复相加，负整数由取负确定。加法群同态自动保持这种数乘。
+
+\key{域}域 $k$ 上的模正是 $k$ 线性空间。若 $I$ 是环 $R$ 的左理想，限制环乘法使它成为左正则模的子模。对域而言，正则模只有零和自身两个子模。
+
+\key{多项式环}给定 $k$ 线性空间 $V$ 和线性变换 $T$，令 $f(t)v=f(T)v$，定义了 $k[t]$ 模。反过来，限制到常数得到 $k$ 空间，而 $t$ 的作用给出 $T$，由此恢复所有多项式的作用。这个对应将在第 13 节把模的分解转化为矩阵标准形。
+
+\unitpage{2\quad 子模、生成元与零化理想}
+非空子集 $N\subseteq M$ 是子模，记为 $N\le M$，若它对减法和左数乘封闭。给定 $S\subseteq M$，所有包含 $S$ 的子模之交称为 $S$ 生成的子模，具体为
+\[
+ RS=\left\{\sum_{i=1}^n r_i x_i:n\ge0,\ r_i\in R,\ x_i\in S\right\}.
+\]
+右侧对减法和数乘封闭，且每个包含 $S$ 的子模都含右侧。空和取零。若 $M$ 可由有限集生成，称它有限生成。若 $M=Rx$，称它为循环模。
+
+\subt{子模格与理想的作用}
+任意族子模的交是同时包含于它们的最大子模。它们的和由各子模向量的有限和组成，是包含所有这些子模的最小子模。特别地，
+\[
+ A\subseteq C\quad\Longrightarrow\quad
+ (A+B)\cap C=A+(B\cap C).
+\]
+右侧含于左侧。若 $a+b\in C$ 且 $a\in A,b\in B$，则 $b=(a+b)-a\in C$，得到反向包含。这是子模格的模律。
+
+若 $I$ 为双边理想，则 $IM$ 由所有有限和 $\sum a_i x_i$ 组成，其中 $a_i\in I,x_i\in M$。它是子模，且 $I$ 在商模 $M/IM$ 上作用为零。一般不能将这些有限和都写成单个乘积。
+
+\subt{零化理想与忠实性}
+定义 $\Ann_R(x)=\{r:rx=0\}$ 及 $\Ann_R(M)=\{r:rM=0\}$。前者是左理想，后者是所有 $\Ann_R(x)$ 的交，也是作用同态 $\rho$ 的核，故为双边理想。若 $\Ann_R(M)=0$，称 $M$ 忠实。
+
+若 $I\subseteq\Ann_R(M)$ 为双边理想，则可规定 $(r+I)x=rx$，得到 $R/I$ 模结构。代表元改变所多出的项被 $I$ 消去。反过来，每个 $R/I$ 模沿投影看成 $R$ 模时都被 $I$ 消去。特别地，$M$ 作为 $R/\Ann_R(M)$ 模是忠实的。
+
+\key{例}在 $\Z$ 模 $M=\Z/12\Z$ 中，$\Ann_{\Z}([8])=3\Z$，因为 $12\mid 8r$ 等价于 $3\mid r$。而 $\Ann_{\Z}(M)=12\Z$，这只要检查生成元 $[1]$ 即可。此处使用整数乘法交换。
+
+\unitpage{3\quad 模同态、商模与同构定理}
+映射 $f:M\to N$ 称为 $R$ 线性，若 $f(x+y)=f(x)+f(y)$ 且 $f(rx)=rf(x)$。核 $\ker f$ 和像 $\im f$ 是相应的子模。若 $L\le M$，则加法商群 $M/L$ 上可规定
+\[
+ r(x+L)=rx+L.
+\]
+这是因为 $x-x'\in L$ 蕴含 $r(x-x')\in L$。由此得到商模与满同态 $\pi:M\to M/L$，其核恰为 $L$。
+
+\subt{商模的泛性质}
+同态 $f:M\to N$ 可写成 $f=\bar f\pi$ 当且仅当 $L\subseteq\ker f$。必要性来自 $\pi(L)=0$，充分性来自 $\bar f(x+L)=f(x)$ 良定义，唯一性来自 $\pi$ 满射。取 $L=\ker f$，再将陪域限制为像，得到第一同构定理
+\[
+ M/\ker f\xrightarrow{\ \sim\ }\im f,\qquad [x]\longmapsto f(x).
+\]
+对于 $x\in M$，应用于 $R\to Rx$，$r\mapsto rx$，即得 $Rx\cong R/\Ann_R(x)$。当零化子只是左理想时，右侧按左模取商，未必有由原乘法诱导的商环结构。
+
+\subt{对应与分步取商}
+$M/L$ 的子模与包含 $L$ 的子模通过 $U\mapsto\pi^{-1}(U)$ 和 $B\mapsto B/L$ 保序对应。两者互逆，因为 $\pi^{-1}(\pi(B))=B+L=B$ 且 $\pi(\pi^{-1}(U))=U$。由第一同构定理又得
+\[
+ A/(A\cap B)\cong (A+B)/B,\qquad
+ (M/L)/(B/L)\cong M/B\quad(L\subseteq B).
+\]
+第一式把投影限制到 $A$，第二式使用 $x+L\mapsto x+B$。两式都不需要选补模。
+
+\subt{用余核表示关系}
+定义 $\coker f=N/\im f$。例如 $f:\Z^2\to\Z^2$，$(a,b)\mapsto(2a,3b)$ 的余核就是首页的商。另取 $g(x,y)=[3x+4y]_6$。模 $2$ 与模 $3$ 检查得 $\ker g=\im f$，且 $g(1,1)=[1]_6$，故 $\coker f\cong\Z/6\Z$。这个公式也明确给出了同构。
+
+\unitpage{4\quad 直和、直积与幂等自同态}
+给定一族模 $(M_i)_{i\in I}$。外直积 $\prod_iM_i$ 由全部元组组成，运算逐分量进行。外直和 $\bigoplus_iM_i$ 是其中只有有限多个非零分量的元组构成的子模。记坐标投影为 $p_i$，单个分量的嵌入为 $\iota_i$。
+
+\subt{箭头方向由什么决定}
+给定一族 $f_i:N\to M_i$，唯一的 $N\to\prod_iM_i$ 将 $x$ 送到 $(f_i(x))_i$。给定一族 $g_i:M_i\to N$，唯一的 $\bigoplus_iM_i\to N$ 将 $(x_i)$ 送到 $\sum_i g_i(x_i)$。后者的和有限，因为输入只有有限支撑。因此有自然的加法群同构
+\[
+ \begin{aligned}
+ \Hom_R(N,\textstyle\prod_i M_i)&\cong\prod_i\Hom_R(N,M_i),\\
+ \Hom_R(\textstyle\bigoplus_i M_i,N)&\cong\prod_i\Hom_R(M_i,N).
+ \end{aligned}
+\]
+当 $I$ 有限时，直和与直积在上述模型中相等。无限时，从一个模映入直和还要求每个输入只产生有限多个非零分量。
+
+\subt{内直和与投影}
+子模族 $(M_i)$ 在 $M$ 中构成内直和分解，指求和映射 $\bigoplus_iM_i\to M$ 是同构，即每个元素都有唯一的有限分量展开。特别地，$M=A\oplus B$ 等价于 $M=A+B$ 且 $A\cap B=0$。
+
+若 $e\in\End_R(M)$ 且 $e^2=e$，则 $x=e(x)+(x-e(x))$，后项属于核。又 $e$ 在像上为恒等，故 $M=\im e\oplus\ker e$。反之，沿 $B$ 投到 $A$ 的投影是幂等自同态。这也说明子模是直和项当且仅当它是某个幂等自同态的像。
+
+\subt{与分块表示的联系}
+对有限直和 $M=\bigoplus_j M_j$、$N=\bigoplus_i N_i$，记两端的嵌入、投影分别为 $\iota_j,p_j$ 和 $\kappa_i,q_i$。插入恒等分解即得
+\[
+ T_{ij}=q_iT\iota_j,\qquad T=\sum_{i,j}\kappa_iT_{ij}p_j.
+\]
+这些等式只依赖可加性和复合分配律，因而适用于任意环上的左模。需要单独检验的是所要求的直和分解是否存在。
+
+\unitpage{5\quad 自由模、有限生成与有限表示}
+从本节起 $R$ 为非零交换幺环。集合 $I$ 上的自由模 $R^{(I)}=\bigoplus_{i\in I}R$ 有标准基 $(e_i)$。给定任意族 $(x_i)_{i\in I}$，$x_i\in M$，唯一存在同态
+\[
+ R^{(I)}\longrightarrow M,\qquad (r_i)\longmapsto\sum_i r_i x_i
+\]
+将 $e_i$ 送到 $x_i$。它满射等价于该族生成，单射等价于该族线性无关。同构时称 $(x_i)$ 是基，称 $M$ 为自由模。
+
+\subt{域上的哪些论证会失效}
+在 $\Z$ 模 $\Z$ 中，单元素族 $(2)$ 线性无关，但不能扩充成基。因为再添任何整数 $a$ 都有非平凡关系 $a\cdot2-2\cdot a=0$，而 $2$ 自己不能生成 $1$。另一方面，$2,3$ 共同生成 $\Z$，却不能删去任意一个得到基。
+
+若 $R^{(I)}\cong R^{(J)}$，取极大理想 $\m$，将两侧分别模去 $\m$ 的倍数，得到
+\[
+ (R/\m)^{(I)}\cong(R/\m)^{(J)}.
+\]
+因向量空间的基等势，$|I|=|J|$，称这个基数为自由模的秩。这里使用了非零交换幺环的极大理想存在定理。
+
+\subt{生成元与关系}
+把 $M$ 的每个元素都作为一个生成元，便知任意模都是某个自由模的商。若能写成
+\[
+ R^s\xrightarrow{A}R^r\xrightarrow{\pi}M\longrightarrow0,
+ \qquad \pi\text{ 满射},\quad\ker\pi=\im A,
+\]
+且 $r,s$ 都有限，则称 $M$ 有限表示。矩阵 $A$ 的每一列给出一条关系的系数，这些列向量生成 $\ker\pi$。不要求这些关系彼此无关。
+
+\key{例}取 $R=k[X,Y]$，$M=(X,Y)$。由 $(a,b)\mapsto aX+bY$ 得到满射 $R^2\to M$。若 $aX+bY=0$，模 $X$ 得 $b(0,Y)Y=0$，故 $b=Xc$，再消去 $X$ 得 $a=-Yc$。因此
+\[
+ M\cong R^2/R(-Y,X).
+\]
+这个理想由两个元素生成，全部关系由一条关系生成。第 11 节将说明为什么它不能由单个元素生成。
+
+\unitpage{6\quad 正合列与分裂引理}
+一列同态 $A\xrightarrow{i}B\xrightarrow{q}C$ 在 $B$ 处正合，指 $\im i=\ker q$。因此 $qi=0$ 是必要条件，但只保证 $\im i\subseteq\ker q$。例如 $\Z\xrightarrow{2}\Z\to0$ 的复合为零，中间却不正合。
+
+短正合列
+\[
+ 0\longrightarrow A\xrightarrow{i}B\xrightarrow{q}C\longrightarrow0
+\]
+要求 $i$ 单射、$q$ 满射、$\im i=\ker q$。于是 $C\cong B/i(A)$。每个同态 $f:M\to N$ 都给出两条短正合列
+\[
+ 0\to\ker f\to M\to\im f\to0,\qquad
+ 0\to\im f\to N\to\coker f\to0.
+\]
+
+\subt{分裂引理}
+对于上述短正合列，以下三条等价，满足时称该列分裂。
+\begin{enumerate}
+ \item 存在截面 $s:C\to B$ 使 $qs=1_C$。
+ \item 存在收缩 $r:B\to A$ 使 $ri=1_A$。
+ \item 存在同构 $A\oplus C\to B$，使 $i$ 对应第一分量的嵌入，$q$ 对应第二分量的投影。
+\end{enumerate}
+\key{证明}若有截面，则 $b-sq(b)\in i(A)$，且 $i(A)\cap s(C)=0$，因为 $q$ 在 $s(C)$ 上单射。故 $(a,c)\mapsto i(a)+s(c)$ 给出所需同构。若有收缩，则 $B=i(A)\oplus\ker r$，分解为 $b=ir(b)+(b-ir(b))$。限制 $q|_{\ker r}$ 的核为零，且 $q(b-ir(b))=q(b)$ 保证满射。取该限制的逆即可得截面。第三条直接给出前两条。
+
+\subt{为什么模上未必有补模}
+对整数 $n\ge2$，短正合列 $0\to\Z\xrightarrow{n}\Z\to\Z/n\Z\to0$ 不分裂。若有截面 $s$，则 $ns([1])=s([0])=0$，只能有 $s([1])=0$，不可能投影回 $[1]$。
+
+这里的子模 $n\Z$ 自身是自由模，却不是 $\Z$ 的直和项。相反，若商模 $C$ 自由，逐个为它的基向量选取在 $B$ 中的原像，再线性延拓，就一定能得到截面。
+
+\unitpage{7\quad 单模、链条件与有限长度}
+非零模 $S$ 若只有 $0,S$ 两个子模，称为单模。任取 $0\ne x\in S$，都有 $Rx=S$，故 $S\cong R/\Ann_R(x)$。由子模对应，这个零化理想极大。反之对任意极大理想 $\m$，$R/\m$ 是单模。特别地，单 $\Z$ 模恰为素数阶循环群。
+
+\subt{升链与降链}
+若 $M$ 的每条子模升链最终稳定，则称 $M$ 为诺特模。若每条子模降链最终稳定，则称为阿廷模。$\Z$ 为诺特 $\Z$ 模，却不是阿廷模，因为 $\Z\supsetneq2\Z\supsetneq4\Z\supsetneq\cdots$。
+
+\key{判据}诺特性等价于每个子模都有限生成。若 $N$ 不能有限生成，每次添加一个未被已有元素生成的向量，就得到无限严格升链。反向取任意升链的并，它是子模，有限组生成元同时出现在链的某一项，此后各项都等于并。
+
+\subt{短正合列中的传递}
+在 $0\to A\to B\xrightarrow{q}C\to0$ 中，把 $A$ 看作 $B$ 的子模。$B$ 诺特当且仅当 $A,C$ 都诺特，阿廷性也满足同一结论。由子模和商模中的链可得必要性。为证充分性，考察 $B$ 中一条链 $(B_i)$ 的两条相应链
+\[
+ A\cap B_i\subseteq A,\qquad q(B_i)\subseteq C.
+\]
+两者稳定后，任意两项 $U\subseteq V$ 有相同的交与像。给定 $v\in V$，选 $u\in U$ 使 $q(v)=q(u)$，则 $v-u\in A\cap V=A\cap U$，故 $v\in U$。这同时证明了升链和降链情形。
+
+因此在诺特环上，有限自由模是诺特模，其商模也诺特。若 $M$ 有限生成，取满射 $R^r\to M$，核有限生成，所以 $M$ 还有限表示。
+
+\subt{有限长度}
+有限严格链 $0=M_0\subsetneq\cdots\subsetneq M_n=M$ 若每个相邻商都是单模，称为合成列。存在这样的列称为有限长度。单模同时诺特和阿廷，按短正合列归纳，有限长度蕴含这两个条件。反之，诺特性保证每个非零子模有极大真子模，逐次取极大真子模，由阿廷性知必有限步到零，反向排列即得合成列。
+
+\key{半单模}称单模的直和为半单模。若 $M=\bigoplus_i S_i$ 且 $N\le M$，选取与 $N$ 交为零的极大部分直和 $D$，其存在性由佐恩引理和有限支撑性得到。若 $N+D\ne M$，必有某个 $S_i$ 不含于 $N+D$，由单性其与 $N+D$ 交为零，故可将 $S_i$ 加入 $D$，矛盾。于是 $M=N\oplus D$。
+
+\unitpage{8\quad Hom、投射模与内射模}
+设 $0\to A\xrightarrow{i}B\xrightarrow{q}C\to0$ 正合。固定模 $P,E$。对同态作后复合或预复合，分别得到正合列
+\[
+\begin{aligned}
+ 0&\to\Hom_R(P,A)\to\Hom_R(P,B)\to\Hom_R(P,C),\\
+ 0&\to\Hom_R(C,E)\to\Hom_R(B,E)\to\Hom_R(A,E).
+\end{aligned}
+\]
+第一行中，$qf=0$ 等价于 $f$ 的像落在 $i(A)$ 中，故 $f$ 唯一通过 $i$ 分解。第二行中，$gi=0$ 等价于 $g$ 消去 $i(A)$，故由商模泛性质唯一通过 $q$ 分解。这就是两个 Hom 函子的左正合性。
+
+\subt{投射模与提升}
+若对每个这样的短正合列第一行最右箭头都满，称 $P$ 投射。若第二行最右箭头总满，称 $E$ 内射。虚线分别表示所要求的提升与延拓。
+\[
+\begin{tikzcd}
+ &P\arrow[d,"f"]\arrow[dl,dashed,"\tilde f"']\\
+ B\arrow[r,two heads,"q"']&C
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}
+ A\arrow[r,hook,"i"]\arrow[d,"g"']&B\arrow[dl,dashed,"\tilde g"]\\
+ E&
+\end{tikzcd}
+\]
+投射模恰为自由模的直和项。自由模上可逐个提升基向量的像。若 $P$ 为自由模的直和项，则先把 $f$ 与到 $P$ 的投影复合，提升后再限制到 $P$。反向取自由模满射 $F\to P$，提升 $1_P$ 得截面，应用分裂引理即得结论。
+
+例如 $R=k\times k$ 上的 $P=R(1,0)$ 与 $R(0,1)$ 互补，故投射。它非零却被 $(0,1)$ 消去，非零自由模都忠实，所以 $P$ 不自由。
+
+\subt{内射性与一个反例}
+若 $E$ 内射，任何包含 $E$ 的模都可将 $1_E$ 延拓为到 $E$ 的收缩，故 $E$ 在其中有补模。例如 $\Z$ 在 $\Z$ 模范畴中不内射。映射 $2\Z\to\Z$，$2a\mapsto a$ 不能延拓到 $\Z$，否则 $2\tilde g(1)=1$。这也说明自由模未必内射。
+
+\unitpage{9\quad 张量积与右正合性}
+对交换环 $R$ 上的模 $M,N$，双线性映射 $b:M\times N\to L$ 指对每个变量分别 $R$ 线性。张量积 $M\otimes_R N$ 带有双线性映射 $(x,y)\mapsto x\otimes y$，使得每个 $b$ 唯一写成 $b(x,y)=\tilde b(x\otimes y)$，其中 $\tilde b$ 线性。
+
+取以符号 $[x,y]$ 为基的自由模，商去由两个变量的加法关系以及 $[rx,y]-r[x,y]$、$[x,ry]-r[x,y]$ 生成的子模，便得到所求对象。事实上，先把 $[x,y]$ 送到 $b(x,y)$，线性延拓后上述关系都被消去，故唯一通过商模分解。特别地
+\[
+ (rx)\otimes y=x\otimes(ry)=r(x\otimes y).
+\]
+一般环上，右模与左模的张量积先构造为阿贝尔群，关键关系为 $(xr)\otimes y=x\otimes(ry)$。以下继续使用交换环。
+
+\subt{张量与 Hom 的伴随}
+把 $h:M\otimes_R N\to L$ 送到 $x\mapsto(y\mapsto h(x\otimes y))$，得到自然同构
+\[
+ \Hom_R(M\otimes_R N,L)\cong\Hom_R(M,\Hom_R(N,L)).
+\]
+反向由 $(x,y)\mapsto f(x)(y)$ 诱导同态。两次转换在纯张量上互逆，纯张量生成整个张量积，故确为同构。
+
+\subt{取商公式与正合性}
+若 $A\le B$，则
+\[
+ (B/A)\otimes_R N\cong
+ (B\otimes_R N)/\im(A\otimes_R N\to B\otimes_R N).
+\]
+正向将 $[b]\otimes y$ 送到 $b\otimes y$ 的类，改变代表元只会增加被商掉的项。逆向由商投影诱导。这证明正合列 $A\to B\to C\to0$ 经 $-\otimes_R N$ 后仍在后两项正合，称为右正合。这里一般情形把 $A$ 换成它在 $B$ 中的像即可，因为满射在张量后仍满射，逐个提升纯张量即可看出。
+
+取 $B=R,A=I$，利用 $R\otimes_R N\cong N$，$r\otimes y\mapsto ry$，得到
+\[
+ (R/I)\otimes_R N\cong N/IN.
+\]
+例如取正整数 $m,n$，可得 $(\Z/m\Z)\otimes_{\Z}(\Z/n\Z)\cong\Z/\gcd(m,n)\Z$，因为商掉 $m$ 的倍数等价于在整数中同时加入关系 $m,n$。
+
+\unitpage{10\quad 平坦性、局部化与局部检验}
+若 $-\otimes_R F$ 保持所有短正合列，称 $F$ 为平坦模。由右正合性，只需检查单射张量后仍为单射。对 $n\ge2$，单射 $\Z\xrightarrow{n}\Z$ 与 $\Z/n\Z$ 张量后成为非零模上的零映射，故 $\Z/n\Z$ 不平坦。
+
+自由模平坦，因为 $M\otimes_R R^{(I)}\cong M^{(I)}$，对应把 $x\otimes e_i$ 送到第 $i$ 个位置的 $x$，逆由各分量的映射给出。直和逐分量保持单射。平坦模的直和项也平坦，因为张量后相应映射分成直和，整体单射保证各项单射。于是
+\[
+ \text{自由}\ \Longrightarrow\ \text{投射}\ \Longrightarrow\ \text{平坦}.
+\]
+
+\subt{模的分式}
+设 $S\subset R$ 乘法封闭、含 $1$ 而不含 $0$。局部化 $S^{-1}M$ 由分式 $x/s$ 构成，相等的定义为
+\[
+ x/s=y/t\iff\exists u\in S,\quad u(tx-sy)=0.
+\]
+按通常通分法相加，令 $(a/t)(x/s)=ax/(ts)$，得到 $S^{-1}R$ 模。特别地 $x/s=0$ 当且仅当某个 $u\in S$ 消去 $x$。有自然同构
+\[
+ S^{-1}R\otimes_R M\cong S^{-1}M,\qquad
+ (a/s)\otimes x\longmapsto ax/s.
+\]
+逆为 $x/s\mapsto(1/s)\otimes x$。若两个分式相等，两个像之差可写成 $(1/(ust))\otimes u(tx-sy)=0$，故逆映射良定义。
+
+若 $f:M\to N$ 单射且 $f(x)/s=0$，则某个 $u\in S$ 满足 $f(ux)=0$，故 $ux=0$，于是 $x/s=0$。因此局部化保持单射，从而正合，$S^{-1}R$ 是平坦 $R$ 模。
+
+\subt{在所有极大理想处检验}
+取 $S=R\setminus\m$，记局部化为 $M_\m$。若 $x\ne0$，取包含真理想 $\Ann_R(x)$ 的极大理想 $\m$，则 $x/1\ne0$ 于 $M_\m$。因此 $M=0$ 等价于所有 $M_\m=0$。对同态的核与余核应用此结论，再由局部化正合，知同态为同构当且仅当它在每个极大理想处均为同构。
+
+\key{平坦而不投射}作为 $\Z$ 模，$\Q$ 是局部化，故平坦。但每个 $\Q\to\Z$ 的同态都为零，因为每个像都能被任意正整数整除。因此 $\Q$ 到任意自由阿贝尔群的同态逐坐标均为零，不能嵌入自由模。由第 8 节知它不投射。
+
+\unitpage{11\quad 中山引理与局部生成元}
+设 $J(R)$ 是所有极大理想之交，称为雅可布森根。若 $a\in J(R)$，则 $1-a$ 是单位，否则某个极大理想同时包含 $a,1-a$，矛盾。
+
+\key{中山引理（Nakayama）}若 $M$ 有限生成，理想 $I\subseteq J(R)$ 且 $IM=M$，则 $M=0$。
+
+\key{证明}若 $M\ne0$，取元素个数最少的有限生成族 $x_1,\ldots,x_n$。由 $x_n\in IM$，将所用向量再按生成族展开，得到 $x_n=\sum_i a_i x_i$，其中 $a_i\in I$。于是
+\[
+ (1-a_n)x_n=\sum_{i<n}a_i x_i .
+\]
+左侧系数为单位，故 $x_n$ 可由其余元素生成，矛盾。将引理用于 $M/N$ 立即得到 $M=N+IM$ 蕴含 $M=N$。
+
+\subt{最少生成元个数}
+设 $R$ 为局部环，唯一极大理想为 $\m$，剩余域为 $\kappa=R/\m$。若 $M$ 有限生成，则 $x_1,\ldots,x_r$ 生成 $M$ 当且仅当它们的像张成 $\kappa$ 空间 $M/\m M$。必要性来自取商，充分性取 $N=\sum_iRx_i$，像张成即 $M=N+\m M$。因此
+\[
+ \text{最少生成元个数}=\dim_\kappa(M/\m M).
+\]
+任意提升商空间的一组基就能实现这个最小值，但提升后可能有非平凡关系。例如 $\Z/p^2\Z$ 上的剩余域由 $[1]$ 生成，却被非零标量 $p$ 消去。
+
+\key{回到第 5 节}在 $R=k[X,Y]$ 中令 $\m=(X,Y)$。虽然 $R$ 不局部，任何生成族的像都必须张成 $\m/\m^2$。该商中只剩一次项，故 $[X],[Y]$ 构成 $k$ 基，至少需要两个生成元。因 $X,Y$ 已生成，最少个数恰为二。
+
+\subt{有限生成投射模在局部环上自由}
+对有限生成投射模 $P$，提升 $P/\m P$ 的一组基得满射 $R^r\to P$。投射性使其分裂，故 $R^r\cong K\oplus P$，其中 $K$ 为核。$K$ 是有限自由模的投影像，故有限生成。模去 $\m$ 后，原满射成为基之间的同构，所以 $K/\m K=0$。中山引理给出 $K=0$，即 $P\cong R^r$。
+
+\unitpage{12\quad 主理想整环上的有限生成模}
+设 $R$ 为整环，$K$ 为其分式域。称 $x\in M$ 为挠元，若某个非零 $r\in R$ 使 $rx=0$。挠元组成子模 $M_{\rm tor}$，因为消去两个向量的非零标量之积仍非零且消去两者的差。挠子模为零时称 $M$ 无挠。由局部化的零元判据，
+\[
+ M_{\rm tor}=\ker(M\to K\otimes_R M),\qquad
+ \operatorname{rank}_R M=\dim_K(K\otimes_R M).
+\]
+右式定义整环上模的秩。它与自由模秩一致，但秩为零的模可能非零。
+
+\subt{不变因子定理}
+若 $R$ 为主理想整环，$M$ 有限生成，则
+\[
+ M\cong R^r\oplus\bigoplus_{i=1}^s R/(d_i),\qquad
+ d_1\mid\cdots\mid d_s ,
+\]
+其中 $d_i$ 均为非零非单位。$r$ 与不变因子序列唯一，因子允许乘单位。
+
+\key{存在性}主理想整环是诺特环，故第 7 节给出有限表示。应用主理想整环上的 Smith 标准形定理，以可逆行列变换把表示矩阵化为有整除链的对角形。列变换不改变像，行变换诱导余核同构。每个单位对角元给出零商，非零非单位给出 $R/(d_i)$，未被非零对角元覆盖的行给出自由因子。
+
+\key{唯一性}局部化到 $K$ 得到 $r$。对每个素元 $\pi$ 与 $j\ge1$，逐项计算得
+\[
+ \dim_{R/(\pi)}(\pi^{j-1}M/\pi^j M)
+ =r+\#\{i:\pi^j\mid d_i\}.
+\]
+确实，循环因子中若 $\pi^j\mid d_i$，对应商为 $(\pi^{j-1})/(\pi^j)$；否则由 $\gcd(\pi^{j-1},d_i)$ 与 $\gcd(\pi^j,d_i)$ 相伴知商为零。若存在非平凡因子，取 $\pi\mid d_1$ 即可由上述计数的最大值恢复 $s$。整除链使每个计数对应序列的末尾若干项，从而恢复各因子的全部素元指数。若没有正计数则 $s=0$。
+
+\key{首页算例}矩阵 $\diag(2,3)$ 先将第二列加到第一列，再以两行之差（第二行减第一行）替换第二行，得到首列 $(2,1)^{\mathsf T}$。以这个 $1$ 为主元消去同行同列的其余项，另一对角元绝对值为 $6$，故标准形为 $\diag(1,6)$，余核为 $\Z/6\Z$。
+
+\unitpage{13\quad 多项式模与线性算子的分类}
+设 $V$ 为非零有限维 $k$ 空间，$T\in\End_k(V)$。记 $V_T$ 为由 $t\cdot v=T(v)$ 定义的 $k[t]$ 模。$k$ 子空间在 $T$ 下不变当且仅当它是 $k[t]$ 子模，因为在 $T$ 下封闭就对所有 $T$ 的多项式封闭。
+
+\key{相似就是模同构}给定 $S\in\End_k(W)$，线性映射 $f:V\to W$ 是 $V_T\to W_S$ 的模同态，当且仅当 $fT=Sf$。必要性用 $t$ 的作用即可，充分性由归纳得 $fT^i=S^if$，再线性组合。特别地，两个矩阵相似当且仅当相应模同构。
+
+\subt{从不变因子到有理标准形}
+$V$ 的一组 $k$ 基也生成 $V_T$。每个 $v$ 的序列 $v,Tv,T^2v,\ldots$ 线性相关，故 $V_T$ 为挠模。由于 $k[t]$ 是主理想整环，由第 12 节得
+\[
+ V_T\cong\bigoplus_{i=1}^s k[t]/(f_i),\qquad
+ f_1\mid\cdots\mid f_s ,
+\]
+其中 $f_i$ 为首一非常数多项式。在每个循环因子上取基 $1,t,\ldots,t^{d-1}$ 的剩余类，$d=\deg f_i$。乘 $t$ 将前 $d-1$ 个基向量后移，最后一个由 $f_i(t)=0$ 确定。所得矩阵为 $f_i$ 的伴随矩阵，所有块的直和给出有理标准形。
+
+若 $f_i=t^d+\sum_{j<d}a_jt^j$，则对应块 $C_i$ 的 $XI-C_i$ 前 $d-1$ 列在对角线上为 $X$，紧下方为 $-1$，最后一列由 $a_j$ 及末项 $X+a_{d-1}$ 构成。沿末列展开得到 $\det(XI-C_i)=f_i(X)$。又多项式消去全模当且仅当被每个 $f_i$ 整除，故
+\[
+ \chi_T=\prod_i f_i,\qquad m_T=f_s .
+\]
+
+\subt{多项式分裂时的若尔当块}
+若 $f_s$ 在 $k$ 上分裂，对每个循环因子用中国剩余定理按不同根拆分，得到 $k[t]/((t-\lambda)^a)$ 形的直和项。令 $u=t-\lambda$，取降幂基 $u^{a-1},\ldots,u,1$ 的剩余类。乘 $t=\lambda+u$ 的矩阵在主对角线上为 $\lambda$，紧上方为 $1$，其余位置为零。这就是大小为 $a$ 的若尔当块。
+
+\key{辨别相似}在 $k^2$ 上，纯量变换 $\lambda I$ 对应两个 $k[t]/(t-\lambda)$ 的直和，而大小为二的若尔当块对应 $k[t]/((t-\lambda)^2)$。它们有相同特征多项式，但前者被 $t-\lambda$ 消去，后者不被它消去，故不相似。
+
+\unitpage{14\quad 标量扩张、对偶与模函子}
+设 $R\to S$ 为交换幺环同态。每个 $S$ 模 $N$ 都能沿此映射限制为 $R$ 模 $N|_R$。对 $R$ 模 $M$，令 $S\otimes_R M$ 带有第一因子上的 $S$ 作用。则
+\[
+ \Hom_S(S\otimes_R M,N)\cong\Hom_R(M,N|_R).
+\]
+正向将 $h$ 送到 $x\mapsto h(1\otimes x)$，反向将 $g$ 送到 $s\otimes x\mapsto s g(x)$。两式互逆且与两端的同态相容，这就是标量扩张与限制的伴随。第 9 节的取商和第 10 节的局部化都可以这样理解。
+
+\subt{有限生成投射模的对偶}
+记 $M^*=\Hom_R(M,R)$。评价映射 $\eta_M:M\to M^{**}$ 将 $x$ 送到 $\lambda\mapsto\lambda(x)$。例如在 $\Z$ 上，$\Z/n\Z$ 的每个元素都被 $n$ 消去，而 $\Z$ 没有非零挠元，故当 $n\ge2$ 时该模的对偶为零，评价映射不单射。
+
+若 $P$ 有限生成且投射，取满射 $R^n\to P$ 并分裂，得到 $P\oplus Q\cong R^n$。自由模的标准基及其坐标泛函给出 $\eta_{R^n}$ 为同构。有限直和取对偶后仍为有限直和，评价映射分成 $\eta_P\oplus\eta_Q$，故 $\eta_P$ 也为同构。
+
+同一论证还说明，对任意 $N$，映射
+\[
+ P^*\otimes_R N\longrightarrow\Hom_R(P,N),\qquad
+ \lambda\otimes y\longmapsto(x\mapsto\lambda(x)y)
+\]
+是同构。对 $R^n$ 两边都由 $n$ 个 $N$ 分量描述，所给映射逐分量为恒等；对直和项分别限制即可。
+
+\subt{从基环分量恢复自然变换}
+对每个交换幺 $R$ 代数 $S$ 定义 $X_M(S)=S\otimes_R M$，对代数同态 $u$ 定义 $X_M(u)=u\otimes1_M$。若自然变换 $\alpha:X_M\Rightarrow X_N$ 的每个分量都 $S$ 线性，令 $f=\alpha_R$，用 $R\otimes_R M\cong M$ 识别。结构映射 $R\to S$ 的自然性给出
+\[
+ \alpha_S(1\otimes x)=1\otimes f(x),\qquad
+ \alpha_S(s\otimes x)=s\otimes f(x).
+\]
+第二式使用分量线性。反之任意 $R$ 同态 $f:M\to N$ 都由该公式给出自然变换，因为两条复合都把 $s\otimes x$ 送到 $u(s)\otimes f(x)$。
+
+\unitpage{15\quad 练习与解答}
+\subt{一\quad 计算两个循环模之间的同态}
+对理想 $I$ 与模 $M$，求 $\Hom_R(R/I,M)$。再取 $R=\Z$，计算从 $\Z/12\Z$ 到 $\Z/18\Z$ 的同态数。
+
+\key{解}同态由 $[1]$ 的像 $x$ 确定，且 $Ix=0$。反之满足此条件的 $x$ 唯一给出 $[r]\mapsto rx$。故同态模同构于 $\{x\in M:Ix=0\}$。在所给例子中，$18\mid12a$ 等价于 $3\mid a$，所以可选 $[0],[3],[6],[9],[12],[15]$，恰有六个同态。
+
+\subt{二\quad 自由模的子模是否一定自由}
+取 $R=k[X,Y]$，$I=(X,Y)\le R$。证明这个子模无挠但不自由。
+
+\key{解}因 $R$ 是整环，其子模 $I$ 无挠。到分式域 $K$ 中局部化，$I$ 扩张为包含可逆元 $X$ 的理想，故 $K\otimes_R I\cong K$。若 $I$ 自由，秩只能为一，从而可由一个元素生成，矛盾于第 11 节的 $\dim_k I/I^2=2$。这说明即便底环诺特且模有限生成，无挠也不足以保证自由。
+
+\subt{三\quad 中山引理能否去掉有限生成条件}
+取局部环 $R=\Z_{(p)}=\{a/b\in\Q:p\nmid b\}$，$\m=pR$。把 $\Q$ 看作 $R$ 模，计算 $\Q/\m\Q$。
+
+\key{解}每个 $x\in\Q$ 都等于 $p(x/p)$，故 $\m\Q=\Q$，所求商为零。然而 $\Q\ne0$。任何有限个有理数都有共同正分母 $d$，它们生成的 $R$ 模含于 $d^{-1}R$，不包含 $1/(pd)$，所以 $\Q$ 不是有限生成 $R$ 模。
+
+\subt{四\quad 不变子空间何时有不变补空间}
+设 $V=k^2$，$Te_1=0$，$Te_2=e_1$。证明 $U=ke_1$ 在 $k$ 空间中有补空间，却在 $V_T$ 中没有 $k[t]$ 补模。
+
+\key{解}作为向量空间，$V=U\oplus ke_2$。任一补直线可写成 $k(e_2+ae_1)$，而 $T(e_2+ae_1)=e_1$ 不在此直线上，故没有不变补空间。等价地，$V_T\cong k[t]/(t^2)$，由 $[1]\mapsto e_2$ 给出同构。子模 $U$ 对应于 $(t)/(t^2)$，相应短正合列在限制到 $k$ 后分裂，在 $k[t]$ 上不分裂。
+\end{document}
