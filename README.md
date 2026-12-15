@@ -2,6 +2,12 @@
 
 [原始资料](raw-data/) 按主题保存可独立编译的源文件与对应 PDF。[成稿](manuscripts/) 单独存放后续正式稿件。
 
+## 七讲配套分级习题集
+
+[学生版 · 22 页](raw-data/exercises/exercises-student.pdf) · [题目与参考解答 · 43 页](raw-data/exercises/exercises.pdf) · [共用 TeX 源文件](raw-data/exercises/exercises.tex)
+
+七章共 84 题，顺序与下表一致。每章第 1–5 题为基础问题，第 6–9 题为进阶问题，第 10–12 题为补充问题。补充题用于延伸讲义内容，难度各异。两版的题号和题页一致，提示置于每张题页下方。完整版从第 23 页起集中收录参考解答，题目与解答可双向跳转。
+
 ## 原始资料索引
 
 | 主题 | 内容 | 文件 |
@@ -46,4 +52,16 @@ xelatex -halt-on-error group-basics.tex
 cd ../category-theory
 xelatex -halt-on-error category-basics.tex
 xelatex -halt-on-error category-basics.tex
+```
+
+### 编译习题集
+
+从仓库根目录进入习题集目录。默认生成完整版，定义 `\StudentVersion` 可生成学生版。各编译两次以生成书签。以下命令可在 Bash 或 PowerShell 中执行。
+
+```sh
+cd raw-data/exercises
+xelatex -halt-on-error exercises.tex
+xelatex -halt-on-error exercises.tex
+xelatex -halt-on-error -jobname=exercises-student '\def\StudentVersion{1}\input{exercises.tex}'
+xelatex -halt-on-error -jobname=exercises-student '\def\StudentVersion{1}\input{exercises.tex}'
 ```
