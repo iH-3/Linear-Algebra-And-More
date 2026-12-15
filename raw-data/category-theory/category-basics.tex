@@ -1,0 +1,375 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={范畴论基础}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}范畴论基础\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+\begin{document}
+\unitpage{范畴论基础}
+{\large 从矩阵换基到模的标量扩张}
+
+设 $V$ 是 $n$ 维 $k$ 向量空间。选一组基便得到同构 $k^n\to V$。但是，如果希望对所有 $V$ 同时作选择，并要求选择与每个线性同构相容，会发生什么？
+
+先把要求写成等式。若每个同构 $u:V\to W$ 都把选定的基 $b_V$ 送到 $b_W$，那么取 $W=V$，每个自同构都必须逐个固定基向量，从而都是恒等变换。只要 $n\ge 2$，交换两个基向量便产生矛盾。这个论证也说明了为什么要明确允许哪些态射。
+
+与之相对，评价映射 $e_V:V\to V^{**}$ 满足 $e_V(v)(\lambda)=\lambda(v)$。给定任意线性映射 $f:V\to W$，都有
+\[
+   (f^{**}e_V(v))(\mu)=e_V(v)(\mu\circ f)
+    =\mu(f(v))=e_W(f(v))(\mu).
+\]
+这里没有用到基，甚至没有用到有限维性。第 3 节将把这个等式写成自然性方块。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 要回答的问题\\[3pt]
+2 & 1\quad 对象、态射与对偶 & 哪些运算可以只用复合描述？\\
+3 & 2\quad 消去律与同构 & 单态且满态是否足够？\\
+4 & 3\quad 函子与自然变换 & 怎样比较两种构造？\\
+5 & 4\quad 范畴等价 & 矩阵能否代替线性映射？\\
+6 & 5\quad 泛性质与极限 & 为什么乘积和直和有时相同？\\
+7 & 6\quad 拉回与推出 & 如何计算带相容条件的对象？\\
+8 & 7\quad 可表函子与米田引理 & 一个元素怎样决定一族映射？\\
+9 & 8\quad 伴随 & 自由构造与忘却有何关系？\\
+10 & 9\quad 加性与正合性 & 张量积会破坏哪些性质？\\
+11 & 10\quad 模函子 & 如何从基环上的分量恢复自然变换？\\
+12 & 11\quad 练习与解答 & 怎样检验假设与箭头方向？
+\end{tabular}
+
+\subt{约定}
+$k$ 为域，$R$ 为交换幺环，模均为幺模。复合 $gf=g\circ f$ 从右向左读。涉及大范畴时固定集合宇宙，必要时在更大的宇宙中讨论函子范畴。
+
+\unitpage{1\quad 对象、态射与对偶}
+\key{定义}范畴 $\C$ 给出对象、每对对象之间的态射 $f:A\to B$、各对象的恒等态射 $1_A$，以及复合运算
+\[
+ \Hom_{\C}(B,C)\times\Hom_{\C}(A,B)\longrightarrow
+ \Hom_{\C}(A,C),\qquad(g,f)\longmapsto gf.
+\]
+对所有可复合的态射，要求 $h(gf)=(hg)f$ 和 $1_Bf=f=f1_A$。若 $e,e'$ 都满足 $A$ 上恒等态射的要求，则 $e=ee'=e'$。
+
+对象与全部态射均组成集合时称为小范畴。每对对象的态射都组成集合时称为局部小范畴。以下使用集合值 $\Hom$ 时均假定局部小。
+
+\subt{四类基本例子}
+\key{带结构的集合}$\Set$ 以函数为态射，$\Mod$ 以 $R$ 线性映射为态射。即使对象相同，改变允许的映射也会改变范畴。例如只保留向量空间之间的线性同构，便得到一个群胚，即每个态射都可逆的范畴。
+
+\key{偏序集}规定 $a\to b$ 存在当且仅当 $a\le b$，存在时唯一。自反性给出恒等态射，传递性给出复合。任意平行态射都相等，故所有图自动交换。
+
+\key{幺半群}只有一个对象 $*$ 的范畴由 $\Hom(*,*)$ 上的幺半群结构完全决定。
+
+一般地，$\operatorname{End}_{\C}(A)=\Hom_{\C}(A,A)$ 是幺半群，其中可逆元组成群 $\operatorname{Aut}_{\C}(A)$。
+
+\key{切片范畴}$\C/B$ 的对象是箭头 $p:X\to B$。从 $p$ 到 $q:Y\to B$ 的态射是满足 $qf=p$ 的 $f:X\to Y$。若又有 $rg=q$，则 $r(gf)=p$，所以复合仍在切片中。反向考虑从 $B$ 出发的箭头得到余切片范畴 $B/\C$。
+
+\subt{反范畴与对偶原理}
+$\C\op$ 保留对象，规定 $\Hom_{\C\op}(A,B)=\Hom_{\C}(B,A)$，并令
+$(gf)\op=f\op g\op$。于是 $(\C\op)\op=\C$。将一个对任意范畴成立的命题应用于 $\C\op$ 再翻译回来，就得到对偶命题。
+
+例如，初对象 $I$ 满足对每个 $X$ 恰有一个 $I\to X$。反转箭头得到终对象。$\Set$ 中空集为初对象，单点集为终对象。在 $\Mod$ 中零模兼具二者，称为零对象。通过零对象的复合 $A\to 0\to B$ 给出零态射。
+
+\unitpage{2\quad 消去律与同构}
+\key{同构}若 $f:A\to B$ 有逆 $g:B\to A$，即 $gf=1_A$ 且 $fg=1_B$，记 $A\cong B$。若 $h$ 也为逆，则 $g=g(fh)=(gf)h=h$。
+
+\key{单态与满态}对每个测试对象 $T$，考察复合诱导的两个函数
+\[
+\begin{aligned}
+ f_*:\Hom(T,A)&\longrightarrow\Hom(T,B),&u&\longmapsto fu,\\
+ f^*:\Hom(B,T)&\longrightarrow\Hom(A,T),&v&\longmapsto vf.
+\end{aligned}
+\]
+所有 $f_*$ 都单射时称 $f$ 为单态，所有 $f^*$ 都单射时称 $f$ 为满态。若有左逆则为分裂单态，若有右逆则为分裂满态。分别复合相应的逆便得到消去律。
+
+\subt{在模范畴中怎样检验}
+若 $f$ 单射，则由逐点比较得 $f$ 是单态。反之若 $x\in\ker f$，比较 $R\to A$ 的两个映射 $r\mapsto rx$ 与零映射。它们与 $f$ 复合相等，故单态性迫使 $x=0$。
+
+若 $f$ 满射，则任意两个从 $B$ 出发的映射只要在 $f(A)$ 上相等就相等。反之，商映射 $q:B\to B/f(A)$ 满足 $qf=0$。若 $f$ 是满态，则 $q=0$，因而 $B=f(A)$。
+
+单态可以没有左逆。例如 $\Z\xrightarrow{\,2\,}\Z$ 是单态，任何左逆 $s$ 都要满足 $2s(1)=1$，不可能成立。
+
+\subt{反例与修正}
+在交换幺环与保幺同态的范畴中，包含 $\Z\hookrightarrow\mathbb Q$ 是单态，且也是满态。事实上，任意两个到同一环的保幺同态若在整数上相等，则在 $a/b$ 上同取 $a$ 的像乘以 $b$ 的像的逆。该包含显然没有逆同态。
+
+在偏序范畴中每条箭头也都是单态和满态，但只有恒等箭头是同构。由此可见消去律取决于允许使用的测试箭头。
+
+\key{实用判据}若每个 $f_*$ 都双射，则 $f$ 是同构。取 $T=B$ 得 $fg=1_B$，再取 $T=A$，由 $f(gf)=f1_A$ 和单射性得 $gf=1_A$。逆命题由与逆态射复合立即得到。这是第 7 节可表函子方法的一个特例。
+
+\unitpage{3\quad 函子与自然变换}
+\key{函子}$F:\C\to\D$ 把对象 $A$ 送到 $FA$，把 $f:A\to B$ 送到 $Ff:FA\to FB$，满足 $F1_A=1_{FA}$ 与 $F(gf)=(Fg)(Ff)$。所以函子保持同构，逆为 $F(f^{-1})$。反变函子就是 $\C\op\to\D$ 的函子。
+
+固定 $A$，$\Hom(A,-)$ 用后复合给出协变函子，$\Hom(-,A)$ 用前复合给出反变函子。合在一起得到双函子
+\[
+ \Hom:\C\op\times\C\to\Set,\qquad
+ (u:A'\to A,\ v:B\to B')\longmapsto(h\mapsto vhu).
+\]
+这里积范畴的对象与箭头都是有序对，逐分量复合。向量空间的对偶 $V^*=\Hom_k(V,k)$ 保留线性结构，给出反变的向量空间值函子。
+
+\subt{自然性是对每条箭头的要求}
+给定 $F,G:\C\to\D$，自然变换 $\alpha:F\Rightarrow G$ 是一族态射 $\alpha_A:FA\to GA$，使每个 $f:A\to B$ 都给出交换图
+\[
+\begin{tikzcd}[column sep=large]
+ FA \arrow[r,"\alpha_A"]\arrow[d,"Ff"'] & GA\arrow[d,"Gf"]\\
+ FB \arrow[r,"\alpha_B"']& GB
+\end{tikzcd}
+\qquad (Gf)\alpha_A=\alpha_B(Ff).
+\]
+若各分量可逆，将等式左右分别复合 $\alpha_B^{-1},\alpha_A^{-1}$，即得逆族也自然。因此自然同构可逐对象检验可逆性，前提是已经验证自然性。
+
+\key{例}第 1 页的 $e$ 给出 $\id\Rightarrow(-)^{**}$。任意非零 $v$ 可扩充为一组基，取对应坐标泛函即知 $e_V$ 单射。有限维时由维数相等得同构。
+
+\subt{函子范畴}
+以函子为对象、自然变换为箭头得到 $[\C,\D]$。若 $\beta:G\Rightarrow H$，则 $(\beta\alpha)_A=\beta_A\alpha_A$。自然性由两个交换方块拼接得到，恒等与结合律逐分量成立。
+
+还可在两侧复合函子。若 $K:\mathcal B\to\C$，$L:\D\to\mathcal E$，则 $(L\alpha K)_B=L(\alpha_{KB})$。这使得第 8 节中的 $F\eta$ 与 $\varepsilon F$ 都有明确含义。
+
+\unitpage{4\quad 范畴等价与矩阵}
+函子 $F:\C\to\D$ 在每一对对象上诱导函数
+\[
+ \Hom_\C(A,B)\longrightarrow\Hom_\D(FA,FB).
+\]
+它们全为单射时称 $F$ 忠实，全为满射时称 $F$ 充满，兼具二者称全忠实。若每个 $D\in\D$ 都同构于某个 $FA$，称 $F$ 本质满。
+
+\key{等价}若有 $G:\D\to\C$ 使 $GF\simeq\id_\C$ 与 $FG\simeq\id_\D$（自然同构），则称 $F$ 为等价，$G$ 为拟逆。范畴同构则要求两个复合严格等于恒等函子。
+
+\subt{判据及证明}
+在可以作下述选择的前提下，$F$ 为等价当且仅当它全忠实且本质满。
+
+\key{必要性}由 $FG\simeq\id$ 知本质满。由 $GF\simeq\id$ 知 $GF$ 全忠实，因为它在态射集上的作用只是用分量同构作共轭。故 $F$ 忠实。同理 $G$ 忠实。给定 $h:FA\to FB$，用 $GF$ 的充满性取 $f:A\to B$ 使 $GFf=Gh$，再由 $G$ 忠实得 $Ff=h$。
+
+\key{充分性}对每个 $D$ 选取 $GD$ 和同构 $\epsilon_D:F(GD)\to D$。对 $h:D\to E$，用全忠实性唯一定义 $Gh$ 使
+\[
+ F(Gh)=\epsilon_E^{-1}h\epsilon_D.
+\]
+等式右端保持恒等与复合，由忠实性知 $G$ 是函子，且 $\epsilon$ 自然。对每个 $A$ 将 $\epsilon_{FA}$ 唯一提升为 $GFA\to A$。同样提升其逆，利用忠实性验证两者互逆。自然性在施加 $F$ 后就是 $\epsilon$ 的自然性，故也成立。
+
+\subt{矩阵范畴}
+令 $\mathbf{Mat}_k$ 的对象为非负整数，$n\to m$ 的态射为 $m\times n$ 矩阵，复合为矩阵乘法。取 $n\mapsto k^n$，$A\mapsto(x\mapsto Ax)$，得到到有限维向量空间范畴的等价。全忠实性来自标准基下矩阵的唯一性，本质满性来自基的存在。
+
+若旧坐标与新坐标满足 $x=P x'$、$y=Q y'$，则 $y=Ax$ 化为 $y'=Q^{-1}APx'$。这正是上面构造拟逆时的公式。选基给出拟逆所需的数据，不能由此推出所有自同构都保持所选的基。
+
+\unitpage{5\quad 泛性质、极限与余极限}
+图表是函子 $D:J\to\C$，其中 $J$ 给出图的形状。顶点为 $T$ 的锥是一族 $t_j:T\to Dj$，对所有 $a:i\to j$ 满足 $(Da)t_i=t_j$。
+
+\key{极限}锥 $(L,p_j)$ 称为极限，若每个锥 $(T,t_j)$ 都唯一写成 $t_j=p_j u$，其中 $u:T\to L$。即极限是锥范畴的终对象。反转箭头得到余锥和余极限，余极限是余锥范畴的初对象。
+
+\key{唯一性}两个极限之间沿两个方向各有唯一保持锥的箭头。其复合与恒等态射同样保持锥，由唯一性知复合就是恒等态射。这里唯一的是保持指定结构的同构，底层对象仍可有许多自同构。
+
+\subt{离散图与空图}
+空图的极限是终对象，余极限是初对象。只有恒等箭头的离散图给出积与余积，分别由下列自然双射描述
+\[
+\begin{aligned}
+ \Hom(T,\textstyle\prod_i A_i)&\cong\prod_i\Hom(T,A_i),&
+ u&\longmapsto(p_i u)_i,\\
+ \Hom(\textstyle\coprod_i A_i,T)&\cong\prod_i\Hom(A_i,T),&
+ v&\longmapsto(v\iota_i)_i.
+\end{aligned}
+\]
+在集合中两者分别是笛卡尔积和不交并。在偏序集中分别是下确界和上确界。若所有小图都有极限，称范畴完备，余完备的定义对偶。
+
+\subt{模的乘积与直和}
+模的乘积允许任意元组，逐坐标运算。给定 $t_i:T\to A_i$，所求映射只能是 $t\mapsto(t_i(t))_i$，它确实线性。余积则可取
+\[
+ \bigoplus_i A_i=\{(a_i)\in\prod_i A_i:\text{仅有限多个 }a_i\ne0\}.
+\]
+给定 $v_i:A_i\to T$，用 $(a_i)\mapsto\sum_i v_i(a_i)$ 得到延拓。有限支撑保证和有意义，各坐标子模生成直和保证唯一性。
+
+有限指标时二者在上述模型中相等。无限时，例如 $A_i=k$、$i\in\mathbb N$，常值 $1$ 序列不在直和中。因此典范映射 $\bigoplus_i A_i\to\prod_i A_i$ 不是满射。仅凭这个元素不能推断任意两个抽象模之间都不存在其他同构。
+
+\unitpage{6\quad 拉回、推出与相容条件}
+\key{等化子}对平行箭头 $a,b:A\to B$，等化子 $e:E\to A$ 满足 $ae=be$，且每个满足 $at=bt$ 的 $t:T\to A$ 都唯一经 $e$ 分解。余等化子将条件改为 $qa=qb$，并要求所有这样的箭头唯一经 $q$ 分解。在模范畴中分别取 $\ker(a-b)$ 的包含与 $B\to B/\im(a-b)$。
+
+\subt{拉回是带等式约束的积}
+给定 $f:A\to C$ 和 $g:B\to C$，左图表示拉回。给定 $u:C\to A$ 和 $v:C\to B$，右图表示推出。
+\[
+\begin{tikzcd}
+ P\arrow[r,"p_B"]\arrow[d,"p_A"']&B\arrow[d,"g"]\\
+ A\arrow[r,"f"']&C
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}
+ C\arrow[r,"v"]\arrow[d,"u"']&B\arrow[d,"j_B"]\\
+ A\arrow[r,"j_A"']&Q
+\end{tikzcd}
+\]
+左图要求任意 $s:T\to A,t:T\to B$ 满足 $fs=gt$ 时，都唯一来自一个 $T\to P$。在模范畴中
+\[
+ P=A\times_C B=\{(a,b):f(a)=g(b)\}=\ker[\,f\ \ {-g}\,].
+\]
+所求映射为 $x\mapsto(s(x),t(x))$。若 $g$ 是子模包含，则 $p_A$ 将 $P$ 同构到 $f^{-1}(B)$。取 $B=0$ 就得到核。
+
+\subt{推出是施加关系的余积}
+右图要求 $s:A\to T,t:B\to T$ 满足 $su=tv$ 时，唯一来自一个 $Q\to T$。在模范畴中取
+\[
+ Q=A\amalg_C B=(A\oplus B)/\{(u(c),-v(c)):c\in C\}.
+\]
+因为 $s(a)+t(b)$ 在被商掉的子模上为零，它唯一下降到商模。取 $B=0$ 就得到 $u$ 的余核。
+
+\key{算例}取 $A=B=C=\Z$，两条结构映射分别为乘 $2$ 和乘 $3$。拉回由 $2a=3b$ 给出，故由 $(3,2)$ 自由生成。推出是 $\Z^2/\Z(2,-3)$。映射 $(a,b)\mapsto3a+2b$ 满射且核恰为 $\Z(2,-3)$，故推出也同构于 $\Z$。两个答案的结构箭头方向相反。
+
+\unitpage{7\quad 可表函子与米田引理}
+称 $F:\C\op\to\Set$ 为预层。若存在对象 $A$ 和自然同构 $h_A=\Hom_\C(-,A)\simeq F$，则称 $F$ 可表。协变情形用 $\Hom_\C(A,-)$。关键在于所给的双射要与测试对象的变化相容。
+
+\subt{米田引理}
+对任意预层 $F$ 和对象 $A$，有关于两者自然的双射
+\[
+ \Nat(h_A,F)\xrightarrow{\ \sim\ } F(A),\qquad
+ \alpha\longmapsto\alpha_A(1_A).
+\]
+\key{证明}令 $x=\alpha_A(1_A)$。对 $f:T\to A$ 使用自然性
+\[
+\begin{tikzcd}[column sep=large]
+ \Hom(A,A)\arrow[r,"\alpha_A"]\arrow[d,"{-}\circ f"']&
+ F(A)\arrow[d,"F(f)"]\\
+ \Hom(T,A)\arrow[r,"\alpha_T"']& F(T).
+\end{tikzcd}
+\]
+沿两条路径追踪 $1_A$，得 $\alpha_T(f)=F(f)(x)$。反过来，任给 $x\in F(A)$，此式定义一族映射。若 $g:S\to T$，则 $F(g)F(f)(x)=F(fg)(x)$，故这族映射自然。在 $1_A$ 处取值恢复 $x$，得到互逆性。
+
+若 $\theta:F\Rightarrow G$，则 $\theta\alpha$ 对应 $\theta_A(x)$。若 $u:B\to A$，则沿 $h_u:h_B\to h_A$ 预合成对应 $F(u)(x)$。这就检验了两方面的自然性。
+
+\subt{两个直接用途}
+\key{米田嵌入}取 $F=h_B$ 得 $\Nat(h_A,h_B)\cong\Hom(A,B)$，对应于 $u:A\to B$ 的变换是 $f\mapsto uf$。于是 $A\mapsto h_A$ 全忠实。特别地，两个可表函子间的自然同构及其逆对应于一对互逆态射。
+
+\key{泛元素}上式中的 $x$ 给出表示，当且仅当每个 $y\in F(T)$ 都唯一写成 $F(f)(x)$。例如 $F(T)=\Hom(T,B)\times\Hom(T,C)$，取 $x=(p_B,p_C)$，得到的恰是积的泛性质。把这两个分量换成任意图的相容锥，就得到极限的可表性描述。
+
+\unitpage{8\quad 伴随与自由构造}
+函子 $F:\C\to\D$ 和 $G:\D\to\C$ 满足 $F\dashv G$，是指给定双射
+\[
+ \Phi_{X,Y}:\Hom_\D(FX,Y)\simeq\Hom_\C(X,GY)
+\]
+且对 $a:X'\to X,\ b:Y\to Y',\ h:FX\to Y$ 有
+$\Phi(bhF(a))=G(b)\Phi(h)a$。称 $F$ 为左伴随，$G$ 为右伴随。
+
+\subt{从恒等态射恢复伴随双射}
+取 $\eta_X=\Phi_{X,FX}(1_{FX})$ 与 $\varepsilon_Y=\Phi^{-1}_{GY,Y}(1_{GY})$，分别称为单位和余单位。自然性给出
+\[
+ \Phi(h)=G(h)\eta_X,\qquad
+ \Phi^{-1}(t)=\varepsilon_Y F(t).
+\]
+例如 $GF(a)\eta_{X'}=\Phi(Fa)=\eta_X a$，故 $\eta$ 自然，同理 $\varepsilon$ 自然。把两式复合并作用在恒等态射上，得到三角恒等式
+\[
+ \varepsilon_{FX}F(\eta_X)=1_{FX},\qquad
+ G(\varepsilon_Y)\eta_{GY}=1_{GY}.
+\]
+反之，给定满足这两式的自然变换，上述公式互逆。例如由余单位的自然性得
+\[
+ \varepsilon_Y FG(h)F(\eta_X)=h\varepsilon_{FX}F(\eta_X)=h.
+\]
+另一方向用 $\eta$ 的自然性同理。
+
+\subt{两个代数例子}
+\key{自由模}令 $U:\Mod\to\Set$ 忘掉模结构，$F(X)=R^{(X)}$ 为以 $X$ 为基的自由模。函数 $t:X\to UM$ 唯一延拓为 $\sum r_x e_x\mapsto\sum r_x t(x)$。对 $X$ 预合成与对 $M$ 后合成都与延拓相容，故 $F\dashv U$。对集合映射 $a$，规定 $F(a)(e_x)=e_{a(x)}$。单位是 $x\mapsto e_x$，余单位为 $e_m\mapsto m$ 的线性延拓。
+
+\key{张量与内部 Hom}固定 $R$ 模 $N$，有
+\[
+ \Hom_R(M\otimes_R N,P)\cong\Hom_R(M,\Hom_R(N,P)).
+\]
+将 $h$ 送到 $m\mapsto(n\mapsto h(m\otimes n))$。逆向由双线性映射 $(m,n)\mapsto t(m)(n)$ 诱导。两式在纯张量上互逆，且直接代入即可检验自然性。
+
+\key{保持性}若 $L=\colim D$，则从 $FL$ 到 $Y$ 的箭头对应于 $L\to GY$，再对应于 $D$ 到 $GY$ 的余锥。逐项转回得到 $FD$ 到 $Y$ 的余锥，故左伴随保持已有余极限。对偶地，右伴随保持已有极限。
+
+\unitpage{9\quad 加性范畴与正合性}
+\key{加法从何而来}若各态射集是阿贝尔群且复合对两项分别可加，则称范畴预加性。若还有零对象和有限双积，则称为加性范畴。双积 $A_1\oplus A_2$ 具有映入 $\iota_i$ 和投影 $p_i$，满足
+\[
+ p_i\iota_i=1_{A_i},\qquad p_i\iota_j=0\ (i\ne j),\qquad
+ \iota_1p_1+\iota_2p_2=1.
+\]
+例如给定 $s_i:T\to A_i$，则 $\sum_i\iota_i s_i$ 的投影正是 $s_i$，最后一个等式保证唯一性。对偶地得到余积。插入恒等分解即得到分块矩阵乘法。
+
+\subt{核、余核与像}
+核是 $f$ 与零态射的等化子，余核是相应的余等化子。设加性范畴有所有核与余核，令
+\[
+ \operatorname{coim} f=\coker(\ker f),\qquad
+ \im f=\ker(\coker f).
+\]
+由泛性质得到 $A\to\operatorname{coim} f\to\im f\to B$。若对每个 $f$ 中间的典范箭头均为同构，则称此范畴为阿贝尔范畴。在 $\Mod$ 中该箭头为 $A/\ker f\to f(A)$，$[a]\mapsto f(a)$，双射性正是第一同构定理。
+
+在阿贝尔范畴中，$A\xrightarrow f B\xrightarrow g C$ 在 $B$ 处正合，是指 $\im f$ 与 $\ker g$ 作为 $B$ 的子对象相同。这比 $gf=0$ 更强。短正合列为 $0\to A\to B\to C\to0$，在三个内部位置均正合。
+
+\subt{张量积为什么可能破坏单射}
+加性函子若将每条短正合列送到在前两项正合的 $0\to FA\to FB\to FC$，称为左正合。右正合要求 $FA\to FB\to FC\to0$ 在后两项正合。二者兼具称为正合。
+
+$-\otimes_R N$ 是左伴随，保持余核，因而右正合。对 $n\ge2$，将 $\Z$ 模短正合列 $0\to\Z\xrightarrow{n}\Z\to\Z/n\Z\to0$ 与 $\Z/n\Z$ 张量，前两个非零项之间的映射成为
+\[
+ \Z/n\Z\xrightarrow{\,0\,}\Z/n\Z.
+\]
+它不再单射。若 $-\otimes_R N$ 正合，便称 $N$ 平坦。对偶地，$\Hom_R(N,-)$ 保持核，故左正合。
+
+\unitpage{10\quad 应用：模函子的自然变换}
+令 $\mathbf{Alg}_R$ 为交换幺 $R$ 代数的范畴。对 $R$ 模 $V$ 定义
+\[
+ X_V(S)=S\otimes_R V,\qquad X_V(p)=p\otimes_R1_V.
+\]
+首先视其为 $\Mod$ 值函子。各值另有 $S$ 模结构，而 $p:S\to T$ 诱导的箭头满足 $X_V(p)(sz)=p(s)X_V(p)(z)$。因此可在自然变换中额外要求每个分量为相应的 $S$ 线性映射。
+
+\subt{基环上的分量决定全部分量}
+记满足上述要求的自然变换集为 $\Nat_{\rm lin}(X_V,X_W)$。则有典范的 $R$ 模同构
+\[
+ \Nat_{\rm lin}(X_V,X_W)\cong\Hom_R(V,W),\qquad
+ \alpha\longmapsto\alpha_R,
+\]
+其中按 $R\otimes_R V\cong V$ 识别基环上的值。
+
+\key{证明}取结构映射 $i_S:R\to S$，令 $f=\alpha_R$。自然性给出左图，沿图追踪 $v$ 得到右式
+\[
+\begin{tikzcd}[column sep=large]
+ V\arrow[r,"f"]\arrow[d,"i_S\otimes1"'] & W\arrow[d,"i_S\otimes1"]\\
+ S\otimes_R V\arrow[r,"\alpha_S"'] & S\otimes_R W
+\end{tikzcd}
+\qquad \alpha_S(1\otimes v)=1\otimes f(v).
+\]
+由 $S$ 线性，$\alpha_S(s\otimes v)=s\otimes f(v)$。纯张量生成整个模，故 $\alpha_S=1_S\otimes f$。反过来，这一公式给出 $S$ 线性分量。对任意 $p:S\to T$，两条路径都把 $s\otimes v$ 送到 $p(s)\otimes f(v)$，故自然。对应显然保持加法和 $R$ 数乘。
+
+\key{范畴含义}赋值 $V\mapsto X_V$ 保持恒等和复合，且全忠实。因此它给出 $\Mod$ 与由这些函子及上述线性自然变换组成的范畴之间的等价。第 9 节的例子同时表明，在固定代数 $S$ 上取值未必保持单态。
+
+\key{不能删去分量线性}取 $R=V=W=\mathbb F_p$，$p$ 为素数。此时 $X_R(S)\cong S$。映射 $s\mapsto s^p$ 关于代数同态自然且为 $\mathbb F_p$ 线性，在基环上是恒等。可是在 $S=\mathbb F_p[t]$ 上它把 $t$ 送到 $t^p$，因而既非恒等也非 $S$ 线性。
+
+\unitpage{11\quad 练习与解答}
+\subt{一\quad 偏序集上的伴随}
+设 $f:P\to Q$、$g:Q\to P$ 保序。证明 $f\dashv g$ 等价于对所有 $x,y$ 有 $x\le gf(x)$ 和 $fg(y)\le y$。说明 $gf$ 是闭包算子。
+
+\key{解}偏序范畴的伴随双射等价于 $f(x)\le y\iff x\le g(y)$，因为每个态射集至多有一个元素。分别取 $y=f(x)$ 和 $x=g(y)$ 得两式。反之，
+\[
+ f(x)\le y\ \Longrightarrow\ x\le gf(x)\le g(y),\qquad
+ x\le g(y)\ \Longrightarrow\ f(x)\le fg(y)\le y.
+\]
+复合 $gf$ 保序且扩张。将第二个不等式作用于 $f(x)$ 再施加 $g$，得 $gfgf(x)\le gf(x)$。反向由扩张性得到，故幂等。
+
+\subt{二\quad 恒等函子有哪些自然自变换}
+求 $\Mod$ 上 $\id\Rightarrow\id$ 的全部自然变换。
+
+\key{解}令 $r=\alpha_R(1)$。对任意 $m\in M$，取 $u_m:R\to M$，$a\mapsto am$。自然性给出 $\alpha_M(m)=u_m(\alpha_R(1))=rm$。反之每个 $r\in R$ 都给出这族线性映射，且与所有模同态交换。分量加法和复合分别对应环的加法与乘法，故自然自变换环同构于 $R$。
+
+\subt{三\quad 直积能否逐项取商}
+给定 $R$ 模 $M$ 与理想 $I$，证明 $(R/I)\otimes_R M\cong M/IM$，并检验当 $R=\Z$、$I=(n)$ 时它与任意直积的比较映射是否为同构。
+
+\key{解}映射 $\bar a\otimes m\mapsto[am]$ 由平衡性诱导，逆为 $[m]\mapsto\bar1\otimes m$，后者消去 $IM$，故良定义。对任意族 $(M_j)$，比较映射为
+\[
+ (\prod_j M_j)/n(\prod_j M_j)\longrightarrow\prod_j(M_j/nM_j).
+\]
+逐项选代表元可知满射。若每个坐标都属于 $nM_j$，逐项选原像就得到一个元组，其 $n$ 倍为原元组，故单射。这里用了选择公理。此例的结论依赖具体计算，单凭左伴随性只保证保持余极限。
+\end{document}
