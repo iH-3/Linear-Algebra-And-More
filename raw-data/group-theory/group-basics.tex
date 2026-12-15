@@ -1,0 +1,414 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={群论基础}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}群论基础\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\sgn}{sgn}
+\begin{document}
+\unitpage{群论基础}
+{\large 从三角形的对称到线性群的作用}
+
+给正三角形的顶点依次标上 $1,2,3$。将三角形绕中心旋转，使顶点按 $1\to2\to3\to1$ 移动，记此变换为 $r$。再取经过顶点 $1$ 的对称轴，记相应的反射为 $s$。先反射再旋转，顶点 $1$ 到达 $2$。调换次序，它却到达 $3$。
+
+若约定右边的变换先做，上面的计算给出 $rs\ne sr$。此外
+\[
+ r^3=s^2=1,\qquad srs^{-1}=r^{-1}.
+\]
+第三个等式允许把任何一个 $s$ 移到所有旋转的右边。因此任何由它们合成的变换都能写成 $r^i s^j$，其中 $0\le i<3$，$0\le j<2$。三种旋转彼此不同，三个反射也彼此不同，故一共得到六个对称。
+
+这六个对称将在下文多次出现。把它们看成顶点的置换，可以计算奇偶性。只记录是否翻转方向，可以构造商群。考察反射如何改变旋转，可以恢复整个群的乘法。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 核心问题\\[3pt]
+2--3 & 群、子群与循环群 & 如何从生成元计算元素的阶？\\
+4--5 & 置换与陪集 & 置换怎样分解？子群阶受何限制？\\
+6--7 & 商群与同构定理 & 何时可以在陪集上定义乘法？\\
+8--9 & 群作用与共轭 & 如何用轨道与不动点计数？\\
+10 & Sylow 定理 & 群阶怎样限制子群的存在与个数？\\
+11 & 直积与半直积 & 怎样从子群恢复整个群？\\
+12 & 有限生成阿贝尔群 & 整数矩阵怎样编码群的关系？\\
+13 & 换位子与可解群 & 如何逐层消去非交换性？\\
+14 & 线性群与表示 & 作用怎样转化为矩阵计算？\\
+15 & 练习与解答 & 如何综合使用上述工具？
+\end{tabular}
+
+\subt{记号}
+默认使用乘法记号，单位元记作 $1$。阿贝尔群也使用加法记号。$p$ 表示素数，$k$ 表示域，$\F_q$ 表示有 $q$ 个元素的有限域。二面体群 $D_{2n}$ 的下标表示群阶。
+
+\unitpage{1\quad 群、子群与生成元}
+\key{定义}群是集合 $G$ 连同二元运算 $G\times G\to G$，$(a,b)\mapsto ab$，满足结合律 $(ab)c=a(bc)$，存在双侧单位元 $1$，且每个 $a$ 都有双侧逆元 $a^{-1}$。若还满足 $ab=ba$，称为阿贝尔群或交换群。
+
+若 $e,e'$ 都是单位元，则 $e=ee'=e'$。若 $b,c$ 都是 $a$ 的逆，则 $b=b(ac)=(ba)c=c$。因此逆元唯一。直接相乘还给出
+\[
+ (ab)^{-1}=b^{-1}a^{-1},\qquad (a^{-1})^{-1}=a.
+\]
+等式 $ax=ay$ 左乘 $a^{-1}$ 即得 $x=y$。同理可以右消去。方程 $axb=c$ 的唯一解是 $a^{-1}cb^{-1}$，两侧的因子通常不能交换。
+
+\subt{从线性代数得到的例子}
+向量空间 $V$ 的加法给出交换群。所有可逆线性变换在复合下组成一般线性群 $\GL(V)$。选定基后，若 $\dim V=n$，便可用 $\GL_n(k)$ 表示它。所有方阵在乘法下有单位元并满足结合律，但当 $n\ge1$ 时零矩阵没有逆元。
+
+\key{子群判别}记 $H\le G$ 表示 $H$ 是沿用原运算的子群。充要条件是 $H\ne\varnothing$ 且对任意 $x,y\in H$ 有 $xy^{-1}\in H$。必要性显然。反过来，先取 $x=y$ 得 $1\in H$，再取 $x=1$ 得 $y^{-1}\in H$，最后用 $y^{-1}$ 代替 $y$ 得到乘法封闭性。
+
+\subt{由集合生成子群}
+包含 $S\subseteq G$ 的所有子群之交仍是子群，记为 $\gen S$。具体地，
+\[
+ \gen S=\{s_1^{\epsilon_1}\cdots s_m^{\epsilon_m}:
+ m\ge0,\ s_i\in S,\ \epsilon_i\in\{1,-1\}\}.
+\]
+空乘积取为 $1$。右端对乘法和取逆封闭，且包含于每个含 $S$ 的子群，故等式成立。特别地 $\gen\varnothing=\{1\}$。
+
+若 $H,K$ 为子群且互不包含，取 $h\in H\setminus K$、$k\in K\setminus H$。若 $hk$ 属于其中之一，消去一个因子就与选取矛盾。因此两个子群的并是子群当且仅当其中一个包含另一个。
+
+\unitpage{2\quad 元素的阶与循环群}
+群的阶 $|G|$ 是其元素个数。对 $a\in G$，以 $a^0=1$、$a^{-m}=(a^{-1})^m$ 定义整数次幂。结合律给出 $a^i a^j=a^{i+j}$。若存在正整数 $n$ 使 $a^n=1$，其中最小者称为 $\ord(a)$，否则称 $a$ 为无限阶元素。
+
+\key{整除判据}若 $\ord(a)=n$，将 $m$ 写成 $qn+r$，$0\le r<n$，即知 $a^m=1$ 当且仅当 $n\mid m$。因此 $1,a,\ldots,a^{n-1}$ 互异且穷尽 $\gen a$。对所有整数 $t$，
+\[
+ \ord(a^t)=\frac{n}{\gcd(n,t)}.
+\]
+事实上，$n\mid tm$ 等价于 $n/\gcd(n,t)\mid m$，取最小正解即可。此式也包括 $t=0$。
+
+\subt{循环群的全部子群}
+由一个元素生成的群称为循环群。设 $G=\gen a$，$H\le G$。令 $L=\{m\in\Z:a^m\in H\}$，它是 $\Z$ 的加法子群。若 $L\ne0$，取最小正元 $d$，用带余除法得 $L=d\Z$。若 $L=0$，取 $d=0$。于是 $H=\gen{a^d}$。
+
+若 $|G|=n<\infty$，则 $n\in L$，故 $d\mid n$。对每个正因子 $e\mid n$，恰有一个 $e$ 阶子群 $\gen{a^{n/e}}$。特别地，生成元恰为 $\gcd(t,n)=1$ 的 $a^t$，按模 $n$ 计有 $\varphi(n)$ 个，这里 $\varphi$ 是欧拉函数。
+
+\key{模型}无限循环群通过 $m\mapsto a^m$ 与 $\Z$ 同构。有限循环群通过 $[m]\mapsto a^m$ 与加法群 $C_n=\Z/n\Z$ 同构。两种对应都保持运算且为双射。
+
+\subt{乘积的阶}
+若 $ab=ba$ 且 $a,b$ 的阶 $m,n$ 互素，则 $\ord(ab)=mn$。因为 $(ab)^{mn}=1$，而 $(ab)^t=1$ 推出 $a^t=b^{-t}$。这个公共元素的阶同时整除 $m,n$，只能为 $1$，故 $m,n$ 都整除 $t$。
+
+两个假设各有作用。取 $b=a^{-1}$ 且 $a$ 的阶大于 $1$，则乘积阶为 $1$。首页中 $r,s$ 的阶互素，但 $(rs)^2=1$ 且 $rs\ne1$。
+
+\unitpage{3\quad 置换、轮换与符号}
+集合 $X$ 的所有双射在复合下组成对称群 $\operatorname{Sym}(X)$。当 $X=\{1,\ldots,n\}$ 时记为 $S_n$，其阶为 $n!$。轮换 $(i_1\,i_2\,\cdots\,i_m)$ 依次把各项送到下一项，末项送回首项，其余点固定。长度为 $2$ 的轮换称为对换。
+
+\subt{从一个点出发恢复置换}
+给定 $\sigma\in S_n$，从 $i$ 出发反复作用 $\sigma$。有限性保证会重复，双射性保证第一次重复时回到 $i$。对尚未出现的点重复此过程，得到不交轮换分解。各轮换的支撑集互不相交，因而可以交换次序。除排列各轮换的顺序及循环移动各轮换的起点外，分解唯一。
+
+若轮换长度为 $m_1,\ldots,m_t$，则 $\sigma^d=1$ 当且仅当每个 $m_i$ 都整除 $d$。因此置换的阶为各轮换长度的最小公倍数。例如
+\[
+ \sigma=(1\,4\,2)(3\,5),\qquad \sigma^2=(1\,2\,4),\qquad \ord(\sigma)=6.
+\]
+
+\subt{为什么对换个数的奇偶性确定}
+每个非平凡轮换都可写成对换的乘积
+\[
+ (i_1\,i_2\,\cdots\,i_m)
+ =(i_1\,i_m)(i_1\,i_{m-1})\cdots(i_1\,i_2).
+\]
+在 $\R^n$ 上定义置换矩阵 $P_\sigma e_i=e_{\sigma(i)}$。在每个基向量上检验可得 $P_{\sigma\tau}=P_\sigma P_\tau$。令 $\sgn(\sigma)=\det P_\sigma$。对换交换单位矩阵的两列，故其符号是 $-1$。由行列式乘法公式，任意含 $\ell$ 个对换的分解都满足 $\sgn(\sigma)=(-1)^\ell$。
+
+符号为 $1$ 的置换称为偶置换，组成交错群 $A_n$。当 $n\ge2$ 时，左乘固定的对换使奇、偶置换一一对应，故 $|A_n|=n!/2$。取实矩阵计算可避免特征 $2$ 时 $1=-1$ 的问题。
+
+\key{生成元}偶置换可把对换两两配对。相同的两个对换相消，共用一点时乘积是三轮换，四点互异时有
+\[
+ (a\,b)(c\,d)=(a\,c\,b)(a\,c\,d).
+\]
+所以 $A_n$ 由三轮换生成。
+
+\unitpage{4\quad 陪集、指数与拉格朗日定理}
+设 $H\le G$。左陪集 $gH=\{gh:h\in H\}$ 与右陪集 $Hg$ 都通过平移与 $H$ 等势。两个左陪集满足
+\[
+ aH=bH\quad\Longleftrightarrow\quad b^{-1}a\in H.
+\]
+事实上，若 $a=bh$，则 $aH=bhH=bH$。反过来，$a\in aH=bH$ 即给出所需条件。若 $ax=by$，其中 $x,y\in H$，则 $b^{-1}a=yx^{-1}\in H$。因此相交的左陪集必然相等。
+
+\subt{由分划得到整除性}
+左陪集构成 $G$ 的分划，所成集合记为 $G/H$，其大小称为指数 $[G:H]$。取逆给出左、右陪集间的双射 $gH\mapsto Hg^{-1}$。若 $G$ 有限，按分块计数得到拉格朗日定理
+\[
+ |G|=[G:H]\,|H|.
+\]
+取 $H=\gen a$，得 $\ord(a)\mid |G|$，从而 $a^{|G|}=1$。特别地，素数阶群由任意非单位元生成。对于 $K\le H\le G$，若两个分层指数都有限，每个 $H$ 陪集分成 $[H:K]$ 个 $K$ 陪集，故 $[G:K]=[G:H][H:K]$。
+
+\key{例}在 $S_3$ 中令 $H=\gen{(1\,2)}$，则
+\[
+ (1\,2\,3)H=\{(1\,2\,3),(1\,3)\},\qquad
+ H(1\,2\,3)=\{(1\,2\,3),(2\,3)\}.
+\]
+两者不同。虽然 $G/H$ 作为集合总有意义，在它上面按代表元相乘还需要附加条件。
+
+\subt{两个有限子群的乘积}
+令 $HK=\{hk:h\in H,k\in K\}$。若 $h'k'=hk$，则 $h^{-1}h'=kk'^{-1}=t\in H\cap K$。反过来每个这样的 $t$ 给出一组表示 $(ht,t^{-1}k)$。故
+\[
+ |HK|=\frac{|H||K|}{|H\cap K|}.
+\]
+这个计数不要求 $HK$ 为子群。它成为子群的充要条件是 $HK=KH$。必要性由取逆得到，充分性由 $(HK)(HK)=H(KH)K=HK$ 及取逆封闭得到。
+
+\unitpage{5\quad 正规子群、商群与同态}
+称 $N\le G$ 为正规子群，记 $N\trianglelefteq G$，若对每个 $g\in G$ 都有 $gNg^{-1}=N$，等价地 $gN=Ng$。指数为 $2$ 的子群一定正规，因为除自身外唯一的左陪集与唯一的右陪集都等于它的补集。
+
+\subt{商群的乘法何时良定义}
+希望规定 $(aN)(bN)=abN$。若 $N$ 正规，将代表元换成 $ax,by$，其中 $x,y\in N$，得到
+\[
+ (ax)(by)=ab(b^{-1}xb)y\in abN.
+\]
+故乘法与选取无关。结合律从 $G$ 继承，单位元为 $N$，$aN$ 的逆为 $a^{-1}N$，所得群称为商群。
+
+反之若该规定良定义，则对每个 $x\in N$ 都有 $xgN=(xN)(gN)=gN$，故 $g^{-1}Ng\subseteq N$。再以 $g^{-1}$ 代替 $g$ 即得反向包含。因此正规性恰好是所需条件。
+
+\subt{同态、核与像}
+群同态 $f:G\to L$ 满足 $f(ab)=f(a)f(b)$。由 $f(1)^2=f(1)$ 得 $f(1)=1$，继而 $f(a^{-1})=f(a)^{-1}$。双射同态称为同构，其逆也保持乘法。从 $G$ 到自身的同构构成自同构群 $\Aut(G)$。
+\[
+ \ker f=\{g:f(g)=1\},\qquad \im f=\{f(g):g\in G\}.
+\]
+两者分别是 $G,L$ 的子群。由 $f(gxg^{-1})=f(g)f(x)f(g)^{-1}$ 知核正规。又 $f(a)=f(b)$ 等价于 $b^{-1}a\in\ker f$，故同态为单射当且仅当核平凡。
+
+\subt{商群的泛性质}
+投影 $\pi:G\to G/N$，$g\mapsto gN$ 为满同态且核为 $N$。同态 $f:G\to L$ 能写成 $\bar f\pi$ 当且仅当 $N\subseteq\ker f$。必要性来自 $\pi(N)=\{N\}$。充分性由上一段知 $\bar f(gN)=f(g)$ 良定义，乘法公式保证其为同态，$\pi$ 满射保证唯一性。
+
+特别地，每个正规子群都是某个同态的核。在 $S_3$ 中，符号映射的核 $A_3$ 由三角形的旋转组成，商群只记录方向是否翻转。
+
+\unitpage{6\quad 同构定理与子群对应}
+\key{第一同构定理}给定同态 $f:G\to L$，令 $K=\ker f$。有交换图
+\[
+\begin{tikzcd}[column sep=large]
+ G\arrow[r,"f"]\arrow[d,"\pi"']&\im f\\
+ G/K\arrow[ur,"\bar f"']&
+\end{tikzcd}
+\qquad \bar f(gK)=f(g).
+\]
+这里把 $f$ 的陪域限制为像。由商群的泛性质知 $\bar f$ 是满同态。若 $\bar f(gK)=1$，则 $g\in K$，故其核平凡，从而 $G/K\cong\im f$。
+
+\key{例}对 $n\ge1$，行列式给出满同态 $\GL_n(k)\to k^\times$，因为 $\operatorname{diag}(a,1,\ldots,1)$ 的行列式为 $a$。核是特殊线性群 $\SL_n(k)$，于是 $\GL_n(k)/\SL_n(k)\cong k^\times$。
+
+\subt{第二同构定理}
+若 $H\le G$ 且 $N\trianglelefteq G$，则 $HN=NH$ 是子群。限制投影到 $H$ 得同态 $h\mapsto hN$。其核为 $H\cap N$，像为 $HN/N$，故
+\[
+ H/(H\cap N)\cong HN/N.
+\]
+例如在 $\Z$ 中取 $H=4\Z,N=6\Z$，则 $H+N=2\Z$，$H\cap N=12\Z$。两边均为三阶群，具体对应为 $4t+12\Z\mapsto4t+6\Z$。
+
+\subt{第三同构定理与对应定理}
+若 $N\le M$ 且二者均在 $G$ 中正规，满同态 $G/N\to G/M$，$gN\mapsto gM$ 的核为 $M/N$。因此
+\[
+ (G/N)/(M/N)\cong G/M.
+\]
+仅有 $N\trianglelefteq M$ 与 $M\trianglelefteq G$ 不能保证 $N$ 在 $G$ 中正规。第 14 节给出反例。
+
+固定 $N\trianglelefteq G$。满足 $N\le H\le G$ 的子群与 $G/N$ 的子群通过 $H\mapsto H/N$、$U\mapsto\pi^{-1}(U)$ 保序对应。事实上 $\pi^{-1}(\pi(H))=HN=H$，而 $\pi(\pi^{-1}(U))=U$。由 $\pi(gHg^{-1})=\pi(g)\pi(H)\pi(g)^{-1}$ 及此对应知，正规性也在两侧相互对应。
+
+\unitpage{7\quad 群作用、轨道与稳定子}
+群 $G$ 在集合 $X$ 上的左作用是映射 $(g,x)\mapsto gx$，满足 $1x=x$ 及 $(gh)x=g(hx)$。每个 $g$ 的作用都有逆变换 $g^{-1}$，所以给定作用等价于给定同态 $\rho:G\to\operatorname{Sym}(X)$。
+
+称 $Gx=\{gx:g\in G\}$ 为轨道，$G_x=\{g:gx=x\}$ 为稳定子。由群公理，处于同一轨道是等价关系，$G_x$ 是子群。作用的核是 $\bigcap_{x\in X}G_x$，核平凡时称作用忠实。非空集合只有一个轨道时称作用传递。
+
+\subt{轨道与稳定子定理}
+陪集集合 $G/G_x$ 上有左乘作用。映射
+\[
+ G/G_x\longrightarrow Gx,\qquad gG_x\longmapsto gx
+\]
+是保持作用的双射，因为 $gx=hx$ 当且仅当 $h^{-1}g\in G_x$，且每个轨道元素都有原像。于是 $|Gx|=[G:G_x]$。这里无需 $G_x$ 正规。若 $y=ax$，直接代入可得 $G_y=aG_xa^{-1}$。
+
+\key{凯莱定理}令 $G$ 左乘作用于自身。只有单位元固定 $1$，故作用忠实，每个群都同构于某个置换群。对 $n$ 阶群，给元素编号便得到嵌入 $G\hookrightarrow S_n$。
+
+\subt{不动点计数公式}
+若 $G,X$ 都有限，记 $X^g=\{x:gx=x\}$，$X/G$ 为轨道集合。对满足 $gx=x$ 的数对 $(g,x)$ 作两次计数，得到
+\[
+ \sum_{g\in G}|X^g|=\sum_{x\in X}|G_x|
+ =\sum_{O\in X/G}|O|\,\frac{|G|}{|O|}=|G|\,|X/G|.
+\]
+因此不动点数的平均值就是轨道数，这称为 Burnside 引理。
+
+\key{正三角形染色}每个顶点独立选 $m$ 种颜色之一，允许旋转与反射。恒等变换固定 $m^3$ 种染色，两次非平凡旋转各固定 $m$ 种，三个反射各固定 $m^2$ 种。因此本质不同的染色共有
+\[
+ \frac{m^3+3m^2+2m}{6}=\binom{m+2}{3}.
+\]
+这也等于从 $m$ 种颜色中可重复地选三种的方案数，因为全部顶点置换都能实现。
+
+\unitpage{8\quad 共轭、类方程与素数幂阶群}
+令 $G$ 作用在自身上，规定 $g\cdot x=gxg^{-1}$。轨道称为共轭类，记为 $\operatorname{Cl}(x)$，稳定子称为中心化子 $C_G(x)$。固定所有元素的群元组成中心
+\[
+ Z(G)=\{g:gx=xg\text{ 对所有 }x\in G\}=\bigcap_{x\in G}C_G(x).
+\]
+共轭作用给出同态 $G\to\Aut(G)$，像称为内自同构群，故 $\operatorname{Inn}(G)\cong G/Z(G)$。对子群的共轭作用中，$H$ 的稳定子是正规化子 $N_G(H)=\{g:gHg^{-1}=H\}$。它是使 $H$ 正规的最大含 $H$ 的子群。
+
+\subt{类方程}
+有限群按共轭类分划。中心元素各自成类，其余每类选一个代表 $x_i$，由轨道与稳定子定理得
+\[
+ |G|=|Z(G)|+\sum_i [G:C_G(x_i)].
+\]
+在 $S_n$ 中，共轭把轮换 $(a_1\,\cdots\,a_m)$ 变为 $(g(a_1)\,\cdots\,g(a_m))$。因此共轭保持轮换长度。反过来，轮换类型相同的两个置换可逐个对应各轮换中的字母，构造出实现共轭的置换。于是 $S_3$ 的类方程为 $6=1+3+2$。
+
+\subt{两个应用}
+\key{非平凡有限 $p$ 群有非平凡中心}若 $|G|=p^a$，$a\ge1$，则每个非中心类的大小均为大于 $1$ 的 $p$ 幂。类方程给出 $p\mid |Z(G)|$，而 $1\in Z(G)$，故 $|Z(G)|\ge p$。
+
+\key{每个 $p^2$ 阶群都交换}若 $|Z(G)|=p$，则 $G/Z(G)$ 为素数阶循环群。但只要 $G/Z(G)$ 由 $aZ(G)$ 生成，每个元素均可写成 $a^i z$，$z\in Z(G)$。任意两个这样的元素交换，故 $Z(G)=G$，与假设矛盾。于是只能有 $|Z(G)|=p^2$。
+
+\key{后面要用的计数}若有限 $p$ 群 $P$ 作用于有限集 $X$，非单点轨道大小都被 $p$ 整除。记所有群元共同固定的点集为 $X^P$，则 $|X|\equiv|X^P|\pmod p$。
+
+\unitpage{9\quad Sylow 定理}
+设 $|G|=p^a m$，$p\nmid m$，$a\ge1$。阶为 $p^a$ 的子群称为 Sylow $p$ 子群。下面用三种群作用证明存在性、共轭性与计数限制。
+
+\subt{存在性：左乘作用于子集}
+令 $X$ 为 $G$ 中所有含 $p^a$ 个元素的子集。在 $\F_p[t]$ 中，由二项式定理反复使用 $(1+t)^p=1+t^p$，得到
+\[
+ (1+t)^{p^a m}=(1+t^{p^a})^m,\qquad
+ |X|=\binom{p^a m}{p^a}\equiv m\not\equiv0\pmod p.
+\]
+故 $G$ 左乘作用于 $X$ 时，至少有一个轨道的大小不被 $p$ 整除。取其中的子集 $A$，记其稳定子为 $H$。由 $p\nmid[G:H]$ 得 $p^a\mid |H|$。另一方面，固定 $x\in A$，则 $h\mapsto hx$ 将 $H$ 单射到 $A$，故 $|H|\le p^a$。于是 $|H|=p^a$。
+
+\subt{包含与共轭：作用于陪集}
+固定一个 Sylow $p$ 子群 $P$。任意 $p$ 子群 $Q$ 左乘作用在 $G/P$ 上。由于 $|G/P|=m$ 不被 $p$ 整除，第 8 节的同余式保证存在公共不动点 $gP$。这给出 $g^{-1}Qg\le P$，即 $Q\le gPg^{-1}$。若 $Q$ 也是 Sylow $p$ 子群，比较阶数得等号。
+
+\subt{计数：共轭作用于子群集合}
+令 $\mathcal S$ 为全部 Sylow $p$ 子群的集合。由共轭性，
+\[
+ n_p=|\mathcal S|=[G:N_G(P)]\mid m,
+\]
+因为 $P\le N_G(P)$。再让 $P$ 共轭作用于 $\mathcal S$。若 $Q$ 是不动点，则 $P\le N_G(Q)$，故 $PQ$ 是子群，且 $|PQ|=|P||Q|/|P\cap Q|$ 为 $p$ 幂。最大性迫使 $PQ=P=Q$。故唯一不动点是 $P$，从而 $n_p\equiv1\pmod p$。特别地，$P$ 正规当且仅当 $n_p=1$。
+
+\key{柯西定理}若 $p\mid |G|$，在 $P$ 中任取非单位元 $x$，其阶为 $p^b$，$b\ge1$。则 $x^{p^{b-1}}$ 的阶为 $p$。例如 $|G|=21$ 时，$n_7\mid3$ 且 $n_7\equiv1\pmod7$，故七阶子群唯一且正规。
+
+\unitpage{10\quad 直积与半直积}
+\key{直积}群 $N,H$ 的笛卡尔积按分量相乘得到 $N\times H$。若 $N,H\le G$，$NH=G$，$N\cap H=\{1\}$，则每个 $g$ 唯一表示为 $nh$。事实上 $nh=n'h'$ 蕴含 $n'^{-1}n=h'h^{-1}\in N\cap H$。
+
+若二者都正规，则 $nhn^{-1}h^{-1}$ 同时属于 $N$ 和 $H$，因而等于 $1$。于是 $N$ 与 $H$ 的元素逐对交换，双射 $(n,h)\mapsto nh$ 保持乘法，给出 $N\times H\cong G$。
+
+\subt{只有一个因子正规时}
+仍设 $G=NH$ 且交平凡，只要求 $N\trianglelefteq G$。令 $\alpha_h(n)=hnh^{-1}$，则 $\alpha:H\to\Aut(N)$ 是同态。将乘积中的 $h$ 移到右侧，得到
+\[
+ (nh)(n'h')=n(hn'h^{-1})hh'=n\alpha_h(n')hh'.
+\]
+反过来，给定任意同态 $\alpha:H\to\Aut(N)$，在 $N\times H$ 上定义
+\[
+ (n,h)(n',h')=(n\alpha_h(n'),hh').
+\]
+三项相乘时两种括号的第一分量均为 $n\alpha_h(n')\alpha_{hh'}(n'')$。
+
+单位元为 $(1,1)$，逆元为 $(\alpha_{h^{-1}}(n^{-1}),h^{-1})$。这个群记作 $N\rtimes_\alpha H$。当作用平凡时就得到直积。
+
+\subt{正多边形的对称群}
+对正 $n$ 边形，$n\ge3$，取旋转 $r$ 使顶点前进一格，取固定某个顶点的反射 $s$。标号为 $\Z/n\Z$，可令 $r(i)=i+1$、$s(i)=-i$。于是 $srs^{-1}=r^{-1}$。对称由一条有向边的像唯一确定，至多有 $2n$ 个。$r^i$ 和 $r^is$ 已给出 $2n$ 个互异对称，故
+\[
+ D_{2n}=\gen r\rtimes\gen s\cong C_n\rtimes C_2,
+\]
+其中非平凡的 $C_2$ 元素按取逆作用。特别地 $S_3\cong D_6$。
+
+\key{分裂条件}若满同态 $\pi:G\to H$ 存在同态截面 $s:H\to G$ 使 $\pi s=\operatorname{id}_H$，则
+\[
+ g=\bigl(g\,s(\pi(g))^{-1}\bigr)s(\pi(g)).
+\]
+前因子在核中，且 $\ker\pi\cap s(H)=\{1\}$。故 $G$ 是核与 $s(H)$ 的半直积。
+
+\unitpage{11\quad 有限生成阿贝尔群与整数矩阵}
+\key{结构定理}任一有限生成阿贝尔群 $A$ 都有分解
+\[
+ A\cong\Z^r\oplus C_{d_1}\oplus\cdots\oplus C_{d_t},
+ \qquad d_i>1,\quad d_i\mid d_{i+1}\ (i<t).
+\]
+自由秩 $r$ 和非平凡不变因子序列由 $A$ 唯一确定。允许 $r=0$ 或 $t=0$。
+
+\subt{从生成元到关系矩阵}
+选 $n$ 个生成元得到满同态 $\Z^n\to A$。其核 $L$ 有限生成。事实上，对 $n$ 归纳，$n=0$ 显然。把 $L$ 投影到末坐标，像为 $d\Z$，投影的核是 $\Z^{n-1}$ 的子群，按归纳假设有限生成。若 $d>0$，再添一个末坐标为 $d$ 的原像，便可通过相减生成 $L$。若 $d=0$ 则无须添加。
+
+以 $L$ 的生成元为列组成整数矩阵 $M$，故 $A\cong\Z^n/\im M$。交换两行、某行变号、将一行的整数倍加到另一行，均对应目标自由群的自同构。相应列变换不改变像。不能随意除以非单位整数。
+
+\subt{Smith 标准形的约化}
+若矩阵非零，在所有可经上述变换得到的矩阵中，取绝对值最小的非零条目，移到左上角并令其为正整数 $d$。首行首列各项均被 $d$ 整除，否则带余除法给出更小的正条目。故可清零首行首列的其余项。
+
+若剩余块中有一项不被 $d$ 整除，把该项所在行加到首行，再用首列作带余除法，又得到矛盾。于是剩余块各项均为 $d$ 的倍数。在块内递归，便得到有整除链的对角形。取商后，对角元 $1$ 不贡献因子，未被非零对角元占用的行贡献自由因子，得到上式。
+
+\subt{为什么不变因子唯一}
+对每个素数 $p$ 和 $j\ge1$，考察内在量
+\[
+ b_{p,j}=\dim_{\F_p}(p^{j-1}A/p^jA)=r+\#\{i:p^j\mid d_i\}.
+\]
+等式由逐个直和因子计算得到。固定 $p$，最终稳定值给出 $r$。若有非平凡因子，取 $p\mid d_1$ 知 $t=\max_p(b_{p,1}-r)$，空序列时该最大值为零。由整除链，被 $p^j$ 整除的恰为末尾 $b_{p,j}-r$ 项，故能恢复每项的全部素因子指数。
+
+\unitpage{12\quad 换位子、单群与可解群}
+\key{换位子}令 $[x,y]=xyx^{-1}y^{-1}$。它等于 $1$ 当且仅当 $xy=yx$。所有换位子生成的子群称为导群，记作 $G'=[G,G]$。由
+\[
+ f([x,y])=[f(x),f(y)]
+\]
+可见每个自同构都保持 $G'$。这种子群称为特征子群。由于内自同构也是自同构，特征子群必正规。
+
+\subt{阿贝尔化的泛性质}
+商群 $G^{\rm ab}=G/G'$ 中每一对元素的换位子都平凡，因而交换。任意到交换群的同态 $f:G\to A$ 都把换位子送到 $1$，故 $G'\le\ker f$。由商群泛性质，它唯一地通过 $G^{\rm ab}$ 分解。因此 $G'$ 是使商群交换的最小正规子群。
+
+\key{例}对 $S_3$，符号映射给出 $S_3'\le A_3$。按首页记号，$[s,r]=r^{-2}=r$，故 $S_3'=A_3$，阿贝尔化同构于 $C_2$。
+
+\subt{导出列与可解性}
+令 $G^{(0)}=G$，$G^{(i+1)}=(G^{(i)})'$。若经过有限步得到平凡群，则称 $G$ 可解。每步的商都是交换群。例如 $S_3\supset A_3\supset\{1\}$ 是它的导出列。
+
+若 $N\trianglelefteq G$，则 $G$ 可解当且仅当 $N$ 和 $G/N$ 均可解。对投影 $\pi:G\to G/N$，有 $\pi(G^{(i)})=(G/N)^{(i)}$，因为投影满且保持换位子。又 $N^{(i)}\le G^{(i)}$，故必要性成立。反之，若商在第 $a$ 步平凡，则 $G^{(a)}\le N$。若 $N^{(b)}=1$，便有 $G^{(a+b)}\le N^{(b)}=1$。
+
+\subt{单群与两个边界情形}
+非平凡且只有平凡子群和自身这两个正规子群的群称为单群。交换单群必为素数阶循环群，因为任一非单位元都生成全群，而无限循环群与合数阶循环群都有非平凡真子群。非交换单群的导群非平凡且正规，所以等于自身，从而不可解。
+
+每个有限 $p$ 群可解。对阶归纳，平凡群显然。非平凡时中心非平凡且交换，商去中心后阶变小，应用上一段的扩张判据即可。
+
+\unitpage{13\quad 线性群与群表示}
+\key{线性表示}群 $G$ 在 $k$ 向量空间 $V$ 上的表示是同态 $\rho:G\to\GL(V)$。子空间 $U$ 若满足每个 $\rho(g)U\subseteq U$，就称为不变子空间。代入 $g^{-1}$ 可知这里总有等号。非零表示若只有 $0,V$ 两个不变子空间，则称为不可约表示。
+
+若可逆线性映射 $T:V\to W$ 满足 $T\rho(g)=\sigma(g)T$ 对所有 $g$ 成立，则称两表示同构。选基后，这等价于整族矩阵可以用同一个矩阵同时共轭。
+
+\subt{用有序基计数}
+$\GL_n(\F_q)$ 的矩阵各列依次是一个有序基。已有 $i$ 个线性无关的列时，它们张成 $q^i$ 个向量，下一列有 $q^n-q^i$ 种选择。故
+\[
+ |\GL_n(\F_q)|=\prod_{i=0}^{n-1}(q^n-q^i),\qquad
+ |\SL_n(\F_q)|=\frac{|\GL_n(\F_q)|}{q-1}\quad(n\ge1).
+\]
+例如 $\GL_2(\F_2)$ 作用于三个非零向量。若全都固定，则固定一组基，故该作用忠实。又群阶为 $3\cdot2=6$，得到 $\GL_2(\F_2)\cong S_3$。
+
+\subt{平均一个投影：Maschke 定理}
+设 $G$ 有限，$|G|$ 在 $k$ 中可逆，$V$ 有限维。给定不变子空间 $U$，先任取线性投影 $P:V\to U$，使 $P|_U=1_U$。令
+\[
+ Q=\frac1{|G|}\sum_{g\in G}\rho(g)P\rho(g)^{-1},
+\]
+这里将 $P$ 视为取值于 $V$ 的映射。每一项都把 $V$ 送入 $U$，并在 $U$ 上为恒等。故 $Q$ 仍为到 $U$ 的投影。以 $hg$ 重排求和即得 $\rho(h)Q\rho(h)^{-1}=Q$，因而 $\ker Q$ 不变。于是 $V=U\oplus\ker Q$，按维数归纳可分解为不可约表示的直和。
+
+\key{特征限制}令 $C_p$ 的生成元在 $\F_p^2$ 上作用为 $I+E_{12}$，其中 $E_{12}$ 仅在第 $1$ 行第 $2$ 列有一个 $1$。因 $E_{12}^2=0$，有 $(I+E_{12})^p=I$。直线 $\gen{e_1}$ 不变，但任何补直线由 $e_2+ae_1$ 张成，作用后参数变成 $a+1$，故都不保持。
+
+\unitpage{14\quad 练习与解答}
+\subt{一\quad 正规性是否具有传递性}
+在 $A_4$ 中令 $V=\{1,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}$，$H=\gen{(1\,2)(3\,4)}$。判断 $H$ 在 $V$ 和 $A_4$ 中的正规性。
+
+\key{解}三个非单位元都为二阶，其中任意两个不同元素的乘积为第三个，故 $V$ 是交换子群，$H\trianglelefteq V$。共轭保持轮换类型，故 $V\trianglelefteq A_4$。然而用 $(1\,2\,3)$ 共轭 $H$ 的生成元得到 $(2\,3)(1\,4)\notin H$，所以 $H$ 在 $A_4$ 中不正规。
+
+\subt{二\quad 分类六阶群}
+\key{解}由 Sylow 定理，三阶子群数整除 $2$ 且模 $3$ 余 $1$，故唯一。取此正规子群 $N=\gen r$ 和二阶子群 $H=\gen s$。二者交平凡且 $|NH|=6$，所以 $G=N\rtimes H$。自同构由生成元的像决定，故 $srs^{-1}$ 只能等于 $r$ 或 $r^{-1}$。前者给出 $C_3\times C_2\cong C_6$，后者给出 $D_6\cong S_3$。两者由交换性区分。
+
+\subt{三\quad 从关系矩阵读出群结构}
+设 $A$ 是由 $x,y$ 生成的阿贝尔群，全部定义关系为 $4x+2y=0$、$2x+4y=0$。求其阶及最大元素阶。
+
+\key{解}以关系为列，先交换两行，再从第二行减去第一行的两倍，最后从第二列减去第一列的两倍并将第二行变号，得
+\[
+ \begin{pmatrix}4&2\\2&4\end{pmatrix}
+ \longrightarrow\begin{pmatrix}2&4\\4&2\end{pmatrix}
+ \longrightarrow\begin{pmatrix}2&4\\0&-6\end{pmatrix}
+ \longrightarrow\begin{pmatrix}2&0\\0&6\end{pmatrix}.
+\]
+故 $A\cong C_2\oplus C_6$，阶为 $12$。每个元素乘 $6$ 都为零，而第二个因子含有六阶元，故最大元素阶为 $6$。
+
+\subt{四\quad 给定的商映射一定有截面吗}
+投影 $\pi:C_4\to C_2$ 为模 $2$ 约化，是否存在同态 $s:C_2\to C_4$ 使 $\pi s$ 为恒等映射？
+
+\key{解}不存在。$s([1])$ 的阶整除 $2$，故只能为 $[0]$ 或 $[2]$，二者投影皆为零。虽然 $C_4$ 有一个与 $C_2$ 同构的子群，它恰好是投影的核，无法给出所需的截面。
+\end{document}
