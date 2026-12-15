@@ -11,6 +11,7 @@
 | 环论基础 | 从模十二的幂等元出发，介绍商环、中国剩余定理、唯一分解、多项式环、诺特环、局部化、素谱与矩阵环。末附四道练习及解答。 | [阅读 PDF](raw-data/ring-theory/ring-basics.pdf) · [查看 TeX](raw-data/ring-theory/ring-basics.tex) |
 | 域论基础 | 从两个平方根的和出发，介绍扩张次数、分裂域、可分性、有限域、伽罗瓦对应、迹与范数。末附四道练习及解答。 | [阅读 PDF](raw-data/field-theory/field-basics.pdf) · [查看 TeX](raw-data/field-theory/field-basics.tex) |
 | 线性空间基础 | 从实数与复数上的线性无关性出发，介绍基与维数、商空间、线性映射、对偶、特征空间、张量积与标量扩张。末附四道练习及解答。 | [阅读 PDF](raw-data/vector-spaces/vector-basics.pdf) · [查看 TeX](raw-data/vector-spaces/vector-basics.tex) |
+| 线性映射相对于直和分解的分块表示 | 用嵌入与投影定义分块，推导复合、换基、不变补空间判据、秩公式与舒尔补，讨论无限直和。末附四道练习及解答。 | [阅读 PDF](raw-data/block-maps/block-maps.pdf) · [查看 TeX](raw-data/block-maps/block-maps.tex) |
 
 ## 编译
 
@@ -24,6 +25,10 @@ xelatex -halt-on-error field-basics.tex
 cd ../vector-spaces
 xelatex -halt-on-error vector-basics.tex
 xelatex -halt-on-error vector-basics.tex
+
+cd ../block-maps
+xelatex -halt-on-error block-maps.tex
+xelatex -halt-on-error block-maps.tex
 
 cd ../ring-theory
 xelatex -halt-on-error ring-basics.tex

@@ -1,0 +1,405 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={线性映射相对于直和分解的分块表示}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}线性映射的分块表示\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\begin{document}
+\unitpage{线性映射相对于直和分解的分块表示}
+{\large 从投影与嵌入到不变补空间}
+
+在域 $k$ 上考虑线性变换 $T:k^2\to k^2$，$T(x,y)=(x+y,0)$。它满足 $T^2=T$。记标准基为 $e_1,e_2$，固定 $U=ke_1$，先后选取两个补空间
+\[
+ W=ke_2,\qquad W'=k(e_2-e_1).
+\]
+按各自给出的有序基，得到同一变换的两种表示
+\[
+ [T]_{(e_1,e_2)}=\Mat1100,\qquad
+ [T]_{(e_1,e_2-e_1)}=\Mat1000 .
+\]
+第一种表示的右上角为 $1$，因为 $T(e_2)=e_1$。第二种表示的右上角为 $0$，因为 $W'=\ker T$。两次都保留了 $U$，只有补空间发生变化。
+
+若把 $T$ 改成 $J(x,y)=(x+y,y)$，同样的尝试便会失败。任取补直线的生成元 $w=e_2+ae_1$，都有 $Jw=w+e_1$。无论 $a$ 如何选择，右上角总是 $1$。本讲义将给出判断这类分块能否消去的一般方程。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 核心问题\\[3pt]
+2 & 1\quad 直和的结构映射 & 如何不用基写出分量？\\
+3 & 2\quad 分块与重构 & 任意一组分块都能拼回映射吗？\\
+4 & 3\quad 复合与对偶 & 为什么按行乘列？\\
+5 & 4\quad 坐标与分解的变化 & 哪些变化会混合不同的块？\\
+6 & 5\quad 不变子空间与上三角形 & 对角块分别表示什么？\\
+7 & 6\quad 改换补空间 & 何时可以消去右上块？\\
+8 & 7\quad 核、像与秩 & 非对角块对秩贡献多少？\\
+9 & 8\quad 分块消元 & 何时可以使用舒尔补？\\
+10 & 9\quad 多块与不变旗 & 怎样逐层读取特征多项式？\\
+11 & 10\quad 无限直和 & 无限分块矩阵需要什么有限性？\\
+12 & 11\quad 练习与解答 & 怎样检验分块计算和附加假设？
+\end{tabular}
+
+\subt{约定}
+所有空间均为 $k$ 线性空间，向量写作列，$ST=S\circ T$。第 1 至 9 节只要求直和的项数有限，各项本身可以无限维。涉及维数相减、行列式及特征多项式时另设有关空间有限维。
+
+\unitpage{1\quad 直和的嵌入、投影与恒等分解}
+设 $V=V_1\oplus\cdots\oplus V_n$。这表示每个 $v\in V$ 都唯一写成 $v=v_1+\cdots+v_n$，其中 $v_j\in V_j$。记
+\[
+ \iota_j:V_j\longrightarrow V,\quad x\longmapsto x,\qquad
+ p_j:V\longrightarrow V_j,\quad v\longmapsto v_j.
+\]
+由分解的唯一性，$av+bw$ 的第 $j$ 个分量是 $av_j+bw_j$，故投影线性。若从外直和出发，$\iota_j$ 把 $x$ 放入第 $j$ 个位置，其余位置填零。以下公式对两种模型都成立。
+
+\subt{两组基本关系}
+\[
+ p_i\iota_j=
+ \begin{cases}
+ 1_{V_j},&i=j,\\
+ 0:V_j\to V_i,&i\ne j,
+ \end{cases}
+ \qquad
+ \sum_{j=1}^n\iota_jp_j=1_V .
+\]
+第一组关系表示单独放入的分量可以原样取回。第二个等式作用于 $v$ 就是将各分量加回去。这两个等式也足以刻画直和。若给定抽象空间 $V_j$ 和满足上式的线性映射，令
+\[
+ F:\bigoplus_j V_j\to V,\quad (x_j)_j\mapsto\sum_j\iota_jx_j,
+ \qquad G:V\to\bigoplus_j V_j,\quad v\mapsto(p_jv)_j.
+\]
+由第一组关系得 $GF=1$，由第二个等式得 $FG=1$，故两空间互相同构。
+
+\subt{分量投影与空间上的投影算子}
+$p_j$ 的陪域是 $V_j$。若要在 $V$ 上复合投影，应取 $P_j=\iota_jp_j\in\End_k(V)$。上面的关系给出
+\[
+ P_j^2=P_j,\qquad P_iP_j=0\ (i\ne j),\qquad \sum_j P_j=1_V.
+\]
+并且 $\im P_j=V_j$，$\ker P_j=\bigoplus_{\ell\ne j}V_\ell$。这些等式没有用到内积。投影的方向由其他直和项共同决定。
+
+\key{反向构造}若一族算子满足上面三个等式，任意 $v$ 都是 $\sum_j P_jv$。若 $\sum_j x_j=0$ 且 $x_j\in\im P_j$，施加 $P_i$ 即得 $x_i=0$。故 $V=\bigoplus_j\im P_j$。这给出了从一组幂等算子恢复直和分解的方法。
+
+\unitpage{2\quad 分块的定义与重构定理}
+给定有序分解 $V=\bigoplus_{j=1}^n V_j$ 和 $W=\bigoplus_{i=1}^m W_i$。在 $V$ 上沿用 $\iota_j,p_j$，在 $W$ 上相应地记作 $\kappa_i,q_i$。对 $T:V\to W$ 定义
+\[
+ \boxed{T_{ij}=q_iT\iota_j:V_j\longrightarrow W_i.}
+\]
+列标 $j$ 选取输入分量，行标 $i$ 选取输出分量。固定第 $j$ 列，便给出 $T$ 在 $V_j$ 上的全部信息。单独一个块只记录这个限制映射的第 $i$ 个输出分量。
+
+\subt{重构定理}
+将两端空间的恒等分解分别插入 $T$ 的左右，得到
+\[
+ T=\Bigl(\sum_i\kappa_iq_i\Bigr)T\Bigl(\sum_j\iota_jp_j\Bigr)
+   =\sum_{i,j}\kappa_iT_{ij}p_j .
+\]
+反过来，任取 $A_{ij}:V_j\to W_i$ 并令 $A=\sum_{i,j}\kappa_iA_{ij}p_j$。左乘 $q_r$、右乘 $\iota_s$ 后，仅 $i=r,j=s$ 的一项保留，故 $q_rA\iota_s=A_{rs}$。于是取块与重构互逆，且都保持加法与数乘，给出线性同构
+\[
+ \Hom_k(V,W)\ \cong\
+ \bigoplus_{i=1}^{m}\bigoplus_{j=1}^{n}\Hom_k(V_j,W_i).
+\]
+这个同构依赖给定的直和分解，无须在任何一个分量上选择基。
+
+\subt{从公式读出矩阵}
+若 $v=\sum_j\iota_jv_j$，则 $q_iT(v)=\sum_j T_{ij}v_j$。特别地，$V=U\oplus X$、$W=Y\oplus Z$ 时可写为
+\[
+ T=\Mat ABCD,\qquad T\binom ux=\binom{Au+Bx}{Cu+Dx}.
+\]
+这里 $A:U\to Y$，$B:X\to Y$，$C:U\to Z$，$D:X\to Z$。例如 $B$ 与 $C$ 连定义域都可能不同，不能随意相加。
+
+\key{零块判据}$T_{ij}=0$ 当且仅当 $T(V_j)\subseteq\ker q_i=\bigoplus_{\ell\ne i}W_\ell$。特别地，一整列为零等价于相应的 $V_j$ 包含在 $\ker T$ 中，一整行为零等价于 $\im T$ 在该输出分量上的投影为零。
+
+\unitpage{3\quad 分块运算、复合与对偶}
+在相同分解下，$aT+bT'$ 的 $(i,j)$ 块为 $aT_{ij}+bT'_{ij}$。当定义域和陪域采用同一分解时，恒等映射的对角块为各分量上的恒等映射，其余块为零。
+
+\subt{复合为什么按行乘列}
+再给定 $S:W\to Z=\bigoplus_{\ell=1}^r Z_\ell$，输出投影记作 $r_\ell$。若 $S$ 的输入与 $T$ 的输出使用同一个 $W$ 分解，则
+\[
+ \begin{aligned}
+ (ST)_{\ell j}
+ &=r_\ell S\Bigl(\sum_i\kappa_i q_i\Bigr)T\iota_j\\
+ &=\sum_i(r_\ell S\kappa_i)(q_iT\iota_j)
+ =\sum_i S_{\ell i}T_{ij}.
+ \end{aligned}
+\]
+每一项都沿 $V_j\to W_i\to Z_\ell$ 复合，所以能在同一个映射空间中求和。例取两个二分块矩阵，有
+\[
+ \Mat EFGH\Mat ABCD
+ =\Mat{EA+FC}{EB+FD}{GA+HC}{GB+HD}.
+\]
+即使所有分量相同，块也未必交换。若中间分解不同，需要插入从一种分解到另一种分解的恒等映射矩阵，第 4 节给出公式。
+
+\subt{对偶为何交换行列}
+记 $V^*=\Hom_k(V,k)$。有限直和下，$V^*\cong\bigoplus_j V_j^*$。对应将 $\lambda$ 送到 $(\lambda\iota_j)_j$，逆映射将 $(\lambda_j)_j$ 送到 $\sum_j\lambda_j p_j$。因此对偶空间中取分量用 $\iota_j^*$，嵌入用 $p_j^*$。
+
+对于 $T^*:W^*\to V^*$，$T^*(\mu)=\mu T$，第 $(j,i)$ 块为
+\[
+ (T^*)_{ji}=\iota_j^* T^* q_i^*=(q_iT\iota_j)^*=T_{ij}^* .
+\]
+所以对偶既交换分块的位置，也对每个块取对偶。若各项有限维且使用对偶基，便得到普通矩阵的转置。在复数域上这仍是代数对偶，公式中没有复共轭。
+
+\key{秩一情形}若 $T(v)=\lambda(v)w$，那么 $T_{ij}(x)=(\lambda\iota_j)(x)\,q_iw$。各个非零块都可能有秩一，但整体的秩至多为一，不能把所有块的秩直接相加。
+
+\unitpage{4\quad 坐标分块与直和分解的变化}
+设各分量有限维，$\dim V_j=n_j$，$\dim W_i=m_i$。在每个分量中选一组基，依直和次序拼接成 $V,W$ 的基。$T$ 的普通矩阵中，第 $i$ 组行和第 $j$ 组列交出的 $m_i\times n_j$ 子矩阵正是 $T_{ij}$ 的矩阵，因为这些列记录输入基向量的像，这些行选出相应的输出坐标。
+
+\subt{一个非方阵实例}
+取 $V=k^2\oplus k$，$W=k\oplus k^3$，令
+\[
+ T((x,y),z)=(x-y+2z,\ (y+z,x,z-x)).
+\]
+对各分量取标准基，得
+\[
+ [T]=\left(\begin{array}{cc|c}
+ 1&-1&2\\ \hline
+ 0&1&1\\1&0&0\\-1&0&1
+ \end{array}\right).
+\]
+左下块 $k^2\to k^3$ 将 $(x,y)$ 送到 $(y,x,-x)$。右上块 $k\to k$ 是乘 $2$，在特征 $2$ 下恰好为零。分块数为 $2\times2$，整个矩阵却有四行三列。
+
+\subt{两种改变需要区分}
+\key{只改变分量内部的基}若各输入、输出分量的新基用旧基表示分别得到 $P_j,Q_i$，则
+\[
+ [T_{ij}]_{\rm new}=Q_i^{-1}[T_{ij}]_{\rm old}P_j.
+\]
+左右坐标变换在整体上都是分块对角矩阵。因此每个块的秩以及它是否为零都保持不变。
+
+\key{改变直和分解}设新分解的嵌入和投影用撇号标记。记 $P_{jb}=p_j\iota'_b$，$R_{ai}=q'_a\kappa_i$，分别从新输入分量转到旧输入分量、从旧输出分量转到新输出分量。重构公式给出
+\[
+ T'_{ab}=q'_a T\iota'_b=\sum_{i,j}R_{ai}T_{ij}P_{jb}.
+\]
+此式允许新旧分量数不同，也适用于无限维分量。若为同一空间上的变换且两端同步改变分解，则 $R=P^{-1}$，即 $T'=P^{-1}TP$。此时旧块可能相互混合，首页就是一个例子。
+
+\unitpage{5\quad 不变子空间与分块上三角形}
+设 $V=U\oplus X$，$T\in\End_k(V)$，写成 $T=\Mat ABCD$。对 $u\in U$，$T(u,0)=(Au,Cu)$，故
+\[
+ T(U)\subseteq U\iff C=0,\qquad T(X)\subseteq X\iff B=0.
+\]
+因此 $T$ 为分块对角形当且仅当两个分量都不变。令 $P(u,x)=(u,0)$，则
+\[
+ PT=\Mat AB00,\qquad TP=\Mat A0C0.
+\]
+于是分块对角形也等价于 $PT=TP$。只知道 $U$ 不变时，有 $(1-P)TP=0$，这一条件未必给出 $PT=TP$。
+
+\subt{两个对角块的内在意义}
+以下设 $U$ 不变，即 $T=\Mat AB0D$。此时 $A=T|_U$。商空间上的诱导映射 $\bar T:V/U\to V/U$ 定义为 $\bar T(v+U)=T(v)+U$。它良定义恰由 $U$ 不变保证。令 $\pi:V\to V/U$ 为商投影，$j=\pi|_X$ 为同构，则
+\[
+ \begin{tikzcd}[column sep=large]
+ X\arrow[r,"D"]\arrow[d,"j"']& X\arrow[d,"j"]\\
+ V/U\arrow[r,"\bar T"']&V/U
+ \end{tikzcd}
+ \qquad jD=\bar Tj .
+\]
+事实上 $T(0,x)=(Bx,Dx)$，取商后 $Bx$ 消失。所以 $D=j^{-1}\bar Tj$。当 $B\ne0$ 时，$T$ 在 $X$ 上的限制取值于整个 $V$，不能直接把它当作 $X$ 上的自映射。
+
+\subt{从直和到短正合列}
+固定 $U$ 和商空间 $Q=V/U$，给出补空间等价于选取线性截面 $s:Q\to V$ 使 $\pi s=1_Q$。由截面可取 $X=s(Q)$，因为
+\[
+ v=(v-s\pi v)+s\pi v,\qquad U\cap s(Q)=0.
+\]
+反向由补空间得到 $s=(\pi|_X)^{-1}$。在此识别下，右上块由 $Ts-s\bar T:Q\to U$ 给出，它确实取值于 $U$，因为左乘 $\pi$ 后为零。故补空间不变当且仅当截面还满足 $Ts=s\bar T$。下一节具体求这样的截面。
+
+\unitpage{6\quad 变换补空间与西尔维斯特方程}
+仍设 $T=\Mat AB0D$ 作用在 $U\oplus X$。保持 $U$ 不变，任一新补空间都唯一写成某个线性映射 $F:X\to U$ 的图像
+\[
+ X_F=\{(Fx,x):x\in X\}.
+\]
+因为沿 $U$ 投到 $X$ 的映射限制在任一补空间上都是同构，其逆的第一分量便是 $F$。反过来，$(u,x)=(u-Fx,0)+(Fx,x)$ 是唯一分解。
+
+\subt{右上块的变换律}
+用 $x\mapsto(Fx,x)$ 标记新补空间的向量。从新分量到旧分量的变换及其逆分别为
+\[
+ P_F=\Mat{1_U}F0{1_X},\qquad P_F^{-1}=\Mat{1_U}{-F}0{1_X}.
+\]
+直接相乘得到
+\[
+ P_F^{-1}TP_F=\Mat A{B+AF-FD}0D.
+\]
+所以存在不变补空间的充要条件是西尔维斯特方程
+\[
+ \boxed{AF-FD=-B}
+\]
+有解。令 $\mathcal L(F)=AF-FD$。若有一个解 $F_0$，则全体解为 $F_0+\ker\mathcal L$。因此可解性由 $B$ 在 $\Hom_k(X,U)/\im\mathcal L$ 中的类决定，而唯一性取决于是否有非零的 $F$ 满足 $AF=FD$。
+
+\subt{一个可直接验证的充分条件}
+设存在互素多项式 $a,d\in k[t]$ 满足 $a(A)=0,d(D)=0$。若 $AF=FD$，逐次相乘并线性组合得 $h(A)F=Fh(D)$ 对任意多项式 $h$ 成立。取 $ra+sd=1$，则
+\[
+ F=F r(D)a(D)=r(A)a(A)F=0.
+\]
+故 $\mathcal L$ 单射。当 $U,X$ 有限维时，它是同一有限维空间的自映射，因而双射，此时每个 $B$ 都对应唯一的不变补空间。由凯莱–哈密顿定理，可用互素的特征多项式作为上述 $a,d$。
+
+\key{首页两例}第一例 $A=1,D=0,B=1$，解为 $F=-1$。第二例 $A=D=1$，故 $\mathcal L=0$，$B=1$ 时无解。若再改成 $B=0$，则每个补空间都不变。可见互素性并非存在不变补空间的必要条件。
+
+\unitpage{7\quad 右上块对核与秩的贡献}
+对不同空间也可讨论分块上三角映射
+\[
+ T=\Mat AB0D:U\oplus X\longrightarrow Y\oplus Z.
+\]
+要使 $(u,x)\in\ker T$，必须有 $Dx=0$ 且 $Au=-Bx$。给定 $x\in\ker D$，第二个方程可解恰好意味着 $Bx\in\im A$。因此定义
+\[
+ \delta:\ker D\longrightarrow Y/\im A,\qquad
+ x\longmapsto Bx+\im A .
+\]
+
+\subt{短正合列与秩公式}
+将 $\ker T$ 中的向量投到第二分量，上述计算说明其像恰为 $\ker\delta$，而投影的核正是所有 $(u,0)$、$u\in\ker A$。故有短正合列
+\[
+ 0\longrightarrow\ker A\xrightarrow{u\mapsto(u,0)}
+ \ker T\xrightarrow{(u,x)\mapsto x}\ker\delta\longrightarrow0.
+\]
+若各项有限维，先对该投影、再对 $\delta$ 使用秩与零度定理，得到
+\[
+ \begin{aligned}
+ \dim\ker T&=\dim\ker A+\dim\ker D-\rank\delta,\\
+ \rank T&=\rank A+\rank D+\rank\delta .
+ \end{aligned}
+\]
+这里 $\rank\delta=\dim((B(\ker D)+\im A)/\im A)$。所以只有来自 $\ker D$ 且在模去 $\im A$ 后仍可见的部分才会增加秩。特别地，$A$ 满射或 $D$ 单射时，$B$ 对总秩没有影响。
+
+\subt{相同的块秩，不同的总秩}
+令 $U=Z=k$，$X=Y=k^2$，固定 $Au=(u,0)$、$D(x_1,x_2)=x_2$。比较两个秩均为一的右上块
+\[
+ B_1(x_1,x_2)=(x_1,0),\qquad B_2(x_1,x_2)=(0,x_1).
+\]
+此时 $\ker D=ke_1$，$\im A=ke_1$。第一种情形 $\delta=0$，第二种情形 $\delta$ 为同构。两个完整矩阵分别为
+\[
+ T_1=\begin{pmatrix}1&1&0\\0&0&0\\0&0&1\end{pmatrix},\qquad
+ T_2=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+故总秩分别为二和三。第二个例子还表明，当对角块不是方阵时，整体可逆并不要求各对角块可逆。
+
+\unitpage{8\quad 分块消元与舒尔补}
+设 $T=\Mat ABCD:U\oplus X\to Y\oplus Z$，假定 $A:U\to Y$ 是同构。求解 $T(u,x)=(y,z)$ 时，从第一行解得 $u=A^{-1}(y-Bx)$，代入第二行得到
+\[
+ (D-CA^{-1}B)x=z-CA^{-1}y.
+\]
+称 $S=D-CA^{-1}B:X\to Z$ 为关于 $A$ 的舒尔补。复合的次序由各块的定义域与陪域确定。
+
+\subt{消元分解}
+将上述两步写成矩阵恒等式，得
+\[
+ \Mat ABCD=
+ \Mat{1_Y}0{CA^{-1}}{1_Z}
+ \Mat A00S
+ \Mat{1_U}{A^{-1}B}0{1_X}.
+\]
+左右两因子均为同构，逆只需将非对角块变号。中间因子是直和映射 $A\oplus S$。因此 $T$ 可逆当且仅当 $S$ 可逆，且 $\ker T$ 由 $x\in\ker S$ 唯一参数化为 $(-A^{-1}Bx,x)$。有限维时 $\rank T=\rank A+\rank S$。
+
+若 $S$ 可逆，将三个逆按反序相乘，得到
+\[
+ T^{-1}=
+ \begin{pmatrix}
+ A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\
+ -S^{-1}CA^{-1}&S^{-1}
+ \end{pmatrix}.
+\]
+若输入与输出使用同一有限维分解，即 $Y=U,Z=X$，两个三角因子的行列式均为一，故 $\det T=\det A\det S$。
+
+\subt{计算与边界}
+在实数域上取 $A=I_2$，$B=(1,2)^{\mathsf T}$，$C=(3,1)$，$D=(6)$。此时 $S=6-(3+2)=1$，故
+\[
+ T=\begin{pmatrix}1&0&1\\0&1&2\\3&1&6\end{pmatrix},
+ \qquad T^{-1}=\begin{pmatrix}4&1&-1\\6&3&-2\\-3&-1&1\end{pmatrix}.
+\]
+若把 $6$ 改成 $5$，则 $S=0$，核由 $(-1,-2,1)$ 生成。若 $A$ 不可逆，上述公式不能直接套用。例如交换两分量的 $\Mat0110$ 自身可逆而两个对角块都为零。此时可先交换输出分量再消元。
+
+\unitpage{9\quad 多块分解、不变旗与特征多项式}
+设 $T:V\to V$，两端均使用 $V=\bigoplus_{j=1}^n V_j$。令 $F_0=0$、$F_s=V_1\oplus\cdots\oplus V_s$。这串嵌套的子空间称为一面旗，允许相邻两项相等。则
+\[
+ T_{ij}=0\ (i>j)
+ \quad\Longleftrightarrow\quad
+ T(F_s)\subseteq F_s\quad(1\le s\le n).
+\]
+事实上，分块上三角意味着 $T(V_j)\subseteq F_j$，求和即得各级不变。反过来，$V_j\subseteq F_j$，所以 $T(V_j)\subseteq F_j$，下方各块为零。由第 5 节的商空间论证，$T_{jj}$ 表示 $F_j/F_{j-1}$ 上的诱导映射。给定不变旗时，逐级选取 $F_{j-1}$ 在 $F_j$ 中的补空间便能反向构造这种表示。
+
+\subt{有限维时的迹、行列式与特征多项式}
+采用适应分解的基，迹总是各对角块的迹之和。若 $T$ 还为分块上三角，则
+\[
+ \det T=\prod_j\det T_{jj},\qquad
+ \chi_T(t)=\det(tI-T)=\prod_j\chi_{T_{jj}}(t).
+\]
+对两个对角块，行列式的置换展开中，下方各行必须选右侧各列才可能非零。由于下方行数等于右侧列数，上方各行只能选左侧各列。因而非零项的求和分解成两个行列式的乘积。对块数归纳，再用同一结论处理 $tI-T$ 即得两式。
+
+故此时整体可逆等价于每个对角块可逆。特征值的代数重数按对角块相加，但特征空间维数未必如此。首页的 $J$ 与 $I_2$ 有相同对角块，特征值 $1$ 的特征空间维数分别为一和二。
+
+\subt{分块对角形与多项式}
+若每个 $V_j$ 都不变，则 $T=\diag(T_1,\ldots,T_n)$，其中 $T_j=T|_{V_j}$。由复合公式，对任意多项式 $f$ 都有 $f(T)=\diag(f(T_1),\ldots,f(T_n))$。于是
+\[
+ \ker f(T)=\bigoplus_j\ker f(T_j),\qquad
+ \im f(T)=\bigoplus_j\im f(T_j).
+\]
+有限维时 $f(T)=0$ 等价于各块的最小多项式都整除 $f$，所以整体的最小多项式为它们的首一最小公倍式。零空间上的最小多项式约定为 $1$。
+
+\key{无限维反例}在以 $(e_j)_{j\in\mathbb Z}$ 为基的空间上，双向移位 $Te_j=e_{j+1}$ 可逆。按 $j\ge0$ 与 $j<0$ 的次序分成两个直和项，第一项不变，故得到分块上三角形。第一对角块的像缺少 $e_0$，第二对角块把 $e_{-1}$ 送到零。整体的逆将 $e_0$ 送回 $e_{-1}$，因而不保持第一项。
+
+\unitpage{10\quad 无限直和的有限支撑条件}
+令 $V=\bigoplus_{j\in J}V_j$、$W=\bigoplus_{i\in I}W_i$ 为代数直和。每个向量只有有限多个非零分量。仍定义 $T_{ij}=q_iT\iota_j$。此时恒等分解 $\sum_j\iota_jp_j=1_V$ 按每个输入向量理解，因为作用于任意给定向量后只有有限项非零。
+
+\subt{什么样的矩阵给出线性映射}
+一族 $A_{ij}:V_j\to W_i$ 可以成为某个 $V\to W$ 的全部分块，当且仅当
+\[
+ \boxed{\text{对每个 }j\in J\text{ 和每个 }x\in V_j,\quad
+ \{i\in I:A_{ij}x\ne0\}\text{ 有限}.}
+\]
+必要性来自 $T\iota_jx\in W$。反过来，给定 $v=(v_j)$，以 $F$ 表示其有限支撑。定义 $w_i=\sum_{j\in F}A_{ij}v_j$。可能非零的 $w_i$ 的指标落在有限多个有限集之并内，故 $w\in W$。逐分量运算给出线性性，在各 $\iota_jx$ 上取值即得唯一性。
+
+复合时 $(ST)_{\ell j}x=\sum_i S_{\ell i}(T_{ij}x)$ 仍然成立，且对每个 $x$ 都是有限和。一般不能由此断定只有有限多个复合映射 $S_{\ell i}T_{ij}$ 非零。
+
+\subt{逐向量有限与逐列有限}
+从映射空间看，每个输入分量上的限制都可以独立指定，故
+\[
+ \Hom_k\Bigl(\bigoplus_j V_j,\bigoplus_i W_i\Bigr)
+ \cong\prod_j\Hom_k\Bigl(V_j,\bigoplus_i W_i\Bigr).
+\]
+右边的直积允许任意多列同时非零，而每一列仍须给出到直和的映射。
+
+若每个 $V_j$ 有限维，取它的一组有限基，将每个基向量对应的输出支撑取并，便知每一列只有有限多个非零块。反之，逐列有限显然保证所需条件。特别地，普通无限矩阵作用于有限支撑列向量时只需列有限，行不必有限。
+
+若某个输入分量无限维，取唯一的输入分量为 $k[t]$，输出为 $\bigoplus_{i\ge0}k$。取第 $i$ 块为提取 $t^i$ 系数的泛函。每个多项式只产生有限多个非零系数，但这一列中的每个泛函都非零。
+
+\subt{对偶变成直积}
+任意泛函族 $(\lambda_j)\in\prod_jV_j^*$ 都能用 $v\mapsto\sum_j\lambda_j(v_j)$ 定义一个泛函，反过来取各限制即可恢复它。因此 $(\bigoplus_j V_j)^*\cong\prod_j V_j^*$。此处的直积允许无限多个非零分量，故第 3 节的有限直和表述需要相应调整。
+
+\unitpage{11\quad 练习与解答}
+\subt{一\quad 沿斜方向取分量}
+在 $k^2$ 上取 $V_1=ke_1$、$V_2=k(e_1+e_2)$，两端都按此顺序分解。对 $T(x,y)=(y,x)$，求相对于上述两个生成向量的分块矩阵。
+
+\key{解}由 $(x,y)=(x-y)e_1+y(e_1+e_2)$，两个分量的坐标是 $x-y,y$。又 $T(e_1)=e_2=-e_1+(e_1+e_2)$，$T(e_1+e_2)=e_1+e_2$。因此
+\[
+ [T]=\Mat{-1}011,\qquad [T]^2=I_2 .
+\]
+第二列上块为零反映了 $V_2$ 不变。特征为 $2$ 时 $-1=1$，矩阵平方仍为恒等。
+
+\subt{二\quad 对角块有共同特征值时能否消去右上块}
+设 $U=k^2$，$X=k$，$A=\diag(0,1)$，$D=0$，$Bx=(bx,cx)$。对 $T=\Mat AB0D$，求 $U$ 的所有 $T$ 不变补空间。
+
+\key{解}写 $Fx=(sx,tx)$，则 $AF-FD$ 将 $x$ 送到 $(0,tx)$。由第 6 节知可解当且仅当 $b=0$。此时 $t=-c$，$s$ 任意，全部补空间为 $k(s,-c,1)$。共同特征值 $0$ 的存在没有单独决定可解性，右上块的第一分量才是这里的决定条件。
+
+\subt{三\quad 分块上三角映射的幂}
+设 $T=\Mat AB0D$ 为自映射，求 $T^m$ 的右上块，其中 $m\ge1$。
+
+\key{解}对角块为 $A^m,D^m$。若右上块为 $B_m$，从 $T^{m+1}=TT^m$ 得 $B_{m+1}=AB_m+BD^m$。以 $B_1=B$ 为起点，归纳得
+\[
+ B_m=\sum_{j=0}^{m-1}A^{m-1-j}BD^j .
+\]
+特别地，$A,D$ 都为恒等时 $B_m=mB$。在特征 $p>0$ 下，即使 $B\ne0$ 也有 $T^p=I$。
+
+\subt{四\quad 一行可以有无限多个非零块吗}
+\key{解}可以。定义 $\bigoplus_{j\ge0}k\to k$，$(x_j)\mapsto\sum_jx_j$。输入的有限支撑使和有意义，矩阵只有一行，且每个块都为 $1$。反向若试图把 $a\in k$ 映到常值列 $(a,a,\ldots)$，则 $a\ne0$ 时输出不在代数直和中。
+\end{document}
