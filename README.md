@@ -19,13 +19,18 @@
 | 线性空间基础 | 从实数与复数上的线性无关性出发，介绍基与维数、商空间、线性映射、对偶、特征空间、张量积与标量扩张。末附四道练习及解答。 | [阅读 PDF](raw-data/vector-spaces/vector-basics.pdf) · [查看 TeX](raw-data/vector-spaces/vector-basics.tex) |
 | 线性映射相对于直和分解的分块表示 | 用嵌入与投影定义分块，推导复合、换基、不变补空间判据、秩公式与舒尔补，讨论无限直和。末附四道练习及解答。 | [阅读 PDF](raw-data/block-maps/block-maps.pdf) · [查看 TeX](raw-data/block-maps/block-maps.tex) |
 | 模论基础 | 从整数格的子模出发，介绍生成元与关系、正合列、投射模与内射模、张量积、平坦性、局部化、中山引理及主理想整环上的结构定理。末附四道练习及解答。 | [阅读 PDF](raw-data/module-theory/module-basics.pdf) · [查看 TeX](raw-data/module-theory/module-basics.tex) |
+| 拓扑学基础（一）集合论 | 从实轴折叠与二进制串出发，介绍集合族、逆像、商集、乘积、基数、偏序、选择公理、滤子与网，导出乘积拓扑。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/set-basics.pdf) · [查看 TeX](raw-data/topology/set-basics.tex) |
 
 ## 编译
 
-在安装了 XeLaTeX、fontspec、amsmath、amssymb、tikz-cd、geometry、fancyhdr 和 hyperref 的环境下运行以下命令。中文字体优先使用 Noto Serif CJK SC，缺少时使用 Fandol 宋体。
+在安装了 XeLaTeX、fontspec、amsmath、amssymb、tikz-cd、xcolor、geometry、fancyhdr 和 hyperref 的环境下运行以下命令。中文字体优先使用 Noto Serif CJK SC，缺少时使用 Fandol 宋体。
 
 ```sh
-cd raw-data/field-theory
+cd raw-data/topology
+xelatex -halt-on-error set-basics.tex
+xelatex -halt-on-error set-basics.tex
+
+cd ../field-theory
 xelatex -halt-on-error field-basics.tex
 xelatex -halt-on-error field-basics.tex
 

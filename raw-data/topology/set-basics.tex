@@ -1,0 +1,354 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={拓扑学基础（一）集合论}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}拓扑学基础（一）集合论\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fl}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\unitpage{拓扑学基础（一）集合论}
+{\large 为什么连续性要考察开集的逆像？}
+
+把实轴沿原点折叠，得到 $f:\R\to[0,\infty),\ x\mapsto |x|$。取两个互不相交的区间 $A=(-2,-1)$ 和 $B=(1,2)$。折叠以后，
+\[
+ f[A\cap B]=\varnothing,\qquad f[A]\cap f[B]=(1,2).
+\]
+像集相交，只说明两个区间里各有一点落在同一个位置。若想把两个条件同时加在同一个点上，逆像更合适。任取目标中的集合 $U,V$，都有
+\[
+ f^{-1}[U\cap V]=f^{-1}[U]\cap f^{-1}[V].
+\]
+这个等式对任意映射成立。它与任意并的相应等式一起，解释了为什么给目标空间指定开集后，可以把这些开集逐一拉回，在定义域上直接得到一个拓扑。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 要回答的问题\\[3pt]
+2--3 & 集合族与映射 & 哪些运算可以穿过像和逆像？\\
+4--5 & 等价关系与乘积 & 合并点与指定坐标各有什么规则？\\
+6--7 & 可数性与基数 & 可数次选择有多少种结果？\\
+8--9 & 序与选择 & 怎样从局部延拓得到极大对象？\\
+10--11 & 覆盖、滤子与网 & 有限条件怎样组织成收敛过程？\\
+12 & 生成拓扑 & 如何用最少的开集保证连续性？\\
+13--14 & 练习与解答 & 怎样检验这些构造的边界？
+\end{tabular}
+
+\subt{约定}
+采用通常的 ZFC 集合论，涉及选择原则的地方会说明用法。$\N=\{0,1,\ldots\}$，$\subseteq$ 允许相等。只讨论集合大小的指标族。第 12 页给出拓扑与连续的正式定义，前面的实轴例子只需区间知识。
+
+\unitpage{1\quad 集合族与量词}
+\key{元素与子集}两个集合相等，当且仅当它们有相同的元素。证明 $A=B$ 常分成两个包含关系。幂集 $\Pow(X)=\{A:A\subseteq X\}$ 把子集看成元素。例如 $\varnothing\subseteq X$ 总成立，因而 $\varnothing\in\Pow(X)$，但 $\varnothing\in X$ 未必成立。
+
+\subt{把集合运算读成逻辑语句}
+指标族 $(A_i)_{i\in I}$ 是映射 $I\to\Pow(X)$，允许不同指标对应同一集合。对 $x\in X$，
+\[
+ x\in\bigcup_{i\in I}A_i\iff\exists i\in I,\ x\in A_i,\qquad
+ x\in\bigcap_{i\in I}A_i\iff\forall i\in I,\ x\in A_i.
+\]
+若 $I=\varnothing$，不存在见证，且全称条件自动成立。所以在固定全集 $X$ 中，空并为 $\varnothing$，空交为 $X$。写 $A^c=X\setminus A$，否定上述量词便得德摩根律
+\[
+ (\bigcup_i A_i)^c=\bigcap_i A_i^c,\qquad
+ (\bigcap_i A_i)^c=\bigcup_i A_i^c.
+\]
+同样，$x\in B$ 与“存在 $i$ 使 $x\in A_i$”同时成立，等价于存在 $i$ 使 $x\in B\cap A_i$。这证明了 $B\cap\bigcup_i A_i=\bigcup_i(B\cap A_i)$。
+
+\subt{最终成立与无穷多次成立}
+给定序列 $(A_n)_{n\in\N}$，定义
+\[
+ \liminf A_n=\bigcup_m\bigcap_{n\ge m}A_n,\qquad
+ \limsup A_n=\bigcap_m\bigcup_{n\ge m}A_n.
+\]
+左边要求从某项起一直属于，右边要求每个尾段都有一项属于。因此前者包含于后者。若 $A_{2n}=\{0\}$，$A_{2n+1}=\{1\}$，两者分别是 $\varnothing$ 和 $\{0,1\}$。
+
+\key{单调情形}若 $A_n\subseteq A_{n+1}$，一次属于便一直属于，两者都等于 $\bigcup_n A_n$。递减时取补集可知两者都等于 $\bigcap_n A_n$。
+
+\unitpage{2\quad 像、逆像与纤维}
+映射 $f:X\to Y$ 给每个 $x\in X$ 指定唯一的 $f(x)\in Y$。对 $A\subseteq X$ 和 $B\subseteq Y$，定义
+\[
+ f[A]=\{f(x):x\in A\},\qquad f^{-1}[B]=\{x\in X:f(x)\in B\}.
+\]
+逆像不要求 $f$ 可逆。集合 $F_y=f^{-1}[\{y\}]$ 称为 $y$ 上的纤维。每条纤维至多有一点等价于单射，每条都非空等价于满射。两者兼有即双射，此时每个 $y$ 有唯一原像，给出逆映射。
+
+\subt{一条包含关系控制两个方向}
+逐点展开可得
+\[
+ f[A]\subseteq B\iff A\subseteq f^{-1}[B].
+\]
+取 $B=f[A]$ 或 $A=f^{-1}[B]$，再按纤维描述，得到
+\[
+ A\subseteq f^{-1}[f[A]]=\bigcup_{y\in f[A]}F_y,\qquad
+ f[f^{-1}[B]]=B\cap f[X]\subseteq B.
+\]
+左边对所有 $A$ 取等当且仅当 $f$ 单射，检验单点集即可。右边对所有 $B$ 取等当且仅当 $f$ 满射，检验 $B=Y$ 即可。
+
+\subt{能否交换运算？}
+因为 $y\in f[A]$ 等价于 $F_y\cap A\ne\varnothing$，像保持任意并。对非空指标族只有一般包含式
+\[
+ f[\bigcap_i A_i]\subseteq\bigcap_i f[A_i].
+\]
+右边允许为每个 $i$ 选不同的见证，左边要求共同见证。若 $f$ 单射，非空纤维只有一个点，逆包含也成立。空交还要求 $f[X]=Y$。
+
+逆像只须将条件中的 $y$ 换成 $f(x)$，故保持任意并、任意交和相对补。若 $g:Y\to Z$，则 $(g\circ f)^{-1}[C]=f^{-1}[g^{-1}[C]]$。这条反序公式将给出连续映射的复合律。
+
+\unitpage{3\quad 等价关系、划分与商集}
+关系是 $X\times X$ 的子集，记 $x\sim y$ 表示 $(x,y)$ 属于它。若关系满足自反性 $x\sim x$、对称性 $x\sim y\Rightarrow y\sim x$ 和传递性 $x\sim y\sim z\Rightarrow x\sim z$，就称为等价关系。
+
+\subt{从关系得到划分}
+置 $[x]=\{y:y\sim x\}$。每点属于自己的类。若 $z\in[x]\cap[y]$，则 $x\sim z\sim y$，从而与 $x$ 等价的点恰好也与 $y$ 等价。因此不同的类互不相交。反过来，把 $X$ 分成两两不交且并为 $X$ 的非空块，规定同块的点等价，便恢复这些块。
+
+商集 $X/{\sim}=\{[x]:x\in X\}$ 以整块为点，商映射 $q:x\mapsto[x]$ 是满射。若 $A$ 是若干整块之并，就称 $A$ 饱和。这等价于 $q^{-1}[q[A]]=A$。
+
+\subt{怎样在商集上定义映射？}
+\key{因子分解}存在唯一的 $\bar f:X/{\sim}\to Y$ 使 $f=\bar f\circ q$，当且仅当 $f:X\to Y$ 在每一类上为常值。
+
+\key{证明}若有分解，则 $q(x)=q(y)$ 蕴含 $f(x)=f(y)$。反过来，令 $\bar f([x])=f(x)$，常值条件保证更换代表元不影响结果。每一类都有代表元，所以公式也保证唯一性。整个定义无需预先为每一类选定代表元。
+
+\subt{例：两个端点合成一个点}
+在 $[0,1]$ 中只把 $0$ 与 $1$ 合并。映射 $t\mapsto(\cos 2\pi t,\sin 2\pi t)$ 到单位圆是满射，且两点同像当且仅当它们相差整数。因此诱导的商集到单位圆的映射是双射。函数 $t\mapsto t$ 则无法下降到商集。
+
+一般地，令 $x\sim y\iff f(x)=f(y)$，便得到双射 $X/{\sim}\to f[X]$。线性映射的情形正对应于按核的陪集划分定义域。
+
+\subt{例：非零向量的方向}
+设 $V$ 是域 $K$ 上的线性空间。在 $V\setminus\{0\}$ 上令 $v\sim w$ 当且仅当存在 $\lambda\in K^\times$ 使 $w=\lambda v$。类 $[v]$ 是直线 $Kv$ 删去零向量后剩下的部分。故商集与一维子空间全体自然双射，这就是 $\mathbb P(V)$。若在整个 $V$ 上取同样的关系，便多出一个单独的类 $\{0\}$。
+
+\unitpage{4\quad 乘积、不交并与有限坐标}
+给定集合族 $(X_i)_{i\in I}$。从每个集合各取一点，和从其中一个集合取一点并记住来源，得到两种不同的集合
+\[
+ \prod_{i\in I}X_i=\{x:I\to\bigcup_i X_i:\ \forall i,\ x(i)\in X_i\},
+ \qquad \coprod_{i\in I}X_i=\{(i,a):i\in I,\ a\in X_i\}.
+\]
+空乘积只有空函数一个元素，空不交并为空集。若所有 $X_i=X$，乘积记作 $X^I$，不交并可写成 $I\times X$。
+
+\subt{映射由哪些数据决定？}
+投影 $\pi_i(x)=x(i)$ 读出第 $i$ 个坐标。给定一族 $g_i:T\to X_i$，唯一满足 $\pi_i\circ g=g_i$ 的映射 $g:T\to\prod_i X_i$ 为
+\[
+ g(t)=(g_i(t))_{i\in I}.
+\]
+另一方面，沿嵌入 $\iota_i(a)=(i,a)$ 给出各个 $h_i:X_i\to T$，便唯一确定 $h:\coprod_i X_i\to T$，公式为 $h(i,a)=h_i(a)$。若改用普通并集，则还须在每两个集合的交上取值一致。
+
+\subt{例：无限长的二进制串}
+置 $D=\{0,1\}$。对有限集 $F\subseteq I$ 和 $s:F\to D$，规定
+\[
+ C(F,s)=\{x\in D^I:x|_F=s\}
+       =\bigcap_{i\in F}\pi_i^{-1}[\{s(i)\}].
+\]
+称它为柱集。两组规定若在公共坐标上冲突，柱集交为空。若相容，交就是 $C(F\cup G,s\cup t)$，这里把函数视为有序对的集合。
+
+当 $I=\N$ 时，任意固定有限多个坐标都还留有自由坐标。即使如此，指定全部坐标仍能精确确定一点。比如
+\[
+ \{(0,0,\ldots)\}=\bigcap_{n\in\N}\{x:x(n)=0\}.
+\]
+第 12 页将用这个区别说明，开集公理中“有限交”的限制有实际后果。
+
+\unitpage{5\quad 可数集与可数构造}
+若存在单射 $A\to B$，写 $|A|\le |B|$。若存在双射，写 $|A|=|B|$。称 $|A|\le|\N|$ 的集合至多可数，与 $\N$ 等势的集合可数无限。下文的“可数”允许有限集。
+
+\subt{列举与编码}
+非空集合 $A$ 可数当且仅当存在满射 $\N\to A$。从列举得到编码，只需给每个元素取首次出现的下标。反过来，给定单射 $A\to\N$，按编号填表，空位用同一个固定元素填充。若 $A$ 无限，将编号从小到大依次列出就给出无重复的枚举。
+
+\key{两个指标}把 $(m,n)\in\N^2$ 按 $m+n$ 分层，同层依 $n$ 递增，编号为
+\[
+ \langle m,n\rangle=\frac{(m+n)(m+n+1)}{2}+n.
+\]
+第 $k$ 层恰有 $k+1$ 项，编号逐层首尾相接。因此 $\N^2$ 与 $\N$ 等势。归纳得有限个可数集的乘积可数。整数可按 $0,1,-1,2,-2,\ldots$ 列举，有理数由整数与正整数之对满射得到，故也可数。
+
+\key{可数并}若每个 $A_n$ 可数，为每个 $n$ 固定单射 $e_n:A_n\to\N$。对 $a\in\bigcup_n A_n$，取最小的 $n$ 使 $a\in A_n$，以 $(n,e_n(a))$ 编码，便得单射。若各编码未给定，同时选出它们用到了可数选择。
+
+\subt{有限长度可以没有统一上界}
+若 $I$ 可数，则 $\bigcup_{k\ge0} I^k$ 可数。将有限串送到它的值域，可见 $I$ 的所有有限子集组成的集合 $[I]^{<\omega}$ 也可数。空串对应空集。
+
+特别地，$D^\N$ 中的有限坐标柱集只有可数多个。每个规定可以写成有限个数对 $(i,s(i))$ 组成的列表。不过，整个 $D^\N$ 的点却无法列成一张可数表。
+
+\unitpage{6\quad 对角线与基数比较}
+\key{康托尔定理}对任意集合 $X$，有 $|X|<|\Pow(X)|$。单点集映射给出单射。若 $u:X\to\Pow(X)$ 是满射，令
+\[
+ E=\{x\in X:x\notin u(x)\}.
+\]
+取 $a$ 使 $u(a)=E$，便有 $a\in E\iff a\notin E$，矛盾。由特征函数 $A\mapsto\mathbf 1_A$ 可将 $\Pow(X)$ 与 $D^X$ 等同。故 $D^\N$ 不可数，其基数记作 $2^{\aleph_0}$，其中 $\aleph_0=|\N|$。
+
+\subt{两边各造一个单射就够了}
+\key{康托尔--伯恩斯坦定理}若 $f:A\to B$ 和 $g:B\to A$ 都是单射，则存在双射 $A\to B$。
+
+\key{证明}先找出无法沿 $g$ 退回的点 $A_0=A\setminus g[B]$，再依次令 $A_{n+1}=g[f[A_n]]$，置 $C=\bigcup_{n\ge0}A_n$。定义
+\[
+ h(a)=\begin{cases}
+ f(a),&a\in C,\\
+ g^{-1}(a),&a\notin C.
+ \end{cases}
+\]
+第二行有意义，因为 $A_0\subseteq C$。由 $C=A_0\cup g[f[C]]$ 且两部分不交，$g$ 将 $B\setminus f[C]$ 双射到 $A\setminus C$。故两行分别双射到 $f[C]$ 及其补集。此证明不需要选择公理。
+
+\subt{应用：实数有多少个？}
+固定 $\Q$ 的枚举 $(q_n)$。有理数在实轴中稠密，故 $r\mapsto\{n:q_n<r\}$ 是单射。反向把 $x\in D^\N$ 送到
+\[
+ \sum_{n=0}^\infty 2x(n)3^{-n-1}.
+\]
+若两串首次在第 $k$ 位不同，该位差的绝对值为 $2\cdot3^{-k-1}$，后面所有项合计最多抵消 $3^{-k-1}$。因此这也是单射，得 $|\R|=2^{\aleph_0}$。
+
+\unitpage{7\quad 偏序、良序与有向集}
+\key{序关系}自反且传递的关系称为预序。若还满足反对称性，即 $a\le b$ 且 $b\le a$ 蕴含 $a=b$，就称为偏序。任意两点均可比较的偏序称全序。全序中每个非空子集都有最小元时称为良序。自然数的通常序是良序，整数的通常序没有最小元。
+
+\subt{极大元、最大元与上确界}
+偏序集 $P$ 中，若 $m\le x$ 迫使 $x=m$，则 $m$ 极大。若所有 $x\in P$ 都满足 $x\le m$，则 $m$ 最大。最大元必为唯一的极大元。比如把 $\{1,2,3,4\}$ 的所有真子集按包含关系排序，每个三元子集都极大，却没有最大元。
+
+对 $S\subseteq P$，若 $u\in P$ 满足所有 $s\in S$ 都有 $s\le u$，称 $u$ 是上界。所有上界中的最小元称上确界 $\sup S$。下界和下确界反向定义。在 $(\Pow(X),\subseteq)$ 中，
+\[
+ \sup\mathcal A=\bigcup\mathcal A,\qquad
+ \inf\mathcal A=\bigcap\mathcal A.
+\]
+确实，每个成员都包含于并，任何同时包含各成员的集合也包含并。交的论证对偶。任意子集都有上、下确界的偏序集称为完备格。
+
+\subt{要同时满足两项要求，未必需要全序}
+非空预序集 $J$ 称为有向集，若任意两元都有共同上界。归纳可知任意有限多个指标都有共同上界。偏序集中两两可比的子集称为链。
+
+例如 $[I]^{<\omega}$ 按包含有向，因为 $F\cup G$ 同时晚于 $F,G$。若 $I$ 不可数，则没有序列 $(F_n)$ 能使每个有限集都包含在某个 $F_n$ 中。否则对单点集应用这一性质，便得 $I=\bigcup_n F_n$ 可数，矛盾。
+
+\unitpage{8\quad 选择公理与极大元}
+设 $(X_i)_{i\in I}$ 中各集合非空。从 $\forall i\,\exists x\in X_i$ 到存在一个函数 $s$ 满足 $\forall i,\ s(i)\in X_i$，正是选择公理所保证的步骤。换言之，非空集合的任意乘积非空。有限族可用归纳处理。
+
+\subt{同一原则的几种表述}
+\key{满射的右逆}每个满射 $p:E\to B$ 都有截面，即存在 $s:B\to E$ 使 $p\circ s=\mathrm{id}_B$。从每个纤维选一点便得到截面。反向对满射 $\coprod_i X_i\to I$ 取截面，读出第二坐标便得到选择函数。
+
+\key{良序定理}每个集合都能赋予某个良序。若把 $\bigcup_i X_i$ 良序化，取各 $X_i$ 的最小元就得到了选择函数。
+
+\key{佐恩引理}若偏序集 $P$ 的每条链在 $P$ 中都有上界，则 $P$ 有极大元。这里包含空链，所以假设也保证 $P$ 非空。
+
+在 ZF 中，良序定理和佐恩引理都与选择公理等价。这里引用这个等价定理，下面着重说明怎样核实链上界条件。
+
+\subt{例：把线性无关集扩充为基}
+设 $S$ 是向量空间 $V$ 的线性无关子集。取所有包含 $S$ 的线性无关子集，按包含排序。空链以上界 $S$ 处理。对非空链 $\mathcal C$，令 $M=\bigcup\mathcal C$。若 $M$ 中存在非平凡线性关系，它只用到有限多个向量。各取一个包含相应向量的链成员，这有限多个成员中最大的一个就包含全部向量，与其线性无关矛盾。
+
+因此 $M$ 仍线性无关。佐恩引理给出极大元 $L$。若 $v\notin\operatorname{span}L$，则 $L\cup\{v\}$ 仍线性无关，矛盾。所以 $L$ 是一组基。
+
+这里的关键在于违背线性无关性只需有限个向量作证。下一页的有限交性质也具有这一特点。
+
+\unitpage{9\quad 覆盖、有限交性质与滤子}
+若 $\bigcup_{i\in I}U_i=X$，称 $(U_i)$ 为 $X$ 的覆盖。若某个有限 $F\subseteq I$ 满足 $\bigcup_{i\in F}U_i=X$，称相应子族为有限子覆盖。令 $A_i=X\setminus U_i$。由德摩根律，
+\[
+ \text{覆盖且无有限子覆盖}
+ \iff \bigcap_{i\in I}A_i=\varnothing
+ \ \text{且对每个有限 }F\subseteq I,\ \bigcap_{i\in F}A_i\ne\varnothing.
+\]
+右边的第二个条件叫作有限交性质。例如 $A_n=\{k\in\N:k\ge n\}$ 的任意非空有限交仍是一条尾段，但全部尾段没有公共点。
+
+\subt{把相容条件扩充成滤子}
+$X$ 上的真滤子是集合族 $\Fl\subseteq\Pow(X)$，满足 $X\in\Fl$、$\varnothing\notin\Fl$，对有限交封闭，并且 $A\in\Fl,\ A\subseteq B\subseteq X$ 蕴含 $B\in\Fl$。下文滤子均指真滤子。
+
+若 $(A_i)$ 有有限交性质，令
+\[
+ \Fl_0=\{B\subseteq X:\exists F\subseteq I\text{ 有限},\
+                         \bigcap_{i\in F}A_i\subseteq B\}.
+\]
+有限交性质排除了空集。合并两组有限指标便证明对交封闭。其余条件直接成立。任何包含所有 $A_i$ 的滤子都必须包含这些有限交及其超集，故 $\Fl_0$ 是其中最小的。上面的尾段生成所有余有限集（补集有限的集合）组成的滤子。
+
+\subt{极大滤子如何作出二选一？}
+包含 $\Fl_0$ 的滤子按包含排序。非空链的并仍是滤子，因为任意两个成员集合都属于链中某个共同的滤子。空链以 $\Fl_0$ 为上界。由佐恩引理得到极大滤子 $\mathcal U$，称为超滤子。
+
+若 $B\notin\mathcal U$，则 $\mathcal U\cup\{B\}$ 不能有有限交性质，否则可生成更大的滤子。故某个 $A\in\mathcal U$ 与 $B$ 不交，从而 $B^c\in\mathcal U$。两者不可能同时属于 $\mathcal U$，因为其交为空。
+
+\unitpage{10\quad 网与序列的区别}
+从有向集 $J$ 到 $X$ 的映射称为网，记作 $(x_j)_{j\in J}$。序列是 $J=\N$ 的情形。给定 $A\subseteq X$，称网最终落入 $A$，若存在 $j_0$，使一切 $j\ge j_0$ 都有 $x_j\in A$。
+
+\subt{最终成立的条件组成滤子}
+令 $T_j=\{x_k:k\ge j\}$。每个尾集非空，且对任意 $i,j$ 取共同上界 $k$，便有 $T_k\subseteq T_i\cap T_j$。因此
+\[
+ \Fl_x=\{A\subseteq X:\exists j,\ T_j\subseteq A\}
+\]
+是滤子。网最终落入两个集合，就最终落入它们的交。任意多个条件未必如此，例如 $x_n=n$ 最终落入每条固定的自然数尾段。
+
+\subt{一个序列无法到达的点}
+取不可数集 $I$，令 $X=D^I$。约定网趋于 $p$ 是指对每个有限 $E\subseteq I$，网最终在 $E$ 上与 $p$ 一致。这等价于每个坐标最终取值正确，因为有限多个起始指标有共同上界。
+
+令 $S$ 为所有仅有有限个坐标取 $1$ 的点，$p$ 为恒取 $1$ 的点。以 $[I]^{<\omega}$ 为有向集，定义
+\[
+ x_F=\mathbf 1_F\in S.
+\]
+对固定的有限 $E$，只要 $F\supseteq E$，$x_F$ 就在 $E$ 上与 $p$ 一致。所以这个网趋于 $p$。
+
+若 $(y_n)$ 是 $S$ 中的序列，则 $\bigcup_n\{i:y_n(i)=1\}$ 至多可数。取并集之外的一个坐标，所有项在该处恒为 $0$，因而该序列不趋于 $p$。
+
+\key{差别在哪里？}网和序列每一项都只处理有限个坐标。网允许每个有限要求本身成为指标。若 $I=\N$，取 $F_n=\{0,\ldots,n\}$ 就足够了。
+
+\unitpage{11\quad 从集合运算到拓扑}
+$X$ 上的拓扑是一个集合族 $\tau\subseteq\Pow(X)$，包含 $\varnothing,X$，对任意并和有限交封闭。其成员称为开集，开集的补集称为闭集。对拓扑空间 $(X,\tau)$ 和 $(Y,\sigma)$，称 $f:X\to Y$ 连续，若每个 $V\in\sigma$ 都有 $f^{-1}[V]\in\tau$。
+
+\subt{哪些开集是连续性强制要求的？}
+由于逆像保持并与交，$\{f^{-1}[V]:V\in\sigma\}$ 已是拓扑。它是按包含关系使 $f$ 连续的最小拓扑。若 $g:Y\to Z$ 也连续，则从 $Z$ 的开集依次取 $g$ 和 $f$ 的逆像，得到 $X$ 的开集，故 $g\circ f$ 连续。
+
+若有多个映射，需要同时加入多族逆像。给定任意 $\mathcal S\subseteq\Pow(X)$，令 $\B$ 为其所有有限交组成的族，含空交 $X$，再令
+\[
+ \tau(\mathcal S)=\{\bigcup\mathcal A:\mathcal A\subseteq\B\}.
+\]
+这个族含空集和全集，对任意并封闭。两个并的交等于所有两两交的并，而 $\B$ 对交封闭，故得到拓扑。任何包含 $\mathcal S$ 的拓扑都包含它。称 $\mathcal S$ 为该拓扑的一组子基，$\B$ 为一组基。
+
+\subt{回到二进制串}
+赋予 $D$ 离散拓扑 $\Pow(D)$。在 $D^I$ 上取使所有投影连续的最小拓扑，称为乘积拓扑。以各坐标的单点逆像作子基，非空的基本开集恰是第 4 节的柱集。若 $I$ 无限，每个非空柱集至少有两个点，所以单点集不开，尽管它是开集的交。
+
+一般地，网收敛到 $p$ 指它最终落入每个含 $p$ 的开集。只检验含 $p$ 的基本开集就够了，因为每个含 $p$ 的开集都包含一个这样的基本开集。这恰好给出上一页的有限坐标判据。
+
+\key{再看覆盖}若每个开覆盖都有有限子覆盖，称空间紧致。第 9 节取补集的论证说明，这等价于每个具有有限交性质的闭集族都有公共点。
+
+\unitpage{练习}
+\subt{1\quad 像保持差集的条件}
+设 $f:X\to Y$。证明下列三个条件等价。
+\begin{enumerate}
+\item $f$ 为单射。
+\item 任意 $A,B\subseteq X$ 都满足 $f[A\setminus B]=f[A]\setminus f[B]$。
+\item 任意两个不交子集的像仍不交。
+\end{enumerate}
+若把第二项换成 $f[X\setminus B]=Y\setminus f[B]$ 对所有 $B$ 成立，结论有何变化？
+
+\subt{2\quad 从饱和集恢复商集的子集}
+给定等价关系及商映射 $q:X\to Q$。证明 $q^{-1}$ 在 $\Pow(Q)$ 与 $X$ 的所有饱和子集之间给出保持包含关系的双射。若 $X$ 带有拓扑 $\tau$，证明
+\[
+ \sigma=\{V\subseteq Q:q^{-1}[V]\in\tau\}
+\]
+是使 $q$ 连续的最大拓扑。进一步证明，对任意拓扑空间 $Z$，映射 $h:(Q,\sigma)\to Z$ 连续当且仅当 $h\circ q$ 连续。
+
+\subt{3\quad 可数个坐标与可数基}
+称拓扑有可数基，若存在可数个开集使每个开集都是其中一些集合的并。证明 $D^I$ 的乘积拓扑有可数基当且仅当 $I$ 可数。
+
+\key{提示}必要性只需考察恒零点。对每个含该点的基成员，向内缩小到一个仍含该点的柱集。
+
+\subt{4\quad 从滤子构造网}
+给定 $X$ 上的滤子 $\Fl$，构造一个网，使网最终落入 $B$ 当且仅当 $B\in\Fl$。要求构造中不使用选择公理。
+
+\key{提示}允许一个集合 $A\in\Fl$ 对应许多指标，把 $A$ 中的点一并放进指标。回顾第 7 节中有向集只要求预序。
+
+\unitpage{参考解答}
+\subt{1\quad 只需辨别两个点}
+若 $f$ 单射，则 $x\in A\setminus B$ 时不可能有 $b\in B$ 满足 $f(b)=f(x)$，故 $f(x)\in f[A]\setminus f[B]$。反向包含对所有映射成立，因为 $y\in f[A]\setminus f[B]$ 的任意一个属于 $A$ 的原像都不属于 $B$。这证明第一项推出第二项。若 $A,B$ 不交，则 $A\setminus B=A$，第二项立刻推出第三项。对不同点的两个单点集用第三项便得单射。
+
+改写后取 $B=\varnothing$ 得满射。若不同点 $a,b$ 同像，取 $B=\{b\}$，则 $f(a)$ 属于左边却不属于右边。反过来，双射由第二项及 $f[X]=Y$ 满足新条件。
+
+\subt{2\quad 两种拓扑的方向}
+由满射性，$q[q^{-1}[V]]=V$，故逆像映射单射。每个逆像都是整类之并，而饱和集 $A$ 满足 $q^{-1}[q[A]]=A$，故像集运算就是所求逆映射，两者均保持包含。
+
+逆像保持空集、全集、任意并与有限交，故 $\sigma$ 为拓扑。使 $q$ 连续的拓扑中每个开集按定义都属于 $\sigma$，所以 $\sigma$ 最大。对 $Z$ 的每个开集 $W$，$h^{-1}[W]\in\sigma$ 等价于 $(h\circ q)^{-1}[W]\in\tau$，这就证明了断言。
+
+\subt{3\quad 基成员能看见哪些坐标？}
+若 $I$ 可数，第 5 节表明所有柱集组成可数基。反之，设有可数基，恒零点为 $o$。对每个含 $o$ 的基成员 $U$，选取 $o\in C(F_U,0)\subseteq U$。若有 $i$ 在可数集 $\bigcup_U F_U$ 外，取基成员 $o\in U\subseteq\{x:x(i)=0\}$。只把 $o$ 的第 $i$ 位改成 $1$，所得点还在 $C(F_U,0)$ 中，却不在 $U$ 中，矛盾。
+
+\subt{4\quad 把所有可能的选择保留下来}
+取 $J=\{(A,a):A\in\Fl,\ a\in A\}$，以 $(A,a)\le(B,b)\iff B\subseteq A$ 排序。$X\in\Fl$ 且非空，故 $J$ 非空。任意两个滤子成员的交仍属于滤子且非空，用交及其中任一点便得共同上界。令 $x_{(A,a)}=a$。从 $(A,a)$ 开始的尾集恰是 $A$，因为每个 $(A,b)$ 都在该指标之后或与之等价。于是网最终落入 $B$ 等价于 $B$ 包含某个滤子成员，也就等价于 $B\in\Fl$。
+\end{document}
