@@ -34,6 +34,7 @@
 | 拓扑学基础（十三）CW 复形与胞腔同调 | 从圆盘粘贴出发，利用骨架过滤证明胞腔同调定理，用映射度计算关联数，讨论闭曲面、实与复射影空间、相对胞腔链和欧拉示性数。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/cellular-homology.pdf) · [查看 TeX](raw-data/topology/cellular-homology.tex) |
 | 拓扑学基础（十四）上同调与杯积 | 从上链与求值配对出发，证明万有系数定理和杯积的分次交换性，在环面和实射影平面上计算乘积，讨论外积、相对杯积和杯长给出的覆盖下界。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/cohomology-cup-product.pdf) · [查看 TeX](raw-data/topology/cohomology-cup-product.tex) |
 | 拓扑学基础（十五）帽积与 Poincaré 对偶 | 从帽积的边界公式出发，用对偶胞腔证明有限闭组合流形的对偶定理，计算环面上的帽积与相交数，讨论整数挠元、映射度、有边界流形及紧支撑对偶。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/cap-product-poincare-duality.pdf) · [查看 TeX](raw-data/topology/cap-product-poincare-duality.tex) |
+| 拓扑学基础（十六）拓扑学的应用 | 从特征向量跟踪、平稳分布与混合均衡，到相位展开、机械臂路径规划、电路网络、曲面网格与点云覆盖，讨论解的存在性、连续选择和有限观测的局限。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/topology-applications.pdf) · [查看 TeX](raw-data/topology/topology-applications.tex) |
 
 ## 编译
 
@@ -75,6 +76,9 @@ xelatex -halt-on-error cohomology-cup-product.tex
 
 xelatex -halt-on-error cap-product-poincare-duality.tex
 xelatex -halt-on-error cap-product-poincare-duality.tex
+
+xelatex -halt-on-error topology-applications.tex
+xelatex -halt-on-error topology-applications.tex
 
 cd ../field-theory
 xelatex -halt-on-error field-basics.tex

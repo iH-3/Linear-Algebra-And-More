@@ -1,0 +1,430 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={拓扑学基础（十六）拓扑学的应用}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}拓扑学的应用\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rel}{\mathrel{\simeq_{\partial}}}
+\newcommand{\rev}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bd}{\partial}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\usepackage{tikz}
+\begin{document}
+\newcommand{\cell}{C^{\mathrm{cell}}}
+\newcommand{\RP}{\mathbb{R}\mathrm P}
+\newcommand{\CP}{\mathbb{C}\mathrm P}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ev}[2]{\langle #1,#2\rangle}
+\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\op}{\mathrm{op}}
+\unitpage{拓扑学基础（十六）拓扑学的应用}
+{\large 每一步都能选出一个解，沿参数走一圈后能否回到原解？}
+
+设一台仪器不断输出实对称矩阵。我们要跟踪最大特征值对应的单位向量。即使最大特征值始终是单根，沿一个闭合参数回路连续跟踪，最后仍可能得到初始向量的相反数。若仪器只需给出一条轴线，问题却会消失。
+
+这个例子提示我们先分清三个问题。给定输入，解是否存在？输入变化时，解能否连续选择？如果只看有限个观测值，还能确定哪些整体性质？本讲从这三个问题出发，选取可以逐步验算的模型。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 应用 & 主要工具\\[3pt]
+2--3 & 主方向估计与特征向量跟踪 & 紧致性、商空间、二重覆盖\\
+4--5 & 马尔可夫链与有限博弈 & 不动点、紧致性与取极限\\
+6--7 & 多项式零点与相位展开 & 绕数、同伦与提升\\
+8--10 & 球面方向场与机械臂路径 & 映射度、可缩性与杯长\\
+11--12 & 电路网络与曲面网格 & 边界矩阵、循环与欧拉示性数\\
+13--14 & 点云分析与传感器覆盖 & 过滤、持续同调与神经复形\\
+15--16 & 练习与参考解答 & 检验假设与结论的适用范围
+\end{tabular}
+
+\subt{怎样读一个应用}
+先写出对象所在的空间，明确输出的两个取值何时算作相同。再检查连续性、紧致性或局部条件，最后把得到的不变量翻译回原问题。尤其需要区分解的存在性、唯一性和迭代算法的收敛性。
+
+以下角度以弧度计。$S^1$ 视为复平面单位圆，$\T^2=S^1\times S^1$。第 12、13 节中闭球包含边界，临界值处的等号依此处理。
+
+\unitpage{1\quad 最大方差方向一定存在吗}
+给定已经减去样本均值的向量 $x_1,\ldots,x_N\in\R^d$，$N,d\ge1$。沿单位向量 $v$ 投影，所得标量的平均平方为
+\[
+ V(v)=\frac1N\sum_{i=1}^N(v^{\mathsf T}x_i)^2=v^{\mathsf T}Av,
+ \qquad A=\frac1N\sum_{i=1}^N x_ix_i^{\mathsf T}.
+\]
+主成分分析的第一步是找出使 $V$ 最大的方向。由于单位球面紧且 $V$ 连续，最大值一定达到。球面限制也固定了尺度，否则只要某处 $V(v)>0$，放大 $v$ 就能使目标任意大。
+
+\subt{从极值到特征值}
+设 $v$ 为极大点，取任意 $w\perp v$。沿球面曲线 $(v+tw)/\norm{v+tw}$ 求导，得
+\[
+ 0=\left.\frac{d}{dt}\frac{(v+tw)^{\mathsf T}A(v+tw)}
+ {1+t^2\norm w^2}\right|_{t=0}=2w^{\mathsf T}Av .
+\]
+于是 $Av$ 平行于 $v$，且特征值为 $V(v)$。任何单位特征向量代入都得到自己的特征值，故此处取得最大特征值。
+
+\subt{测量误差对最大值的影响}
+对任意两个实对称矩阵 $A,B$ 及单位向量 $v$，
+\[
+ v^{\mathsf T}Av\le v^{\mathsf T}Bv+\norm{A-B}_{\op}.
+\]
+对 $v$ 取最大值并交换 $A,B$，得到
+$\abs{\lambda_{\max}(A)-\lambda_{\max}(B)}\le\norm{A-B}_{\op}$。
+这里的算子范数由欧氏范数诱导。
+
+最优值稳定，并不保证最优轴线稳定。例如 $A_t=\operatorname{diag}(1+t,1-t)$ 在 $t$ 穿过零时，最优轴线从第二坐标轴跳到第一坐标轴。下一节排除重根后再看符号问题。
+
+\unitpage{2\quad 连续跟踪为什么会反号}
+令 $0\le\theta\le2\pi$，两端视为同一参数。考虑正定矩阵族
+\[
+ A_\theta=2I+\begin{pmatrix}\cos\theta&\sin\theta\\
+ \sin\theta&-\cos\theta\end{pmatrix},\qquad
+ v_\theta=\binom{\cos(\theta/2)}{\sin(\theta/2)} .
+\]
+直接相乘得到 $A_\theta v_\theta=3v_\theta$，与其正交的方向对应特征值 $1$。整个回路上的谱隙恒为 $2$。
+
+\begin{center}
+\begin{tikzpicture}[scale=.94]
+\foreach \i/\a/\lab in {0/0/0,1/45/{\pi/2},2/90/{\pi},3/135/{3\pi/2},4/180/{2\pi}}{
+\begin{scope}[shift={(\i*2.8,0)}]
+\draw[gray!45] (0,0) circle (.83);
+\draw[ink,dashed] (\a:-1.02)--(\a:1.02);
+\draw[sea,very thick,->] (0,0)--(\a:.85);
+\fill[ink] (0,0) circle (1.4pt);
+\node[below] at (0,-1.06) {$\lab$};
+\end{scope}}
+\end{tikzpicture}
+
+{\small 参数 $\theta$ 走一周，虚线所示的轴线复原，箭头只转过半周。}
+\end{center}
+
+\subt{为什么换符号也无济于事}
+若 $w_\theta$ 是区间上的任何连续单位主特征向量，则 $w_\theta^{\mathsf T}v_\theta$ 是取值于 $\{1,-1\}$ 的连续函数。区间连通，故符号恒定。由 $v_{2\pi}=-v_0$ 必有 $w_{2\pi}=-w_0$。所以没有在参数圆周上单值连续的单位主特征向量。
+
+\subt{改变输出的表示}
+若只需轴线，可输出正交投影
+\[
+ P_\theta=v_\theta v_\theta^{\mathsf T}=(A_\theta-I)/2 .
+\]
+它连续且首尾一致。主轴在 $\RP^1$ 中给出闭路，选单位向量则要沿 $S^1\to\RP^1$ 提升。局部可选符号，提升的终点却由整个回路决定。
+
+\unitpage{3\quad 马尔可夫链的平稳分布}
+设有限状态转移矩阵 $P=(p_{ij})$ 的元素非负，每行和为一。概率分布写成行向量，演化为 $x\mapsto xP$。求平稳分布就是求
+\[
+ \pi P=\pi,\qquad \pi\in\Delta=\{x\in\R^d:x_i\ge0,\ \sum_i x_i=1\}.
+\]
+$\Delta$ 是非空紧凸集，线性映射 $x\mapsto xP$ 连续且保持 $\Delta$。由 Brouwer 不动点定理的有限维紧凸集版本，至少存在一个平稳分布。
+
+\subt{用时间平均再证明一次}
+从任意 $x\in\Delta$ 出发，取前 $N$ 步分布的平均
+\[
+ y_N=\frac1N\sum_{j=0}^{N-1}xP^j,\qquad
+ y_NP-y_N=\frac{xP^N-x}{N}.
+\]
+右端的一范数至多为 $2/N$。由紧致性，某个子列 $y_{N_k}$ 收敛到 $\pi\in\Delta$。等式两边取极限即得 $\pi P=\pi$。此证明还给出了可计算的平稳方程残差界。
+
+\subt{三个结论要分别判断}
+若 $P=I$，每个分布都平稳，唯一性失效。再取
+\[
+ P=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad x=(1,0).
+\]
+唯一平稳分布为 $(1/2,1/2)$，但 $xP^j$ 在两个顶点间交替。原序列不收敛，平均序列却趋于平稳分布。
+
+\key{误差解释}对 $0<\varepsilon<1$，令 $P_\varepsilon=(1-\varepsilon)I+\varepsilon P$。上面的 $x$ 与唯一平稳分布的一范数距离为 $1$，而 $\norm{xP_\varepsilon-x}_1=2\varepsilon$。若不知道转移矩阵的额外性质，残差小不能直接换算成到平稳分布的统一误差界。
+
+\unitpage{4\quad 有限博弈为什么有混合均衡}
+两人分别有 $m,n$ 个纯策略，收益矩阵为 $A,B\in\R^{m\times n}$。两人的混合策略为概率列向量 $x,y$，相互独立时预期收益为 $x^{\mathsf T}Ay$、$x^{\mathsf T}By$。纳什均衡要求给定对方的策略，任何一方单独改变自己的混合策略都不能增加收益。
+
+\subt{把获利机会变成连续映射}
+对第一人计算改用第 $i$ 个纯策略的正收益增量，第二人类似。记 $[t]_+=\max(t,0)$，
+\[
+ g_i=[(Ay)_i-x^{\mathsf T}Ay]_+,\qquad
+ h_j=[(x^{\mathsf T}B)_j-x^{\mathsf T}By]_+.
+\]
+若两组都为零，任意混合偏离的收益也是纯策略收益的加权平均，故已达到均衡。考虑更新
+\[
+ x'_i=\frac{x_i+g_i}{1+\sum_k g_k},\qquad
+ y'_j=\frac{y_j+h_j}{1+\sum_l h_l}.
+\]
+它是两个概率单纯形的乘积到自身的连续映射。由紧凸性和 Brouwer 定理，存在不动点。
+
+\subt{为什么不动点没有获利机会}
+在不动点处 $g_i=x_i\sum_k g_k$。若增量总和为正，则每个 $x_i>0$ 的纯策略收益都严格大于当前平均收益。这与
+\[
+ \sum_i x_i\bigl((Ay)_i-x^{\mathsf T}Ay\bigr)=0
+\]
+矛盾。所以所有 $g_i=0$，同理所有 $h_j=0$。均衡存在。
+
+\key{例}在猜硬币博弈 $A=\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$、$B=-A$ 中，每个纯策略组合都有人能通过改变选择获利。双方各以一半概率选两面时，每个纯策略的预期收益都是零，得到混合均衡。上述证明没有断言反复执行更新一定收敛。
+
+\unitpage{5\quad 沿边界绕一圈检测多项式零点}
+若连续复函数 $f$ 在闭圆盘 $D$ 的边界上不取零，逆时针走过边界，归一化得到圆周映射 $f/|f|$。它的度称为边界绕数。若 $f$ 在整个圆盘上都不为零，这个映射可延拓到圆盘，沿半径缩到圆心便给出零伦。于是
+\[
+ \wind(f|_{\bd D},0)\ne0\quad\Longrightarrow\quad
+ f\text{ 在 }D\text{ 的内部至少有一个零点}.
+\]
+仅假设连续时，绕数为零仍可能有零点，例如单位圆盘上的 $f(z)=|z|^2$。
+
+\subt{代数学基本定理}
+设 $p(z)=a_nz^n+\cdots+a_0$，$a_n\ne0$，$n\ge1$。选 $R$ 足够大使
+\[
+ \sum_{j<n}|a_j|R^j<|a_n|R^n .
+\]
+在 $|z|=R$ 上，$a_nz^n+t\sum_{j<n}a_jz^j$ 对 $0\le t\le1$ 始终不取零。因此 $p$ 的边界绕数等于首项的绕数 $n$。由上面的判据，$p$ 有复根。除去对应一次因子后归纳，得到完全分解。
+
+\subt{再进一步：数出盘内的根}
+已知分解后，乘积的绕数等于各因子的绕数之和，因为辐角提升可以相加。圆周 $Re^{it}-a$ 在 $|a|<R$ 时可把 $a$ 缩到零，绕数为一。在 $|a|>R$ 时可把半径缩到零，绕数为零。故边界无根时，多项式的绕数就是盘内根数，按重数计。
+
+例如 $p(z)=z^5+4z^2+1$。在单位圆上，$|z^5+1|\le2<4=|4z^2|$。连续撤去其余两项，边界不经过零，故开单位盘内恰有两个根。这个计算不需要写出五个根的具体位置。
+
+\unitpage{6\quad 相位展开与采样歧义}
+一台测量装置输出连续的非零复信号 $s(t)$。归一化为 $u(t)=s(t)/|s(t)|$，希望恢复连续相位 $\theta(t)$，满足 $e^{i\theta(t)}=u(t)$。在区间上，一旦指定初始相位，覆盖映射 $\R\to S^1$ 的道路提升定理给出唯一连续解。
+
+若 $u(T)=u(0)$，则 $\theta(T)-\theta(0)=2\pi k$。整数 $k$ 就是绕数。相位能在首尾粘合的时间圆周上取连续实值，当且仅当 $k=0$。若信号经过零，归一化可能中断，这时不能直接使用提升定理。
+
+\subt{只观测有限个时刻}
+给定 $0=t_0<\cdots<t_N=T$ 和 $u_j=u(t_j)$，用主辐角计算
+\[
+ d_j=\operatorname{Arg}(u_{j+1}\overline{u_j})\in(-\pi,\pi].
+\]
+如果事先知道每一步真实相位净变化满足
+$|\theta(t_{j+1})-\theta(t_j)|<\pi$，则该变化与 $d_j$ 模 $2\pi$ 相同且都在同一开区间内，所以必相等。闭合采样时
+\[
+ k=\frac1{2\pi}\sum_{j=0}^{N-1}d_j .
+\]
+例如依次读到 $1,i,-1,-i,1$，在上述假设下四步均为 $\pi/2$，总绕数为一。若相位可微且 $|\theta'|\le L$，取最大时间步长使 $L\max_j(t_{j+1}-t_j)<\pi$ 即可保证条件。
+
+\subt{为什么必须说明先验条件}
+在 $t_j=j/N$ 处，信号 $u(t)=1$ 和 $v(t)=e^{2\pi iNt}$ 的读数完全相同，绕数却分别是 $0$ 和 $N$。即便所有相邻采样值相同，中间也可能走完一圈。连续提升的唯一性适用于给定的整条道路，有限读数本身无法决定这条道路。
+
+\unitpage{7\quad 球面网格能否处处指定切向方向}
+在单位球面 $S^2$ 上，设想为每一点 $x$ 连续地指定一个非零向量 $v(x)$，要求 $x\cdot v(x)=0$。这可用来描述球面纹理的首选方向，或球面上某一时刻的切向速度。将向量归一化为 $w(x)=v(x)/\norm{v(x)}$，考虑
+\[
+ H(x,t)=\cos(\pi t)x+\sin(\pi t)w(x).
+\]
+两项正交，故 $\norm{H(x,t)}=1$。于是 $H$ 在球面内把恒等映射连续变到对径映射 $x\mapsto-x$。
+
+\subt{映射度排除了这种可能}
+恒等映射的度为 $1$。对径映射是 $\R^3$ 中三次坐标反射的复合，每次反射反转球面定向，所以度为 $-1$。同伦的映射应有相同的度，产生矛盾。这就证明了球面毛球定理。
+
+同一证明适用于所有正偶数维球面。奇数维球面 $S^{2m-1}\subset\C^m$ 上，$w(z)=iz$ 给出长度恒为一的实切向量场，说明维数条件确有作用。
+
+\subt{具体场与模型边界}
+取固定单位向量 $a$，令 $v(x)=a\times x$。它描述绕轴旋转，在两极 $x=\pm a$ 处消失。定理保证任意连续切向量场至少有一个零点，单凭上述度数论证无法断定零点数恰为两个。
+
+若要构造球面局部标架，可在去掉两极的区域用 $w=v/\norm v$ 和 $x\times w$。再换一条不平行的轴补上两极。重叠处两套标架需要换基。只给有限个网格顶点赋方向没有这种障碍，困难出现在要求连续延拓到整个球面且处处非零时。
+
+\unitpage{8\quad 机械臂能否使用一条连续规划规则}
+考虑平面上的两根刚性连杆，两关节能自由转动整周，忽略障碍、限位与自碰撞。用第一杆的绝对转角和第二杆相对第一杆的转角表示构型，得到 $X=S^1\times S^1$。不同构型即使末端位置相同也要区分，因为规划需要确定每个关节怎样运动。
+
+\subt{把规划要求写成连续映射}
+给定起点 $x$、终点 $y$，规划器输出时刻 $t$ 的构型 $P(x,y,t)$。若要求随端点和时间连续，就要有
+\[
+ P\colon X\times X\times I\to X,\qquad P(x,y,0)=x,\quad P(x,y,1)=y.
+\]
+固定目标 $y=b$，便得到从恒等映射到常值映射的同伦。因此只要存在这样的全局规则，$X$ 就可缩。
+
+反过来，若 $H(x,0)=x$、$H(x,1)=b$ 给出收缩，则先到 $b$ 再反走目标端的路径，
+\[
+ P(x,y,t)=\begin{cases}
+ H(x,2t),&0\le t\le1/2,\\
+ H(y,2-2t),&1/2\le t\le1 .
+ \end{cases}
+\]
+两段在中点相接，粘贴引理保证连续。故非空空间存在全局连续规则恰好等价于可缩。
+
+\subt{障碍来自哪里}
+环面的 $H_1(X;\Z)=\Z^2$，所以不可能有一条全局连续规则。若只要求每对端点之间有路径，道路连通已经足够。以单关节为例，按最短圆弧运动时，终点穿过起点的对径点，旋转方向就会跳变。
+
+这促使我们改问，能否用几个开集覆盖所有端点对，在每个开集内各有一条连续规则？不同开集的规则可以在重叠区域给出不同的路径。
+
+\unitpage{9\quad 两关节模型恰好需要三条局部规则}
+计数按覆盖 $X\times X$ 所用的开集个数。先给下界。若 $U_i$ 上有连续规则，固定起点为单位元 $e=(1,1)$，则
+\[
+ V_i=\{y:(e,y)\in U_i\}
+\]
+在 $X$ 中开，且包含 $V_i\hookrightarrow X$ 同伦于常值映射。这些 $V_i$ 覆盖 $X$。由第十四讲，若两个这样的开集足够，则任意两个正次上同调类的杯积为零。环面上有 $ab\ne0$，故至少需要三个。
+
+\subt{显式构造达到下界}
+对 $x=(x_1,x_2)$、$y=(y_1,y_2)$，设相对转动 $z_j=y_j\overline{x_j}$。固定三个互异的切口 $c_1=1,c_2=i,c_3=-1$。令
+\[
+ U_k=\{(x,y):z_1\ne c_k,\ z_2\ne c_k\}.
+\]
+每个 $U_k$ 都开。两个相对转动至多占用两个切口，必有一个切口可以同时避开，故三个集合覆盖全部端点对。
+
+在 $S^1\setminus\{c_k\}$ 上选连续辐角 $\theta_k$。具体地，若 $c_k=e^{i\gamma_k}$，就取值于 $(\gamma_k,\gamma_k+2\pi)$。对 $(x,y)\in U_k$ 令
+\[
+ P_k(x,y,t)=
+ \bigl(x_1e^{it\theta_k(z_1)},\,x_2e^{it\theta_k(z_2)}\bigr).
+\]
+代入 $t=0,1$ 得到起点和终点。每个区域内连续，且恰好用三个区域。上下界相合。
+
+\key{适用范围}这三条规则保证连续和到达，未要求转角最小，也没有规定切换规则时的连续性。若关节有限位或需要避障，应重新确定允许构型的子空间。上面的路径可能离开该子空间。
+
+\unitpage{10\quad 电路网络里有多少独立电流}
+用有限连通图表示网络，设有 $v$ 个节点、$e$ 条支路。任选各支路参考方向，关联矩阵 $B$ 的每列在起点取 $-1$，终点取 $1$，其余为零。第十三讲的胞腔边界 $d_1$ 正是 $B$。负电流表示实际流向与参考方向相反。
+
+\subt{守恒与循环}
+设 $j\in\R^e$ 为支路电流，$b$ 为指定的节点净流入量。稳态守恒方程为 $Bj=b$。每列和为零，故必须 $\sum_i b_i=0$。连通性说明从固定节点到其余节点均有路径，其边界给出 $v-1$ 个独立的点差，所以此条件也充分。于是
+\[
+ \rk B=v-1,\qquad \dim\ker B=e-v+1 .
+\]
+若 $j_0$ 是一个解，则全部解为 $j_0+\ker B$。选一棵生成树，每条非树边与树中路径组成一个基本循环。这些循环在非树边坐标上给出单位矩阵，恰构成核的一组基。
+
+\subt{加入正电阻后为什么得到唯一电流}
+设各支路只有正电阻，$R=\operatorname{diag}(r_1,\ldots,r_e)$，给定节点净流入量，无支路电源。以 $\phi$ 表示节点电势，欧姆定律为 $Rj=-B^{\mathsf T}\phi$。代入守恒式，
+\[
+ L\phi=-b,\qquad L=BR^{-1}B^{\mathsf T}.
+\]
+由 $\phi^{\mathsf T}L\phi=\sum_{a:s\to t}(\phi_t-\phi_s)^2/r_a$ 可知，$L$ 的核恰为常值向量。故总和为零的 $b$ 允许求解，电势只差一个常数，电流唯一。
+
+\key{例}四边形加一条对角线共有 $5-4+1=2$ 个独立循环。画在纸上的两个三角形内部没有作为二胞腔加入电路图。若把它们都填上，两个循环都会成为边界，所得同调已不再描述原支路网络。
+
+\unitpage{11\quad 曲面网格为什么需要非常规顶点}
+设一个连通闭曲面被剖分为三角形，顶点、边、面的个数分别为 $V,E,F$。每个面有三条边，每条边属于两个面，所以 $3F=2E$。每条边贡献两个端点，故 $\sum_v\deg(v)=2E$。结合欧拉公式，
+\[
+ \boxed{\sum_v(6-\deg(v))=6V-2E=6(V-E+F)=6\chi.}
+\]
+平面正三角形网格的内部顶点通常有六条邻边。上式精确限定闭曲面上各顶点偏离六价的总量。
+
+\subt{球面、环面与高亏格曲面}
+球面 $\chi=2$，总偏差为 $12$。若只允许五价和六价顶点，就必须恰有十二个五价顶点。允许七价顶点后，若所有度数都在 $5,6,7$ 中，则五价顶点数减七价顶点数等于十二。
+
+环面 $\chi=0$，允许处处六价，例如把足够大的周期三角网格的对边粘合。对亏格 $g\ge2$ 的闭可定向曲面，$\chi=2-2g<0$，因而一定有顶点的度数至少为七。
+
+\subt{换成多边形网格}
+若每个顶点恰好有三条邻边，设 $f_k$ 是 $k$ 边形面数。由 $3V=2E$、$\sum_k kf_k=2E$，同样得到
+\[
+ \sum_k(6-k)f_k=6\chi .
+\]
+所以球面上只用五边形和六边形、每顶点三条边的足球式网格，必有十二张五边形面。若有二十张六边形面，则 $2E=5\cdot12+6\cdot20=180$，从而 $E=90$、$V=60$。
+
+\key{限制}若网格有边界，边界边只属于一个面。此时 $3F=2E$ 需要修正。欧拉计数也不能单独控制三角形的角度、边长和数值计算质量。
+
+\unitpage{12\quad 从点云读出不同尺度的环}
+取单位正方形的四个顶点组成点集 $P$。给定距离阈值 $r\ge0$，把每对距离不超过 $r$ 的点连边，凡是两两连边的一组点都加入它们张成的抽象单纯形，得到 Vietoris--Rips 复形 $K_r$。若 $r\le s$ 则 $K_r\subseteq K_s$，这族嵌套复形称为过滤。
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\foreach \i/\lab in {0/{r<1},1/{1\le r<\sqrt2},2/{r\ge\sqrt2}}{
+\begin{scope}[shift={(\i*4.6,0)}]
+\ifnum\i=2 \fill[sea!14] (0,0) rectangle (1.65,1.65);
+\draw[sea,thick] (0,0)--(1.65,1.65) (0,1.65)--(1.65,0);\fi
+\ifnum\i>0 \draw[ink,thick] (0,0) rectangle (1.65,1.65);\fi
+\foreach \x in {0,1.65}\foreach \y in {0,1.65}\fill[ink] (\x,\y) circle (2.5pt);
+\node[below] at (.825,-.15) {$\lab$};
+\end{scope}}
+\end{tikzpicture}
+
+{\small 右图只画出全部边。交叉点不是顶点，四个顶点还张成一个三单形。}
+\end{center}
+
+\subt{手算一次持续同调}
+以下用 $\F_2$ 系数。当 $r<1$ 时只有四个孤立点。$r=1$ 时四条边同时出现，图连通，边之和成为一维循环，且没有三角面填充它。当 $r=\sqrt2$ 时两条对角线同时出现，整个复形是实心三单形，故正维同调消失。
+\[
+ \begin{array}{c|ccc}
+ r &[0,1)&[1,\sqrt2)&[\sqrt2,\infty)\\ \hline
+ b_0&4&1&1\\
+ b_1&0&1&0
+ \end{array}
+\]
+包含映射使同一尺度区间内的循环原样延续。唯一的一维持续区间为 $[1,\sqrt2)$。零维有三个区间 $[0,1)$ 和一个 $[0,\infty)$。
+
+\subt{为什么还要看映射}
+持续同调追踪 $H_q(K_r)\to H_q(K_s)$ 的像。例如一个环被填掉的同时另一个环出现，两侧的 $b_1$ 都可能等于一，而旧类的像已经为零。只记录各时刻的维数无法辨认这一变化。
+
+\unitpage{13\quad 传感器相连是否意味着区域被覆盖}
+仍取单位正方形四角，各放一个覆盖半径为 $\rho$ 的传感器，用平面闭圆盘表示覆盖区域。两圆盘相交当且仅当两中心距不超过 $2\rho$。当 $\rho=1/2$ 时沿四边的通信图已经连通。正方形中心到每个顶点的距离却是 $1/\sqrt2$。
+
+\begin{center}
+\begin{tikzpicture}[scale=2.05]
+\foreach \i/\rad/\lab in {0/.45/{\rho<1/2},1/.58/{1/2<\rho<1/\sqrt2},2/.707107/{\rho=1/\sqrt2}}{
+\begin{scope}[shift={(\i*2.52,0)}]
+\foreach \x in {0,1}\foreach \y in {0,1}{
+\fill[sea,opacity=.12] (\x,\y) circle (\rad);
+\draw[sea,thin] (\x,\y) circle (\rad);
+\fill[ink] (\x,\y) circle (.025);}
+\draw[ink,dashed] (0,0) rectangle (1,1);
+\fill[orange!85!black] (.5,.5) circle (.032);
+\node[below] at (.5,-.73) {\small $\lab$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+\subt{整个正方形的覆盖阈值}
+把正方形等分为四个小正方形。每个小正方形内的点到对应大正方形顶点的距离至多为 $\sqrt{(1/2)^2+(1/2)^2}=1/\sqrt2$。结合中心给出的下界，完全覆盖恰好从 $\rho=1/\sqrt2$ 开始。
+
+\subt{共同交集提供了哪些额外信息}
+以传感器为顶点，若一组圆盘有共同点就加入对应单纯形，所得神经复形称为 \v{C}ech 复形。有限闭凸集族的神经定理（引用）保证它与这些圆盘的并同伦等价。对本例，任取三个顶点都含一对对角顶点，故 $\rho<1/\sqrt2$ 时没有三重交。临界时四盘在中心相交，神经成为实心三单形。
+
+这里的神经与第 12 节取 $r=2\rho$ 的复形恰好相同。一般情形下，两两相交无法保证共同相交，见练习 4。即便圆盘并没有一维洞，也可能遗漏目标区域的边缘。完整覆盖仍需对指定区域逐点论证。
+
+\unitpage{练习}
+\subt{1\quad 基础题：参数走多圈}
+在第 2 节的 $A_\theta$ 中将 $\theta$ 换成 $k\theta$，其中 $k\in\Z$。判断何时可以在参数圆周上连续选取单位主特征向量。若只观察主轴的投影矩阵，结论怎样变化？
+
+\subt{2\quad 基础题：平稳方程和迭代}
+设两状态转移矩阵为
+\[
+ P=\begin{pmatrix}1-a&a\\b&1-b\end{pmatrix},
+ \qquad 0\le a,b\le1 .
+\]
+求出全部平稳分布。再判断对哪些参数，从任意初始分布出发，迭代都会收敛到同一个平稳分布。请给出第一坐标误差的精确公式。
+
+\subt{3\quad 进阶题：多个旋转关节}
+把第 9 节推广到 $d\ge1$ 个能独立自由旋转的关节，允许构型为 $\T^d$。证明覆盖全部起终点对的局部连续规划规则最少需要 $d+1$ 条。若每个关节改为只能在一段闭区间内转动，两端不识别，答案如何变化？
+
+\key{提示}在域系数下反复应用第十四讲的外积定理。先固定起点，再考虑所有相对角度需要同时避开的切口。
+
+\subt{4\quad 补充题：三台传感器的盲区}
+将三个覆盖半径均为 $\rho$ 的传感器放在边长为一的等边三角形顶点。求两两相交和三者共同相交的最小半径。给出按距离阈值 $2\rho$ 构造的 Rips 复形与按共同交集构造的 \v{C}ech 复形的一维持续区间，系数取 $\F_2$。
+
+\key{提示}记重心为 $o$，三个顶点为 $p_i$。展开 $\sum_i\norm{x-p_i}^2$，用平均值估计三个距离中的最大值。
+
+\unitpage{参考解答}
+\subt{1\quad 看提升的终点}
+区间上的连续选择为 $\pm(\cos(k\theta/2),\sin(k\theta/2))^{\mathsf T}$，且整体符号固定。终点等于起点乘 $(-1)^k$，故当且仅当 $k$ 为偶数时能下降到圆周。投影矩阵 $(A_{k\theta}-I)/2$ 对所有整数 $k$ 都连续且首尾相同。
+
+\subt{2\quad 一维递推}
+若 $a+b=0$，矩阵为恒等矩阵，所有分布都平稳。否则平稳分布唯一，为 $(b,a)/(a+b)$。记第 $n$ 步第一坐标为 $p_n$，$p_*=b/(a+b)$。由 $p_{n+1}=b+(1-a-b)p_n$ 得
+\[
+ p_n-p_*=(1-a-b)^n(p_0-p_*).
+\]
+故从任意初值收敛到同一分布的条件为 $0<a+b<2$。当 $a+b=2$ 时，除平稳初值外均在两点间交替。
+
+\subt{3\quad 切口数与杯长}
+取各圆因子的一次生成元沿投影的拉回 $u_1,\ldots,u_d$。外积定理给出 $u_1\cdots u_d\ne0$。固定起点后，每条规则的定义域切片在环面中的包含均零伦，故至少需要 $d+1$ 条。选 $d+1$ 个不同切口，每对端点只有 $d$ 个相对转动，必有一个切口全部避开。在对应区域内逐坐标用连续辐角插值即得上界。闭区间的直积是凸集，一条直线插值规则就够了。
+
+\subt{4\quad 三条边何时围住一个洞}
+两两相交需要 $\rho\ge1/2$。由 $\sum_i(p_i-o)=0$ 及 $\norm{p_i-o}^2=1/3$，
+\[
+ \max_i\norm{x-p_i}^2\ge\frac13\sum_i\norm{x-p_i}^2
+ =\norm{x-o}^2+\frac13 .
+\]
+在 $x=o$ 时取等号，故三重交的最小半径为 $1/\sqrt3$。Rips 复形中三条边与面同时出现，没有正长度的一维区间。\v{C}ech 复形中先出现三边，后填面，以 $\rho$ 为参数的一维区间为 $[1/2,1/\sqrt3)$。
+\end{document}
