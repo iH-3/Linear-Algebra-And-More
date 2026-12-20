@@ -1,0 +1,432 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={拓扑学基础（九）同伦与基本群}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}同伦与基本群\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rel}{\mathrel{\simeq_{\partial}}}
+\newcommand{\rev}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\wind}{wind}
+\begin{document}
+\unitpage{拓扑学基础（九）同伦与基本群}
+{\large 一条闭路能否连续收缩到一点？}
+
+把平面看成复平面，沿单位圆逆时针走一周，得到闭路 $\gamma(t)=e^{2\pi it}$，$0\le t\le1$。在整个平面内，保持起终点 $1$ 不动，沿直线向 $1$ 收缩即可
+\[
+ H(t,s)=(1-s)e^{2\pi it}+s,\qquad 0\le s\le1.
+\]
+若删去原点，这个公式就出了问题，因为 $H(1/2,1/2)=0$。这只说明所选的变形失败。怎样证明任何绕开原点的连续变形都无法完成收缩？
+
+关键是把圆周上的运动提升为实轴上的运动。每走一周，提升的终点就移动一个单位。这个整数在连续变形中保持不变，而且能区分圆周上所有固定基点的闭路同伦类。若空间里有两条圆周共用一个点，还要记录绕行的先后次序。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 要回答的问题\\[3pt]
+2--3 & 同伦、同伦等价与形变收缩 & 哪些空间可以用较简单的子空间代替？\\
+4--5 & 道路同伦与基本群 & 拼接怎样给出群运算？\\
+6--7 & 换基点与诱导同态 & 同伦怎样影响基本群？\\
+8--10 & 提升、绕数与映射度 & 圆周的基本群为什么是整数群？\\
+11 & 乘积与环面 & 怎样用整数矩阵描述环面映射？\\
+12--13 & 开覆盖与基本群的计算 & 为什么绕行的顺序可能重要？\\
+14 & 代数基本定理 & 绕数怎样迫使多项式有根？\\
+15--16 & 练习与解答 & 怎样应用基本群检测拓扑障碍？
+\end{tabular}
+
+\subt{约定}
+$I=[0,1]$，$S^1=\{z\in\C:|z|=1\}$。除另有说明，空间之间的映射均连续。道路参数为 $t$，变形参数为 $s$。沿用第三讲，$\alpha*\beta$ 表示先走 $\alpha$，再走 $\beta$。映射复合 $g\circ f$ 表示先作 $f$ 再作 $g$。
+
+\unitpage{1\quad 映射之间的同伦}
+设 $f,g:X\to Y$。若存在连续映射 $H:X\times I\to Y$，满足
+\[
+ H(x,0)=f(x),\qquad H(x,1)=g(x),
+\]
+就称 $f$ 与 $g$ 同伦，记 $f\simeq g$。每个时刻 $s$ 给出一张映射 $H_s$。定义要求 $H$ 对 $(x,s)$ 联合连续，单独指定每个 $x$ 的运动轨迹并不能保证这一点。
+
+若 $A\subseteq X$，还要求 $H(a,s)=f(a)=g(a)$ 对一切 $a\in A$ 和 $s\in I$ 成立，就称为相对于 $A$ 的同伦，记 $f\simeq g\ \mathrm{rel}\ A$。当 $A$ 是指定基点时称为保持基点的同伦。
+
+\subt{同伦为什么给出等价关系？}
+恒定变形 $H(x,s)=f(x)$ 给出自反性。将 $s$ 换成 $1-s$ 给出对称性。若 $H$ 从 $f$ 变到 $g$，$K$ 从 $g$ 变到 $h$，定义
+\[
+ L(x,s)=
+ \begin{cases}
+ H(x,2s),&0\le s\le1/2,\\
+ K(x,2s-1),&1/2\le s\le1 .
+ \end{cases}
+\]
+两式在接缝处都等于 $g(x)$，由有限闭覆盖粘贴引理，$L$ 连续。同样的构造保持相对条件。记 $[X,Y]$ 为所有映射的普通同伦类组成的集合。
+
+\key{与复合相容}若 $u:W\to X$、$v:Y\to Z$，则 $(w,s)\mapsto v(H(u(w),s))$ 给出 $v\circ f\circ u\simeq v\circ g\circ u$。因而映射的复合可以下降到同伦类上。
+
+\subt{两个基本例子}
+若 $Y$ 是欧氏空间的凸子集，则 $(1-s)f(x)+sg(x)$ 给出任意两个映射之间的同伦，并自动固定二者相等的点。若 $X$ 只有一个点，则 $[X,Y]$ 就是 $Y$ 的道路分支集合。由第七讲，当 $X$ 局部紧致豪斯多夫时，$[X,Y]$ 也就是紧开拓扑下 $C(X,Y)$ 的道路分支集合。
+
+\unitpage{2\quad 同伦等价与形变收缩}
+若有 $f:X\to Y$、$g:Y\to X$ 使
+\[
+ g\circ f\simeq\id_X,\qquad f\circ g\simeq\id_Y,
+\]
+则称 $f$ 为同伦等价，$g$ 为其同伦逆，空间 $X,Y$ 具有相同的同伦型。由同伦与复合相容，同伦等价可以复合。每个同胚都是同伦等价，但同伦等价不要求两个空间之间存在双射。
+
+\key{可缩空间}若 $\id_X$ 同伦于常值映射 $x\mapsto p$，称 $X$ 可缩。这等价于 $X$ 与单点空间同伦等价。任意非空凸集都可缩，所以闭区间与一点有相同的同伦型，尽管二者不同胚。
+
+\subt{把空间压到一个子空间上}
+设 $i:A\hookrightarrow X$ 是包含映射。若 $r:X\to A$ 满足 $r\circ i=\id_A$，称 $r$ 为收缩映射，$A$ 为 $X$ 的收缩子空间。若还有 $\id_X\simeq i\circ r$，且同伦始终固定 $A$ 中每一点，就称 $A$ 是 $X$ 的强形变收缩子空间。此时 $i$ 与 $r$ 互为同伦逆。
+
+\subt{例：穿孔空间}
+令 $X=\R^n\setminus\{0\}$，$n\ge1$。取 $r(x)=x/\norm x$，定义
+\[
+ H(x,s)=(1-s)x+s\frac{x}{\norm x}
+       =\left(1-s+\frac{s}{\norm x}\right)x.
+\]
+括号内始终为正，所以全程不会经过原点。若 $\norm x=1$，则 $H(x,s)=x$，因此 $S^{n-1}$ 是 $X$ 的强形变收缩子空间。对 $n=2$，这允许我们把首页的问题移到圆周上。
+
+\key{区分两个条件}仅有 $r\circ i=\id_A$ 并不能保证 $i\circ r\simeq\id_X$。例如一点总是非空空间的收缩子空间，但第 8 节将说明圆周不可缩。下文将直接利用基本群检验这两个条件的区别。
+
+\unitpage{3\quad 道路的端点固定同伦}
+道路是映射 $\alpha:I\to X$。若 $\alpha(0)=a$、$\alpha(1)=b$，记 $\alpha:a\to b$。两条从 $a$ 到 $b$ 的道路满足 $\alpha\rel\beta$，指存在同伦 $H$ 使
+\[
+ H(t,0)=\alpha(t),\quad H(t,1)=\beta(t),\quad
+ H(0,s)=a,\quad H(1,s)=b.
+\]
+这就是相对于 $\{0,1\}$ 的同伦。若完全放开端点，任意道路都能通过 $\alpha((1-s)t)$ 缩到起点，因而这种变形无法记录绕行信息。
+
+\subt{拼接与反向}
+对 $\alpha:a\to b$、$\beta:b\to c$，定义
+\[
+ (\alpha*\beta)(t)=
+ \begin{cases}
+ \alpha(2t),&0\le t\le1/2,\\
+ \beta(2t-1),&1/2\le t\le1,
+ \end{cases}
+ \qquad \rev\alpha(t)=\alpha(1-t).
+\]
+记 $c_a$ 为停留在 $a$ 的常值道路。若 $\alpha\rel\alpha'$、$\beta\rel\beta'$，分别取同伦 $H,K$。把上式两段换成 $H(2t,s)$、$K(2t-1,s)$，两段始终在 $b$ 相接，故拼接所得同伦连续且固定端点。因此拼接不依赖于同伦类代表元的选择。反向也有相同性质。
+
+\subt{重新分配时间}
+若 $u:I\to I$ 连续，$u(0)=0$、$u(1)=1$，则
+\[
+ H(t,s)=\alpha\big((1-s)t+s\,u(t)\big)
+\]
+给出 $\alpha\rel\alpha\circ u$。这一公式允许中途停顿，甚至允许暂时倒退。
+
+例如 $\alpha*c_b$ 对应于 $u(t)=\min(2t,1)$，$c_a*\alpha$ 对应于 $u(t)=\max(2t-1,0)$。二者都与 $\alpha$ 端点固定同伦。更一般地，按相同次序走过有限条道路时，只要每段分配的时间均为正，就能通过分段线性重参数化在不同时间表之间变换。
+
+\unitpage{4\quad 从道路同伦类到基本群}
+记 $[\alpha]$ 为道路的端点固定同伦类，规定 $[\alpha][\beta]=[\alpha*\beta]$，其中 $\alpha$ 的终点必须等于 $\beta$ 的起点。上一节已经说明这个运算良定义，且常值道路的类充当相应端点处的单位元。
+
+\subt{结合律和逆元}
+对三条首尾相接的道路，$(\alpha*\beta)*\gamma$ 分配的时长是 $1/4,1/4,1/2$，而 $\alpha*(\beta*\gamma)$ 分配的是 $1/2,1/4,1/4$。按第 3 节重参数化，两条道路端点固定同伦。于是同伦类的乘法满足结合律。
+
+对 $\alpha:a\to b$，令 $v(t)=1-|2t-1|$。则
+\[
+ H(t,s)=\alpha\big((1-s)v(t)\big)
+\]
+把 $\alpha*\rev\alpha$ 缩到 $c_a$，且两端始终在 $a$。对 $\rev\alpha$ 用同一公式可得 $\rev\alpha*\alpha\rel c_b$。因此 $[\rev\alpha]$ 是 $[\alpha]$ 的逆。
+
+\subt{基本群与基本群胚}
+把所有点作为对象，端点固定道路类作为从起点到终点的箭头，就得到基本群胚 $\Pi_1(X)$。每个箭头都可逆。只看从指定点 $x_0$ 回到自身的箭头，得到群
+\[
+ \pi_1(X,x_0)=
+ \{[\alpha]:\alpha(0)=\alpha(1)=x_0\},
+\]
+称为以 $x_0$ 为基点的基本群。这样的道路称为基于 $x_0$ 的闭路。单位元是 $[c_{x_0}]$。因闭路和固定基点同伦都落在 $x_0$ 所在的道路分支中，基本群只依赖于这个分支。
+
+\subt{单连通}
+称非空道路连通空间单连通，若每条闭路都能固定基点缩到常值闭路。等价地，任意两条同起点、同终点的道路都端点固定同伦。事实上，$[\alpha][\rev\beta]=[c_a]$ 当且仅当 $[\alpha]=[\beta]$。反向只需把闭路与相应常值道路比较。
+
+\unitpage{5\quad 更换基点与自由同伦}
+若 $\lambda:a\to b$，则以 $a$ 为基点的闭路 $\alpha$ 可以搬到 $b$。从 $b$ 沿 $\rev\lambda$ 回到 $a$，走过 $\alpha$，再沿 $\lambda$ 返回 $b$。定义
+\[
+ B_\lambda:\pi_1(X,a)\to\pi_1(X,b),\qquad
+ B_\lambda([\alpha])=[\rev\lambda*\alpha*\lambda].
+\]
+相邻的 $[\lambda][\rev\lambda]$ 可以消去，故这是群同态。其逆为 $B_{\rev\lambda}$。于是道路连通空间只需在一个基点检验基本群是否平凡。
+
+若另取 $\mu:a\to b$，置 $w=[\rev\mu*\lambda]\in\pi_1(X,b)$。直接消去折返段得到
+\[
+ B_\mu(u)=wB_\lambda(u)w^{-1}.
+\]
+因此不同选择相差一个内自同构。若基本群交换，这个差异消失。
+
+\subt{闭路变形时，基点也可以移动}
+设 $H:I^2\to X$ 满足 $H(0,s)=H(1,s)$。记底边闭路为 $\alpha$，顶边闭路为 $\beta$，基点轨迹为 $\lambda(s)=H(0,s)$。从正方形左下角到右上角，先沿下边再沿右边与先沿左边再沿上边是两条同端点道路。由于正方形凸，它们可直线插值，复合 $H$ 得
+\[
+ [\alpha][\lambda]=[\lambda][\beta],\qquad
+ [\beta]=B_\lambda([\alpha]).
+\]
+这个边界公式也适用于一般正方形映射，只需分别使用左右两条边的道路。
+
+\subt{自由闭路对应共轭类}
+反过来，$\alpha$ 与 $\rev\lambda*\alpha*\lambda$ 自由同伦。令 $\lambda_s(t)=\lambda(st)$，逐时刻取 $\rev{\lambda_s}*\alpha*\lambda_s$，分三等份行走。它关于 $(t,s)$ 连续，初始多出的停顿由重参数化消去。
+
+因此道路连通空间中，圆周到 $X$ 的自由同伦类对应 $\pi_1(X,a)$ 的共轭类。这里将圆周视为区间粘合端点所得的商，$I^2\to S^1\times I$ 是紧致空间到豪斯多夫空间的连续满射，故上述闭路同伦确实下降为圆周映射的同伦。
+
+\unitpage{6\quad 诱导同态与同伦不变性}
+若 $f:X\to Y$ 且 $f(a)=b$，则定义
+\[
+ f_*:\pi_1(X,a)\to\pi_1(Y,b),\qquad [\alpha]\mapsto[f\circ\alpha].
+\]
+把端点固定同伦与 $f$ 复合，仍得端点固定同伦。又 $f\circ(\alpha*\beta)=(f\circ\alpha)*(f\circ\beta)$，故 $f_*$ 是良定义的群同态。由定义，
+\[
+ (\id_X)_*=\id_{\pi_1(X,a)},\qquad
+ (g\circ f)_*=g_*\circ f_* .
+\]
+这说明 $\pi_1$ 是从带基点拓扑空间及保基点映射到群及群同态的函子。
+
+\subt{同伦如何改变诱导同态？}
+若 $H$ 给出 $f\simeq g$，置 $\lambda(s)=H(a,s)$。对每个基于 $a$ 的闭路 $\alpha$，将第 5 节的边界公式用于 $(t,s)\mapsto H(\alpha(t),s)$，得
+\[
+ g_*=B_\lambda\circ f_*.
+\]
+若同伦固定基点，就有 $g_*=f_*$。一般情形下两个目标群的基点可能不同，应先用 $\lambda$ 作比较。
+
+\subt{同伦等价诱导同构}
+设 $f:X\to Y$ 有同伦逆 $g$，记 $b=f(a)$、$a'=g(b)$。由上式，复合
+\[
+ \pi_1(X,a)\xrightarrow{f_*}\pi_1(Y,b)
+ \xrightarrow{g_*}\pi_1(X,a')
+\]
+是同构，因为 $gf\simeq\id_X$，而换基点映射可逆。所以 $f_*$ 单射、$g_*$ 满射。再在 $b$ 处用 $fg\simeq\id_Y$，得从 $\pi_1(Y,b)$ 出发的 $g_*$ 也单射。于是中间的 $g_*$ 为同构，进而 $f_*$ 为同构。
+
+\key{推论}可缩空间单连通。若仅有收缩映射 $r:X\to A$ 和包含 $i:A\to X$，则对 $a\in A$ 有 $r_*i_*=\id$，故 $i_*$ 必单射。这为排除某些收缩映射提供了方法。
+
+\unitpage{7\quad 圆周上的道路提升}
+定义 $p:\R\to S^1$，$p(u)=e^{2\pi iu}$。由三角函数的周期性，
+\[
+ p(u)=p(v)\quad\Longleftrightarrow\quad u-v\in\Z.
+\]
+给定道路 $\alpha:I\to S^1$，若 $\widetilde\alpha:I\to\R$ 连续且 $p\circ\widetilde\alpha=\alpha$，称它为 $\alpha$ 的提升。提升记录了转过的累计角度，以一整周为单位。
+
+\subt{局部选择角度}
+在 $S^1\setminus\{-1\}$ 上有连续函数 $L$，取值在 $(-1/2,1/2)$，满足 $p(L(z))=z$、$L(1)=0$。例如写 $z=x+iy$，取
+\[
+ L(z)=\frac1\pi\arctan\frac{y}{1+x}.
+\]
+由半角公式可验证。若 $z,w\in S^1$ 且 $|z-w|<2$，则 $z/w\ne-1$，所以 $L(z/w)$ 给出从 $w$ 到 $z$ 的短弧所对应的有向转角。
+
+\subt{给定起点的提升存在且唯一}
+取 $u_0$ 满足 $p(u_0)=\alpha(0)$。由一致连续性可分割 $0=t_0<\cdots<t_m=1$，使每个小段上 $|\alpha(t)-\alpha(t_j)|<2$，其中 $t_j$ 是该段左端点。置 $\widetilde\alpha(0)=u_0$，逐段定义
+\[
+ \widetilde\alpha(t)=\widetilde\alpha(t_j)+
+ L\big(\alpha(t)/\alpha(t_j)\big),\qquad t_j\le t\le t_{j+1}.
+\]
+每段在左端与已有值接合，且投影后正好为 $\alpha(t)$。有限次粘贴给出连续提升。若另有提升，则两提升之差是连续整数值函数，在连通区间上恒定。起点相同就处处相同。
+
+\key{例}对整数 $k$，$\alpha_k(t)=e^{2\pi ikt}$ 从零起的提升为 $kt$，终点为 $k$。若存在连续 $s:S^1\to\R$ 满足 $p\circ s=\id$，则 $s\circ\alpha_1$ 的两端相等，但它又只能是 $t$ 加一个整数，矛盾。沿道路可以选角度，整个圆周上却无法连续选取单值角度。
+
+\unitpage{8\quad 绕数与圆周的基本群}
+对任意圆周闭路 $\alpha$，定义绕数
+\[
+ \wind(\alpha)=\widetilde\alpha(1)-\widetilde\alpha(0)\in\Z.
+\]
+不同提升只差常整数，所以绕数与起始提升值无关。两条可拼接的闭路可依次提升，让第二条从第一条提升的终点出发。两段的增量相加，故 $\wind(\alpha*\beta)=\wind(\alpha)+\wind(\beta)$。
+
+\subt{同伦不改变绕数}
+若两条闭路 $\alpha,\beta$ 逐点满足 $|\alpha(t)-\beta(t)|<2$，则
+\[
+ t\longmapsto\widetilde\alpha(t)+L\big(\beta(t)/\alpha(t)\big)
+\]
+是 $\beta$ 的提升。校正项在两端相等，故绕数相同。给定闭路同伦 $H$，由 $I^2$ 上的一致连续性，可把变形时间分成有限小段，使相邻时刻的闭路满足上述不等式。逐次比较得初末绕数相等。此证明也允许基点移动。
+
+\subt{绕数相同就能固定基点变形}
+若 $\alpha,\beta$ 基点都是 $1$ 且绕数相同，它们从零起的提升终点也相同。实轴上可以直线插值，再投影回圆周
+\[
+ H(t,s)=p\big((1-s)\widetilde\alpha(t)+s\widetilde\beta(t)\big).
+\]
+两端在整个同伦中都投到 $1$。故绕数在基于 $1$ 的闭路同伦类上给出单射。第 7 节的 $\alpha_k$ 实现了任意整数，所以
+\[
+ \boxed{\ \wind:\pi_1(S^1,1)\xrightarrow{\ \cong\ }(\Z,+)\ } .
+\]
+
+\subt{解答首页的问题}
+由强形变收缩，$\pi_1(\C\setminus\{0\},1)\cong\Z$。逆时针一周是生成元，常值闭路对应零。若有绕开原点的收缩，将它与 $z\mapsto z/|z|$ 复合，就会在圆周中把绕数 $1$ 变成 $0$，矛盾。这也说明圆周不可缩，穿孔平面与平面不同胚。
+
+\unitpage{9\quad 圆周自映射的度}
+给定 $f:S^1\to S^1$，定义 $\deg f=\wind(t\mapsto f(p(t)))$。度描述输入绕一周时输出的净绕行次数。由绕数不变性，同伦映射有相同的度。
+
+\subt{所有圆周自映射的同伦分类}
+取 $t\mapsto f(p(t))$ 在 $I$ 上的提升 $F$，令 $k=F(1)-F(0)$。对 $0\le s\le1$ 置
+\[
+ H(p(t),s)=p\big((1-s)F(t)+skt\big).
+\]
+右边在 $t=0,1$ 时相同，因为括号内的值相差整数 $k$。由商拓扑，此式给出从 $f$ 到 $z\mapsto z^k$ 的连续同伦。若 $f(1)=1$，可取 $F(0)=0$，此时同伦还固定基点。因此
+\[
+ [S^1,S^1]\longrightarrow\Z,\qquad [f]\longmapsto\deg f
+\]
+是双射。两个映射同伦当且仅当度相等。
+
+\subt{复合、逐点乘积与诱导同态}
+把 $f,g$ 分别同伦到幂映射，再作复合或逐点相乘，得到
+\[
+ \deg(g\circ f)=(\deg g)(\deg f),\qquad
+ \deg(fg)=\deg f+\deg g,
+\]
+其中 $(fg)(z)=f(z)g(z)$。若 $f(1)=1$，则 $f_*$ 将基本群的生成元送到 $\deg f$，因而对应整数群上的乘法 $n\mapsto n\deg f$。
+
+恒等映射的度为 $1$，复共轭在圆周上就是 $z\mapsto z^{-1}$，度为 $-1$。若 $f$ 有同伦逆，复合公式迫使 $\deg f=\pm1$。反过来，这两个度分别对应恒等映射和复共轭的同伦类，故也足以保证同伦等价。
+
+\subt{例：连续选根}
+给定整数 $m\ge2$。若存在连续函数 $r:S^1\to S^1$ 使 $r(z)^m=z$，则 $m\deg r=1$，与度是整数矛盾。局部可以选取 $m$ 次根，沿整个圆周却无法使选择连续且首尾一致。
+
+\unitpage{10\quad 乘积、环面与整数矩阵}
+\key{乘积公式}坐标投影诱导群同构
+\[
+ \pi_1(X\times Y,(a,b))\cong\pi_1(X,a)\times\pi_1(Y,b).
+\]
+投影将乘积空间的闭路和同伦分别送到各个因子中。反过来，给定两个因子中的闭路，可将它们配成 $t\mapsto(\alpha(t),\beta(t))$，各坐标的端点固定同伦可配成乘积同伦。两个操作互逆，且逐坐标拼接与先拼接再投影一致。相同论证适用于任意乘积。
+
+\subt{环面的基本群}
+$n$ 维环面 $\T^n=(S^1)^n$ 取基点 $\mathbf 1=(1,\ldots,1)$。由圆周计算，
+\[
+ \pi_1(\T^n,\mathbf 1)\cong\Z^n,\quad
+ [\gamma]\longmapsto
+ (\wind(\gamma_1),\ldots,\wind(\gamma_n))^{T}.
+\]
+第 $j$ 个标准基向量对应只在第 $j$ 个圆周逆时针走一圈的闭路。尤其在二维环面，先沿一个方向走一周再沿另一个方向走一周，与交换次序所得闭路固定基点同伦。
+
+\subt{每个整数矩阵都能实现}
+给定 $m\times n$ 整数矩阵 $A=(a_{ij})$，定义
+\[
+ F_A:\T^n\to\T^m,\qquad (F_A(z))_i=\prod_{j=1}^n z_j^{a_{ij}}.
+\]
+各坐标非零，负幂也有意义。第 $j$ 条标准闭路在第 $i$ 个输出坐标上绕 $a_{ij}$ 周，所以 $(F_A)_*$ 的矩阵就是 $A$。直接展开得 $F_B\circ F_A=F_{BA}$。
+
+当 $m=n$ 时，$F_A$ 是同胚当且仅当 $\det A=\pm1$。充分性来自 $A^{-1}$ 仍为整数矩阵，$F_{A^{-1}}$ 给出逆映射。必要性来自同胚诱导整数群的自同构。即使只要求 $F_A$ 是同伦等价，必要条件也一样。
+
+例如 $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ 给出 $(z,w)\mapsto(zw,w)$，在基本群上把 $(p,q)^T$ 送到 $(p+q,q)^T$。这一变换可逆，但不与恒等映射同伦，因为环面基本群交换，换基点引起的共轭不起作用。
+
+\unitpage{11\quad 用开覆盖计算基本群}
+\key{塞弗特--范坎彭定理（两个开集）}设 $X=U\cup V$，其中 $U,V$ 开，且 $U,V,W=U\cap V$ 都道路连通，$x_0\in W$。以下基本群都取基点 $x_0$。记 $i:W\to U$、$j:W\to V$ 为包含，则
+\[
+ \pi_1(X)\cong
+ \frac{\pi_1(U)*\pi_1(V)}
+ {\langle\!\langle i_*(w)j_*(w)^{-1}:w\in\pi_1(W)\rangle\!\rangle}.
+\]
+群之间的 $*$ 表示自由积，即交替写两个群的元素，只在同一因子内按原乘法化简。分母是包含所列元素的最小正规子群。记右边的群为 $G$。两包含映射把交集中的同一闭路送到同一元素，故给出自然同态 $G\to\pi_1(X)$。
+
+\subt{给小段记上群元素}
+对每点 $a$ 固定从 $x_0$ 到 $a$ 的道路 $\lambda_a$。在 $W$ 中的点选在 $W$ 内的道路，只属于一个开集的点在该开集内选，且 $\lambda_{x_0}=c_{x_0}$。对完全位于 $U$ 或 $V$ 中的小段 $\sigma:a\to b$，取相应因子中闭路
+\[
+ \lambda_a*\sigma*\rev{\lambda_b}
+\]
+的类在 $G$ 中的像作为标签。若两种选择都可以，闭路位于 $W$，商关系使两标签相同。在同一开集内细分小段，子段标签的乘积等于原标签，因为中间的折返段抵消。
+
+对闭路将 $U,V$ 拉回到 $I$，用勒贝格数细分，依次乘标签。任意两种细分有公共加细，故结果与分割无关。
+
+\subt{同伦为什么不改变结果？}
+把端点固定同伦上的覆盖拉回 $I^2$，用勒贝格数划出足够细的方格，使每格的像落在某一个开集内。在每格中，下边接右边与左边接上边的标签乘积相等，因为这两条折线在该格内端点固定同伦。逐格把向右再向上换成向上再向右，得整个方形两条边界路线的标签乘积相等。两侧竖边恒在基点，标签为单位元，故上下边结果相同。
+
+标签乘积与拼接相容，给出 $\pi_1(X)\to G$。投回 $X$ 时连接道路逐对消去，而对任一因子内的闭路只需一段就恢复原元素。故两同态互逆。
+
+\unitpage{12\quad 球面与八字形空间}
+\subt{球面何时单连通？}
+取 $S^n=\{(u,t)\in\R^n\times\R:\norm u^2+t^2=1\}$。令 $U,V$ 分别为删去北极与南极后的开集。由球极投影，$U$ 同胚于 $\R^n$，公式及其逆为
+\[
+ (u,t)\longmapsto\frac{u}{1-t},\qquad
+ y\longmapsto\left(\frac{2y}{1+\norm y^2},
+                   \frac{\norm y^2-1}{1+\norm y^2}\right).
+\]
+南极情形作反射即可。两开集都可缩，交集在上式下对应 $\R^n\setminus\{0\}$。当 $n\ge2$，后者道路连通，因为任意两非零点可用避开原点的折线连接。由范坎彭定理，$\pi_1(S^n)$ 平凡，故 $S^n$ 单连通。
+
+当 $n=1$，交集有两个道路分支，第 11 节的公式不适用。这个条件恰好排除了将同一论证错误地用于圆周的可能。
+
+\subt{两个圆周共用一个基点}
+取两个圆周 $A,B$，各指定一点并将这两点粘为 $o$，得到八字形空间 $X=A\vee B$。取 $a'\in A\setminus\{o\}$、$b'\in B\setminus\{o\}$，令
+\[
+ U=X\setminus\{b'\},\qquad V=X\setminus\{a'\}.
+\]
+$U$ 由 $A$ 和一条经过 $o$ 的开弧组成，在弧的区间坐标中沿直线缩到 $o$，保持 $A$ 不动。这给出到 $A$ 的强形变收缩，两部分在 $U$ 中均闭，可用粘贴引理。同理 $V$ 形变收缩到 $B$，交集是两条开弧粘在 $o$，可缩。故
+\[
+ \pi_1(A\vee B,o)\cong\Z*\Z=F(a,b).
+\]
+这是由两条绕圈道路生成的自由群。$ab$ 与 $ba$ 是不同的既约字，因而不是同一个固定基点同伦类。它们却互相共轭，因为 $a^{-1}(ab)a=ba$，故自由同伦。对比环面的 $\Z^2$，分别记录两圈的净次数会丢失这里的次序信息。
+
+\unitpage{13\quad 绕数的应用：代数基本定理}
+\key{定理}每个非常数复系数多项式都在复平面上有零点。
+
+写 $P(z)=a_nz^n+\cdots+a_0$，其中 $n\ge1$ 且 $a_n\ne0$。若 $P$ 处处非零，便可以将每个函数值归一化为 $P(z)/|P(z)|$。我们将对同一条圆周映射算出两个不同的度。
+
+\subt{从大圆向内看}
+任取 $R>0$，定义
+\[
+ f_R:S^1\to S^1,\qquad f_R(z)=\frac{P(Rz)}{|P(Rz)|}.
+\]
+由无零点假设，下式始终有意义
+\[
+ H(z,s)=\frac{P((1-s)Rz)}{|P((1-s)Rz)|}.
+\]
+当 $s$ 从 $0$ 变到 $1$，$f_R$ 同伦到常值 $P(0)/|P(0)|$，故 $\deg f_R=0$。这里只需要闭圆盘内无零点。
+
+\subt{从最高次项看大圆}
+选取充分大的 $R$，使 $\sum_{j=0}^{n-1}|a_j|R^j<|a_n|R^n$。这是因为两边除以 $R^n$ 后，左侧趋于零。若 $|z|=1$ 且 $0\le s\le1$，则
+\[
+ Q_s(z)=a_nR^nz^n+(1-s)\sum_{j=0}^{n-1}a_jR^j
+\]
+的绝对值至少为 $|a_n|R^n-\sum_{j<n}|a_j|R^j>0$。所以 $Q_s/|Q_s|$ 给出从 $f_R$ 到 $z\mapsto(a_n/|a_n|)z^n$ 的同伦。常值因子的度为零，由逐点乘积公式，$\deg f_R=n$。
+
+两次计算矛盾，故 $P$ 有零点。反复使用因式定理就得到它在 $\C$ 上分解为 $n$ 个一次因子的结论，重根按重数计。
+
+\key{证明的关键}向内收缩使用整个圆盘上的无零点假设。去掉低次项只要求变形时圆周上的值避开零。分清这两个区域，就能看出绕数为何能从边界检测内部零点。
+
+\unitpage{练习}
+\subt{1\quad 星形集与收缩}
+设 $A\subseteq\R^n$ 关于 $a\in A$ 星形，即对每个 $x\in A$，线段 $[a,x]$ 全部包含于 $A$。证明 $A$ 强形变收缩到 $\{a\}$。若 $B$ 是 $A$ 的非空收缩子空间，证明 $B$ 也可缩。是否要求给定的收缩映射本身来自强形变收缩？
+
+\subt{2\quad 伸到圆盘内部的条件}
+记 $D^2=\{z\in\C:|z|\le1\}$。设 $f:S^1\to S^1$ 连续，证明下列条件等价。
+\begin{enumerate}
+\item 存在连续 $F:D^2\to S^1$，使 $F|_{S^1}=f$。
+\item $f$ 同伦于常值映射。
+\item $\deg f=0$。
+\end{enumerate}
+由此证明 $S^1$ 不是 $D^2$ 的收缩子空间。再用基本群的诱导同态给出后一结论的另一种证明。
+
+\key{提示}考虑商映射 $(z,s)\mapsto(1-s)z$，注意整条 $S^1\times\{1\}$ 被压到同一个点。
+
+\subt{3\quad 环面映射的像与核}
+设 $F:\T^2\to\T^2$，$F(z,w)=(z^2w,zw^2)$。求诱导同态 $F_*$ 的矩阵、核及像在 $\Z^2$ 中的指数。再把 $F$ 看成环面群的同态，求 $\ker F$ 并证明 $F$ 满射。为什么这两个核不同？
+
+\subt{4\quad 两个净绕数都为零的闭路}
+在八字形空间中令 $a,b$ 为两条标准闭路的类。考虑交换子 $u=aba^{-1}b^{-1}$。证明它不能固定基点收缩，甚至不能自由收缩。但将任一圆周压到公共点后，所得闭路均可缩。证明更强的结论：任意连续映射 $h:A\vee B\to S^1$ 都将 $u$ 送到可缩闭路。
+
+\unitpage{参考解答}
+\subt{1\quad 把变形复合到收缩子空间}
+取 $H(x,s)=(1-s)x+sa$，星形条件保证全程留在 $A$，又 $H(a,s)=a$。若 $r:A\to B$ 是收缩映射，对 $b\in B$ 令 $K(b,s)=r(H(b,s))$。则 $K(b,0)=b$、$K(b,1)=r(a)$。因此 $B$ 可缩。这里只用到 $r$ 在 $B$ 上是恒等映射，无需另给从 $\id_A$ 到包含映射与 $r$ 的复合的相对同伦。
+
+\subt{2\quad 把同伦的末端压成一点}
+若 $F$ 存在，$H(z,s)=F((1-s)z)$ 将 $f$ 同伦到常值 $F(0)$。反之，若 $H$ 将 $f$ 同伦到常值，令 $q(z,s)=(1-s)z$。这是紧致空间到豪斯多夫空间的连续满射，故为商映射。除圆心外每个纤维只有一点，圆心纤维上 $H$ 为常值。于是 $H$ 下降为连续 $F$，且边界值为 $f$。第二、三项的等价性由第 9 节成立。
+
+若有收缩映射，它就延拓了度为 $1$ 的恒等映射，矛盾。也可令 $i:S^1\hookrightarrow D^2$ 为包含。若有收缩，则 $i_*$ 单射，但它从 $\Z$ 映入平凡群，不可能单射。
+
+\subt{3\quad 空间中的点和闭路的类}
+$F_*$ 的矩阵是 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$，行列式为 $3$，核为零。若 $(p,q)=(2m+n,m+2n)$，则 $p+q$ 被 $3$ 整除。反之此条件使 $m=(2p-q)/3$、$n=(2q-p)/3$ 都是整数。故像是 $(p,q)\mapsto p+q\bmod 3$ 的核，指数为 $3$。
+
+若 $z^2w=zw^2=1$，相除得 $z=w$，故 $\ker F=\{(z,z):z^3=1\}$。任一目标点可写成 $(e^{2\pi is},e^{2\pi it})$。在实数上用上面的可逆矩阵解出两个输入角度，再取指数即可，故 $F$ 满射。$\ker F$ 记录映到单位点的点，$\ker F_*$ 记录映成零伦闭路的闭路类。
+
+\subt{4\quad 交换子检测次序}
+$u$ 是长度四的非空既约字，故非单位元。单位元的共轭类只有自身，所以自由同伦也不能将它消去。压掉任一圆周都使一个生成元变成单位元，另一个与其逆相消。一般地，$\pi_1(S^1,h(o))\cong\Z$ 是交换群，故 $h_*(u)$ 是单位元。
+\end{document}
