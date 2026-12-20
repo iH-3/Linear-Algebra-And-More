@@ -1,0 +1,401 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={拓扑学基础（五）Tychonoff 定理与 Stone–Čech 紧化}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}乘积定理与紧化\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fl}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cl}[1]{\overline{#1}}
+\DeclareMathOperator{\Int}{Int}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\I}{[0,1]}
+\newcommand{\hA}[1]{\widehat{#1}}
+\newcommand{\cb}{C_b}
+\newcommand{\Rema}{\N^*}
+\newfontfamily\LatinName{Latin Modern Roman}
+\newcommand{\TitleSize}{\fontsize{16pt}{23pt}\selectfont}
+\pdfstringdefDisableCommands{\def\LatinName{}\def\TitleSize{}}
+\begin{document}
+\unitpage{\TitleSize 拓扑学基础（五）{\LatinName Tychonoff} 定理与 {\LatinName Stone–Čech} 紧化}
+{\large 要让所有有界数列都能连续延拓，需要添多少个点？}
+
+给自然数集 $\N$ 离散拓扑，则每个实数列都是连续函数 $a:\N\to\R$。在单点紧化 $\alpha\N=\N\cup\{\infty\}$ 中，$\infty$ 的开邻域恰好是含它的余有限集。所以把 $a$ 连续延拓到 $\alpha\N$ 等价于存在通常的有限极限
+\[
+ a(\infty)=\lim_{n\to\infty}a(n).
+\]
+例如 $a(n)=(-1)^n$ 不可延拓。把奇数和偶数分别引向两个新点，可以解决这一个数列的问题，但再按模 $4$ 的余数取值，又会遇到新的困难。
+
+本讲构造一个紧致豪斯多夫空间 $\beta\N$，其中 $\N$ 稠密，每个有界实数列都有唯一的连续延拓。新点可以理解为对自然数的每个子集同时作出相容选择的一种方式。第 9 至 11 节将证明这一说法，并说明任何有限或可数多个新点都不够。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 要回答的问题\\[3pt]
+2--4 & 乘积紧致性与子基 & 怎样从有限条件过渡到任意乘积？\\
+5--6 & 紧化与求值嵌入 & 哪些空间有豪斯多夫紧化？\\
+7--9 & 泛性质、比较与函子性 & 怎样延拓取值于紧致空间的映射？\\
+10--12 & 离散空间的超滤子模型 & 新点怎样给数列赋值？\\
+13--14 & 函数代数与乘积 & 能否从函数恢复空间？紧化与乘积能否交换？\\
+15--16 & 练习与解答 & 如何比较几种不同的紧化？
+\end{tabular}
+
+\subt{约定}
+沿用前四讲的 ZFC 框架，$\N=\{0,1,\ldots\}$。紧致不预设豪斯多夫性。本文的紧化均要求豪斯多夫，乘积均取乘积拓扑，另有说明时除外。记 $C(X,Y)$ 为从 $X$ 到 $Y$ 的连续映射全体。
+
+\unitpage{1\quad 有限乘积：管状引理}
+若 $K$ 紧致，$W$ 是 $X\times K$ 的开集，且 $\{x_0\}\times K\subseteq W$，能否把 $x_0$ 沿第一个坐标稍微移动，并让整条切片仍留在 $W$ 内？
+
+\key{管状引理}存在 $x_0$ 的开邻域 $U$，使 $U\times K\subseteq W$。
+
+\key{证明}对每个 $y\in K$，取基本开矩形
+\[
+ (x_0,y)\in U_y\times V_y\subseteq W.
+\]
+由紧致性选 $V_{y_1},\ldots,V_{y_m}$ 覆盖 $K$。令 $U=\bigcap_{j=1}^m U_{y_j}$，则 $U$ 开且包含 $x_0$。若 $(x,z)\in U\times K$，取 $j$ 使 $z\in V_{y_j}$，就有 $(x,z)\in U_{y_j}\times V_{y_j}\subseteq W$。若 $K$ 为空，取 $U=X$ 即可。
+
+\subt{两个推论}
+\key{投影是闭映射}设 $F$ 在 $X\times K$ 中闭。若 $x_0\notin\pi_X[F]$，整条切片就包含于 $F$ 的补集，应用引理得到避开 $\pi_X[F]$ 的开邻域。因此 $\pi_X[F]$ 闭。若去掉紧致性，平面闭集 $xy=1$ 在实轴上的投影遗漏零点，便不闭。
+
+\key{两个紧致空间的乘积紧致}设 $X$ 也紧致，给定 $X\times K$ 的开覆盖。对每个 $x$，切片 $\{x\}\times K$ 紧致，故由有限个成员覆盖。以这些成员的并作 $W$，引理给出开邻域 $U_x$，使同一批成员已覆盖 $U_x\times K$。再取有限多个 $U_x$ 覆盖 $X$，合并相应的有限批成员即可。
+
+\subt{为什么还需要任意乘积定理？}
+归纳法给出所有有限乘积的紧致性。对无限乘积，每个基本开集虽只限制有限坐标，整个覆盖涉及的坐标却可能无穷多。下一节将把检查任意开覆盖的问题归结到只由子基成员组成的覆盖。
+
+\unitpage{2\quad 亚历山大子基定理}
+设 $\mathcal S$ 是 $X$ 的一组开子基，即其有限交构成基，空交为 $X$。
+
+\key{定理}若每个由 $\mathcal S$ 中成员组成的开覆盖都有有限子覆盖，则 $X$ 紧致。反向由紧致性的定义立即成立。
+
+\subt{第一步：把没有有限子覆盖的开覆盖扩到极大}
+反设 $X$ 不紧致，取没有有限子覆盖的开覆盖 $\mathcal A$。考虑含 $\mathcal A$ 且没有有限子覆盖的开集族，按包含关系排序。非空链的并仍满足条件，因为并中的任意有限多个成员都同时属于链中某一族。空链以 $\mathcal A$ 为上界。由佐恩引理可取极大元 $\mathcal M$。
+
+于是每个不属于 $\mathcal M$ 的开集 $V$，一旦加入便能得到有限子覆盖。换言之，存在 $\mathcal M$ 中有限多个成员的并 $H$ 使 $X=V\cup H$。
+
+\subt{第二步：有限交中至少有一项属于极大族}
+若 $U\in\mathcal M$ 且开集 $V_1,\ldots,V_m$ 满足
+\[
+ V_1\cap\cdots\cap V_m\subseteq U,
+\]
+则至少有一个 $V_i\in\mathcal M$。否则分别按上一步取 $H_i$ 使 $X=V_i\cup H_i$。凡不在 $\bigcup_i H_i$ 中的点都属于全部 $V_i$，从而属于 $U$。于是
+\[
+ X=U\cup H_1\cup\cdots\cup H_m,
+\]
+与 $\mathcal M$ 没有有限子覆盖矛盾。
+
+\subt{第三步：提取子基覆盖}
+任取 $x\in X$，先取 $x\in U\in\mathcal M$，再取子基成员使 $x\in S_1\cap\cdots\cap S_m\subseteq U$。因 $X\notin\mathcal M$，此处可取 $m\ge1$。由第二步，某个 $S_i$ 属于 $\mathcal M$，且它含 $x$。故 $\mathcal M\cap\mathcal S$ 覆盖 $X$，按假设有有限子覆盖，再次矛盾。
+
+关键在于先扩大原覆盖。对任意给定的开覆盖，直接丢掉所有不属于子基的成员，剩下的集合未必还能覆盖空间。
+
+\unitpage{3\quad Tychonoff 定理与选择原则}
+\key{吉洪诺夫定理}任意族紧致空间 $(X_i)_{i\in I}$ 的乘积 $P=\prod_{i\in I}X_i$ 紧致。若各因子还豪斯多夫，乘积也豪斯多夫，因为不同点在某个坐标上可以用不交开邻域分开。
+
+\subt{利用单坐标开集证明}
+空乘积是单点，有空因子时乘积为空，以下排除这两种情形。按子基定理，只需考虑柱集 $\pi_i^{-1}[U]$ 组成的覆盖，其中 $U$ 在 $X_i$ 中开。把同一坐标所用的开集收集为 $\U_i$。
+
+若每个 $\U_i$ 都未覆盖 $X_i$，就可同时选取
+\[
+ x_i\in X_i\setminus\bigcup\U_i.
+\]
+于是 $(x_i)_i$ 避开所有柱集，矛盾。因此至少一个 $\U_i$ 覆盖 $X_i$。由该因子的紧致性取有限子覆盖，再取逆像便覆盖整个乘积。
+
+第三讲用超滤子逐坐标取极限，这里用子基把每个覆盖条件限制到单个坐标。若换成箱拓扑，结论会失败。例如无限个离散两点空间的箱积中，每个单点都是开盒，故所得无限离散空间不紧致。
+
+\subt{为何一般形式能反推选择公理？}
+暂在 ZF 中假设上述乘积定理对一切紧致空间成立。给定一族非空集合 $(A_i)_{i\in I}$，给每个 $A_i$ 添一个新点 $\star_i$，在 $Y_i=A_i\cup\{\star_i\}$ 上取拓扑
+\[
+ \{\varnothing,\{\star_i\},Y_i\}.
+\]
+每个 $Y_i$ 紧致，因为覆盖 $A_i$ 中任何一点就须用到 $Y_i$ 本身。乘积中 $F_i=\pi_i^{-1}[A_i]$ 闭。这些闭集有有限交性质，有限多个坐标可作有限选择，其余坐标统一填入各自的 $\star_i$。
+
+由乘积紧致性，$\bigcap_iF_i$ 非空，其中任一点就是原族的选择函数。因此一般形式在 ZF 上等价于选择公理。这一反推使用了非豪斯多夫因子，不能据此对仅限豪斯多夫空间的版本作同样推断。
+
+\unitpage{4\quad 紧化及其比较}
+\key{定义}$X$ 的紧化是一对 $(K,j)$，其中 $K$ 紧致豪斯多夫，$j:X\to K$ 是拓扑嵌入，且 $\cl{j[X]}=K$。称 $K\setminus j[X]$ 为余部。下文常沿 $j$ 识别 $X$ 和它的像。
+
+嵌入要求在原有点上恢复原拓扑。稠密性使每个新点的任意邻域都遇到旧点，也使取值于豪斯多夫空间的连续延拓一旦存在就唯一。若 $X$ 已紧致，$j[X]$ 在 $K$ 中闭且稠密，故 $j$ 是同胚。
+
+\subt{比较时要固定原空间}
+称 $(K_1,j_1)$ 支配 $(K_2,j_2)$，记为 $K_1\succeq K_2$，若有连续映射 $p:K_1\to K_2$ 满足 $p\circ j_1=j_2$。这样的 $p$ 唯一，且必满射，因为其像紧致，故在 $K_2$ 中闭，又包含稠密集 $j_2[X]$。
+
+若两者互相支配，则两个方向的复合在稠密的原空间上是恒等映射，故处处是恒等映射。于是两紧化之间存在与嵌入相容的同胚，称两者等价。支配关系在等价类上给出偏序。
+
+\subt{例：实轴的两端能否区分？}
+将 $\R$ 通过 $j(t)=t/(1+|t|)$ 嵌入 $[-1,1]$，得到两点紧化。把两个端点合并，就得到第三讲中的单点紧化 $\alpha\R$。具体地，在 $(-1,1)$ 上取 $j^{-1}$，把两端点都送到 $\infty$。这个映射连续，因为紧集 $C\subseteq\R$ 的像 $j[C]$ 在 $[-1,1]$ 中闭，故无穷远点的开邻域有开逆像。
+
+函数 $j$ 本身在两点紧化上延拓为恒等函数，在单点紧化上却不能延拓，因为它在两个方向的极限分别为 $1$ 和 $-1$。因此支配关系是严格的。一般地，若 $K_1\succeq K_2$，任何能延拓到 $K_2$ 的函数都能与比较映射复合，延拓到 $K_1$。
+
+\unitpage{5\quad 立方体中的 {\LatinName Stone–Čech} 紧化}
+\key{存在判据}$X$ 有豪斯多夫紧化当且仅当它是吉洪诺夫空间，即完全正则且 $T_1$。完全正则要求对任意闭集 $F$ 和 $x\notin F$，有连续 $f:X\to\I$ 使 $f(x)=0$ 且 $f|_F=1$。
+
+必要性来自紧致豪斯多夫空间正规且 $T_1$，由乌雷松引理它完全正则。此性质传给子空间，因为子空间闭集是环境闭集的限制，可先在环境中分离再限制函数。以下构造同时给出充分性。
+
+\subt{把全部连续函数作为坐标}
+设 $X$ 为吉洪诺夫空间。令 $I=C(X,\I)$，定义
+\[
+ e_X:X\longrightarrow\I^I,\qquad e_X(x)=(f(x))_{f\in I}.
+\]
+回顾第四讲的嵌入判据。各坐标连续，所以 $e_X$ 连续。由单点集闭和完全正则性，函数能区分不同点，所以 $e_X$ 单射。给定开集 $U$ 和 $x\in U$，取在 $x$ 处为零、在 $X\setminus U$ 上为一的坐标 $f$，则
+\[
+ e_X(x)\in e_X[X]\cap\{z:z_f<1/2\}\subseteq e_X[U].
+\]
+因此逆映射在像上连续，$e_X$ 为嵌入。
+
+\subt{只保留能由原空间逼近的坐标组}
+由乘积定理，立方体紧致豪斯多夫。定义
+\[
+ \beta X=\cl{e_X[X]}\ \subseteq\ \I^I,\qquad
+ \eta_X:X\to\beta X,\quad x\mapsto e_X(x).
+\]
+闭子集 $\beta X$ 紧致，且 $\eta_X[X]$ 稠密。这一紧化称为斯通--切赫紧化。具体地，$z\in\beta X$ 当且仅当对每个有限 $J\subseteq I$ 和 $\varepsilon>0$，存在同一个 $x\in X$ 使所有 $f\in J$ 都满足 $|f(x)-z_f|<\varepsilon$。这正是乘积基本邻域与像相交的条件。
+
+每个 $f\in I$ 自动延拓为坐标投影 $z\mapsto z_f$。下一节将从这个简单事实推出对任意紧致豪斯多夫目标的延拓定理。
+
+\unitpage{6\quad 泛性质：从标量函数到任意紧致目标}
+\key{延拓定理}设 $X$ 为吉洪诺夫空间，$K$ 紧致豪斯多夫。每个连续映射 $g:X\to K$ 都有唯一连续延拓 $\widetilde g:\beta X\to K$，满足
+\[
+ \widetilde g\circ\eta_X=g.
+\]
+
+\subt{第一步：逐坐标延拓}
+令 $J=C(K,\I)$。由上一节，求值映射 $e_K:K\to\I^J$ 是嵌入。由于 $K$ 紧致，$e_K[K]$ 在立方体中闭。对每个 $h\in J$，复合 $h\circ g$ 就是定义 $\beta X$ 时使用的一个坐标。于是可以定义
+\[
+ G:\beta X\to\I^J,\qquad G(z)_h=z_{h\circ g}.
+\]
+每个分量都是坐标投影的限制，所以 $G$ 连续。在原空间上，$G(\eta_X(x))_h=h(g(x))$，因此 $G\circ\eta_X=e_K\circ g$。
+
+\subt{第二步：证明各坐标确实来自同一个目标点}
+闭集 $G^{-1}[e_K[K]]$ 包含稠密集 $\eta_X[X]$，故等于 $\beta X$。这样就可以在整个像上应用 $e_K$ 的逆映射，取
+\[
+ \widetilde g=e_K^{-1}\circ G.
+\]
+它连续且满足要求。任意两个延拓的相等点集闭，又含 $\eta_X[X]$，故延拓唯一。
+
+\subt{目标空间的假设在哪里用到？}
+紧致豪斯多夫条件保证了目标能嵌入立方体且像闭。豪斯多夫性还保证了延拓唯一。若目标仅为 $\R$，延拓的连续函数在紧致空间上必有界，所以 $n\mapsto n$ 无法从 $\N$ 连续延拓到 $\beta\N$。
+
+反过来，有界连续实函数 $f$ 的值都在某个紧区间 $[-M,M]$ 内，应用定理即可延拓。因此能连续延拓到 $\beta X$ 的实函数恰是有界连续实函数。
+
+\unitpage{7\quad 最大紧化与函数判据}
+\key{最大性}对 $X$ 的任意紧化 $(K,j)$，将延拓定理用于 $j:X\to K$，就得到唯一的比较映射 $p:\beta X\to K$。它是连续满射。因此 $\beta X$ 支配每一个豪斯多夫紧化，在第 4 节的偏序中是最大元。
+
+若另一个紧化也有相同的延拓性质，两者就互相支配，故有唯一固定原空间的同胚。这说明选择不同模型时，可以用泛性质认出同一个紧化。
+
+\subt{检验一个候选紧化只需看标量函数}
+\key{判据}紧化 $(K,j)$ 等价于 $\beta X$，当且仅当每个 $f:X\to\I$ 连续时都能连续延拓到 $K$。
+
+必要性由上节成立。反之，对每个 $f\in I=C(X,\I)$ 取延拓 $f_K$，由这些坐标组成连续映射
+\[
+ H:K\to\I^I,\qquad H(y)=(f_K(y))_{f\in I}.
+\]
+它在 $j[X]$ 上给出 $e_X[X]$。由连续性和稠密性，
+\[
+ H[K]=H[\cl{j[X]}]\subseteq\cl{H[j[X]]}=\beta X.
+\]
+于是 $H$ 给出反向比较映射 $K\to\beta X$，最大性给出另一方向，判据得证。对有界实函数作线性缩放，就得到等价的有界实函数版本。
+
+\subt{闭包相交的检验}
+若 $A,B\subseteq X$，则它们在 $\beta X$ 中的闭包不交，当且仅当存在连续 $u:X\to\I$ 使 $u|_A=0$、$u|_B=1$。若有 $u$，延拓后两闭包分别落在不交的零、一水平集中。反向在紧致豪斯多夫空间 $\beta X$ 上用乌雷松引理，再限制到 $X$ 即可。
+
+特别地，若 $X$ 正规，则 $X$ 中任意不交闭集在 $\beta X$ 中的闭包仍不交。单点紧化通常没有这一性质，例如自然数中的偶数集和奇数集都会在无穷远点聚集。
+
+\unitpage{8\quad 映射的延拓与函子性}
+设 $X,Y$ 都是吉洪诺夫空间，$f:X\to Y$ 连续。即使 $Y$ 不紧致，仍可将 $f$ 与嵌入 $\eta_Y$ 复合，再应用延拓定理。记所得连续映射为
+\[
+ \beta f:\beta X\to\beta Y,\qquad
+ (\beta f)\circ\eta_X=\eta_Y\circ f.
+\]
+注意目标已经换成 $\beta Y$。新点的像可以落在 $Y$ 之外。
+
+\subt{唯一性给出复合律}
+恒等映射的延拓满足 $\beta(\mathrm{id}_X)=\mathrm{id}_{\beta X}$。若另有连续 $g:Y\to Z$，则
+\[
+ (\beta g\circ\beta f)\circ\eta_X
+ =\beta g\circ\eta_Y\circ f
+ =\eta_Z\circ g\circ f.
+\]
+由延拓唯一性，$\beta(g\circ f)=\beta g\circ\beta f$。这使 $\beta$ 成为从吉洪诺夫空间范畴到紧致豪斯多夫空间范畴的函子。对紧致豪斯多夫 $K$，限制映射给出自然双射
+\[
+ C(\beta X,K)\ \longrightarrow\ C(X,K),\qquad
+ h\longmapsto h\circ\eta_X.
+\]
+两边对定义域的预复合及对目标的后复合都相容。这正是 $\beta$ 左伴随于包含函子的含义，这里把连续映射全体看作集合。
+
+\subt{哪些映射性质能保留？}
+若 $f[X]$ 在 $Y$ 中稠密，则 $\beta f$ 满射。因为其像紧致且闭，又包含 $\eta_Y[f[X]]$，后者在 $\beta Y$ 中稠密。
+
+嵌入却未必仍是嵌入。令 $i:\N\to\alpha\N$ 为单点紧化的包含映射。识别 $\beta(\alpha\N)$ 与 $\alpha\N$ 后，$\beta i$ 就是比较映射。若它单射，便是紧致空间到豪斯多夫空间的连续双射，从而为同胚。但 $(-1)^n$ 能延拓到 $\beta\N$，却不能延拓到 $\alpha\N$，矛盾。练习 2 将给出保留嵌入的准确条件。
+
+\unitpage{9\quad 离散空间的超滤子模型}
+给定离散空间 $D$，记 $S(D)$ 为底集 $D$ 上的所有超滤子组成的集合。回顾第一讲，超滤子 $\U$ 不含空集，含全集，对有限交和取超集封闭，并且对每个 $A\subseteq D$，$A$ 与 $D\setminus A$ 恰有其一属于 $\U$。
+
+对 $A\subseteq D$ 置 $\hA A=\{\U\in S(D):A\in\U\}$。直接从定义得到
+\[
+ \hA{A\cap B}=\hA A\cap\hA B,\qquad
+ \hA{D\setminus A}=S(D)\setminus\hA A,\qquad
+ \hA{A\cup B}=\hA A\cup\hA B.
+\]
+最后一个等式可由前两个取补得到。这些集合覆盖 $S(D)$ 且对有限交封闭，取它们为基，每个基成员同时开闭。不同超滤子对某个 $A$ 的选择不同，因此由 $\hA A$ 与其补集分开，空间豪斯多夫。
+
+\subt{紧致性来自有限交性质}
+若一个基本开覆盖 $(\hA{A_i})$ 没有有限子覆盖，对任意有限多项，都有超滤子不属于这几项。它包含相应的全部 $D\setminus A_i$，所以这些补集的有限交非空。由超滤子扩充原理，有超滤子包含所有 $D\setminus A_i$，从而不在原覆盖中，矛盾。任意开覆盖可用基本开集加细，故 $S(D)$ 紧致。
+
+\subt{原来的点在哪里？}
+对 $d\in D$，主超滤子 $p_d=\{A\subseteq D:d\in A\}$ 满足 $\hA{\{d\}}=\{p_d\}$。因此 $d\mapsto p_d$ 是离散空间的嵌入。每个非空 $\hA A$ 都含有某个 $p_d$，故该嵌入的像稠密。由此得到一个紧化。
+
+进一步，识别 $d$ 与 $p_d$ 后，$A$ 在 $S(D)$ 中的闭包就是 $\hA A$。一方面 $\hA A$ 闭且含 $A$。另一方面，若 $A\in\U$ 且 $\hA B$ 是 $\U$ 的基本邻域，则 $A\cap B\ne\varnothing$，其中的点给出属于此邻域的主超滤子。
+
+\unitpage{10\quad 用超滤子求极限}
+要把上一节的 $S(D)$ 确认为 $\beta D$，还需证明延拓性质。设 $K$ 紧致豪斯多夫，$f:D\to K$ 为任意映射。因 $D$ 离散，$f$ 自动连续。定义推前超滤子
+\[
+ f_*\U=\{B\subseteq K:f^{-1}[B]\in\U\}.
+\]
+逆像保持交和补，故它确为超滤子。由第三讲，紧致性保证它有极限，豪斯多夫性保证极限唯一。具体地，各成员的闭包有公共点 $y$；若 $y$ 的某个开邻域不属于超滤子，其闭补集就属于超滤子，这与 $y$ 的选取矛盾。
+
+\subt{延拓公式及其连续性}
+令 $\widetilde f(\U)=\lim_{\U}f$ 表示这个唯一极限。对主超滤子，$f_*p_d=p_{f(d)}$，故 $\widetilde f(p_d)=f(d)$。给定 $y=\widetilde f(\U)$ 的开邻域 $V$，由紧致豪斯多夫空间的正则性取开集 $W$ 使
+\[
+ y\in W\subseteq\cl W\subseteq V.
+\]
+于是 $A=f^{-1}[W]\in\U$。对任意 $\mathcal V\in\hA A$，都有 $W\in f_*\mathcal V$，所以 $\widetilde f(\mathcal V)\in\cl W$。因而 $\hA A$ 是 $\U$ 的一个开邻域，其像落在 $V$ 中。这证明了连续性。稠密性保证唯一性，故 $S(D)\cong\beta D$，同胚固定 $D$。
+
+\subt{例：奇偶振荡}
+记 $E$ 为偶数集。对 $a(n)=(-1)^n$，
+\[
+ \widetilde a(\U)=
+ \begin{cases}1,&E\in\U,\\-1,&\N\setminus E\in\U.\end{cases}
+\]
+同样，对任何有限划分，超滤子恰好包含其中一块。至少有一块属于它，因为否则所有补集的有限交为空。至多有一块属于它，因为各块不交。对无限划分则不能照搬，例如非主超滤子不包含任何单点集。
+
+\unitpage{11\quad 自然数的紧化有多少个新点？}
+非主超滤子也称自由超滤子。它不含有限集，否则由有限并的性质必含某个单点集，因而是主超滤子。所以自由超滤子包含所有余有限集。反之，含全部余有限集的超滤子一定自由。由此，若 $a_n\to L$，则它在每个自由超滤子处的极限都是 $L$。
+
+\key{定理}记 $\mathfrak c=2^{\aleph_0}$。则 $|\beta\N\setminus\N|=2^{\mathfrak c}$。上界来自每个超滤子都是 $\Pow(\N)$ 的子集。下面构造足够多的自由超滤子。
+
+\subt{在可数底集上安排独立的选择}
+将 $\N$ 换成等势的可数集
+\[
+ M=\{(F,H):F\subseteq\N\text{ 有限},\ H\subseteq\Pow(F)\}.
+\]
+有限集 $F$ 只有可数多种，每个 $F$ 只配有限多个 $H$。对每个 $A\subseteq\N$，令
+\[
+ B_A=\{(F,H)\in M:A\cap F\in H\}.
+\]
+任给两两不同的 $A_1,\ldots,A_m$，对每一对取一个使它们不同的自然数，收集到有限集 $F_0$ 中。于是对每个有限 $F\supseteq F_0$，各 $A_i\cap F$ 两两不同。
+
+现在可以任意规定 $(F,H)$ 是否属于每个 $B_{A_i}$。只须让 $H$ 恰好收录那些要求取肯定值的 $A_i\cap F$。因 $F_0$ 有无穷多个有限超集，每一组有限规定都有无穷多个见证。
+
+\subt{把选择扩充为不同的超滤子}
+任取函数 $\varepsilon:\Pow(\N)\to\{0,1\}$。若 $\varepsilon(A)=1$ 就选 $B_A$，否则选 $M\setminus B_A$。再加入 $M$ 的全部余有限集。由上面的无穷多见证，所得集合族有有限交性质，故可扩充为自由超滤子。
+
+两个不同的 $\varepsilon$ 在某个 $A$ 上取值相反，相应超滤子就不可能相同。从每种规定选一个扩充，便得到 $2^{\mathfrak c}$ 个自由超滤子。通过任一双射 $M\to\N$ 推前，结论成立。
+
+\unitpage{12\quad 从有界连续函数代数恢复紧化}
+设 $X$ 是非空吉洪诺夫空间。记 $\cb(X,\R)$ 为有界连续实函数按逐点运算组成的实代数，赋予上确界范数 $\|f\|_\infty=\sup_{x\in X}|f(x)|$。
+
+\key{限制同构}限制到 $X$ 给出等距的含幺实代数同构
+\[
+ C(\beta X,\R)\longrightarrow\cb(X,\R).
+\]
+限制保持加法、乘法和常数，稠密性给出单射，延拓定理给出满射。若 $|f|\le M$ 在稠密子集上成立，由闭性在整个紧化上仍成立，故范数不变。
+
+\subt{每个实值特征都是在某一点求值}
+把含幺实代数同态 $\chi:\cb(X,\R)\to\R$ 称为实值特征，不预设连续性。通过上述同构，将其视为 $C(K,\R)$ 上的特征，其中 $K=\beta X$。我们证明存在唯一 $p\in K$ 使 $\chi(g)=g(p)$ 对全部 $g$ 成立。
+
+对 $g\in\ker\chi$ 取闭集 $Z(g)=\{p:g(p)=0\}$。若某有限族 $g_1,\ldots,g_m$ 没有公共零点，则
+\[
+ h=g_1^2+\cdots+g_m^2
+\]
+处处为正，故 $1/h$ 连续。但 $\chi(h)=0$，于是 $1=\chi(h)\chi(1/h)=0$，矛盾。由紧致性，所有这些零点集有公共点 $p$。对任意 $g$，函数 $g-\chi(g)\mathbf 1$ 属于核，故 $g(p)=\chi(g)$。连续实函数分离 $K$ 中的点，所以 $p$ 唯一。
+
+\subt{怎样恢复拓扑？}
+给特征全体赋予逐点收敛拓扑，即视为 $\R^{\cb(X,\R)}$ 的子空间。映射
+\[
+ p\longmapsto\big(f\longmapsto\widetilde f(p)\big)
+\]
+逐坐标连续，且由上面的证明是双射。定义域紧致，目标豪斯多夫，故它是同胚。特别地，每个特征都自动满足 $|\chi(f)|\le\|f\|_\infty$。
+
+\unitpage{13\quad 紧化能否与乘积交换？}
+紧致空间的乘积紧致，因而对两个吉洪诺夫空间 $X,Y$，自然嵌入
+\[
+ (x,y)\longmapsto(\eta_X(x),\eta_Y(y))
+\]
+把 $X\times Y$ 嵌入 $\beta X\times\beta Y$。其像稠密，因为每个非空开矩形都遇到这个像。于是有唯一比较满射
+\[
+ q:\beta(X\times Y)\longrightarrow\beta X\times\beta Y.
+\]
+若 $q$ 是同胚，$X\times Y$ 上每个有界连续实函数都能延拓到右边。对 $X=Y=\N$，只需一个取两个值的函数就能否定这一点。
+
+\subt{对角线的特征函数}
+在离散空间 $\N\times\N$ 上令 $f(m,n)=1$ 当 $m=n$，否则为 $0$。假设有连续延拓 $F:\beta\N\times\beta\N\to\R$。取自由超滤子 $p$。每个含 $p$ 的基本邻域 $\hA A$ 都对应无穷集 $A\in p$。
+
+考虑 $(p,p)$ 的任意基本邻域 $\hA A\times\hA B$。因 $A\cap B\in p$，其中可取两个不同自然数 $m,n$。于是这个邻域同时含有
+\[
+ (m,m)\quad\text{和}\quad(m,n).
+\]
+所以 $(p,p)$ 同时属于原对角线及其在 $\N^2$ 中补集的闭包。连续性迫使 $F(p,p)$ 同时等于 $1$ 和 $0$，矛盾。
+
+\subt{比较映射丢失了什么？}
+在 $\beta(\N^2)$ 中，对角线与其补集的闭包不交，因为 $f$ 在那里可以连续延拓。它们各自在 $q$ 下的像都是紧集，因而闭，且分别包含原对角线和补集。所以两个像都含 $(p,p)$，该点的纤维至少有两个点。
+
+这说明在两个坐标上分别指定同一个自由超滤子，还无法决定两坐标是否相等。分别记录两个坐标的极限，与记录所有二元有界函数的极限，所保留的信息确实不同。
+
+\unitpage{练习}
+\subt{1\quad 有限余部与数列的极限}
+给 $\N$ 离散拓扑，固定整数 $k\ge2$。将 $\N$ 按模 $k$ 的余数分成 $k$ 个子集，分别作单点紧化，再取这 $k$ 个空间的拓扑不交并 $K_k$（每一块都是开闭子空间）。证明 $K_k$ 是 $\N$ 的紧化，并刻画能连续延拓到 $K_k$ 的实数列。对 $k,l\ge2$，证明
+\[
+ K_k\succeq K_l\quad\Longleftrightarrow\quad l\mid k.
+\]
+
+\subt{2\quad 嵌入何时仍为嵌入？}
+设 $A$ 为吉洪诺夫空间 $X$ 的子空间，$i:A\to X$ 是包含映射。证明 $\beta i$ 的像等于 $A$ 在 $\beta X$ 中的闭包。再证明 $\beta i$ 是嵌入当且仅当 $A$ 上每个有界连续实函数都能延拓为 $X$ 上的有界连续实函数。推论：若 $X$ 正规且 $A$ 闭，则 $\beta A$ 自然同胚于这个闭包。
+
+\key{提示}必要性可先在 $\beta X$ 的闭子空间上定义函数，再用第四讲的蒂策延拓定理。充分性可用第 7 节的标量函数判据。
+
+\subt{3\quad 自由超滤子能否由自然数序列逼近？}
+证明 $\beta\N$ 中任一自由超滤子都属于 $\N$ 的闭包，却不存在收敛到它的自然数序列。由此说明 $\beta\N$ 在这些点不满足第一可数性。注意序列中允许有重复项。
+
+\key{提示}分别考虑某个值出现无穷多次，以及每个值只出现有限多次。后一种情形可取各项互异的子列，再利用开闭集分开奇、偶位置的项。
+
+\subt{4\quad 同一个紧化中的两个连续函数}
+设 $a,b:\N\to\R$ 有界。证明它们在 $\beta\N$ 上的连续延拓在全部自由超滤子处相等，当且仅当 $a(n)-b(n)\to0$。据此刻画能从 $\beta\N$ 经比较映射 $\beta\N\to\alpha\N$ 分解的连续实函数。
+
+\unitpage{参考解答}
+\subt{1\quad 比较余数划分}
+有限个紧致空间的不交并紧致，分属不同块的点由开闭块分开，同块的点由块内的豪斯多夫性分开。自然数在每块中稠密且各自孤立，故得到紧化。数列可延拓恰当每个 $(a(kn+r))_{n\ge0}$（$0\le r<k$）都有有限极限，各极限就是新增点的值。
+
+若 $l\mid k$，每个模 $k$ 的块都含于一个模 $l$ 的块。把相应的新点送到后者的新点，各自然数保持不动。每块上余有限邻域的逆像仍余有限，故连续。反之，$a(n)=n\bmod l$ 能延拓到 $K_l$。若 $K_k$ 支配 $K_l$，则 $a(kn)$ 收敛。这是周期序列，必恒定，比较 $n=0,1$ 即得 $l\mid k$。
+
+\subt{2\quad 先在闭包上延拓}
+令 $L=\cl{\eta_X[A]}$。$\beta i$ 的像紧致且闭，包含 $\eta_X[A]$，故包含 $L$。由 $\eta_A[A]$ 稠密和连续性，像又包含于 $L$。若 $\beta i$ 为嵌入，则可将 $A$ 上的有界连续函数延拓到 $\beta A$，经同胚转移至 $L$，再用蒂策定理保持界延拓到 $\beta X$，最后限制到 $X$。
+
+反之，先延拓到 $X$，再延拓到 $\beta X$ 并限制到 $L$。于是紧化 $L$ 满足标量函数判据，比较映射 $\beta A\to L$ 即为同胚。若 $X$ 正规且 $A$ 闭，直接应用有界版蒂策定理即可。
+
+\subt{3\quad 闭包与序列极限}
+稠密性保证自由超滤子属于闭包。若某值出现无穷多次，则常值子列迫使极限为主超滤子。否则取互异子列 $(m_j)$，令 $E=\{m_{2j}:j\ge0\}$。开闭集 $\hA E$ 与其补集各含无穷多个子列项，故子列不可能收敛。若自由超滤子处有可数邻域基，取递减基并逐项选自然数就会得到收敛序列，矛盾。
+
+\subt{4\quad 余部上的值}
+令 $c=a-b$，由唯一性 $\widetilde c=\widetilde a-\widetilde b$。若 $c(n)\to0$，第 11 节给出结论。否则存在 $\varepsilon>0$ 使 $E=\{n:|c(n)|\ge\varepsilon\}$ 为无穷集。将 $E$ 与所有余有限集一起扩充为自由超滤子，它属于 $\hA E$，故该处 $|\widetilde c|\ge\varepsilon$。比较映射把每个自由超滤子送到 $\infty$，因为它包含全部余有限集。故分解必使函数在余部取同一常数 $L$。反之，取 $b(n)=L$，上面的结论给出 $a(n)\to L$，于是可经单点紧化分解。
+\end{document}

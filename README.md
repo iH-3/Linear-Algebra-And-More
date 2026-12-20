@@ -23,10 +23,11 @@
 | 拓扑学基础（二）拓扑空间与连续映射 | 从半开区间绕成圆的连续双射出发，讨论开集基、闭包、连续性判据、同胚、子空间、乘积与商拓扑、分离性、紧致性和连通性，构造实射影空间的局部坐标。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/topology-basics.pdf) · [查看 TeX](raw-data/topology/topology-basics.tex) |
 | 拓扑学基础（三）连通性与紧致性 | 从拓扑学家的正弦曲线出发，讨论连通分支与道路分支、超滤子与乘积紧致性、度量空间的紧致性判据、单点紧化和拟分支，确定实可逆矩阵群的两个分支。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/connected-compact.pdf) · [查看 TeX](raw-data/topology/connected-compact.tex) |
 | 拓扑学基础（四）可数性公理与分离公理 | 从下限直线及其平方出发，讨论可数性条件与分离公理，证明乌雷松引理、蒂策延拓定理、立方体嵌入判据与乌雷松可度量化定理。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/countability-separation.pdf) · [查看 TeX](raw-data/topology/countability-separation.tex) |
+| 拓扑学基础（五）Tychonoff 定理与 Stone–Čech 紧化 | 从有界数列的延拓出发，证明亚历山大子基定理与乘积紧致性，构造最大紧化并证明泛性质，讨论超滤子模型、函数代数及紧化不保持乘积的反例。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/compactification.pdf) · [查看 TeX](raw-data/topology/compactification.tex) |
 
 ## 编译
 
-在安装了 XeLaTeX、fontspec、amsmath、amssymb、tikz-cd、xcolor、geometry、fancyhdr 和 hyperref 的环境下运行以下命令。中文字体优先使用 Noto Serif CJK SC，缺少时使用 Fandol 宋体。
+在安装了 XeLaTeX、fontspec、amsmath、amssymb、tikz-cd、xcolor、geometry、fancyhdr 和 hyperref 的环境下运行以下命令。中文字体优先使用 Noto Serif CJK SC，缺少时使用 Fandol 宋体。拓扑学第五讲的西文标题使用 Latin Modern Roman。
 
 ```sh
 cd raw-data/topology
@@ -38,6 +39,8 @@ xelatex -halt-on-error connected-compact.tex
 xelatex -halt-on-error connected-compact.tex
 xelatex -halt-on-error countability-separation.tex
 xelatex -halt-on-error countability-separation.tex
+xelatex -halt-on-error compactification.tex
+xelatex -halt-on-error compactification.tex
 
 cd ../field-theory
 xelatex -halt-on-error field-basics.tex
