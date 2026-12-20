@@ -26,6 +26,7 @@
 | 拓扑学基础（五）Tychonoff 定理与 Stone–Čech 紧化 | 从有界数列的延拓出发，证明亚历山大子基定理与乘积紧致性，构造最大紧化并证明泛性质，讨论超滤子模型、函数代数及紧化不保持乘积的反例。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/compactification.pdf) · [查看 TeX](raw-data/topology/compactification.tex) |
 | 拓扑学基础（六）度量化定理与仿紧致性 | 从局部有限加细与单位分解出发，证明斯通仿紧致性定理、Bing 与 Nagata–Smirnov 度量化判据及局部度量化定理，讨论局部欧氏空间与序数空间。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/metrization-paracompactness.pdf) · [查看 TeX](raw-data/topology/metrization-paracompactness.tex) |
 | 拓扑学基础（七）完备度量空间与函数空间 | 从函数列的收敛出发，构造完备化，证明贝尔纲定理、压缩映射原理、Arzelà–Ascoli 定理与一致有界原理，讨论紧开拓扑、联合求值和积分方程。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/complete-function-spaces.pdf) · [查看 TeX](raw-data/topology/complete-function-spaces.tex) |
+| 拓扑学基础（八）Baire 空间与维数论 | 从贝尔纲定理与典型连续函数出发，讨论覆盖维数和归纳维数，证明立方体维数定理与紧致度量空间的 Menger–Nöbeling 嵌入定理。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/baire-dimension.pdf) · [查看 TeX](raw-data/topology/baire-dimension.tex) |
 
 ## 编译
 
@@ -47,6 +48,8 @@ xelatex -halt-on-error metrization-paracompactness.tex
 xelatex -halt-on-error metrization-paracompactness.tex
 xelatex -halt-on-error complete-function-spaces.tex
 xelatex -halt-on-error complete-function-spaces.tex
+xelatex -halt-on-error baire-dimension.tex
+xelatex -halt-on-error baire-dimension.tex
 
 cd ../field-theory
 xelatex -halt-on-error field-basics.tex
