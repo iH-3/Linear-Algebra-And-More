@@ -35,10 +35,11 @@
 | 拓扑学基础（十四）上同调与杯积 | 从上链与求值配对出发，证明万有系数定理和杯积的分次交换性，在环面和实射影平面上计算乘积，讨论外积、相对杯积和杯长给出的覆盖下界。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/cohomology-cup-product.pdf) · [查看 TeX](raw-data/topology/cohomology-cup-product.tex) |
 | 拓扑学基础（十五）帽积与 Poincaré 对偶 | 从帽积的边界公式出发，用对偶胞腔证明有限闭组合流形的对偶定理，计算环面上的帽积与相交数，讨论整数挠元、映射度、有边界流形及紧支撑对偶。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/cap-product-poincare-duality.pdf) · [查看 TeX](raw-data/topology/cap-product-poincare-duality.tex) |
 | 拓扑学基础（十六）拓扑学的应用 | 从特征向量跟踪、平稳分布与混合均衡，到相位展开、机械臂路径规划、电路网络、曲面网格与点云覆盖，讨论解的存在性、连续选择和有限观测的局限。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/topology-applications.pdf) · [查看 TeX](raw-data/topology/topology-applications.tex) |
+| 拓扑学基础（十七）拓扑学前沿研究方向与进展 | 从紧空间与集合论、三维流形的有限商刚性、光滑四维拓扑、稳定同伦论和多参数持续同调五个方向介绍研究进展。文献核查至 2026 年 12 月 20 日，附四道练习、解答和文献导读。 | [阅读 PDF](raw-data/topology/topology-frontiers.pdf) · [查看 TeX](raw-data/topology/topology-frontiers.tex) |
 
 ## 编译
 
-在安装了 XeLaTeX、fontspec、amsmath、amssymb、tikz-cd、xcolor、geometry、fancyhdr 和 hyperref 的环境下运行以下命令。中文字体优先使用 Noto Serif CJK SC，缺少时使用 Fandol 宋体。拓扑学第五讲的西文标题使用 Latin Modern Roman。
+在安装了 XeLaTeX、fontspec、amsmath、amssymb、tikz-cd、xcolor、geometry、fancyhdr 和 hyperref 的环境下运行以下命令。中文字体优先使用 Noto Serif CJK SC，缺少时使用 Fandol 宋体。拓扑学第五讲的西文标题与第十七讲的部分人名使用 Latin Modern Roman。
 
 ```sh
 cd raw-data/topology
@@ -79,6 +80,9 @@ xelatex -halt-on-error cap-product-poincare-duality.tex
 
 xelatex -halt-on-error topology-applications.tex
 xelatex -halt-on-error topology-applications.tex
+
+xelatex -halt-on-error topology-frontiers.tex
+xelatex -halt-on-error topology-frontiers.tex
 
 cd ../field-theory
 xelatex -halt-on-error field-basics.tex

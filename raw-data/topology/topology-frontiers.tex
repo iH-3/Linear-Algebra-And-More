@@ -1,0 +1,440 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={拓扑学基础（十七）拓扑学前沿研究方向与进展}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}拓扑学前沿研究方向与进展\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rel}{\mathrel{\simeq_{\partial}}}
+\newcommand{\rev}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bd}{\partial}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\hypersetup{urlcolor=sea}
+\begin{document}
+\newcommand{\cell}{C^{\mathrm{cell}}}
+\newcommand{\RP}{\mathbb{R}\mathrm P}
+\newcommand{\CP}{\mathbb{C}\mathrm P}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ev}[2]{\langle #1,#2\rangle}
+\newcommand{\src}[1]{\hyperlink{ref#1}{\textcolor{sea}{[#1]}}}
+\newcommand{\paper}[4]{\par\hypertarget{ref#1}{}\textbf{\color{ink}[#1] #2}\quad\href{#3}{#4}\par}
+\unitpage{拓扑学基础（十七）拓扑学前沿研究方向与进展}
+{\large 知道一个空间的许多不变量，离认出这个空间还差多远？}
+
+第十六讲用一个随尺度变化的环描述四个采样点。如果再增加一个参数，即使知道所有可比较时刻之间的映射秩，仍可能认不出整个系统。另一个极端出现在三维流形中。把无限基本群投到有限群，竟能从这些有限信息中读出曲面的复杂度。
+
+本讲用五条研究线索讨论在比较空间时保留了哪些结构，又丢失了哪些信息。每条线索从前面讲过的概念出发，给出可手算的例子，再读论文的结论及其适用范围。
+
+\subt{从已有知识进入前沿}
+\begin{tabular}{@{}cll@{}}
+页 & 研究方向 & 先修内容\\[3pt]
+2--3 & 紧空间、序列与集合论公理 & 第 3--5、7 讲\\
+4--5 & 三维流形的有限商刚性 & 第 9、10、14、15 讲\\
+6--8 & 光滑四维拓扑与形式化证明 & 第 11--15 讲\\
+9--11 & 球面的稳定同伦与色层理论 & 第 9、12、14、15 讲\\
+12--14 & 多参数持续同调与表示论 & 第 11、13、16 讲\\
+15--16 & 分级练习与参考解答 & 四个可独立复核的计算\\
+17--18 & 原始文献与研读入口 & 点击正文中的编号跳转
+\end{tabular}
+
+\subt{如何理解进展的状态}
+文献核查日期为 2026 年 12 月 20 日。选题覆盖 2023--2026 年的若干进展，并回溯必要的早期结果。文中标明论文版本、额外公理和引用结论。预印本按列出的版本介绍，未据此推定同行评议状态。形式化项目按其公开说明报告范围，本讲未重跑其证明或大型计算。各节的“研读问题”用于引导阅读，不一概视为公开猜想。
+
+\unitpage{1\quad 紧空间能否逃过所有序列}
+\key{Efimov 问题}\src{1} 每个无限紧 Hausdorff 空间是否都含有一列互异的点收敛到某一点，或者含有离散自然数集的 Stone–\v{C}ech 紧化 $\beta\N$ 的同胚副本？满足两者都没有的无限紧 Hausdorff 空间称为 Efimov 空间。
+
+\subt{先排除第一可数情形}
+无限紧空间中必有非孤立点 $x$，否则所有单点开集组成没有有限子覆盖的开覆盖。若 $x$ 有可数邻域基，取有限交便得到递减邻域基 $U_1\supseteq U_2\supseteq\cdots$。每个 $U_j$ 都含无穷多个点，否则利用单点闭即可把 $x$ 孤立出来。递归选取
+\[
+ x_j\in U_j\setminus\{x,x_1,\ldots,x_{j-1}\}.
+\]
+则 $x_j\to x$。事实上，只要有一个非孤立的第一可数点，第一种结局就已成立。可度量紧空间不会给出反例。
+
+\subt{为什么另一个候选是自然数集的紧化}
+在 $\beta\N$ 中，每个有界实函数 $a\colon\N\to\R$ 都可连续延拓。若一列互异的自然数 $n_j$ 在 $\beta\N$ 中收敛，就取 $a(n_j)=(-1)^j$，其余点取零。连续延拓沿该列必须收敛，矛盾。
+
+这个论证只处理取值于稠密子集 $\N$ 的序列。要控制任意位于余集中的点列，还需进一步的论证。它已经说明，为何把紧性直接换成序列紧性会使研究对象发生变化。
+
+\subt{从空间转向函数}
+把 $C(K,\R)$ 看成 $\R^K$ 的子空间，赋予逐点收敛拓扑，记作 $C_p(K)$。其基本邻域只检查有限多个函数值。下一节用这个特点把一条收敛列转化为一个线性商空间。
+
+\unitpage{2\quad 逐点函数空间与公理的作用}
+设紧 Hausdorff 空间 $K$ 中 $x_j\to x$，各 $x_j$ 互异且异于 $x$。令 $(c_0)_p$ 表示趋于零的实数列空间，带逐坐标拓扑。定义
+\[
+ T\colon C_p(K)\longrightarrow(c_0)_p,\qquad
+ T(f)=(f(x_j)-f(x))_{j\ge1}.
+\]
+每个坐标连续，故 $T$ 连续。下面直接构造连续线性右逆。
+
+\subt{由收敛列构造分裂商}
+集合 $F=\{x\}\cup\{x_j:j\ge1\}$ 紧且闭，其中每个 $x_j$ 孤立。可递归选开集 $U_j$ 包含 $x_j$，使闭包两两不交且 $\overline U_j\cap F=\{x_j\}$。每步只需避开闭集 $F\setminus\{x_j\}$ 和此前有限个闭包。
+
+由正规性取 $0\le f_j\le1$，在 $x_j$ 处为一，在 $U_j$ 外为零。令
+\[
+ S(a)=\sum_{j\ge1}a_j f_j .
+\]
+每点至多一项非零，尾和的一致范数不超过 $\sup_{j>N}|a_j|$，所以 $S(a)$ 连续。每个点的求值最多依赖一个坐标，故 $S$ 对逐点拓扑连续，且 $TS=\id$。由此得到无限维可分 Hausdorff 线性商。
+
+\subt{2026 年的相对一致性结果}
+Kania 与 {\fontspec{Latin Modern Roman}Kąkol} 的预印本 v2 \src{2} 在 Jensen 菱形原则 $\diamondsuit$ 下构造了一个可分、无孤立点的零维紧空间 $K$，其 $C_p(K)$ 没有无限维可分 Hausdorff 线性商。作者还证明这个 $K$ 是 Efimov 空间。
+
+空间的权是拓扑基最小的基数。该文报告，在权为 $\aleph_1$ 的紧空间上，“每个这样的函数空间都有上述商”相对于 ZFC 一致性是独立的。这里的独立性针对商空间命题。由额外公理下的反例不能直接推出原 Efimov 问题在 ZFC 中的独立性。
+
+\unitpage{3\quad 有限覆盖能记住多少基本群信息}
+设 $G=\pi_1(M)$。在连通流形上，有限指数正规子群 $N$ 对应带基点的连通有限正则覆盖，其覆盖变换群同构于 $G/N$。若 $N'\subseteq N$，商映射 $G/N'\to G/N$ 记录两个覆盖的层次关系。
+
+\subt{把所有有限商放到一起}
+给有限群离散拓扑，取逆极限
+\[
+ \widehat G=\varprojlim_{\substack{N\triangleleft G\\{}[G:N]<\infty}}G/N .
+\]
+元素是在所有商中相容的一族剩余类。相容条件是闭条件，故由乘积紧性得到紧 Hausdorff 群。自然映射 $G\to\widehat G$ 的核为所有这些 $N$ 的交。若核为平凡群，称 $G$ 剩余有限。
+
+剩余有限说明给定两个不同元素，总能找到一个有限商区分它们。更强的识别问题是，若只给出完备化这个拓扑群，能否恢复原来的抽象群？它的稠密子群并没有被特别标记。
+
+\subt{线性代数的试验场}
+若 $G$ 有限生成，对素数 $p$，到加法群 $\F_p$ 的每个同态都经过有限商。因此
+\[
+ \Hom_{\mathrm{cont}}(\widehat G,\F_p)
+ \cong\Hom(G,\F_p)\cong H^1(M;\F_p).
+\]
+最后一步来自基本群的交换化和万有系数定理。若 $H_1(M;\Z)=\Z^b\oplus\bigoplus_j\Z/m_j\Z$，则上式维数为
+\[
+ b+\#\{j:p\mid m_j\}.
+\]
+例如 $\Z/2\Z$ 与 $\Z/4\Z$ 在所有素数上的这组维数相同。要区分它们，可改看映到 $\Z/4\Z$ 的同态数，分别为二和四。只留下一次模素数上同调已经损失了部分有限商信息。
+
+\unitpage{4\quad 双曲三维流形的有限商刚性}
+固定一类群 $\mathcal C$。若对每个 $H\in\mathcal C$，拓扑群同构 $\widehat H\cong\widehat G$ 都推出 $H\cong G$，就称 $G$ 在此类中具有有限商刚性（profinite rigidity）。若只保证候选群的同构类型有限，则称为几乎刚性。
+
+\subt{曲面的复杂度怎样进入问题}
+设 $M$ 为可定向有限体积双曲三维流形。有尖点时取截去尖端的紧核心 $N$，闭情形取 $N=M$。一次整数上同调类 $\alpha$ 对偶于 $H_2(N,\bd N;\Z)$ 中的类。对代表该类的适当嵌入的定向曲面 $S=\bigsqcup_i S_i$，要求曲面边界恰落在 $\bd N$ 上，取
+\[
+ x(\alpha)=\min_{S}\sum_i\max(0,-\chi(S_i)).
+\]
+这给出 Thurston 范数的整数值。若类由到圆周的纤维化拉回圆周生成元得到，就称它为纤维化类。这里的曲面可以作为纤维出现。
+
+\subt{两种不同强度的结果}
+Yi Liu 的工作 \src{3} 说明，对上述 $M$，基本群的有限商完备化决定带 Thurston 范数和纤维化类标记的整数一次上同调的同构类型。并且在有限生成三维流形群中，基本群只剩有限多个同构候选。由此可以恢复的结构比上一节的模素数维数丰富得多。
+
+Cheetham-West 与 Xu 的 2026 年预印本 \src{4} 给出特定族的刚性。若 $L\subset S^3$ 是二桥链环或由三个缠结构成的 Montesinos 链环（包括相应的结），则 $\pi_1(S^3\setminus L)$ 在紧可定向三维流形基本群中具有有限商刚性。
+
+\key{研读问题}结论中的比较类能否扩大？若还想由群恢复带指定经线的链环，需要额外追踪什么外围数据？“群同构”和“带标记的链环相同”是两项不同的要求。
+
+\unitpage{5\quad 四维中同胚与微分同胚的距离}
+一个光滑同伦四球面是与 $S^4$ 同伦等价的光滑闭四维流形 $\Sigma$。拓扑四维 Poincaré 定理（Freedman，引用）给出 $\Sigma$ 与 $S^4$ 同胚。光滑问题问能否进一步选到光滑且逆也光滑的同胚。若不能，便称 $\Sigma$ 为异种光滑四球面。
+
+\subt{前十五讲的工具能检验哪一步}
+同伦等价已给出
+\[
+ \pi_1(\Sigma)=1,\qquad H_j(\Sigma;\Z)=
+ \begin{cases}\Z,&j=0,4,\\0,&\text{其余情形}.\end{cases}
+\]
+因此 $\chi(\Sigma)=2$，中维交叉形式的秩为零。即使精确算出全部上同调环，也只能得到球面的环。任何同胚不变量都无法区分同一拓扑流形上的两个光滑结构。
+
+\subt{标准化一个候选意味着什么}
+一种策略是从把手分解出发。四维 $k$ 把手是 $D^k\times D^{4-k}$，沿 $S^{k-1}\times D^{4-k}$ 粘到已有部分的边界。缩到核心后，每个把手给出一个胞腔。但在光滑粘贴中，还要记录粘贴区域的嵌入和法向标架。把手滑动与消去可以在保持微分同胚类型的同时改变图示。
+
+Oliveira-Smith 在 2026 年 3 月的预印本 \src{5} 中把 Dunfield 与 Gong 构造的一个候选同伦四球面标准化，并由此得到一个指定的十八交叉结在标准四球中界定光滑嵌入圆盘的结论。
+
+\key{逻辑范围}证明一个候选标准，只解决这个构造。要否定普遍的光滑命题，只需找到一个不与标准球面微分同胚的同伦四球面。困难在于建立一个能排除所有微分同胚的障碍，同时证明所构造的空间确实具有要求的拓扑类型。
+
+\unitpage{6\quad 2026 年 12 月的四球面工作}
+2026 年 12 月 4 日，OpenAI 公布一组关于异种四球面的稿件及 Lean 形式化材料 \src{6}\src{7}。项目报告构造了与标准 $S^4$ 同胚但不微分同胚的光滑流形，从而给出光滑四维 Poincaré 猜想的否定答案。阅读这组材料时，应分别追踪下列论证。
+
+\subt{曲面及其粘合关系}
+Khovanov 同调把链环的多项式信息提升为分次同调群。链环之间的曲面可以诱导映射。这使得四维流形中嵌入曲面的局部替换有机会留下可计算的代数信息。
+
+论文 \src{6} 研究有理系数的 skein lasagna 模，即用带局部标记的曲面作生成元并施加来自链环同调的关系。作者报告，在所构造的流形中，同一环面的正反定向平行副本成对出现，改变副本对数得到线性无关的类。普通二维同调看不到这种区别，因为 $H_2(\Sigma)=0$。关键工作是证明局部计算经过整体粘合后仍保留独立性。
+
+\subt{形式化项目采用的路线}
+按项目第 381 组说明 \src{7}，Lean 路线通过环面填充构造流形，用非阿贝尔单极子计数直接排除到标准球面的微分同胚。该说明明确区分了这一论证与配套稿件中的证明。由此不能推断每一篇稿件的所有加强结论均已逐条形式化。
+
+\subt{怎样读依赖这项工作的文章}
+Verjovsky 的 12 月 6 日预印本 \src{8} 明确以 \src{6} 的定理 1.1 为假设讨论推论。它给出的是条件性推导。若引用其中一个结论，应核对所用假设是否只要一个异种球面的存在，还是需要文中更强的嵌入性质。仅凭存在性无法自动移除所有附加条件。
+
+\unitpage{7\quad 一份三角剖分可以验证什么}
+Faber 与 Murphy 于 2026 年 12 月 15 日公布的预印本 \src{9} 给出了与前述 Lean 构造对应的有限单纯模型。文中报告简化后的各维单形数为
+\[
+ (f_0,f_1,f_2,f_3,f_4)=(83,1929,6906,8430,3372).
+\]
+这些数据允许我们在不运行大型程序的情况下检查几条必要条件。
+
+\subt{三条必要的计数等式}
+\key{欧拉示性数}交错和为
+\[
+ 83-1929+6906-8430+3372=2 .
+\]
+\key{余维一面的配对}每个四单形有五个四面体面，闭流形中每个这样的面属于两个四单形。因此 $5f_4=2f_3=16860$。
+
+\key{顶点链接}组合四维流形的每个顶点链接都是三维球面，欧拉示性数为零。把所有顶点链接的欧拉示性数相加，每个 $j$ 单形在其 $j+1$ 个顶点的链接中各贡献一个 $(j-1)$ 单形，故
+\[
+ 2f_1-3f_2+4f_3-5f_4=3858-20718+33720-16860=0 .
+\]
+
+\subt{从计数走到识别}
+以上等式并不能证明每个链接是球面，甚至不能单独证明基本群平凡。例如 $S^1\times S^3$ 与 $S^2\times S^2$ 的连通和也有欧拉示性数 $0+4-2=2$，基本群却为 $\Z$。
+
+该文还记录了从大剖分到小剖分的分片线性变换，以及把粘贴映射和标架与指定构造比对的过程。作者说明异种性的分析定理是引入的前提。即使完整重放这些组合变换，仍须说明源模型为何具有相应的光滑性质。本页只复核了三条计数等式。
+
+\unitpage{8\quad 从球面映射到带标架流形}
+\subt{把悬挂次数送向无穷}
+设 $[X,Y]_*$ 表示保基点同伦类。将球面映射同时在源与目标上悬挂，得到
+\[
+ \pi_{m+k}(S^m)\longrightarrow\pi_{m+1+k}(S^{m+1}).
+\]
+固定 $k\ge0$，Freudenthal 悬挂定理保证 $m>k+1$ 时这是同构。稳定值 $\pi_k^S$ 称为球面的第 $k$ 个稳定同伦群。$k=0$ 时，度数给出 $\pi_0^S=\Z$。当 $k>0$ 时，普通球面同调因次数不匹配已经无法检测这些映射的非平凡性。
+
+\subt{正则值怎样给出几何对象}
+对光滑映射 $f\colon S^{m+k}\to S^m$ 取正则值 $y$，原像是闭 $k$ 维流形。微分在法方向上给出与固定向量空间 $T_yS^m$ 的同构，选基便得到法丛标架。横截的同伦给出带标架配边，即把两个原像连接为高一维流形的边界。
+
+反过来，在带法标架的嵌入流形附近取管状邻域 $M\times D^m$，将外部压成一点，内部投到 $D^m/\bd D^m=S^m$。Pontryagin–Thom 定理把这种对应精确表为
+\[
+ \pi_k^S\cong\Omega_k^{\mathrm{fr}},
+\]
+右边是稳定带标架配边群。
+
+\subt{Kervaire 不变量}
+对 $4l+2$ 维带标架流形，模二中维相交配对具有由标架决定的二次加细 $q$，满足 $q(x+y)=q(x)+q(y)+x\cdot y$。其 Arf 不变量取值于 $\F_2$，即这里的 Kervaire 不变量。问题是，哪些维数中存在使这个值为一的闭带标架流形？
+
+\unitpage{9\quad 为什么最后一个候选维数是 126}
+Browder 的限制把可能的正维数缩小到 $2^{j+1}-2$，其中 $j\ge1$。Hill、Hopkins 与 Ravenel 在 2016 年发表于《数学年刊》的论文 \src{10} 排除了 $j\ge7$。当时前五个情形已有存在性构造。
+\[
+ \begin{array}{c|rrrrrrr}
+ j&1&2&3&4&5&6&7\\ \hline
+ 2^{j+1}-2&2&6&14&30&62&126&254
+ \end{array}
+\]
+所以当时留下的是一个具体的存在性问题。维数满足必要条件，仍要在稳定同伦群中找到相应元素。
+
+\subt{谱序列中的候选类}
+模二 Adams 谱序列从 Steenrod 代数 $\mathcal A$ 上的同调代数计算开始，逐页逼近球面稳定同伦群的二进完备化。其起始数据和次数约定为
+\[
+ E_2^{s,t}=\Ext_{\mathcal A}^{s,t}(\F_2,\F_2),\qquad
+ d_r\colon E_r^{s,t}\to E_r^{s+r,t+r-1}.
+\]
+稳定次数为 $t-s$。类 $h_j$ 位于 $(1,2^j)$，故 $h_6^2$ 位于 $(2,128)$，对应 $128-2=126$。每次通过一页都要考察微分，下一页由核模像得到。只在第二页找到一个非零类，并不足以说明它能到达最后。
+
+\subt{最后一项的进展}
+Lin、Wang 与 Xu 的论文 \src{11} 于 2024 年 12 月首次提交，所引 v2 为 2025 年 2 月版本。作者证明 $h_6^2$ 是永久循环，由检测定理得到 126 维的存在性。与先前工作合并，论文给出的完整维数表为
+\[
+ \boxed{2,\quad6,\quad14,\quad30,\quad62,\quad126.}
+\]
+本页的次数运算解释了候选的位置。排除全部有关微分是论文的实质内容，远超这一步算术。
+
+\unitpage{10\quad 色层同伦论与望远镜猜想}
+固定素数 $p$。稳定同伦论用谱来统一处理反复悬挂后的对象。给定谱 $E$，若映射 $f$ 经广义同调 $E_*$ 后成为同构，就称它为 $E$ 等价。局部化 $L_E$ 将这类映射变成同构。研究者希望分层理解哪些信息可以被各类广义同调检测。
+
+\subt{两种截取周期信息的方式}
+高度 $n$ 的 Morava $K$ 理论 $K(n)$ 在正高度有分次系数环 $\F_p[v_n^{\pm1}]$，其中 $|v_n|=2(p^n-1)$。它给出一种检测第 $n$ 层的手段。
+
+另一种做法从适当的有限 $p$ 局部谱 $F$ 出发。取一个 $v_n$ 周期自映射 $\Sigma^d F\to F$，沿反复移位的映射构造同伦直极限
+\[
+ T(n)=\operatorname{hocolim}
+ (F\longrightarrow\Sigma^{-d}F\longrightarrow\Sigma^{-2d}F\longrightarrow\cdots).
+\]
+这里 $F$ 的类型为 $n$，即更低高度的 Morava $K$ 理论在它上面消失而 $K(n)_*F\ne0$。这种反复取极限的构造称为望远镜。
+
+\subt{一个猜想失败后还可以问什么}
+Ravenel 的望远镜猜想的一种表述是 $L_{T(n)}$ 与 $L_{K(n)}$ 是否相同。Burklund、Hahn、Levy 与 Schlank 的论文 \src{12} 用代数 $K$ 理论构造反例，对每个素数和每个高度 $n\ge2$ 给出两种局部化不同的结论。这里比较的是整个局部化过程，不能由此推断每个谱上的结果都不同。
+
+Liang 在 2026 年预印本 \src{13} 中进一步研究一般对称幺半范畴中的类似命题，给出按层拼接及下降的结果。读这类推广时，应先列出所用的范畴与局部化，再判断它与原猜想的关系。
+
+\unitpage{11\quad 从一个过滤参数到两个参数}
+上一讲只改变点与点之间的距离阈值。若每个点还带有噪声评分 $w(x)$，可以只保留 $w(x)\le t$ 的点，再以距离阈值 $r$ 构造 Rips 复形 $K_{r,t}$。两个阈值都增大时有包含
+\[
+ K_{r,t}\subseteq K_{r',t'}\qquad(r\le r',\ t\le t').
+\]
+固定同调次数及域 $k$，置 $M_{r,t}=H_q(K_{r,t};k)$。这给出从坐标偏序到向量空间的函子，称为双参数持续模。以下例子在有限网格上讨论抽象持续模。
+
+\subt{线性代数的困难出现在何处}
+一条有限全序上的有限维表示可分解成区间模的直和。区间模在一段连续指标上取 $k$，内部映射为恒等，其余位置为零。每段出现的次数由各映射的秩决定。
+
+现在取正方形偏序，左下角为零空间，右下和左上各为 $k$，右上为 $k^2$。两支从零出发的映射均为零。其余两支映射为 $f,g\colon k\to k^2$，考虑
+\[
+ \begin{array}{c|cc|c}
+ & f(1)&g(1)&\dim(\im f\cap\im g)\\ \hline
+ M&e_1&e_1&1\\
+ N&e_1&e_2&0
+ \end{array}
+\]
+这里 $e_1,e_2$ 为标准基。每个可比较点对的映射秩在两例中都一样，沿任何全序子集限制也得到同构表示。
+
+\subt{缺失的数据}
+若存在函子同构，右上角必须用同一个可逆矩阵同时搬运两条像直线。它保持交空间的维数，所以这样的同构不存在。分别观察每一条路径，会忘记不同路径抵达同一空间后像的相对位置。这也是多参数问题与本书分块矩阵主题的直接联系。
+
+\unitpage{12\quad 带符号的条形码分解了什么}
+设 $P$ 为有限偏序集。对 $s\le t$ 记 $\rho(s,t)=\rk(M_s\to M_t)$。对 $a\le b$，定义闭区间 $[a,b]=\{x:a\le x\le b\}$。该区间的指示模在其内部取一维空间及恒等映射，外部取零。其秩函数为
+\[
+ \rho_{[a,b]}(s,t)=\begin{cases}1,&a\le s\le t\le b,\\0,&\text{其他情形}.\end{cases}
+\]
+所以若要求 $\rho=\sum m_{a,b}\rho_{[a,b]}$，就等价于
+\[
+ \rho(s,t)=\sum_{[a,b]\supseteq[s,t]}m_{a,b}.
+\]
+按区间从大到小递推，每次减去所有严格包含它的区间已给出的贡献，得到唯一的一组整数。这就是有限偏序集上的 Möbius 反演。
+
+\subt{负系数怎样出现}
+在正方形偏序中记最小点为 $o$，两个中间点为 $a,b$，最大点为 $t$。令 $M_o=M_a=M_b=k$，$M_t=0$，从 $o$ 到 $a,b$ 都为恒等。于是
+\[
+ \rho_M=\rho_{[o,a]}+\rho_{[o,b]}-\rho_{[o,o]} .
+\]
+两条分支分别要求一个区间，但它们在起点都贡献一维，必须减去重复计算的一维。这里的负号只表示秩函数的整数线性组合。实际向量空间的直和分解中没有负重数。
+
+\subt{研究进展}
+Botnan、Oppermann 与 Oudot 的论文 \src{14} 系统研究了带符号条形码、秩分解及其与秩正合分解的关系。在秩正合的短正合列中，各可比较点对的映射秩具有可加性。这使同调代数中的交错求和有了具体解释。由第 11 节可见，即使精确恢复秩函数，仍可能没有恢复原表示。
+
+\unitpage{13\quad 怎样比较和编码多参数数据}
+\subt{把分类、稳定性和向量化分开}
+若将数据变成可用于统计的数列，至少有三件事需要说明。第一，数列能区分哪些对象？第二，原始数据的小扰动会让数列改变多少？第三，只留有限项时误差如何控制？这三件事需要不同的证明。
+
+对有限带符号点图 $D=\sum_i m_i[p_i]$，给定一列试验函数 $\varphi_j$，可取
+\[
+ \Phi(D)=\left(\sum_i m_i\varphi_j(p_i)\right)_{j\ge1}.
+\]
+若函数族能分离所考虑的点图，便得到单射。即使如此，若点图只编码持续模的秩函数，第 11 节的两个例子仍会得到同一个输出。
+
+\subt{一项具体的稳定性估计}
+设 $D'=\sum_i m_i[p_i']$，即已给定保持系数的配对，且 $\varphi$ 是 $L$-Lipschitz 函数。由三角不等式，
+\[
+ \left|\sum_i m_i\varphi(p_i)-\sum_i m_i\varphi(p_i')\right|
+ \le L\sum_i|m_i|\,d(p_i,p_i').
+\]
+这只控制一个坐标。若要对整列用 $\ell^2$ 范数求界，还可以要求各坐标的 Lipschitz 常数平方可和。若允许点的产生、消去，必须先定义处理这些变化的距离。
+
+\subt{近期路线与研读问题}
+Bubenik 与 Ross 的 2025 年预印本 \src{15} 针对可由带符号持续图表示的某些多参数对象，利用逐步细化的三角剖分构造 Lipschitz 函数的 Schauder 基，再通过求值嵌入实数列空间。该工作还讨论了在更大测度空间中的极小性。
+
+\key{研读问题}若在每个汇合点补记所有两两像空间的交维数，能否恢复整个表示？练习 4 用四条直线给出反例。它也提示，可以寻找在共同换基下保持的更精细数据。
+
+\unitpage{练习}
+\subt{1\quad 基础题：有限商与一次上同调}
+设连通有限 CW 复形 $X$ 的整数一维同调为
+$\Z^2\oplus\Z/4\Z\oplus\Z/6\Z$。分别计算 $p=2,3,5$ 时 $H^1(X;\F_p)$ 的维数。再数出从 $\pi_1(X)$ 到加法群 $\Z/4\Z$ 的全部同态及其中的满同态个数。
+
+\subt{2\quad 基础题：从剖分中挖掉一个四单形}
+假定第 7 节的数据来自闭组合四维流形的普通单纯剖分。去掉一个四单形的开内部，保留所有真面。求所得剖分的面向量、欧拉示性数和边界四面体数。说明为什么这些数据无法判定剩下的流形是否微分同胚于标准四球 $D^4$。
+
+\subt{3\quad 进阶题：二次加细}
+取 $V=\F_2^2$，配对 $\omega((x,y),(s,t))=xt+ys$。列出所有满足
+\[
+ q(v+w)=q(v)+q(w)+\omega(v,w)
+\]
+的函数 $q\colon V\to\F_2$。在标准辛基 $e,f$ 下用 $\operatorname{Arf}(q)=q(e)q(f)$，分别计算两类函数的零点数。由此解释为什么只知道中维相交配对不够。
+
+\subt{4\quad 补充题：相同的交维数仍不够}
+在实数域上取四个互不可比的点，各有一支箭头指向同一个最大点。四个源空间均为 $\R$，目标为 $\R^2$。四个映射把 $1$ 依次送到
+\[
+ e_1,\quad e_2,\quad e_1+e_2,\quad e_1+\lambda e_2,
+ \qquad\lambda\in\R\setminus\{0,1\}.
+\]
+证明所有两两交维数都与 $\lambda$ 无关，但保持源点标号的表示同构必须保持 $\lambda$。怎样把此例放入一个双参数有限网格？
+
+\key{提示}先找同时保持前三条直线的可逆矩阵。网格中可把四个源点放在一条反对角线上，用各点下方已有直线的张成空间。
+
+\unitpage{参考解答}
+\subt{1\quad 把目标群的阶也考虑进去}
+自由部分贡献两维。$p=2$ 时两个挠因子各贡献一维，$p=3$ 时只有后一项贡献，$p=5$ 时均无贡献。因此答案依次为 $4,3,2$。到 $\Z/4\Z$ 的同态由交换化决定，共有
+\[
+ 4^2\gcd(4,4)\gcd(6,4)=128
+\]
+个。非满同态的像包含在唯一的二阶子群中，故有 $2^4=16$ 个。满同态共有 $112$ 个。
+
+\subt{2\quad 边界面的贡献}
+面向量变为 $(83,1929,6906,8430,3371)$，欧拉示性数减一变为 $1$。原单形的五个四面体面各只剩一个相邻四单形，成为边界。也可由 $2f_3-5f_4=5$ 核对。面数没有记录完整粘贴方式。即使能确认拓扑类型，识别相应光滑结构仍需额外论证。
+
+\subt{3\quad 四个函数与两种零点数}
+代入零向量得 $q(0)=0$。令 $a=q(e),b=q(f)$，则 $q(e+f)=a+b+1$。所以全部函数为 $q(x,y)=xy+ax+by$，展开即可验证。$ab=0$ 的三种情形各有三个零点。$a=b=1$ 时只有原点为零。四个函数的极化配对都是同一个 $\omega$，但其 Arf 不变量并不相同。
+
+\subt{4\quad 四条有标号直线}
+任意两条直线都不同，交维数为零。保持前两条线的目标换基矩阵为对角矩阵，保持第三条线又迫使两个对角元相等。标量矩阵不能改变第四条线的斜率，故 $\lambda$ 必须相等。
+
+在 $\{0,1,2,3\}^2$ 中取 $(i,3-i)$，$0\le i\le3$，依次放置四条线。每个网格点取所有小于等于该点的源点所给直线之和，空和取零。各箭头取包含。限制到四个源点和最大点就恢复原例。每个像都是零、指定直线或全平面，所以所有秩和两两交维数仍与参数无关。
+
+\unitpage{文献与研读入口（一）}
+{\small
+点击题名可打开论文或项目说明。文献按正文首次引用排序。arXiv 编号用于定位所读文本，标出版本号时链接到相应版本。
+
+\subt{紧空间与有限商}
+\paper{1}{Will Brian、Alan Dow（2019）}{https://arxiv.org/abs/1901.06055}{Small cardinals and small Efimov spaces.}
+从问题的两种结局进入小基数与紧空间构造。先读引言中的空间条件。
+
+\paper{2}{Tomasz Kania、Jerzy {\fontspec{Latin Modern Roman}Kąkol}（2026，v2）}{https://arxiv.org/abs/2609.19351v2}{Separable quotients of pointwise function spaces and relative consistency.}
+把假设菱形原则的构造、ZFC 中的等价性及相对一致性结论分别列出。
+
+\paper{3}{Yi Liu（2022，v2）}{https://arxiv.org/abs/2011.09412v2}{Finite-volume hyperbolic 3-manifolds are almost determined by their finite quotient groups.}
+对照基本群的有限歧义和一次上同调上附加结构的唯一性。
+
+\paper{4}{T. Cheetham-West、X. Xu（2026）}{https://arxiv.org/abs/2603.20822v1}{Profinite rigidity for two-bridge links and 3-tangle Montesinos links.}
+注意比较对象是紧可定向三维流形的基本群，结论涉及指定的链环族。
+
+\subt{光滑四维拓扑}
+\paper{5}{Trevor Oliveira-Smith（2026）}{https://arxiv.org/abs/2603.23717v1}{A Dunfield--Gong 4-Sphere is Standard.}
+从具体的把手图变化理解如何把一个给定候选化为标准球面。
+
+\paper{6}{OpenAI（2026 年 12 月 4 日）}{https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026}{Exotic four-spheres detected by Khovanov homology.}
+阅读主定理时分开记录存在性、把手限制和光滑嵌入限制。
+
+\paper{7}{OpenAI（项目说明）}{https://github.com/openai/math/blob/main/lean/docs/381.md}{Lean formalization, family 381.}
+对照\href{https://github.com/openai/math/blob/main/history.md}{项目发布记录}查看形式化命题与各篇论文的对应关系。项目链接指向动态分支。
+}
+
+\unitpage{文献与研读入口（二）}
+{\small
+\paper{8}{Alberto Verjovsky（2026 年 12 月 6 日）}{https://arxiv.org/abs/2612.09805v1}{Conditional consequences of the proposed exotic four-spheres for four-manifolds and solenoids.}
+注意文中条件性结论所依赖的具体定理编号。
+
+\paper{9}{Vance Faber、Michael Murphy（2026 年 12 月 15 日）}{https://arxiv.org/abs/2612.25448v1}{An 83-vertex triangulation of the OpenAI Lean Exotic 4-sphere.}
+区分有限模型的构造、分片线性变换记录与异种性的来源。
+
+\subt{稳定同伦论}
+\paper{10}{M. A. Hill、M. J. Hopkins、D. C. Ravenel（2016）}{https://annals.math.princeton.edu/2016/184-1/p01}{On the nonexistence of elements of Kervaire invariant one.}
+Annals of Mathematics 184，1--262。对照摘要，确认为什么当时还留有 126 维。
+
+\paper{11}{Weinan Lin、Guozhen Wang、Zhouli Xu（2025，v2）}{https://arxiv.org/abs/2412.10879v2}{On the Last Kervaire Invariant Problem.}
+从主定理回溯 $h_6^2$ 的永久循环问题，区分谱序列次数与存活性。
+
+\paper{12}{Robert Burklund、Jeremy Hahn、Ishan Levy、Tomer M. Schlank（2023）}{https://arxiv.org/abs/2310.17459v1}{$K$-theoretic counterexamples to Ravenel's telescope conjecture.}
+核对高度与素数的量词，关注代数 $K$ 理论如何提供区分两个局部化的对象。
+
+\paper{13}{Jiacheng Liang（2026，v2）}{https://arxiv.org/abs/2609.03375v2}{Generalized Telescope Conjecture.}
+适合已接触张量三角几何的读者。先比较一般命题与经典命题的表述。
+
+\subt{多参数持续同调}
+\paper{14}{Magnus Bakke Botnan、Steffen Oppermann、Steve Oudot}{https://doi.org/10.1007/s10208-024-09672-9}{Signed Barcodes for Multi-parameter Persistence via Rank Decompositions and Rank-Exact Resolutions.}
+Foundations of Computational Mathematics，另有\href{https://arxiv.org/abs/2107.06800v3}{作者版本}。
+
+\paper{15}{Peter Bubenik、Zachariah Ross（2025）}{https://arxiv.org/abs/2510.10347v1}{A Schauder Basis for Multiparameter Persistence.}
+先明确输入的带符号持续图类别，再检查函数族分离点图的条件。
+}
+\end{document}
