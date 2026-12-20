@@ -1,0 +1,429 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={拓扑学基础（十五）帽积与 Poincaré 对偶}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}帽积与 Poincaré 对偶\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rel}{\mathrel{\simeq_{\partial}}}
+\newcommand{\rev}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bd}{\partial}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\newcommand{\cell}{C^{\mathrm{cell}}}
+\newcommand{\RP}{\mathbb{R}\mathrm P}
+\newcommand{\CP}{\mathbb{C}\mathrm P}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ev}[2]{\langle #1,#2\rangle}
+\unitpage{拓扑学基础（十五）帽积与 Poincaré 对偶}
+{\large 在环面上测量水平方向的绕数，为什么会得到一条竖直的圈？}
+
+沿用上一讲的环面 $\T^2$。记水平、竖直方向的有向环路为 $A,B$，相应的一次上同调类为 $a,b$。其中 $a$ 在 $A$ 上取值 $1$，在 $B$ 上取值 $0$。选定基本类 $[\T^2]$ 使 $\ev{a\smile b}{[\T^2]}=1$。本讲要说明
+\[
+ [\T^2]\frown a=B,\qquad [\T^2]\frown b=-A .
+\]
+第一个等式有直观解释。固定第一坐标得到一条竖直的圆周。横向走一圈会穿过它一次，平行于它的闭路则可以移开。帽积把测量绕数的规则变成了与之对应的几何对象。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 要回答的问题\\[3pt]
+2--4 & 帽积与相对帽积 & 前面求值、后面留链，符号如何确定？\\
+5--6 & 定向、基本类与对偶 & 什么时候可以用基本类做帽积？\\
+7--8 & 对偶胞腔证明 & 一个单形怎样对应互补维数的胞腔？\\
+9--10 & 环面与完美配对 & 为什么对偶映射会交换两个方向？\\
+11--12 & 相交数与映射度 & 怎样由杯积计算交点和映射的限制？\\
+13--14 & 有边界与非紧流形 & 相对群与紧支撑各在哪里出现？\\
+15--16 & 练习与参考解答 & 如何检验符号、挠元和边界条件？
+\end{tabular}
+
+\subt{约定}
+采用第十四讲的前面杯积公式。帽积把链写在左边，上链写在右边。$R$ 为非零交换含幺环，默认系数为 $\Z$。流形假定 Hausdorff、第二可数，闭流形指紧且无边界的流形。主要讨论连通情形。
+
+\unitpage{1\quad 在前面求值，留下后面}
+设 $u\in C^p(X;R)$，$\sigma\colon\Delta^n\to X$ 是奇异单形。用 $\sigma[i,\ldots,j]$ 表示限制到所列顶点张成的有序面。对 $0\le p\le n$ 定义
+\[
+ \boxed{\sigma\frown u=u(\sigma[0,\ldots,p])\,\sigma[p,\ldots,n].}
+\]
+当 $p>n$ 时取零。双线性延拓得到 $C_n(X;R)\times C^p(X;R)\to C_{n-p}(X;R)$。两个面共享第 $p$ 个顶点。
+
+例如三角形与一次上链的帽积是 $u(\sigma[0,1])\,\sigma[1,2]$。当 $p=n$ 时留下末顶点，故对零链取增广 $\epsilon$ 后有 $\epsilon(c\frown u)=u(c)$。
+
+\subt{边界公式}
+对 $p$ 次上链有
+\[
+ \boxed{\bd(c\frown u)=(-1)^p\bigl((\bd c)\frown u-c\frown\delta u\bigr).}
+\]
+对 $n>p$ 展开验证，简写 $u[i,\ldots,j]=u(\sigma[i,\ldots,j])$。在 $(\bd\sigma)\frown u$ 中，删去 $i\le p$ 的项为
+\[
+ \sum_{i=0}^p(-1)^i u[0,\ldots,\widehat i,\ldots,p+1]\,\sigma[p+1,\ldots,n].
+\]
+它们与 $\sigma\frown\delta u$ 的前 $p+1$ 项相消。减去其末项后留下 $(-1)^p u[0,\ldots,p]\,\sigma[p+1,\ldots,n]$。其余删去 $i>p$ 的项系数为 $(-1)^i$。提出 $(-1)^p$ 即得后面各面的边界符号。$n\le p$ 时等式两边均为零。
+
+\subt{下降到同调}
+若 $c$ 闭且 $u$ 闭，则帽积也是循环。保持 $u$ 闭时，$(\bd b)\frown u=(-1)^p\bd(b\frown u)$。保持 $c$ 闭时，若 $u=\delta v$，则 $c\frown u=(-1)^p\bd(c\frown v)$。因此改变任一代表都不影响同调类。
+
+\unitpage{2\quad 帽积、杯积与求值}
+\subt{连续取两次帽积}
+令 $u,v$ 分别为 $p,q$ 次上链。在 $\sigma$ 上先读 $0$ 到 $p$，再读 $p$ 到 $p+q$，余下的部分从 $p+q$ 开始。由上一讲的杯积定义，
+\[
+ (c\frown u)\frown v=c\frown(u\smile v).
+\]
+恒为 $1$ 的零次上链满足 $c\frown1=c$。这两条性质使同调成为上同调环的右模，右乘 $p$ 次类会把维数降低 $p$。
+
+\subt{与杯积配对的关系}
+若 $x\in H_n(X;R)$，$\alpha\in H^p(X;R)$，$\beta\in H^{n-p}(X;R)$，对上述等式取增广得到
+\[
+ \boxed{\ev{\beta}{x\frown\alpha}=\ev{\alpha\smile\beta}{x}.}
+\]
+右端先写 $\alpha$。若交换顺序，将多出 $(-1)^{p(n-p)}$。在域系数下，同调类由所有同次上同调类的求值确定，故上式可直接用于计算帽积。整数值求值会忽略同调中的挠元。
+
+\subt{投影公式}
+对 $f\colon X\to Y$，$x\in H_n(X;R)$，$\alpha\in H^p(Y;R)$，有
+\[
+ f_*(x\frown f^*\alpha)=f_*x\frown\alpha .
+\]
+在单形上，前面的系数都是 $\alpha$ 的代表在 $f\sigma[0,\ldots,p]$ 上的值，后面都是 $f\sigma[p,\ldots,n]$，故公式在链级就成立。
+
+\key{检查}对圆周的正向生成元 $z$ 及满足 $\ev{u}{z}=1$ 的一次类 $u$，有 $z\frown u=[\mathrm{pt}]$。设 $f(w)=w^m$，则左端由 $f^*u=mu$ 得到 $m[\mathrm{pt}]$，右端由 $f_*z=mz$ 得到相同结果。
+
+\unitpage{3\quad 相对帽积如何处理边界}
+设 $A\subseteq X$。若 $c$ 代表 $H_n(X,A;R)$ 中的类，则只知道 $\bd c$ 落在 $A$ 中。第 1 节的边界公式给出两种消去这项的办法。
+
+\subt{把结果也看成相对链}
+对 $X$ 上的余循环 $u$，$(\bd c)\frown u$ 仍在 $A$ 中。把 $c$ 改为 $c+a$，其中 $a$ 在 $A$ 中，只会多出 $a\frown u$。于是得到
+\[
+ H_n(X,A;R)\times H^p(X;R)\longrightarrow H_{n-p}(X,A;R).
+\]
+记 $i\colon A\hookrightarrow X$，$\bd_*$ 为空间对的连接同态。取代表的实际边界即可得到
+\[
+ \bd_*(x\frown\alpha)=(-1)^p(\bd_*x)\frown i^*\alpha.
+\]
+
+\subt{让上链在边界上为零}
+若 $u$ 本身在 $A$ 的链上为零，则 $(\bd c)\frown u$ 已经是零链，且 $a\frown u=0$。故有
+\[
+ H_n(X,A;R)\times H^p(X,A;R)\longrightarrow H_{n-p}(X;R).
+\]
+若相对上链改变一个相对余边界 $\delta v$，则 $(\bd c)\frown v=0$。第 1 节的计算仍给出绝对边界。两种构造都与更换代表相容。
+
+\subt{区间上的区别}
+令 $I=[0,1]$，$A=\{0,1\}$，取从左到右的标准道路 $c$。与单位元取帽积留下相对类 $[c]$，它的连接像是 $[1]-[0]$。
+
+另取零次上链 $h(t)=t$（此例用实系数）。$\delta h$ 在 $A$ 上为零，且 $c\frown\delta h=[1]$，给出绝对零维同调生成元。虽然 $\delta h$ 在 $I$ 上是余边界，$h$ 却没有在 $A$ 上消失，故不能据此把相对类判为零。
+
+\unitpage{4\quad 局部定向怎样拼成基本类}
+设 $M$ 为无边界 $n$ 维流形。第十二讲的切除计算给出
+\[
+ H_n(M,M\setminus\{x\};R)\cong R.
+\]
+选取这个自由秩一模的生成元 $\mu_x$ 叫作在 $x$ 处选定局部定向。整数情形有两种选择，模二时只有一种。
+
+\subt{相容性}
+要求每个点附近有开坐标球 $U$ 及一个类 $\mu_U\in H_n(M,M\setminus U;R)$，对所有 $y\in U$，自然映射把 $\mu_U$ 送到 $\mu_y$。可在较大的坐标图中取闭包仍在图内的小球。一个处处相容的选择叫作 $R$ 定向。坐标图交叠时，局部生成元必须给出同一个方向。
+
+\key{基本类定理（引用）}若 $M$ 为连通闭 $R$ 定向流形，则存在唯一的 $[M]\in H_n(M;R)$，在每个点的局部像为 $\mu_x$，且 $[M]$ 生成 $H_n(M;R)\cong R$。整数定向反转时基本类变号。
+
+\subt{剖分中怎样看见基本类}
+在有限三角剖分的闭组合流形上，给各顶维单形选相容定向。每个余维一面恰邻接两个顶维单形，诱导的面定向相反。把定向顶维单形相加就得到循环。在每个顶维单形内部，它给出所选局部生成元。由局部相容性，这个循环代表基本类。
+
+\subt{不可定向时}
+沿某条闭路搬运整数局部定向可能回到原来的相反数。例如 $\RP^2$ 的整数顶维同调为零，无法选取整数基本类。改用 $\F_2$ 后两种符号合一，每个闭流形都有模二基本类。若要保留整数信息，可把方向变化记入定向局部系统。
+
+\unitpage{5\quad Poincaré 对偶定理}
+\key{闭流形版}若 $M$ 是连通闭 $R$ 定向 $n$ 维流形，则对所有 $p$，
+\[
+ \boxed{D_M\colon H^p(M;R)\xrightarrow{\ \cong\ }H_{n-p}(M;R),
+ \qquad D_M(\alpha)=[M]\frown\alpha .}
+\]
+一般拓扑流形的定理在此引用。第 6、7 节在有限组合流形上证明这个映射确为同构。本文把从上同调到同调的方向记为 $D_M$。给定同调类 $x$ 时，称 $D_M^{-1}x$ 为它的对偶上同调类。
+
+\subt{先检查两端}
+在零次，$D_M(1)=[M]$。在顶次，$D_M(\omega)$ 的增广是 $\ev{\omega}{[M]}$，故归一化的顶次类对应点类。中间次数则由
+\[
+ \ev{\beta}{D_M(\alpha)}=\ev{\alpha\smile\beta}{[M]}
+\]
+联系到互补次数的杯积。若换成相反的整数定向，所有 $D_M$ 同时变号。
+
+\subt{例：实射影平面}
+由第十四讲 $H^*(\RP^2;\F_2)=\F_2[x]/(x^3)$，$|x|=1$。设 $z$ 为模二基本类，则
+\[
+ z\frown1=z,\qquad z\frown x=\text{非零的一维类},\qquad
+ z\frown x^2=[\mathrm{pt}].
+\]
+中间一项可由 $\ev{x}{z\frown x}=\ev{x^2}{z}=1$ 直接检验。若误用常系数整数对偶，零次的 $\Z$ 就无法与顶维的零群对应。
+
+\subt{定向局部系统的表述}
+记 $\mathcal O$ 为纤维为整数局部同调、沿路按定向符号搬运的系统。对任意连通闭流形，带扭曲系数的基本类给出 $H^p(M;\Z)\cong H_{n-p}(M;\mathcal O)$。这是局部系数对偶定理的特例，此处只述结论。
+
+\unitpage{6\quad 重心细分中的对偶胞腔}
+设 $K$ 是有限闭组合 $n$ 维流形的三角剖分。这里要求每个 $p$ 单形 $\sigma$ 的链接是分片线性 $(n-p-1)$ 球面，顶维时链接按空球面处理。链接由与 $\sigma$ 顶点不交、并上 $\sigma$ 仍为单形的面组成。
+
+\subt{从面链得到一个闭球}
+记 $b_\tau$ 为面 $\tau$ 的重心。定义闭对偶胞腔 $D(\sigma)$ 为以下所有重心单形及其面的并：
+\[
+ [b_\sigma,b_{\tau_1},\ldots,b_{\tau_j}],
+ \qquad \sigma\subsetneq\tau_1\subsetneq\cdots\subsetneq\tau_j .
+\]
+严格包含 $\sigma$ 的面去掉 $\sigma$ 的顶点，恰好对应链接的非空面。故 $D(\sigma)$ 是以 $b_\sigma$ 为顶点、以链接的重心细分为底的锥。于是它是闭 $(n-p)$ 球，且
+\[
+ \bd D(\sigma)=\bigcup_{\substack{\tau\supset\sigma\\\dim\tau=p+1}}D(\tau).
+\]
+每个点属于唯一一个重心单形的相对内部，其面链的最小面决定它落入哪个对偶开胞腔。这些球因此组成一个正则胞腔分解 $K^\vee$。
+
+\subt{二维图景}
+闭曲面的一张三角面对应其重心。一条边对应从相邻一张面的重心出发、经边中点到另一张面重心的折线。一个顶点对应围绕它的闭多边形。原来某条边含一个顶点，现在相应的对偶折线落在对偶多边形的边界上。
+
+\subt{还需检查什么}
+每个 $p$ 单形对应一个 $(n-p)$ 胞腔，故两侧链群有同样数目的基。为证明对偶，还要核对边界符号，并识别所得映射就是帽积。下一节在同一条细分基本链上完成这两件事。
+
+\unitpage{7\quad 对偶胞腔为何给出帽积}
+给 $K$ 的顶点全序，定向顶维基本链细分后记为 $z'$。每个顶维小单形按面维数递增排列，形如
+\[
+ [b_{\tau_0},\ldots,b_{\tau_n}],\qquad
+ \tau_0\subsetneq\cdots\subsetneq\tau_n,\quad\dim\tau_i=i,
+\]
+带有细分定向给出的符号。末顶点映射 $\lambda\colon\sd K\to K$ 把 $b_\tau$ 送到 $\tau$ 的最大顶点。每条面链上的像弱递增，重复顶点的单形按零处理。它与恒等映射在每个原单形中直线同伦。
+
+\subt{一个基上链留下哪几项}
+设 $\sigma=[v_0<\cdots<v_p]$，用 $\sigma^*$ 表示相应的单纯基上链。考察
+\[
+ F_p(\sigma^*)=z'\frown\lambda^*(\sigma^*).
+\]
+前 $p+1$ 个顶点的像必须依次是 $v_0,\ldots,v_p$。每一步恰加一个顶点且最大值严格增大，故必有 $\tau_i=[v_0,\ldots,v_i]$（$0\le i\le p$）。余下的后面恰好让 $D(\sigma)$ 的每个顶维小单形出现一次，系数为原来的定向符号。
+
+\subt{由链到同调}
+由第 1 节，$\bd F_p=(-1)^{p+1}F_{p+1}\delta$。右边支撑在对偶胞腔的边界上，所以内部公共面相消。故上述带符号的和是 $D(\sigma)$ 的相对基本链，给出一个胞腔基元。其实际边界投到下一层相对群，正是胞腔边界。于是 $F_p$ 逐次把基送到基，且把余循环、余边界分别对应到循环、边界，诱导同构。
+
+这里用了单纯与奇异理论的相容性。将奇异上链限制到有序仿射单形，由第十二讲的比较定理及万有系数定理诱导同构。该限制与前后面公式相容，故用 $z'$ 计算的正是奇异帽积。末顶点映射同伦于恒等，所得同构即 $D_M$。
+
+\unitpage{8\quad 环面上的两个方向}
+仍取第十四讲的正方形，记四角依次为 $P=(0,0)$、$Q=(1,0)$、$S=(0,1)$、$T=(1,1)$。有序三角形经商映射送入环面。基本循环为
+\[
+ z=[P,Q,T]-[P,S,T].
+\]
+水平正向边记为 $A$，竖直正向边记为 $B$。取圆周绕数余循环沿两投影的拉回 $a,b$。在两条前边上，它们的取值为
+\[
+ \begin{array}{c|cc|c}
+ \text{前边}&a&b&\text{留下的后边}\\ \hline
+ [P,Q]&1&0&[Q,T]=B\\
+ {[P,S]}&0&1&[S,T]=A
+ \end{array}
+\]
+因此直接在链上得到 $z\frown a=B$，$z\frown b=-A$。第二个负号来自基本循环里第二张三角形的系数。
+
+\subt{独立地从杯积核对}
+已知 $a^2=b^2=0$，$\ev{ab}{[z]}=1$，$\ev{ba}{[z]}=-1$。取行标为求值上链、列标为输入上链，得到
+\[
+ [D_{\T^2}]_{(A,B)\leftarrow(a,b)}
+ =\begin{pmatrix}
+ \ev{aa}{[z]}&\ev{ba}{[z]}\\
+ \ev{ab}{[z]}&\ev{bb}{[z]}
+ \end{pmatrix}
+ =\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+这里行列顺序值得检查。第 $i$ 行、第 $j$ 列计算的是第 $j$ 个输入类先杯乘第 $i$ 个测试类。若直接抄写通常的杯积配对矩阵，便会漏掉转置。
+
+\subt{反过来找对偶类}
+对 $x=rA+sB$，解得 $D_{\T^2}^{-1}x=sa-rb$。例如水平环路的对偶类为 $-b$。由此可见，沿环路求值的对偶基与通过基本类定义的对偶是两种不同的对应关系。
+
+\unitpage{9\quad 完美配对与整数挠元}
+\subt{域系数}
+设 $M$ 是闭 $k$ 定向 $n$ 维流形，$k$ 为域。对偶同构与域上的万有系数定理给出
+\[
+ H^{n-p}(M;k)\cong\Hom_k(H_{n-p}(M;k),k)
+ \cong\Hom_k(H^p(M;k),k).
+\]
+这个对应把 $\beta$ 送到泛函 $\alpha\mapsto\ev{\alpha\smile\beta}{[M]}$。交换两次序只差分次符号，故两侧都与对方的对偶空间同构，称为完美配对。
+
+若各维有限，例如有有限三角剖分，就有 $b_p=b_{n-p}$。当 $n$ 为奇数时，欧拉示性数交错和中互补次数成对抵消，故 $\chi(M)=0$。
+
+\subt{整数系数}
+设 $M$ 闭且整数定向，同调有限生成。记 $T_j$ 为 $H_j(M;\Z)$ 的挠子群。由万有系数定理，
+\[
+ 0\to\Ext^1_{\Z}(H_{p-1},\Z)\to H^p(M;\Z)
+ \to\Hom_{\Z}(H_p,\Z)\to0 .
+\]
+右端自由，左端与 $T_{p-1}$ 非典范同构。结合对偶得到
+\[
+ \rk H_{n-p}=\rk H_p,\qquad T_{n-p}\cong T_{p-1}\quad(1\le p\le n).
+\]
+挠元的配对次数相差一维。整数杯积在基本类上的求值杀掉任一变量中的挠元。除去挠子群后，由上式和对偶得到自由部分上的幺模配对，即在整数基下矩阵行列式为 $\pm1$。
+
+\subt{例：三维实射影空间}
+$\RP^3$ 可定向，整数同调从零到三维为 $\Z,\Z/2\Z,0,\Z$。对应上同调为 $\Z,0,\Z/2\Z,\Z$。二次上同调中的非零类与基本类取帽积得到一维挠元，尽管所有整数一次类在该挠元上的求值均为零。
+
+\unitpage{10\quad 相交数与中维交叉形式}
+设 $M$ 是连通闭定向 $n$ 维流形。对 $x\in H_r(M)$、$y\in H_s(M)$，定义同调交积
+\[
+ x\cdot y=D_M\bigl(D_M^{-1}x\smile D_M^{-1}y\bigr)
+ \in H_{r+s-n}(M).
+\]
+若 $r+s=n$，取零维类的增广得到相交数 $I(x,y)$。由分次交换律，交换两因子带来符号 $(-1)^{(n-r)(n-s)}$。
+
+\subt{曲面上的代数交点}
+对闭定向光滑曲面，两条横截的有向闭曲线相交于有限个点。按先第一条切向量、后第二条切向量组成的基是否与曲面定向相同，分别计 $+1,-1$。横截相交公式（引用）说明总和就是上述相交数。局部看，穿过一段定向曲线的法向小区间给出一次对偶类的局部取值，两个方向同时出现时留下一个带符号的点。
+
+在环面上取 $x=rA+sB$，$y=tA+uB$。由第 8 节，
+\[
+ I(x,y)=\ev{(sa-rb)\smile(ua-tb)}{[\T^2]}=ru-st .
+\]
+特别地 $I(A,B)=1$，$I(B,A)=-1$。代数交点数为零只说明符号总和为零，给定的曲线仍可能实际相交。
+
+\subt{中间维数}
+当 $n=2m$ 时，$H_m(M)$ 的自由部分上有双线性形式 $I$，满足
+\[
+ I(y,x)=(-1)^m I(x,y).
+\]
+有限生成时该形式幺模。若 $m$ 为奇数，它是交错形式，自由秩必为偶数。若 $m$ 为偶数，它是对称形式。例如 $\CP^2$ 的超平面类 $h$ 满足 $\ev{h^2}{[\CP^2]}=1$，故 $D(h)$ 生成的交叉形式矩阵为 $(1)$。反转流形定向会将相交数整体变号。
+
+\unitpage{11\quad 映射度与上同调的单射性}
+设 $f\colon M\to N$ 是同维连通闭整数定向流形之间的映射。由 $H_n(N)=\Z[N]$，存在唯一整数 $d$ 满足
+\[
+ f_*[M]=d[N].
+\]
+称 $d$ 为映射度。把第 2 节投影公式应用于基本类，得到
+\[
+ \boxed{f_*D_M(f^*\alpha)=d\,D_N(\alpha).}
+\]
+若改变系数，右端的 $d$ 读作 $d\,1_R$。这个等式同时描述了所有次数。
+
+\subt{什么时候能消掉映射度}
+定义保持上同调次数的同态 $f_!=D_N^{-1}f_*D_M$，则
+\[
+ f_!f^*=d\,\id .
+\]
+若 $d$ 在系数环中可逆，则 $d^{-1}f_!$ 是拉回的左逆。所以 $f^*$ 是分裂单射，且由投影公式 $f_*$ 在各维都是满射。尤其度为 $\pm1$ 的映射在整数系数下也有这两条性质。
+
+若只知道 $d\ne0$，可用有理系数得到 $b_j(M;\Q)\ge b_j(N;\Q)$。在整数系数下，$f^*$ 的核可能含被 $d$ 消去的挠元。例如定向适当选取后，二重覆盖 $S^3\to\RP^3$ 的度为 $2$，却把 $H^2(\RP^3;\Z)=\Z/2\Z$ 拉回到零。
+
+\subt{例：球面到环面}
+任何 $f\colon S^2\to\T^2$ 都有度零。否则 $H^1(\T^2;\Q)$ 应嵌入 $H^1(S^2;\Q)=0$。还可以直接看顶次类，由 $f^*a=f^*b=0$ 得 $f^*(ab)=0$。
+
+\key{方向检查}若 $f$ 为保定向同胚，$d=1$，所以 $f_*D_M=D_N(f^{-1})^*$。逆映射的出现保证等式两边的定义域相同。
+
+\unitpage{12\quad 有边界流形的 Lefschetz 对偶}
+设 $M$ 为紧连通 $R$ 定向 $n$ 维流形，边界记作 $B$。此时基本类取在 $H_n(M,B;R)$ 中，记为 $[M,B]$。按外法向在前的约定定向边界，连接同态满足
+\[
+ \bd_*[M,B]=[B],
+\]
+其中右边是各边界分支基本类之和。在剖分模型中，内部的面两两抵消，只留下边界上的面。
+
+\key{Poincaré–Lefschetz 对偶定理（引用）}第 3 节的两种相对帽积分别给出同构
+\[
+ \begin{aligned}
+ H^p(M;R)&\xrightarrow{\cong} H_{n-p}(M,B;R),\\
+ H^p(M,B;R)&\xrightarrow{\cong} H_{n-p}(M;R).
+ \end{aligned}
+\]
+两行都将输入与左侧的 $[M,B]$ 作帽积。边界为空时两行重合。
+
+\subt{先看闭球}
+对 $n\ge1$，$D^n$ 的绝对顶维同调为零，单位元对应的是相对基本类 $[D^n,S^{n-1}]$。另一行把归一化的相对顶次类送到绝对点类。这两项正好解释了为什么不能把闭流形的公式直接用于闭球。
+
+\subt{圆环上的一条横截弧}
+取 $M=S^1\times I$，按角度在前、区间参数在后的顺序定向。记 $\alpha$ 为第一投影拉回的圆周正生成元。则
+\[
+ [M,B]\frown\alpha=[\{1\}\times I]\in H_1(M,B),
+\]
+弧从 $0$ 指向 $1$。验证时，底边界的定向是正向，顶边界是反向。由第 3 节，结果的边界为 $-[B]\frown i^*\alpha$，即顶端点减底端点。又 $H_1(B)\to H_1(M)$ 满射，故 $H_1(M,B)\to H_0(B)$ 单射，端点差唯一确定这个相对类。
+
+\unitpage{13\quad 非紧流形与紧支撑}
+连通非紧无边界流形无法用一条有限奇异链覆盖所有点。例如 $H_n(\R^n)=0$（$n>0$），而 $H^0(\R^n)=\Z$。若仍要在右边得到普通同调，就应在左边加入支撑条件。
+
+\subt{用紧集的相对群定义}
+按包含关系排列 $M$ 的紧子集。若 $K\subseteq L$，则 $M\setminus L\subseteq M\setminus K$，由拉回得到
+\[
+ H^p(M,M\setminus K;R)\longrightarrow H^p(M,M\setminus L;R).
+\]
+定义紧支撑上同调为这些群的直极限
+\[
+ H_c^p(M;R)=\varinjlim_{K\subseteq M\ \text{紧}} H^p(M,M\setminus K;R).
+\]
+可把元素理解为某个紧集处的相对类。若两个代表在扩大到同一个紧集后相同，就把它们识别。紧流形可以直接取 $K=M$。
+
+\key{紧支撑对偶定理（引用）}对无边界 $R$ 定向 $n$ 维流形，有
+\[
+ H_c^p(M;R)\cong H_{n-p}(M;R).
+\]
+在紧集 $K$ 处，用相容的局部基本类 $[M]_K\in H_n(M,M\setminus K;R)$ 与相对上同调类取帽积。扩大紧集时，较大紧集的基本类限制为较小紧集的基本类，故所得普通同调类一致。
+
+\subt{计算欧氏空间}
+对 $n\ge1$，闭球族在紧集中共尾，即任一紧集都被某个闭球包含。正半径闭球的补集形变收缩到球面。由空间对正合列，只有 $H^n(\R^n,\R^n\setminus\overline B_r;R)\cong R$ 非零。扩大半径时，补集间的包含为同伦等价，故过渡映射是同构。于是 $H_c^n(\R^n;R)=R$，对应普通同调的点类。
+
+若要保留普通上同调，则可改用局部有限同调 $H^{\mathrm{lf}}_{n-p}(M;R)$。这里允许无限链，但每个紧集只能碰到有限个非零项的像。
+
+\unitpage{练习}
+\subt{1\quad 基础题：从三角形检查符号}
+对 $\sigma=[0,1,2]$ 及一次上链 $u$，记 $u_{ij}=u(\sigma[i,j])$。分别展开 $\bd(\sigma\frown u)$、$(\bd\sigma)\frown u$ 和 $\sigma\frown\delta u$，核对第 1 节的符号。若 $u$ 为余循环，哪两个式子互为相反数？
+
+\subt{2\quad 基础题：环面上的整数计算}
+沿用第 8 节的记号，令 $\alpha=2a-3b$，$\beta=a+4b$。计算 $D(\alpha)$、$D(\beta)$ 以及 $\ev{\beta}{D(\alpha)}$。再计算 $I(D(\alpha),D(\beta))$。若把环面定向反转，保持上同调类不变，分别说明这些结果怎样变化。
+
+\subt{3\quad 进阶题：乘积空间的交叉形式}
+设 $M=S^2\times S^2$ 取乘积定向，$u,v$ 是两投影拉回的整数顶次生成元，按 $\ev{uv}{[M]}=1$ 归一化。在 $D(u),D(v)$ 基下写出交叉形式，求对角球面 $\Delta=\{(x,x)\}$ 的自交数。再判断 $M$ 与 $\CP^2$ 的交叉形式能否同构。
+
+\key{提示}给对角球面取由 $x\mapsto(x,x)$ 诱导的定向，两投影在它上面都为恒等映射。两因子使用同一个正生成元。
+
+\subt{4\quad 补充题：有边界曲面的两类一维群}
+设 $M$ 为从球面删去三个互不相交的开圆盘所得曲面，三个闭圆盘也互不相交，记 $B=\bd M$。计算 $H_1(M,B)$，说明每条连接两个不同边界分支的有向弧给出什么元素。固定一个起始分支，分别连接到另外两个分支，所得两条弧是否给出一组基？
+
+\key{提示}曲面可形变收缩到两个圆周的楔和。注意三条有向边界圈在 $H_1(M)$ 中满足的关系。
+
+\unitpage{参考解答}
+\subt{1\quad 留下的顶点}
+由定义，
+\[
+ \begin{aligned}
+ \bd(\sigma\frown u)&=u_{01}([2]-[1]),\\
+ (\bd\sigma)\frown u&=(u_{12}-u_{02})[2]+u_{01}[1],\\
+ \sigma\frown\delta u&=(u_{12}-u_{02}+u_{01})[2].
+ \end{aligned}
+\]
+第三式减第二式得到第一式。若 $\delta u=0$，前两式互为相反数。
+
+\subt{2\quad 同一个行列式}
+$D(\alpha)=3A+2B$，$D(\beta)=-4A+B$。求值得 $3+8=11$，相交数为 $3\cdot1-2(-4)=11$。反转定向后，两条对偶同调类都变号，求值变为 $-11$。两输入同时变号不改变原双线性形式的值，但定向反转还使形式本身变号，故新的相交数也是 $-11$。
+
+\subt{3\quad 对角球面}
+由 $u^2=v^2=0$、$uv=vu$，矩阵为
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$。
+两个二次类在对角球面上均取值 $1$，故 $[\Delta]=D(u)+D(v)$，自交数为 $2$。这组基也可直接由两个因子球面给出，它们分别由另一投影的上同调类对偶得到。$\CP^2$ 的形式只有秩一，故不同构。
+
+\subt{4\quad 端点差决定相对类}
+给三个边界分支取诱导定向。它们的和是相对基本类的边界，在 $H_1(M)$ 中为零。把一个分支视为平面图形的外边界，另外两个内圈绕两个孔，给出形变收缩后两环的基。因此 $H_1(B)\to H_1(M)$ 满射，正合列给出
+\[
+ H_1(M,B)\xrightarrow[\cong]{\bd_*}
+ \ker\bigl(\Z^3\xrightarrow{(1,1,1)}\Z\bigr)\cong\Z^2 .
+\]
+从第 $i$ 个分支到第 $j$ 个分支的弧对应 $e_j-e_i$。固定起始分支为第一支，$e_2-e_1,e_3-e_1$ 恰为一组整数基。
+\end{document}
