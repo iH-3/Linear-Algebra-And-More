@@ -1,12 +1,14 @@
 # 线性代数与代数学进阶
 
-[原始资料](raw-data/) 按主题保存可独立编译的源文件与对应 PDF。[成稿](manuscripts/) 单独存放后续正式稿件。
+[原始资料](raw-data/) 按主题保存可独立编译的源文件与对应 PDF。[成稿](manuscripts/) 存放正式教材及其源文件。
 
-## 拓扑学教材 · v7 待审议稿
+## 拓扑学正式教材
 
-**《拓扑学：从连续性到流形对偶》** · [阅读教材（257 页）](raw-data/topology/topology-textbook-v7.pdf) · [独立 TeX 源文件](raw-data/topology/topology-textbook-v7.tex)
+**《拓扑学：从连续性到流形对偶》** · [阅读教材（257 页）](manuscripts/topology/topology-textbook.pdf) · [独立 TeX 源文件](manuscripts/topology/topology-textbook.tex) · [编译说明](manuscripts/README.md)
 
-全书五篇十七章，含 68 道例题、102 道分步习题和 17 道选做探究。例题、习题和探究分别按章编号，题目与书末解答可相互跳转。待审议稿存放在原始资料目录。
+全书五篇十七章，从集合、开集与连续映射讲到基本群、同调与流形对偶，最后介绍应用与研究方向。含 12 幅图解、68 道例题、102 道分步习题和 17 道选做探究。习题和探究可与书末解答、思路双向跳转。
+
+[审议底稿 v7（PDF）](raw-data/topology/topology-textbook-v7.pdf) · [v7 源文件](raw-data/topology/topology-textbook-v7.tex)
 
 ## 拓扑学教材修订稿 v6
 
