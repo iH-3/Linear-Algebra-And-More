@@ -8,6 +8,12 @@
 
 七章共 84 题，顺序与下表一致。每章第 1–5 题为基础问题，第 6–9 题为进阶问题，第 10–12 题为补充问题。补充题用于延伸讲义内容，难度各异。两版的题号和题页一致，提示置于每张题页下方。完整版从第 23 页起集中收录参考解答，题目与解答可双向跳转。
 
+## 拓扑学总练习
+
+[学生版 · 36 页](raw-data/exercises/topology-exercises-student.pdf) · [题目与参考解答 · 70 页](raw-data/exercises/topology-exercises.pdf) · [共用 TeX 源文件](raw-data/exercises/topology-exercises.tex)
+
+覆盖拓扑学基础第 1–17 讲，共 102 道大题、306 个分步设问，另有 17 项选做探究。各章第 1–2 题为经典题，第 3–4 题为综合题，第 5 题为挑战题，第 6 题为研习题。每张题页下方附提示，首页提供反例、矩阵与拓扑不变量、小型研究项目三条选题路线。两版题页一致，完整版从第 37 页起集中给出参考解答与探究思路，支持题解双向跳转。
+
 ## 原始资料索引
 
 | 主题 | 内容 | 文件 |
@@ -123,4 +129,9 @@ xelatex -halt-on-error exercises.tex
 xelatex -halt-on-error exercises.tex
 xelatex -halt-on-error -jobname=exercises-student '\def\StudentVersion{1}\input{exercises.tex}'
 xelatex -halt-on-error -jobname=exercises-student '\def\StudentVersion{1}\input{exercises.tex}'
+
+xelatex -halt-on-error topology-exercises.tex
+xelatex -halt-on-error topology-exercises.tex
+xelatex -halt-on-error -jobname=topology-exercises-student '\def\StudentVersion{1}\input{topology-exercises.tex}'
+xelatex -halt-on-error -jobname=topology-exercises-student '\def\StudentVersion{1}\input{topology-exercises.tex}'
 ```
