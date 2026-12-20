@@ -1,0 +1,431 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={拓扑学基础（十二）奇异同调}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}奇异同调\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rel}{\mathrel{\simeq_{\partial}}}
+\newcommand{\rev}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bd}{\partial}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\unitpage{拓扑学基础（十二）奇异同调}
+{\large 把圆周走一遍，只用一条边够吗？}
+
+在上一讲中，我们把圆周剖分成多条边，再将有向边相加得到一个循环。这次直接取道路
+\[
+ \gamma\colon[0,1]\longrightarrow S^1,\qquad t\longmapsto e^{2\pi it}.
+\]
+它的终点和起点相同，故 $\bd\gamma=0$。只用一个生成元就写出了绕圆周一圈的循环。把它放进闭圆盘后，它仍是循环，却成了边界。第 9 节将算出这个变化。
+
+奇异同调把剖分的工作移到参数域上。每次只需处理有限多个标准单纯形，目标空间可以没有给定的三角剖分。代价是链群通常很大，连单点空间在每一维都有生成元。怎样从这些链群里提取可计算的信息？
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 核心问题\\[3pt]
+2--3 & 奇异链及低维计算 & 参数化保留了哪些信息？\\
+4--5 & 棱柱与相对链 & 怎样比较同伦的映射和空间对？\\
+6--8 & 细分、小链与切除 & 跨越几个开集的链如何处理？\\
+9--10 & 分解与球面 & 怎样辨认圆周的生成元？\\
+11--12 & 局部同调与比较定理 & 怎样检测维数并回到有限计算？\\
+13--14 & 基本群与映射度 & 环路和球面映射诱导什么同态？\\
+15--16 & 练习与参考解答 & 怎样用正合性确定未知群和映射？
+\end{tabular}
+
+\subt{约定}
+空间任意，映射连续，$I=[0,1]$。默认整数系数，$C_q,H_q$ 指奇异链群与奇异同调群。普通链群在负维取零。涉及约化同调时采用增广链复形。第 11 节比较两种同调时只讨论有限单纯复形。
+
+\unitpage{1\quad 以连续映射为生成元}
+标准 $q$ 维单纯形及其顶点依次为
+\[
+ \Delta^q=\{(t_0,\ldots,t_q)\in\R^{q+1}:t_i\ge0,\ \sum t_i=1\},
+ \qquad e_0,\ldots,e_q .
+\]
+记 $d_i\colon\Delta^{q-1}\to\Delta^q$ 为在第 $i$ 位插入零的仿射面映射，编号从零开始。奇异 $q$ 单形是任意映射 $\sigma\colon\Delta^q\to X$，允许重叠、折叠或退化成一点。取自由阿贝尔群
+\[
+ C_q(X)=\bigoplus_{\sigma:\Delta^q\to X}\Z\,\sigma .
+\]
+链是有限和。具有相同像集的不同映射是不同的基向量。例如一条非常值单射道路和它的反向道路在线性上独立。稍后才会通过边界关系处理换向。
+
+\subt{边界的符号}
+令 $\bd_0=0$，在正维按线性延拓定义
+\[
+ \bd_q\sigma=\sum_{i=0}^q(-1)^i\sigma d_i .
+\]
+若 $i<j$，先去第 $j$ 个顶点再去第 $i$ 个，得到的参数化与先去第 $i$ 个再去剩余的第 $j-1$ 个相同。两项系数为 $(-1)^{i+j}$ 和 $(-1)^{i+j-1}$，故 $\bd^2=0$。于是
+\[
+ Z_q=\ker\bd_q,\qquad B_q=\im\bd_{q+1},\qquad H_q(X)=Z_q/B_q .
+\]
+
+\subt{连续映射自动给出链映射}
+对 $f\colon X\to Y$，令 $f_\#\sigma=f\circ\sigma$。后复合与限制到面可交换，故 $\bd f_\#=f_\#\bd$，从而 $f_*[z]=[f_\#z]$ 良定义。恒等映射诱导恒等同态，且 $(gf)_*=g_*f_*$。用阿贝尔群 $G$ 作系数时取 $C_q(X)\otimes_{\Z}G$ 后再求同调。
+
+\unitpage{2\quad 单点、道路分支与约化同调}
+\subt{单点也有高维奇异单形}
+对单点空间 $P$，记唯一的 $q$ 单形为 $c_q$。当 $q>0$ 时，
+\[
+ \bd c_q=\left(\sum_{i=0}^q(-1)^i\right)c_{q-1}
+ =\begin{cases}c_{q-1},&q\text{ 为偶数},\\0,&q\text{ 为奇数}.\end{cases}
+\]
+所以 $H_0(P)=\Z$，正维同调全为零。特别地，任一空间中的常值道路都是常值二单形的边界。这解释了为什么在链群中保留退化单形仍能得到预期的计算。
+
+\subt{零维同调数道路分支}
+把零单形记作点 $[x]$，按线性延拓将每个点送到所在道路分支的基向量。由 $\bd\gamma=[\gamma(1)]-[\gamma(0)]$，此映射在边界上为零。反之，核中任一链在每个分支上的系数和为零。在每个涉及的分支选一点 $b$，该分支的部分便写成
+\[
+ \sum_x n_x[x]=\sum_x n_x([x]-[b]).
+\]
+每个差都是从 $b$ 到 $x$ 的道路的边界。记道路分支集为 $\pi_0 X$，则
+\[
+ H_0(X)\cong\bigoplus_{D\in\pi_0 X}\Z,\qquad
+ H_q(X)\cong\bigoplus_{D\in\pi_0 X}H_q(D).
+\]
+后式对所有维数成立，因为每个单形的像落在同一个道路分支内。分支无需是开集。
+
+\subt{增广}
+在零维后接 $\epsilon\colon C_0(X)\to\Z$，$\epsilon(\sum n_x[x])=\sum n_x$。所得同调记为 $\HH_q(X)$。
+
+正维同调不变，零维满足 $\HH_0(X)=\ker(H_0(X)\to\Z)$。非空时选基点给出 $H_0(X)\cong\HH_0(X)\oplus\Z$。空空间普通同调全零，增广约定下 $\HH_{-1}(\varnothing)=\Z$。
+
+\unitpage{3\quad 棱柱算子与同伦不变性}
+设 $F\colon X\times I\to Y$ 从 $f$ 同伦到 $g$。把每个 $\sigma$ 随时间扫过的棱柱分成 $q+1$ 个有向单形。记 $v_i=(e_i,0)$，$w_i=(e_i,1)$，方括号表示按所列顶点确定的仿射映射。定义
+\[
+ \begin{aligned}
+ p_i&=[v_0,\ldots,v_i,w_i,\ldots,w_q],\\
+ P_q(\sigma)&=\sum_{i=0}^q(-1)^i F\circ(\sigma\times\id_I)\circ p_i .
+ \end{aligned}
+\]
+\key{棱柱恒等式}取 $P_{-1}=0$，则
+\[
+ \boxed{\bd P_q+P_{q-1}\bd=g_\#-f_\#.}
+\]
+在第 $i$ 块中删去 $v_i$ 的面与第 $i-1$ 块中删去 $w_{i-1}$ 的面相抵（$i>0$）。两端剩下第零块的顶面与末块的底面，系数为 $+1,-1$。
+
+侧面中删去 $v_j$（$j<i$）的系数为 $(-1)^{i+j}$，对应第 $j$ 个面上编号 $i-1$ 的棱柱块。删去 $w_j$（$j>i$）的系数为 $(-1)^{i+j+1}$，对应第 $j$ 个面上编号 $i$ 的块。两类恰好组成 $-P_{q-1}\bd$。
+
+\subt{从链等式到空间的结论}
+若 $\bd z=0$，则 $g_\#z-f_\#z=\bd P_qz$，所以 $g_*=f_*$。同伦等价的两个方向因此在同调上互逆。形变收缩可以直接用于计算，非空可缩空间的约化同调为零。
+
+例如 $\R^n\setminus\{0\}$ 中的 $x$ 可沿射线移动到 $x/\norm{x}$。这给出到 $S^{n-1}$ 的形变收缩。第 10 节将把这个计算用于辨认一点附近的维数。
+
+\unitpage{4\quad 相对同调和连接同态}
+给定 $A\subseteq X$，把像落在 $A$ 中的单形看作 $X$ 的单形，定义
+\[
+ C_q(X,A)=C_q(X)/C_q(A),\qquad H_q(X,A)=H_q(C_*(X,A)).
+\]
+链 $c$ 代表相对循环当且仅当 $\bd c\in C_{q-1}(A)$。两个代表相同的类当且仅当其差为 $\bd b+a$，其中 $a\in C_q(A)$，$b\in C_{q+1}(X)$。例如跨过区间的道路在模去两个端点后闭合。
+
+\subt{空间对的长正合列}
+包含 $i$ 与投影 $j$ 给出链群短正合列。逐维得到
+\[
+ \cdots\to H_q(A)\xrightarrow{i_*} H_q(X)\xrightarrow{j_*} H_q(X,A)
+ \xrightarrow{\delta} H_{q-1}(A)\xrightarrow{i_*}H_{q-1}(X)\to\cdots .
+\]
+取 $\delta[c]=[\bd c]$。改动代表只会在 $A$ 中多出边界 $\bd a$。相邻两箭头复合均为零，反向包含可逐项检查。
+
+\key{在 $H_q(X)$ 处}若 $z=\bd b+a$ 且 $\bd z=0$，则 $\bd a=0$，故 $[z]=i_*[a]$。
+
+\key{在 $H_q(X,A)$ 处}若 $\bd c=\bd a$，其中 $a$ 在 $A$ 中，则 $c-a$ 是绝对循环，投影后仍代表原类。
+
+\key{在 $H_{q-1}(A)$ 处}若 $A$ 中循环在 $X$ 中等于 $\bd b$，则 $b$ 代表所求的相对类。以上论证也适用于一般链复形短正合列，只需沿满射选取提升。
+
+\subt{自然性}
+空间对映射满足 $f(A)\subseteq B$，因而诱导 $H_q(X,A)\to H_q(Y,B)$。由取边界的公式，它与连接同态可交换。若同伦始终把 $A$ 送入 $B$，棱柱算子也能降到商链群。
+
+\unitpage{5\quad 在参数单纯形内细分}
+若一条道路跨越两个开集，就不能直接把它归给其中一方。可以先把参数区间切成小段。高维时须保证各面同步细分，并证明新链和旧链在同调中给出相同结果。
+
+\subt{仿射锥与重心}
+在凸集中，令 $b*[a_0,\ldots,a_k]=[b,a_0,\ldots,a_k]$，按线性延拓到仿射链。在增广链上约定 $b*1=[b]$。直接展开首顶点得到
+\[
+ \bd(b*c)=c-b*(\bd c).
+\]
+记 $\iota_q=\id_{\Delta^q}$，$b_q$ 为重心。定义 $s_0=\iota_0$，并递归置
+\[
+ s_q=b_q*\sum_i(-1)^i(d_i)_\#s_{q-1},\qquad
+ S\sigma=\sigma_\#s_q .
+\]
+所锥的链是循环。$q=1$ 时两端点的增广和为零，更高维由归纳及两次删点的抵消得到。因此 $\bd s_q=S\bd\iota_q$，即 $\bd S=S\bd$。每一块对应一串逐级嵌套的面，顶点按面从大到小取重心。
+
+\subt{构造从细分到恒等的链同伦}
+令 $t_0=0$，$T\sigma=\sigma_\#t_q$。在已定义低维 $T$ 后，置
+\[
+ r_q=\iota_q-s_q-T\bd\iota_q,\qquad t_q=b_q*r_q\quad(q\ge1).
+\]
+由低维等式 $\bd T+T\bd=1-S$，
+\[
+ \bd r_q=(1-S)\bd\iota_q-\bd T\bd\iota_q=0 .
+\]
+故 $\bd t_q=r_q$，后复合即得 $\bd T+T\bd=1-S$。这里用锥的地方全在凸的参数域内。即使目标空间中没有直线段，$S\sigma,T\sigma$ 的每一项也都落在 $\sigma$ 的像内。
+
+\unitpage{6\quad 小链定理}
+设 $\mathcal U$ 是 $X$ 的一族子集，其内部覆盖 $X$。令 $C_*^{\mathcal U}(X)$ 由像完全落在某一个成员中的单形生成。各项可以落在不同成员里。取面不会扩大像，因而这是子复形。
+
+\key{定理}包含 $C_*^{\mathcal U}(X)\hookrightarrow C_*(X)$ 诱导各维同调同构。
+
+\subt{有限次细分为何足够}
+对每个 $\sigma$，把各成员的内部拉回 $\Delta^q$，得到有勒贝格数的开覆盖。若嵌套的两面分别有 $a,b$ 个顶点，$a<b$，大面重心是小面重心与其余顶点重心的凸组合。两重心距离至多为
+\[
+ (1-a/b)\operatorname{diam}\Delta^q
+ \le \frac q{q+1}\operatorname{diam}\Delta^q .
+\]
+这个估计同样适用于每一轮的小单纯形。正维网径趋零，零维已经足够小。故对每条有限链 $c$ 都有 $m$ 使 $S^mc$ 为小链。这里无需为整个链群选统一的 $m$。
+
+\subt{满射与单射分别需要什么}
+置 $D_m=\sum_{j=0}^{m-1}TS^j$。第 5 节的等式望远镜相消给出
+\[
+ 1-S^m=\bd D_m+D_m\bd .
+\]
+$S$ 和 $D_m$ 都保持小链。若 $z$ 是循环，取 $m$ 使 $S^mz$ 足够小，则 $z-S^mz=\bd D_mz$，故每个类都有小链代表。
+
+若小循环 $z$ 在全空间中满足 $z=\bd c$，这次对填充链 $c$ 选 $m$。于是
+\[
+ z=\bd(S^mc+D_mz).
+\]
+括号内两项都是小链。这样便在小链中重新找到了填充，证明单射。只细分 $z$ 会遗漏这一步。
+
+\unitpage{7\quad 切除定理}
+\key{定理}设 $Z\subseteq A\subseteq X$，且 $\overline Z\subseteq\operatorname{int}_X A$。则包含诱导同构
+\[
+ H_q(X\setminus Z,A\setminus Z)\xrightarrow{\ \cong\ }H_q(X,A).
+\]
+直观上，相对链已忽略 $A$ 中的部分。条件保证靠近被删区域的单形经细分后，可以完全放入这部分。
+
+\subt{证明}
+令 $B=X\setminus Z$。由于 $\operatorname{int} B=X\setminus\overline Z$，$A,B$ 的内部覆盖 $X$。相应的小链复形为 $L=C_*(A)+C_*(B)$。考虑两行短正合列
+\[
+ \begin{array}{ccccccccc}
+ 0&\to&C_*(A)&\to&L&\to&L/C_*(A)&\to&0\\
+ &&\downarrow\id&&\downarrow&&\downarrow\\
+ 0&\to&C_*(A)&\to&C_*(X)&\to&C_*(X,A)&\to&0 .
+ \end{array}
+\]
+左列与中列都诱导同调同构。比较长正合列，在右列所求项左右各取两项，由五引理得到右列也诱导同构。另一方面，自由基的交给出 $C_*(A)\cap C_*(B)=C_*(A\cap B)$。所以
+\[
+ L/C_*(A)\cong C_*(B)/C_*(A\cap B)=C_*(X\setminus Z,A\setminus Z).
+\]
+此识别把右列还原为题中的包含映射。
+
+\subt{为什么要检查边界}
+取 $X=[0,1]$，$A=Z=\{0,1\}$。第 4 节给出
+\[
+ H_1(X,A)\cong\ker(\Z^2\xrightarrow{(1,1)}\Z)\cong\Z .
+\]
+删掉两端后 $H_1((0,1),\varnothing)=0$。这里 $A$ 内部为空，直接删掉整个 $A$ 会丢失连接两端的相对类。
+
+\unitpage{8\quad 迈耶–菲托里斯正合列}
+设 $X=U\cup V$，且 $U,V$ 的内部覆盖 $X$。记 $W=U\cap V$，$L=C_*(U)+C_*(V)$。一条在两边都出现的链可以从一侧移到另一侧，这恰好给出短正合列
+\[
+ 0\to C_*(W)\xrightarrow{a}C_*(U)\oplus C_*(V)
+ \xrightarrow{b} L\to0,
+ \quad a(c)=(c,-c),\quad b(u,v)=u+v .
+\]
+由小链定理和第 4 节，得到 Mayer--Vietoris 正合列。以下 $i,j$ 为交集到两侧的包含，$k,l$ 为两侧到整体的包含。
+\[
+ \begin{aligned}
+ \cdots\to H_q(W)&\xrightarrow{(i_*,-j_*)}H_q(U)\oplus H_q(V)
+ \xrightarrow{k_*+l_*}H_q(X)\\
+ &\xrightarrow{\delta}H_{q-1}(W)\to H_{q-1}(U)\oplus H_{q-1}(V)\to\cdots .
+ \end{aligned}
+\]
+在增广维也有 $0\to\Z\to\Z^2\to\Z\to0$，因此整列可换成约化同调。
+
+\subt{怎样实际取连接同态}
+给定循环，先细分并写成 $z=u+v$，其中 $u$ 在 $U$ 中，$v$ 在 $V$ 中。由 $\bd u=-\bd v$，这条边界落在交集里，且
+\[
+ \delta[z]=[\bd u]\in H_{q-1}(W).
+\]
+若把 $u$ 改为 $u+c$，同时把 $v$ 改为 $v-c$，所取边界只差 $\bd c$。若两个小链代表相差一个小链的边界，把填充小链也分成两侧，利用 $\bd^2=0$ 即得类不变。
+
+\subt{两个可缩开集}
+当 $U,V$ 非空可缩且 $W\ne\varnothing$ 时，正合性直接给出
+$\HH_q(X)\cong\HH_{q-1}(W)$（$q\ge1$）。若交集有两个道路分支，零维的差就产生整体的一维类。
+
+\unitpage{9\quad 圆周的生成元与高维球面}
+\subt{把一条闭路切成两段}
+令 $U=S^1\setminus\{-i\}$，$V=S^1\setminus\{i\}$。交集有两个道路分支，分别含 $1,-1$。令 $\alpha$ 为从 $1$ 到 $-1$ 的上半圆，$\beta$ 为从 $-1$ 回到 $1$ 的下半圆，均按逆时针参数化。由第 8 节，
+\[
+ H_1(S^1)\xrightarrow[\cong]{\delta}\HH_0(U\cap V),\qquad
+ [\alpha+\beta]\longmapsto [-1]-[1].
+\]
+右端的差生成 $\Z$，故左端也是生成元。为确认它就是首页的 $\gamma$，取仿射映射 $h\colon\Delta^2\to I$，顶点值依次为 $0,1/2,1$。则
+\[
+ \bd(\gamma h)=\beta-\gamma+\alpha .
+\]
+这一步把道路的拼接和链的加法联系起来。放入 $D^2$ 后，$H_1(D^2)=0$，而空间对的连接同态 $H_2(D^2,S^1)\to H_1(S^1)$ 是同构。填充链在相对同调中保留了这个生成元。
+
+\subt{递推}
+对 $n\ge1$，从 $S^n$ 分别去掉南极、北极得到两个可缩开集。交集同胚于 $S^{n-1}\times(-1,1)$，收缩到赤道。由 $S^0$ 是两点集及球面在正维道路连通，递推得
+\[
+ \HH_q(S^n)=
+ \begin{cases}\Z,&q=n,\\0,&q\ne n.\end{cases}
+\]
+对 $n\ge1$，由球对的约化长正合列，
+\[
+ H_q(D^n,S^{n-1})\cong\HH_{q-1}(S^{n-1}).
+\]
+在 $n=1$ 时，连接同态取值于两端点系数和为零的子群。这正是使用约化同调的好处。
+
+\unitpage{10\quad 一点附近的同调与维数}
+在 $T_1$ 空间 $X$ 中，定义点 $x$ 处的局部同调为
+\[
+ H_q(X,X\setminus\{x\}).
+\]
+若 $U$ 是含 $x$ 的开集，取 $A=X\setminus\{x\}$，$Z=X\setminus U$。则 $Z$ 闭且含于开集 $A$，切除给出
+\[
+ H_q(U,U\setminus\{x\})\cong H_q(X,X\setminus\{x\}).
+\]
+只需知道一个任意小的开邻域，就能计算这组群。
+
+\subt{欧氏空间}
+设 $n\ge1$。由可缩性、穿孔空间的径向形变收缩及第 9 节，
+\[
+ \begin{aligned}
+ H_q(\R^n,\R^n\setminus\{0\})
+ &\cong\HH_{q-1}(\R^n\setminus\{0\})\\
+ &\cong\HH_{q-1}(S^{n-1})
+ \cong\begin{cases}\Z,&q=n,\\0,&q\ne n.\end{cases}
+ \end{aligned}
+\]
+当 $n=0$ 时直接计算单点与空集的空间对，结论仍成立。
+
+\key{维数不变性}若 $\R^m$ 与 $\R^n$ 中两个非空开集同胚，任选一对对应点。同胚诱导局部同调同构，而两侧唯一非零的次数分别为 $m,n$，故 $m=n$。这也说明无边界流形的坐标维数在重叠处一致。
+
+\subt{半空间的边界}
+在闭半空间 $\{x_n\ge0\}$ 的原点，穿孔半空间收缩到闭半球。半空间与穿孔半空间均可缩且非空，故相对同调全为零。这就从内在拓扑区分了流形的内点和边界点。一般空间中局部同调全零本身不足以判定流形结构。
+
+\unitpage{11\quad 与单纯同调的比较}
+给有限单纯复形 $K$ 的顶点指定全序。把每个递增定向单纯形送到几何实现中对应的仿射奇异单形，得到链映射
+\[
+ J\colon C_*^{\mathrm{simp}}(K)\longrightarrow C_*(|K|).
+\]
+其余定向按符号延拓。若直接把每个排列都送到重排后的参数化，就不能保持单纯链中的符号关系。
+
+\key{比较定理}$J_*$ 在各维是同构。下面按非空单纯形的个数归纳。空复形显然，单个闭单纯形及其全部面由可缩性和零维计算得到结论。
+
+\subt{怎样给子复形安排开邻域}
+取极大单纯形及其全部面为 $B$，只删去该极大单纯形、保留真面得到 $A$。在重心细分中，每个点的正坐标顶点对应一串嵌套的面。对 $D=A,B,A\cap B$，令 $U_D$ 为对应于 $D$ 中各面的坐标之和为正的开集。
+
+将不属于 $D$ 的坐标置零，其余坐标除以总和，再沿直线从原来的点移动到所得点，即给出 $U_D$ 到 $|D|$ 的强形变收缩。$U_A,U_B$ 覆盖 $|K|$，且 $U_A\cap U_B=U_{A\cap B}$，因为一串面中分别属于两方的两个面里较小者同时属于两方。
+
+\subt{比较两条正合列}
+上一讲的单纯链短正合列以 $A\cap B$、$A,B$、$K$ 为三项。用 $J$ 和包含将其送到第 8 节开覆盖的小链短正合列。每个原单形在某一方内，故末项确实落在小链中。两行的加法与带符号的包含均可交换。
+
+由归纳假设和上述收缩，前两项诱导同调同构。比较长正合列并用五引理，末项也诱导同构。最后用小链定理即得结论。因而上一讲的有限边界矩阵也计算了这些空间的奇异同调。
+
+\unitpage{12\quad 一维同调与基本群的交换化}
+设 $X$ 道路连通，固定 $b\in X$。将基于 $b$ 的闭路视为奇异一循环，得到
+\[
+ h\colon\pi_1(X,b)\longrightarrow H_1(X),\qquad [\gamma]\longmapsto[\gamma]_{\rm hom}.
+\]
+固定端点同伦的棱柱公式中两条端点轨迹相消。第 9 节的三角形公式对任意可拼接道路成立，故拼接对应加法。于是 $h$ 经过交换化得到 $\bar h$。
+
+\subt{构造逆映射}
+对每个 $x$ 选从 $b$ 到 $x$ 的道路 $p_x$，$p_b$ 取常值。记道路拼接为 $*$，反向为上横线。对一单形 $a\colon x\to y$，线性延拓
+\[
+ L(a)=[p_x*a*\overline{p_y}]_{\rm ab}\in\pi_1(X,b)_{\rm ab}.
+\]
+在二单形的三个有向边上，$a_{01}*a_{12}$ 与 $a_{02}$ 固定端点同伦，因为参数三角形中两条路可直线变形。中间的往返路可消去，故
+\[
+ L(a_{12})-L(a_{02})+L(a_{01})=0.
+\]
+于是 $L$ 在循环上诱导 $\ell\colon H_1(X)\to\pi_1(X,b)_{\rm ab}$，且 $\ell\bar h=\id$。
+
+\subt{为什么任意一循环都能由闭路表示}
+在 $C_1(X)/B_1(X)$ 中，拼接等于相加，反向等于取负。后者由往返路可缩及常值道路为边界得到。故对循环 $z=\sum n_a a$，
+\[
+ \bar h\ell[z]=\left[\sum n_a(p_{a(0)}+a-p_{a(1)})\right]=[z].
+\]
+最后一步用 $\bd z=0$，每一点对应的辅助道路系数都为零。于是 $H_1(X)\cong\pi_1(X,b)_{\rm ab}$，且逆映射与辅助道路选择无关。整个证明没有要求 $X$ 有三角剖分。
+
+\unitpage{13\quad 映射度与不动点}
+\subt{把球面自映射化为整数}
+对 $n\ge1$，固定 $H_n(S^n)$ 的生成元 $u$。映射 $f\colon S^n\to S^n$ 的度由 $f_*u=(\deg f)u$ 定义。将 $u$ 换为 $-u$ 不改变整数。函子性和同伦不变性给出
+\[
+ \deg\id=1,\qquad \deg(gf)=\deg g\cdot\deg f,\qquad
+ f\simeq g\ \Longrightarrow\ \deg f=\deg g .
+\]
+若 $f$ 遗漏一点，它经过可缩的穿孔球面分解，故度为零。非零度保证满射。同胚的度只能是 $1$ 或 $-1$，因为逆映射的度也是整数。
+
+对 $f_k(z)=z^k$，$k\in\Z$，圆周生成元 $\gamma$ 被送到 $t\mapsto e^{2\pi ikt}$。由第 12 节的拼接公式，正向走 $k$ 圈对应乘 $k$，反向换号，常值对应零。故 $\deg f_k=k$。这与第十讲中用覆盖提升求出的绕数相符。
+
+\subt{闭球没有到边界的收缩映射}
+若 $r\colon D^n\to S^{n-1}$ 在边界上逐点固定，则 $r\circ i=\id$。在 $\HH_{n-1}$ 上，恒等同态将经过零群分解，矛盾。此处 $n\ge1$，用约化群也包含了区间情形。
+
+\key{布劳威尔不动点定理}每个连续映射 $F\colon D^n\to D^n$ 都有不动点。否则令 $v=x-F(x)\ne0$，沿从 $F(x)$ 经过 $x$ 的射线继续走到球面，得到 $r(x)=x+t v$，其中
+\[
+ t=\frac{-\langle x,v\rangle+
+ \sqrt{\langle x,v\rangle^2+\norm v^2(1-\norm x^2)}}{\norm v^2}.
+\]
+此式连续且 $\norm{r(x)}=1$。在球面上 $\langle x,v\rangle=1-\langle x,F(x)\rangle>0$，故 $t=0$。这给出刚刚排除的收缩映射。
+
+\unitpage{练习}
+\subt{1\quad 基础题：反向道路}
+给道路 $a\colon I\to X$。构造一个奇异二单形，其边界为 $a+\overline a$ 再减去一条常值道路。由此直接构造以 $a+\overline a$ 为边界的二链。若 $a(0)\ne a(1)$，能否单独写出同调类 $[a]\in H_1(X)$？
+
+\subt{2\quad 基础题：在圆周上标记两点}
+令 $A=\{1,-1\}\subset S^1$。计算所有 $H_q(S^1,A)$。用第 9 节中的 $\alpha,\beta$ 写出一组相对同调基，并在这组基下写出 $H_1(S^1)\to H_1(S^1,A)$ 与连接同态的矩阵。把 $H_0(A)$ 的基按 $[1],[-1]$ 排列。
+
+\subt{3\quad 进阶题：星形图的中心}
+将 $r\ge1$ 份 $[0,1]$ 的左端点粘成一点 $o$，记所得空间为 $X_r$。求 $o$ 处所有局部同调群，再分别计算一条臂的内部点及右端点处的局部同调。哪些情况下中心有开区间邻域？
+
+\key{提示}先看删去该点后有多少个道路分支。要证明邻域存在，还需写出局部模型。
+
+\subt{4\quad 补充题：粘合两个圆柱带}
+用两个各自同胚于开区间的开弧 $U,V$ 覆盖 $S^1$，交集由两条不交的开弧组成。取 $S^1\times U$ 和 $S^1\times V$ 覆盖环面 $\T^2$。仅用迈耶–菲托里斯正合列计算环面的整数同调。
+
+\key{提示}所有圆周因子都按第一坐标同向定向。分别确定交集到两侧的零维、一维同态，留意正合列里的负号。说明最后出现的短正合列何以分裂。
+
+\unitpage{参考解答}
+\subt{1\quad 退化单形的作用}
+取 $h\colon\Delta^2\to I$ 为顶点值依次是 $0,1,0$ 的仿射映射。设 $c_j$ 是值为 $a(0)$ 的常值 $j$ 单形。则 $\bd(ah)=\overline a-c_1+a$，又 $\bd c_2=c_1$，故 $ah+c_2$ 即所求。若端点不同，$a$ 不是循环，模去端点后可将它看作相对循环。
+
+\subt{2\quad 两条半圆}
+由正合列得到 $0\to\Z\to H_1(S^1,A)\to\HH_0(A)\to0$。右端生成元 $[-1]-[1]$ 可提升为 $[\alpha]$，左端生成元的像是 $[\alpha+\beta]$。这两者成基，换成 $[\alpha],[\beta]$ 仍为整数基。两矩阵依次为
+\[
+ \begin{pmatrix}1\\1\end{pmatrix},\qquad
+ \begin{pmatrix}-1&1\\1&-1\end{pmatrix}.
+\]
+因此一维为 $\Z^2$，其余维数全零，其中零维消失来自 $H_0(A)\to H_0(S^1)$ 满射。
+
+\subt{3\quad 分支数}
+$X_r$ 可缩，删去中心后剩 $r$ 个可缩分支。由空间对正合列，只有一维可能非零，群为 $\Z^{r-1}$。臂的内部点和右端点分别留下两个和一个可缩分支，对应一维群为 $\Z$ 和 $0$。由第 10 节，中心有开区间邻域须 $r=2$，此时两臂分别用正负坐标即可。
+
+\subt{4\quad 环面的两条独立方向}
+交集两分支均收缩到圆周。零维与一维的带符号同态均为
+$M=\left(\begin{smallmatrix}1&1\\-1&-1\end{smallmatrix}\right)$。
+核由 $(1,-1)$ 生成，余核经坐标和识别为 $\Z$。于是 $H_2=\ker M\cong\Z$，$H_0=\operatorname{coker}M\cong\Z$，三维及以上为零。一维处有
+\[
+ 0\to\operatorname{coker}M\to H_1(\T^2)\to\ker M\to0.
+\]
+任取右端生成元的原像就定义了截面，故 $H_1(\T^2)\cong\Z^2$。
+\end{document}

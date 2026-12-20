@@ -30,6 +30,7 @@
 | 拓扑学基础（九）同伦与基本群 | 从穿孔平面中的闭路出发，构造基本群，讨论换基点、诱导同态、圆周映射度、环面与八字形空间，证明两开集版本的范坎彭定理，并用绕数证明代数基本定理。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/homotopy-fundamental-group.pdf) · [查看 TeX](raw-data/topology/homotopy-fundamental-group.tex) |
 | 拓扑学基础（十）覆盖空间与提升定理 | 从沿圆周跟踪平方根出发，证明道路、同伦与映射提升定理，讨论纤维作用、覆盖变换、万有覆盖和子群分类，计算射影空间、环面与八字形空间的例子。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/covering-spaces.pdf) · [查看 TeX](raw-data/topology/covering-spaces.tex) |
 | 拓扑学基础（十一）单纯复形与单纯同调 | 从三角形的边框与填充出发，讨论链复形、细分与单纯逼近、同伦不变性、相对同调和迈耶–菲托里斯正合列，计算实射影平面的整数同调，证明一维同调与基本群交换化的关系。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/simplicial-homology.pdf) · [查看 TeX](raw-data/topology/simplicial-homology.tex) |
+| 拓扑学基础（十二）奇异同调 | 从圆周上的一条闭路出发，讨论奇异链、棱柱算子、相对同调、小链定理与切除，利用迈耶–菲托里斯正合列计算球面同调，证明局部维数不变性和单纯同调比较定理，并介绍基本群交换化、映射度与布劳威尔不动点定理。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/singular-homology.pdf) · [查看 TeX](raw-data/topology/singular-homology.tex) |
 
 ## 编译
 
@@ -59,6 +60,9 @@ xelatex -halt-on-error covering-spaces.tex
 xelatex -halt-on-error covering-spaces.tex
 xelatex -halt-on-error simplicial-homology.tex
 xelatex -halt-on-error simplicial-homology.tex
+
+xelatex -halt-on-error singular-homology.tex
+xelatex -halt-on-error singular-homology.tex
 
 cd ../field-theory
 xelatex -halt-on-error field-basics.tex
