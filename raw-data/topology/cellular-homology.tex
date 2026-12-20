@@ -1,0 +1,433 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={拓扑学基础（十三）CW 复形与胞腔同调}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}CW 复形与胞腔同调\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rel}{\mathrel{\simeq_{\partial}}}
+\newcommand{\rev}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bd}{\partial}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\newcommand{\cell}{C^{\mathrm{cell}}}
+\newcommand{\RP}{\mathbb{R}\mathrm P}
+\newcommand{\CP}{\mathbb{C}\mathrm P}
+\unitpage{拓扑学基础（十三）CW 复形与胞腔同调}
+{\large 同一个圆周上粘一张圆盘，能得到哪些同调群？}
+
+在圆周上选一个顶点，把余下的部分看成一条开边。沿映射
+\[
+ f_m\colon S^1\longrightarrow S^1,\qquad z\longmapsto z^m
+ \quad(m\in\Z)
+\]
+粘上一张闭圆盘，记所得空间为 $X_m$。无论 $m$ 取何值，都只有一个顶点、一条边和一个二维胞腔。第十二讲的奇异链群却在任意高维都有生成元。能否直接用这三个胞腔计算？
+
+答案是可以。由高维写向低维，所需的链复形只有
+\[
+ 0\longrightarrow\Z\xrightarrow{\ m\ }\Z\xrightarrow{\ 0\ }\Z\longrightarrow0 .
+\]
+从二维到一维的箭头记录圆盘边界经过有向边的代数次数。特别地，$m=2$ 时，边走两遍成为边界，走一遍却没有被填掉。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 要回答的问题\\[3pt]
+2--4 & 胞腔、拓扑与骨架 & 闭球的边界允许怎样粘合？\\
+5--7 & 从奇异同调到胞腔链 & 为什么每个胞腔只贡献一个生成元？\\
+8--9 & 关联数与曲面 & 如何把粘贴字写成整数矩阵？\\
+10--11 & 实与复射影空间 & 为什么会出现乘二或零？\\
+12--13 & 空间对、映射与欧拉示性数 & 哪些量与胞腔分解无关？\\
+14 & 回到圆盘粘贴 & 同调能看出粘贴的全部信息吗？\\
+15--16 & 练习与参考解答 & 怎样检验符号和挠元？
+\end{tabular}
+
+\subt{约定}
+$H_q$ 表示整数系数奇异同调，$X^n$ 表示 $n$ 维骨架，$X^{-1}=\varnothing$。第 4 至 6 节证明胞腔同调定理。侧重计算时可先读第 7 至 10 节。
+
+\unitpage{1\quad 从闭球的粘贴开始}
+以离散点集 $X^0$ 为零维骨架。已知 $X^{n-1}$，为每个指标 $\alpha\in I_n$ 取一份闭单位球 $D^n_\alpha$，选定粘贴映射
+\[
+ \varphi_\alpha\colon S^{n-1}_\alpha=\bd D^n_\alpha\longrightarrow X^{n-1}.
+\]
+把边界点与它的像识别，赋予商拓扑，得到
+\[
+ X^n=\left(X^{n-1}\sqcup\bigsqcup_{\alpha\in I_n}D^n_\alpha\right)
+ \big/\bigl(u\sim\varphi_\alpha(u),\ u\in S^{n-1}_\alpha\bigr).
+\]
+由闭球到商空间的映射 $\Phi_\alpha$ 称为特征映射。它在边界上的限制就是 $\varphi_\alpha$，在内部则同胚到开胞腔 $e^n_\alpha$。各个内部互不相交。旧骨架是新骨架的闭子空间，因为其原像由旧骨架和全部球面组成。
+
+\subt{三个容易混淆的对象}
+\key{开胞腔}同胚于 $\R^n$。这里的“开”指取了球的内部。例如三角形的一条开边在整个实心三角形中并非开集。
+
+\key{胞腔闭包}在 Hausdorff 空间里，$\Phi_\alpha(D^n_\alpha)$ 紧且闭，内部的像在其中稠密，故该像恰是 $\overline{e^n_\alpha}$。边界可以有不同点被识别，闭包未必同胚于闭球。
+
+\key{正则性}若每个特征映射都把闭球同胚到相应闭包，就称复形正则。单纯复形按各单纯形的相对内部划分，给出正则 CW 复形。圆周只用一个顶点、一条边时，两端落在同一点，这个分解不正则。
+
+\subt{维数}
+若存在胞腔的最高维数，则称它为该分解的维数。有限维允许每一维有无限多个胞腔。有限 CW 复形要求胞腔总数有限。
+
+\unitpage{2\quad 闭包有限与弱拓扑}
+令 $X=\bigcup_{n\ge0}X^n$。采用通常的 Hausdorff 约定。CW 中的两个字母记录下面两条性质。
+
+\key{C（closure finite）}每个胞腔的闭包只与有限多个开胞腔相交。逐维补入所遇到的低维胞腔及其闭包，便得到含此胞腔的有限子复形。子复形是由若干胞腔组成且包含这些胞腔全部闭包的子空间。
+
+\key{W（weak topology）}集合 $F\subseteq X$ 闭，当且仅当每个 $\Phi_\alpha^{-1}(F)$ 在相应闭球中闭。按逐层粘贴的商拓扑，这等价于要求 $F\cap X^n$ 在每个 $X^n$ 中闭时 $F$ 在 $X$ 中闭。于是映射 $X\to Y$ 连续当且仅当它和每个特征映射的复合连续。
+
+\subt{紧集只能遇到有限多个胞腔}
+若紧集 $K$ 遇到无限多个开胞腔，从其中互异的可数多个胞腔中各选一点，组成集合 $P\subseteq K$。每个胞腔闭包与 $P$ 只交有限点，故对任意 $Q\subseteq P$，$\Phi_\alpha^{-1}(Q)$ 都是有限个闭纤维之并。弱拓扑说明 $Q$ 在 $X$ 中闭。
+
+于是 $P$ 是紧集中的闭子集，又是无限离散空间，矛盾。把与 $K$ 相交的有限多个胞腔补成有限子复形，就得到
+\[
+ \boxed{\text{每个紧子集都包含在某个有限子复形中。}}
+\]
+这也解释了逐层构造中闭包有限的来源。归纳到上一骨架后，粘贴球面的像紧，因而只遇到有限多个旧胞腔。
+
+\subt{弱拓扑的一个检验}
+将可数多个圆周在一点楔合。每个圆周除公共点外选一点，所得点集在 CW 拓扑中闭。若在平面上画成半径趋零、仅在原点相切的圆周族，所选点会趋于原点。两种拓扑下的收敛行为不同。
+
+\unitpage{3\quad 读出一个空间的骨架}
+\subt{图与生成树}
+一维 CW 复形就是允许环边、重边的图。每个 $D^1$ 的边界由两个点组成，可以任意指定它们落在哪两个顶点。给边定向，相当于指定起点 $s$ 和终点 $t$。相应边界为 $[t]-[s]$，环边边界为零。
+
+有限连通图选一棵生成树后，每条非树边和树中连接其两端的唯一简单道路确定一个基本循环。若有 $v$ 个顶点、$e$ 条边，就有 $e-v+1$ 个这样的循环，与第十一讲的计算一致。
+
+\subt{球面与楔和}
+对 $n\ge1$，把 $D^n$ 的全部边界压成一点得到 $S^n$。所以只需一个零胞腔和一个 $n$ 胞腔。多个球面共用这个零胞腔，就得到球面的楔和。对无限族使用弱拓扑。
+
+\subt{正方形如何给出环面}
+把正方形的左右边按高度相同粘合，上下边按横坐标相同粘合。四个角成为一个点。水平边向右记作 $a$，竖直边向上记作 $b$，则
+\[
+ X^0=\{v\},\qquad X^1=S^1_a\vee S^1_b,\qquad X^2=\T^2 .
+\]
+从左下角沿边界逆时针走一周，依次读得 $aba^{-1}b^{-1}$。它完整记录这次粘贴所沿的边路。第 8 节将说明胞腔边界只取每个字母的指数和。
+
+\subt{一个闭包未必是子复形}
+在上述一顶点圆周上取开边内部的一点 $p$，用常值映射把一个二维胞腔的边界粘到 $p$。新胞腔的闭包只碰到旧开边中的一个点，没有包含整条开边。闭包有限依旧成立。选择子复形时必须检查所选胞腔的闭包是否都被包含。
+
+\unitpage{4\quad 相邻骨架的相对同调}
+\key{基本引理}选定各胞腔的定向后，特征映射给出
+\[
+ H_q(X^n,X^{n-1})\cong
+ \begin{cases}\displaystyle\bigoplus_{\alpha\in I_n}\Z,&q=n,\\
+ 0,&q\ne n.\end{cases}
+\]
+零维时这是离散集的同调。下面设 $n\ge1$，记 $A=X^{n-1}$。
+
+\subt{第一步：在旧骨架周围留出一圈}
+取 $U$ 为 $A$ 连同每个新球中 $\norm{x}>1/2$ 的部分在商空间中的像。它在 $X^n$ 中开。沿半径把 $r$ 变为 $(1-t)r+t$，旧骨架不动，就得到 $U$ 到 $A$ 的强形变收缩。此公式在球面上与粘贴相容，因而可下降到商空间（商映射与局部紧 Hausdorff 区间的恒等映射作积仍为商映射）。
+
+比较空间对长正合列可知，扩大第二项 $A\subseteq U$ 诱导同构。又因 $A$ 闭且包含于 $U$ 的内部，可切除 $A$，得到
+\[
+ H_q(X^n,A)\cong H_q(X^n,U)
+ \cong H_q(X^n\setminus A,U\setminus A).
+\]
+
+\subt{第二步：逐个开球计算}
+切除后各个开球互不相交且在余下空间中开。每个奇异单形的像连通，只落在一个开球中。每条链仅含有限项，故相对链复形分解为直和。每个分量的空间对是
+\[
+ \bigl(\{r<1\},\{1/2<r<1\}\bigr).
+\]
+第一项可缩，第二项形变收缩到半径 $3/4$ 的球面。由球面同调与相对正合列，只有第 $n$ 维贡献一个 $\Z$。对单个闭球及其边界作同样的扩大和切除，由自然性可知该生成元正是 $\Phi_{\alpha*}[D^n_\alpha,S^{n-1}_\alpha]$。
+
+\unitpage{5\quad 胞腔链复形从哪里来}
+定义 $\cell_n(X)=H_n(X^n,X^{n-1})$，负维取零。每个 $n$ 胞腔给出一个基向量。记相邻骨架的长正合列中的两支箭头为
+\[
+ H_n(X^n)\xrightarrow{j_n}\cell_n(X)
+ \xrightarrow{\delta_n}H_{n-1}(X^{n-1}).
+\]
+对 $n\ge1$，先取连接同态，再模掉低一层骨架，定义
+\[
+ \boxed{d_n=j_{n-1}\delta_n\colon\cell_n(X)\longrightarrow\cell_{n-1}(X).}
+\]
+令 $d_0=0$。从相对奇异循环的角度看，取代表 $c$，它的边界已落在 $X^{n-1}$ 中。接着只保留 $\bd c$ 模 $X^{n-2}$ 的相对类。
+
+\subt{边界的边界}
+相邻两次运算中间出现 $\delta_{n-1}j_{n-1}$，这是同一条长正合列中相邻两箭头的复合。因此
+\[
+ d_{n-1}d_n=j_{n-2}(\delta_{n-1}j_{n-1})\delta_n=0
+ \qquad(n\ge2).
+\]
+定义胞腔同调为 $\ker d_n/\im d_{n+1}$。计算时将 $d_n$ 写成矩阵，每列对应一个 $n$ 胞腔，每行对应一个 $(n-1)$ 胞腔。
+
+\subt{定向如何进入矩阵}
+改变一个 $n$ 胞腔的定向，相当于将其生成元乘以 $-1$。因此 $d_n$ 的对应列与 $d_{n+1}$ 的对应行同时变号。这个换基不改变同调。无限多个胞腔时仍然每列只有有限个非零项，同一行则可能出现无限多项。
+
+\key{检验}先核对矩阵尺寸与相邻乘积，再求整数核及像。只用有理数消元可以确定自由秩，不能据此排除挠元。
+
+\unitpage{6\quad 胞腔同调定理}
+\key{定理}对每个 CW 复形及 $n\ge0$，有自然同构
+\[
+ H_n(\cell_*(X),d)\cong H_n(X).
+\]
+下面分清添入哪一层胞腔会产生循环、产生关系或保持同调不变。
+
+\subt{第一步：在本层找循环}
+由第 4 节和相邻骨架的长正合列，归纳得 $H_q(X^k)=0$ 对 $q>k$ 成立。因此 $H_n(X^{n-1})=0$，$j_n$ 是单射。同理 $j_{n-1}$ 单射，故
+\[
+ \ker d_n=\ker\delta_n=j_n H_n(X^n).
+\]
+当 $n=0$ 时直接用 $j_0$ 是同构和 $d_0=0$。
+
+\subt{第二步：上一维恰好给出全部关系}
+对 $(X^{n+1},X^n)$，由 $H_n(X^{n+1},X^n)=0$，得到正合列
+\[
+ \cell_{n+1}(X)\xrightarrow{\delta_{n+1}}H_n(X^n)
+ \longrightarrow H_n(X^{n+1})\longrightarrow0.
+\]
+在 $j_n$ 的识别下，$\im\delta_{n+1}$ 对应 $\im d_{n+1}$。所以胞腔同调已与 $H_n(X^{n+1})$ 同构。
+
+\subt{第三步：继续添高维胞腔}
+若 $k\ge n+2$，$H_{n+1}(X^k,X^{k-1})$ 与 $H_n(X^k,X^{k-1})$ 都为零。因此 $H_n(X^{k-1})\to H_n(X^k)$ 是同构。
+
+即使 $X$ 无限维，每个奇异循环所含单形的像集之并也是紧集，故落在某个有限维骨架中，给出满射。若循环在 $X$ 中成为边界，填充它的有限奇异链同样落在某个有限维骨架中，给出单射。于是 $H_n(X^{n+1})\cong H_n(X)$。证明中的各箭头对保持骨架的映射自然。
+
+\unitpage{7\quad 关联数就是映射度}
+给 $n\ge2$，固定源胞腔 $e^n_\alpha$ 和目标胞腔 $e^{n-1}_\beta$。把目标胞腔以外的部分压成基点，得到
+\[
+ S^{n-1}_\alpha\xrightarrow{\varphi_\alpha}X^{n-1}
+ \xrightarrow{p_\beta} X^{n-1}/(X^{n-1}\setminus e^{n-1}_\beta)
+ \cong D^{n-1}_\beta/S^{n-2}_\beta\cong S^{n-1}.
+\]
+商空间的识别来自粘贴定义。源球面取定向球的边界定向，目标取由目标胞腔定向给出的生成元。于是
+\[
+ d_n e^n_\alpha=\sum_\beta [e^n_\alpha:e^{n-1}_\beta]e^{n-1}_\beta,
+ \qquad [e^n_\alpha:e^{n-1}_\beta]=\deg(p_\beta\varphi_\alpha).
+\]
+
+\subt{证明}
+对特征映射使用连接同态的自然性，$\delta_n$ 把相对球的生成元送到 $\varphi_{\alpha*}[S^{n-1}_\alpha]$。继而 $j_{n-1}$ 把它送入相邻骨架的相对群。
+
+由第 4 节的基，$p_\beta$ 作为到 $(S^{n-1},*)$ 的空间对映射，把其他胞腔的生成元都送到零，把第 $\beta$ 个送到选定生成元。这恰是取第 $\beta$ 个坐标。由 $H_{n-1}(S^{n-1})\cong H_{n-1}(S^{n-1},*)$，所得系数即所写的度。
+
+\subt{低维读法}
+对有向一胞腔直接用 $d_1e=[t]-[s]$。对二胞腔，若粘贴映射沿有限边路给出，则压掉其余边后只剩一个圆周。每次正向经过该边贡献 $+1$，反向贡献 $-1$。这是第十二讲中道路拼接对应同调加法的应用。
+
+例如 $aba^{-1}b$ 对 $a$ 的系数为 $1-1=0$，对 $b$ 的系数为 $1+1=2$。同一条边出现两次，仍须分辨方向。
+
+\unitpage{8\quad 从多边形读出曲面的同调}
+设一个连通二维复形只有一个顶点、$r$ 条有向环边和一个二胞腔。将粘贴字中各边的指数和排成列 $v$，则
+\[
+ 0\longrightarrow\Z\xrightarrow{v}\Z^r\xrightarrow{0}\Z\longrightarrow0 .
+\]
+总有 $H_0=\Z$。若 $v=0$，则 $H_2=\Z$，$H_1=\Z^r$。若 $v\ne0$，令 $g$ 为各坐标绝对值的最大公因数，整数初等行变换将 $v$ 化为 $(g,0,\ldots,0)^{\mathsf T}$。于是
+\[
+ H_2=0,\qquad H_1\cong\Z^{r-1}\oplus\Z/g\Z .
+\]
+
+\subt{环面与克莱因瓶}
+环面的字是 $aba^{-1}b^{-1}$，两行都为零。克莱因瓶可取字 $aba^{-1}b$，得到第 7 节的非零列。因此
+\[
+ \begin{array}{c|ccc}
+  & H_0&H_1&H_2\\ \hline
+ \T^2&\Z&\Z^2&\Z\\
+ \text{克莱因瓶}&\Z&\Z\oplus\Z/2\Z&0
+ \end{array}
+\]
+两者各维胞腔数相同。克莱因瓶中 $b$ 的类恰有二阶，因为二维边界恰好生成 $\Z(2b)$。
+
+\subt{一般闭曲面的标准多边形}
+对 $h\ge1$，有向亏格 $h$ 曲面的粘贴字为 $\prod_{i=1}^h a_i b_i a_i^{-1}b_i^{-1}$。每条边正反各一次，故 $H_1=\Z^{2h}$，$H_2=\Z$。
+
+对 $k\ge1$，$k$ 个实射影平面的连通和可取字 $a_1^2\cdots a_k^2$，边界列为 $(2,\ldots,2)^{\mathsf T}$。故 $H_1=\Z^{k-1}\oplus\Z/2\Z$，$H_2=0$。取 $k=2$ 得到上表的第二行。
+
+\unitpage{9\quad 实射影空间的交替边界}
+把 $\RP^k$ 看作 $S^k$ 上识别对径点所得空间。每条过原点的直线在闭北半球有代表，只有赤道上的代表需要两两识别。因此
+\[
+ \RP^k=\RP^{k-1}\cup_{\varphi_k}D^k,\qquad
+ \varphi_k\colon S^{k-1}\to\RP^{k-1},\quad x\mapsto[x].
+\]
+从 $\RP^0$ 出发，每维恰有一个胞腔。$d_1=0$。当 $k\ge2$ 时，压掉 $\RP^{k-2}$ 后，源球面的赤道全被压到基点，两个开半球各自同胚到目标球面去掉基点所得的开球。
+
+\subt{两半球究竟相加还是相消}
+取目标开球中的一点 $y$，它有两个原像 $x,-x$。由切除，空间对 $(S^{k-1},S^{k-1}\setminus\{x,-x\})$ 的第 $k-1$ 维相对群分解为两份局部同调。球面基本类映到两个局部定向类，故总度为两处局部符号之和。
+
+复合映射 $p\varphi_k$ 在对径映射 $A(x)=-x$ 下不变。$A$ 是 $\R^k$ 上 $-I$ 在单位球面上的限制，其度为 $(-1)^k$，因为它是 $k$ 次坐标反射的复合，每次反射反转球的定向，也反转边界定向。故两处符号之比为 $(-1)^k$。逐维选择定向使第一处为正，得到
+\[
+ d_k=1+(-1)^k=\begin{cases}2,&k\text{ 偶},\\0,&k\text{ 奇}.\end{cases}
+\]
+
+\subt{读出整数同调}
+对 $n\ge1$，在 $\RP^n$ 中截断至第 $n$ 维，有
+\[
+ H_q(\RP^n)=
+ \begin{cases}
+ \Z,&q=0\ \text{或}\ q=n\text{ 为奇数},\\
+ \Z/2\Z,&0<q<n,\ q\text{ 为奇数},\\
+ 0,&\text{其余情形}.
+ \end{cases}
+\]
+例如 $\RP^2$ 的 $H_1=\Z/2\Z$，与第十一讲六顶点剖分的计算一致。
+
+\unitpage{10\quad 复射影空间与无限骨架}
+在 $\CP^m$ 中，用末坐标为零的子空间表示 $\CP^{m-1}$。末坐标非零时可将它归一为 $1$，余下坐标给出 $\C^m$。这个开集是实维 $2m$ 的胞腔。
+
+\subt{写出特征映射}
+对 $m\ge1$，令 $z\in\C^m$，$\norm z\le1$。定义
+\[
+ \Phi_m(z)=[z_1:\cdots:z_m:\sqrt{1-\norm z^2}].
+\]
+在球的内部，仿射坐标为 $z/\sqrt{1-\norm z^2}$，逆映射为 $w\mapsto w/\sqrt{1+\norm w^2}$。在球面上，像落在 $\CP^{m-1}$ 中，粘贴映射为 $z\mapsto[z]$。由紧空间到 Hausdorff 空间的连续双射是同胚，所构造的粘贴空间正是 $\CP^m$。
+
+从一点开始，胞腔维数依次为 $0,2,\ldots,2m$。由于没有相邻维数的胞腔，所有胞腔边界均为零。所以
+\[
+ H_q(\CP^m)=
+ \begin{cases}\Z,&0\le q\le2m,\ q\text{ 为偶数},\\0,&\text{其余情形}.\end{cases}
+\]
+例如 $\CP^2$ 的四胞腔沿 $S^3\to\CP^1\cong S^2$ 粘贴。胞腔边界的目标群为零，故单凭这条边界无法判定粘贴映射是否零伦。
+
+\subt{取递增并}
+给 $\RP^\infty=\bigcup_m\RP^m$ 和 $\CP^\infty=\bigcup_m\CP^m$ 赋予 CW 弱拓扑。前者在每个正奇数维有 $\Z/2\Z$，正偶数维为零，零维为 $\Z$。后者在每个非负偶数维有 $\Z$，奇数维为零。
+
+注意 $\RP^{2j+1}$ 顶维的 $\Z$ 在加入下一胞腔后变为 $\Z/2\Z$。固定次数 $q$ 时需看到 $q+1$ 维的关系，这正是第 6 节的稳定范围。
+
+\unitpage{11\quad 相对胞腔链与胞腔映射}
+\subt{子复形给出子链复形}
+设 $A\subseteq X$ 是子复形，$A^n=A\cap X^n$。特征映射在两边给出相同的基元素，故 $\cell_n(A)\to\cell_n(X)$ 是单射。由连接同态的自然性，它与边界可交换。定义
+\[
+ \cell_n(X,A)=\cell_n(X)/\cell_n(A).
+\]
+实际计算时只保留 $A$ 之外的胞腔。对 $d_n$ 删除属于 $A$ 的源列与目标行即可。
+
+\key{相对版定理}上述商复形的同调为 $H_n(X,A)$。为看清这一点，取 $F_{-1}=A$，$F_k=A\cup X^k$。每步只添尚未包含的 $k$ 胞腔，第 4 节的切除证明给出
+\[
+ H_q(F_k,F_{k-1})=0\ (q\ne k),\qquad
+ H_k(F_k,F_{k-1})\cong\cell_k(X,A).
+\]
+由包含诱导的映射把 $A$ 中的基元送到零，其余基元保留。用三元组 $(F_k,F_{k-1},A)$ 的长正合列，即商链群短正合列
+\[
+ 0\to C_*(F_{k-1},A)\to C_*(F_k,A)\to C_*(F_k,F_{k-1})\to0
+\]
+所给的列，将第 6 节的 $H_q(X^k)$ 换成 $H_q(F_k,A)$，便得到结论。
+
+\subt{映射怎样作用在胞腔链上}
+若 $f(X^n)\subseteq Y^n$ 对所有 $n$ 成立，则称 $f$ 为胞腔映射。它在相邻骨架的相对群上诱导链映射，故第 6 节的同构把所得同态识别为奇异同调的 $f_*$。
+
+胞腔逼近定理断言，CW 复形间的连续映射同伦于胞腔映射，且在已为胞腔映射的子复形上可保持不动。这里引用此定理。由奇异同调的同伦不变性，选取不同逼近得到相同的同调同态。
+
+\unitpage{12\quad 欧拉示性数与系数的选择}
+设 $X$ 是有限 CW 复形，$c_n$ 是 $n$ 胞腔数。对域 $\F$，记 $b_n=\dim_{\F} H_n(X;\F)$，$r_n$ 为 $d_n$ 在 $\F$ 上的秩。第 4 至 6 节也适用于域系数，胞腔边界矩阵由整数矩阵按系数映射读入 $\F$ 得到。
+
+\subt{交错和为何不依赖分解}
+由秩与零度公式，
+\[
+ b_n=c_n-r_n-r_{n+1}.
+\]
+乘以 $(-1)^n$ 求和，相邻的秩恰好抵消，得到欧拉–庞加莱公式
+\[
+ \boxed{\chi(X)=\sum_n(-1)^n c_n=\sum_n(-1)^n b_n .}
+\]
+左边表明结果与域无关，右边表明它在同伦等价下不变。对两个子复形 $A,B$，若 $X=A\cup B$，逐维数胞腔还有
+\[
+ \chi(X)=\chi(A)+\chi(B)-\chi(A\cap B).
+\]
+
+\subt{同一个整数矩阵在不同域上}
+$\RP^2$ 只有 $d_2=(2)$ 可能非零。它在 $\Q$ 上可逆，在 $\F_2$ 上为零。因此有
+\[
+ \begin{array}{c|ccc|c}
+ \text{系数}&b_0&b_1&b_2&\chi\\ \hline
+ \Q&1&0&0&1\\
+ \F_2&1&1&1&1
+ \end{array}
+\]
+虽然 $H_2(\RP^2;\Z)=0$，模二后整个二胞腔成为循环。这个例子说明，将整数同调群逐项张量 $\F_2$ 会漏掉新出现的核。应先改变链复形的系数，再计算核与像。
+
+\key{范围}无限复形的胞腔数交错和未必有定义。例如 $\CP^\infty$ 每个偶数维都有一个胞腔，不能把上述有限求和直接照搬过去。
+
+\unitpage{13\quad 回到一张圆盘的粘贴}
+对首页的 $X_m=S^1\cup_{f_m}D^2$，$d_1=0$，由第 7 节知 $d_2$ 是乘 $m$。于是 $H_0=\Z$，三维及以上全零，并且
+\[
+ \begin{array}{c|cc|l}
+ m&H_1&H_2&\text{空间或特征}\\ \hline
+ 0&\Z&\Z&S^1\vee S^2\\
+ \pm1&0&0&D^2\\
+ 2&\Z/2\Z&0&\RP^2\\
+ |m|\ge3&\Z/|m|\Z&0&\text{一维有循环挠群}
+ \end{array}
+\]
+$m=0$ 时边界粘在基点，$m=\pm1$ 时沿同胚粘贴。$m=2$ 时恰将边界对径点识别。每一行的欧拉示性数都是 $1$。
+
+\subt{为什么仍需保留粘贴映射}
+取 $Y=S^1\vee S^1\vee S^2$。它和环面都只有一个顶点、两条边和一个二胞腔。$Y$ 的圆盘边界粘在一点，环面的粘贴字为 $aba^{-1}b^{-1}$。两者的胞腔链复形相同，所有边界都为零。
+
+但它们的基本群不同。环面的基本群由乘积公式为 $\Z^2$。把 $Y$ 中的球面压成一点，得到到双圆周楔和的收缩映射，故 $\pi_1(Y)$ 含有双圆周楔和的基本群作为子群。由图的基本群计算，这个子群是两个生成元的自由群，非交换。因此 $Y$ 和环面不同伦等价。
+
+\subt{计算时保留哪些数据}
+先写出各维有向胞腔基和粘贴映射，再取关联数。整数计算中，在 $\ker d_n$ 的整数基下表示 $d_{n+1}$ 的各列，对所得矩阵作史密斯标准形即可读出自由部分和挠因子。若还要比较基本群，应保留原来的粘贴字，取指数和会丢掉字母的先后次序。
+
+\unitpage{练习}
+\subt{1\quad 基础题：两条边的方向}
+设有两个顶点 $u,v$，两条边 $a,b$ 均从 $u$ 指向 $v$。先计算此图的胞腔同调。再添一个二胞腔，粘贴字为 $(ab^{-1})^3$。写出两支边界矩阵，检查它们的乘积，并求新空间的同调群。
+
+把 $b$ 的定向反过来，重新写出这两个矩阵。解释为何只对其中一个矩阵变号可能破坏链复形条件。
+
+\subt{2\quad 基础题：相对骨架}
+用标准胞腔分解计算 $H_q(\RP^4,\RP^1;\Z)$。再用空间对长正合列确定
+\[
+ \delta\colon H_2(\RP^4,\RP^1;\Z)\longrightarrow H_1(\RP^1;\Z)
+\]
+的像。说明这个连接同态与原二胞腔的粘贴次数有何联系。
+
+\subt{3\quad 进阶题：两个粘贴字的整数关系}
+一顶点复形有两条环边 $a,b$，两个二胞腔分别沿 $a^2b^2$ 和 $a^2b^{-2}$ 粘贴，无更高维胞腔。求整数同调，再求模二同调。用欧拉示性数核对两次计算。
+
+\key{提示}求出行列式只能确定有限余核的阶。试用一次行变换和一次列变换把矩阵对角化。
+
+\subt{4\quad 补充题：在骨架上指定映射度}
+设 $m,n$ 为正整数，$X_m,X_n$ 采用第 13 节的分解。若胞腔映射 $F\colon X_m\to X_n$ 在一维骨架上为 $z\mapsto z^r$，在二维相对群上为乘 $s$，证明 $ns=mr$。
+
+反过来，若整数 $r,s$ 满足这个等式，构造这样的 $F$，并写出它诱导的一维整数同调同态。
+
+\key{提示}把源圆盘看成圆周的锥，先在两个参数圆盘之间构造保持半径的映射，再检查边界识别。
+
+\unitpage{参考解答}
+\subt{1\quad 以基本循环作基}
+按 $u,v$ 和 $a,b$ 排列，图的 $d_1$ 两列都是 $(-1,1)^{\mathsf T}$，故 $H_0=\Z$，$H_1=\Z(a-b)$。添面后两种定向分别给出
+\[
+ \begin{aligned}
+ d_1&=\begin{pmatrix}-1&-1\\1&1\end{pmatrix},&
+ d_2&=\binom{3}{-3},\\
+ d'_1&=\begin{pmatrix}-1&1\\1&-1\end{pmatrix},&
+ d'_2&=\binom{3}{3}.
+ \end{aligned}
+\]
+两组各自乘积为零，混用则 $d_1d'_2=(-6,6)^{\mathsf T}$。新空间的 $H_0=\Z$，$H_1=\Z/3\Z$，更高维为零。
+
+\subt{2\quad 被模掉的边界}
+第 $4,3,2$ 维相对链为 $\Z\xrightarrow{2}\Z\xrightarrow{0}\Z$，其余为零。故 $H_3=\Z/2\Z$，$H_2=\Z$，其余为零。包含 $\RP^1\to\RP^4$ 在一维同调上把边的生成元送到模二类。其核 $2\Z$ 即 $\im\delta$。按第 9 节的定向，二胞腔的边界在 $\RP^1$ 中走两圈，故 $\delta$ 为乘二。
+
+\subt{3\quad 挠因子的分解}
+$d_2=\left(\begin{smallmatrix}2&2\\2&-2\end{smallmatrix}\right)$。第二行减第一行，再将第二列减第一列，得到 $\operatorname{diag}(2,-4)$。故 $H_2=0$，$H_1=\Z/2\Z\oplus\Z/4\Z$，$H_0=\Z$。模二后边界全零，按维数递增的贝蒂数为 $1,2,2$。两次交错和均为 $1$。
+
+\subt{4\quad 链映射与实际构造}
+由 $d_2F_2=F_1d_2$ 得 $ns=rm$。在圆盘上令 $\rho z\mapsto\rho z^s$，其中 $|z|=1$，原点送到原点。边界经目标粘贴得到 $z^{sn}$，与先粘贴再映射所得 $z^{mr}$ 相同，故映射下降到商空间。由球对连接同态的自然性，相对次数为 $s$。一维同态为 $\Z/m\Z\to\Z/n\Z$，$[k]\mapsto[rk]$。
+\end{document}
