@@ -2,6 +2,12 @@
 
 [原始资料](raw-data/) 按主题保存可独立编译的源文件与对应 PDF。[成稿](manuscripts/) 单独存放后续正式稿件。
 
+## 拓扑学教材修订稿 v4
+
+**《拓扑学：从连续性到流形对偶》** · [阅读 v4（252 页）](raw-data/topology/topology-textbook-v4.pdf) · [独立 TeX 源文件](raw-data/topology/topology-textbook-v4.tex) · [史话阅读指南](raw-data/topology/topology-textbook-v4-notes.md)
+
+v4 从前言的哥尼斯堡七桥图出发，在正文穿插 17 则数学史话，书末新增 15 组可往返查阅的史料导读。沿用原有章节和题号，与前几版一同保存在原始资料目录。
+
 ## 拓扑学教材修订稿 v3
 
 **《拓扑学：从连续性到流形对偶》** · [阅读 v3（244 页）](raw-data/topology/topology-textbook-v3.pdf) · [独立 TeX 源文件](raw-data/topology/topology-textbook-v3.tex) · [逐章审查与修订记录](raw-data/topology/topology-textbook-v3-review.md)
@@ -65,7 +71,7 @@ v2 保留五篇十七章及原题号，补充定义动机、关键证明和跨�
 
 ## 编译
 
-在安装了 XeLaTeX、fontspec、amsmath、amssymb、tikz-cd、xcolor、geometry、fancyhdr 和 hyperref 的环境下运行以下命令。中文字体优先使用 Noto Serif CJK SC，缺少时使用 Fandol 宋体。拓扑学第五讲的西文标题与第十七讲的部分人名使用 Latin Modern Roman。教材初稿、v2 和 v3 还使用 TikZ、needspace、titlesec、booktabs 和 Latin Modern Roman，连续编译三次以更新目录与交叉引用。
+在安装了 XeLaTeX、fontspec、amsmath、amssymb、tikz-cd、xcolor、geometry、fancyhdr 和 hyperref 的环境下运行以下命令。中文字体优先使用 Noto Serif CJK SC，缺少时使用 Fandol 宋体。拓扑学第五讲的西文标题与第十七讲的部分人名使用 Latin Modern Roman。教材初稿、v2、v3 和 v4 还使用 TikZ、needspace、titlesec、booktabs 和 Latin Modern Roman，连续编译三次以更新目录与交叉引用。
 
 ```sh
 cd raw-data/topology
@@ -118,6 +124,9 @@ xelatex -halt-on-error topology-textbook-v2.tex
 xelatex -halt-on-error topology-textbook-v3.tex
 xelatex -halt-on-error topology-textbook-v3.tex
 xelatex -halt-on-error topology-textbook-v3.tex
+xelatex -halt-on-error topology-textbook-v4.tex
+xelatex -halt-on-error topology-textbook-v4.tex
+xelatex -halt-on-error topology-textbook-v4.tex
 
 cd ../field-theory
 xelatex -halt-on-error field-basics.tex
