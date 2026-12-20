@@ -28,6 +28,7 @@
 | 拓扑学基础（七）完备度量空间与函数空间 | 从函数列的收敛出发，构造完备化，证明贝尔纲定理、压缩映射原理、Arzelà–Ascoli 定理与一致有界原理，讨论紧开拓扑、联合求值和积分方程。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/complete-function-spaces.pdf) · [查看 TeX](raw-data/topology/complete-function-spaces.tex) |
 | 拓扑学基础（八）Baire 空间与维数论 | 从贝尔纲定理与典型连续函数出发，讨论覆盖维数和归纳维数，证明立方体维数定理与紧致度量空间的 Menger–Nöbeling 嵌入定理。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/baire-dimension.pdf) · [查看 TeX](raw-data/topology/baire-dimension.tex) |
 | 拓扑学基础（九）同伦与基本群 | 从穿孔平面中的闭路出发，构造基本群，讨论换基点、诱导同态、圆周映射度、环面与八字形空间，证明两开集版本的范坎彭定理，并用绕数证明代数基本定理。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/homotopy-fundamental-group.pdf) · [查看 TeX](raw-data/topology/homotopy-fundamental-group.tex) |
+| 拓扑学基础（十）覆盖空间与提升定理 | 从沿圆周跟踪平方根出发，证明道路、同伦与映射提升定理，讨论纤维作用、覆盖变换、万有覆盖和子群分类，计算射影空间、环面与八字形空间的例子。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/covering-spaces.pdf) · [查看 TeX](raw-data/topology/covering-spaces.tex) |
 
 ## 编译
 
@@ -53,6 +54,8 @@ xelatex -halt-on-error baire-dimension.tex
 xelatex -halt-on-error baire-dimension.tex
 xelatex -halt-on-error homotopy-fundamental-group.tex
 xelatex -halt-on-error homotopy-fundamental-group.tex
+xelatex -halt-on-error covering-spaces.tex
+xelatex -halt-on-error covering-spaces.tex
 
 cd ../field-theory
 xelatex -halt-on-error field-basics.tex
