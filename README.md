@@ -32,6 +32,7 @@
 | 拓扑学基础（十一）单纯复形与单纯同调 | 从三角形的边框与填充出发，讨论链复形、细分与单纯逼近、同伦不变性、相对同调和迈耶–菲托里斯正合列，计算实射影平面的整数同调，证明一维同调与基本群交换化的关系。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/simplicial-homology.pdf) · [查看 TeX](raw-data/topology/simplicial-homology.tex) |
 | 拓扑学基础（十二）奇异同调 | 从圆周上的一条闭路出发，讨论奇异链、棱柱算子、相对同调、小链定理与切除，利用迈耶–菲托里斯正合列计算球面同调，证明局部维数不变性和单纯同调比较定理，并介绍基本群交换化、映射度与布劳威尔不动点定理。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/singular-homology.pdf) · [查看 TeX](raw-data/topology/singular-homology.tex) |
 | 拓扑学基础（十三）CW 复形与胞腔同调 | 从圆盘粘贴出发，利用骨架过滤证明胞腔同调定理，用映射度计算关联数，讨论闭曲面、实与复射影空间、相对胞腔链和欧拉示性数。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/cellular-homology.pdf) · [查看 TeX](raw-data/topology/cellular-homology.tex) |
+| 拓扑学基础（十四）上同调与杯积 | 从上链与求值配对出发，证明万有系数定理和杯积的分次交换性，在环面和实射影平面上计算乘积，讨论外积、相对杯积和杯长给出的覆盖下界。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/cohomology-cup-product.pdf) · [查看 TeX](raw-data/topology/cohomology-cup-product.tex) |
 
 ## 编译
 
@@ -67,6 +68,9 @@ xelatex -halt-on-error singular-homology.tex
 
 xelatex -halt-on-error cellular-homology.tex
 xelatex -halt-on-error cellular-homology.tex
+
+xelatex -halt-on-error cohomology-cup-product.tex
+xelatex -halt-on-error cohomology-cup-product.tex
 
 cd ../field-theory
 xelatex -halt-on-error field-basics.tex

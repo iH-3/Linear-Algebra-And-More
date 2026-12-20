@@ -1,0 +1,471 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={拓扑学基础（十四）上同调与杯积}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数与代数学进阶}
+\fancyhead[R]{\small\color{sea}上同调与杯积\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rel}{\mathrel{\simeq_{\partial}}}
+\newcommand{\rev}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bd}{\partial}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\newcommand{\cell}{C^{\mathrm{cell}}}
+\newcommand{\RP}{\mathbb{R}\mathrm P}
+\newcommand{\CP}{\mathbb{C}\mathrm P}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ev}[2]{\langle #1,#2\rangle}
+\unitpage{拓扑学基础（十四）上同调与杯积}
+{\large 两个一维的类，怎样一起检测一个二维的类？}
+
+上一讲末尾比较了环面 $X=\T^2$ 和楔和 $Y=S^1\vee S^1\vee S^2$。它们都有一个顶点、两条环边和一个二胞腔，胞腔边界全为零。把边界矩阵转置，仍然得到相同的零矩阵。两个空间的整数上同调群也完全相同：
+\[
+ H^0=\Z,\qquad H^1=\Z^2,\qquad H^2=\Z,\qquad H^{q}=0\quad(q>2).
+\]
+区别藏在乘法里。环面有两个一维类 $a,b$，它们的杯积 $a\smile b$ 生成 $H^2(X;\Z)$。在 $Y$ 中，任意两个一维类的杯积都为零。第 8 节会把正方形切成两个三角形，直接算出那个非零的乘积。
+
+\subt{阅读路线}
+\begin{tabular}{@{}cll@{}}
+页 & 主题 & 要回答的问题\\[3pt]
+2--3 & 上链、拉回与求值 & 为什么映射的方向反过来？\\
+4--5 & 万有系数定理与胞腔计算 & 整数对偶会漏掉什么？\\
+6--7 & 正合列与杯积 & 怎样在代表元上定义乘法？\\
+8--9 & 分次交换性与环面 & 符号从何而来，怎样实际计算？\\
+10--11 & 楔和、映射度与射影平面 & 哪些乘积可以检测出？\\
+12--14 & 外积、射影空间与相对杯积 & 怎样用乘法限制空间的覆盖？\\
+15--16 & 练习与参考解答 & 怎样独立验证这些计算？
+\end{tabular}
+
+\subt{约定}
+$C_n(X)$ 是整数奇异链群，$G$ 为阿贝尔群。讨论乘法时 $R$ 为交换含幺环，省略的系数默认为 $\Z$。记 $H^*(X;R)=\bigoplus_{n\ge0}H^n(X;R)$。记号 $uv$ 也表示 $u\smile v$。
+
+\unitpage{1\quad 上链是定义在链上的函数}
+取 $C^n(X;G)=\Hom_{\Z}(C_n(X),G)$。一个上链 $u$ 给每个奇异 $n$ 单形指定一个 $G$ 中的值，并按加法延拓。链只能有有限个非零系数，上链可以在无限多个单形上取非零值。因此
+\[
+ C_n(X)=\bigoplus_{\sigma:\Delta^n\to X}\Z\,\sigma,\qquad
+ C^n(X;G)\cong\prod_{\sigma:\Delta^n\to X}G .
+\]
+令负次上链群为零。用边界定义余边界
+\[
+ \delta^n u=u\circ\bd_{n+1},\qquad
+ (\delta u)(\sigma)=\sum_{i=0}^{n+1}(-1)^i u(\sigma d_i).
+\]
+这里 $d_i$ 略去第 $i$ 个顶点。由 $\bd^2=0$，有 $\delta^{n+1}\delta^n=0$。定义余循环、余边界及上同调群
+\[
+ Z^n=\ker\delta^n,\qquad B^n=\im\delta^{n-1},\qquad H^n=Z^n/B^n.
+\]
+
+\subt{零次上链怎样变化}
+零次上链是任意函数 $h\colon X\to G$，无需连续。对道路 $\gamma$，
+\[
+ (\delta h)(\gamma)=h(\gamma(1))-h(\gamma(0)).
+\]
+零次余循环恰为每个道路分支上取常值的函数。故 $H^0(X;G)=\prod_{D\in\pi_0 X}G$。当 $X$ 是无限离散集时，这与零维同调的直和形成鲜明对照。
+
+\subt{一次余循环的三角形条件}
+记 $\sigma[i_0,\ldots,i_k]$ 为限制到所列顶点确定的有序面。对任意奇异三角形，$\delta u=0$ 要求
+\[
+ u(\sigma[0,2])=u(\sigma[0,1])+u(\sigma[1,2]).
+\]
+将此式用于常值三角形，得到一次余循环在常值道路上取零。
+
+\unitpage{2\quad 拉回、同伦与克罗内克配对}
+对 $f\colon X\to Y$，链映射 $f_\#$ 通过后复合把链送到 $Y$。若要在 $X$ 的链上使用 $Y$ 的上链，就先把链推过去。定义
+\[
+ f^\#u=u\circ f_\#,\qquad f^*\colon H^n(Y;G)\longrightarrow H^n(X;G).
+\]
+因 $\bd f_\#=f_\#\bd$，有 $\delta f^\#=f^\#\delta$。于是拉回良定义，满足 $(g\circ f)^*=f^*g^*$ 及 $\id^*=\id$。
+
+\subt{同伦不变性}
+若 $f\simeq g$，第十二讲给出棱柱算子 $P$，满足 $g_\#-f_\#=\bd P+P\bd$。在 $n$ 次上链上置 $Ku=u\circ P_{n-1}$，则
+\[
+ g^\#-f^\#=K\delta+\delta K.
+\]
+对余循环，两个拉回只差一个余边界。因此 $g^*=f^*$。
+
+\subt{在循环上求值}
+令 $u$ 是 $n$ 次余循环，$z$ 是 $n$ 维循环，定义克罗内克配对
+\[
+ \ev{[u]}{[z]}=u(z)\in G .
+\]
+把 $z$ 改成 $z+\bd c$，多出 $(\delta u)(c)=0$。把 $u$ 改成 $u+\delta v$，多出 $v(\bd z)=0$。由定义立即得到
+\[
+ \ev{f^*\alpha}{x}=\ev{\alpha}{f_*x}.
+\]
+因此每个上同调类给出一个同调群上的同态，记此求值映射为
+\[
+ \kappa\colon H^n(X;G)\longrightarrow\Hom_{\Z}(H_n(X),G).
+\]
+找到非零求值就能证明上同调类非零。整数系数下，所有求值为零的类仍可能非零。下一节将精确描述这部分信息。
+
+\unitpage{3\quad 上同调的万有系数定理}
+\key{定理}对自由阿贝尔链群组成的链复形，特别是奇异链复形，有自然短正合列
+\[
+ 0\to\Ext^1_{\Z}(H_{n-1}(X),G)\to H^n(X;G)
+ \xrightarrow{\kappa}\Hom_{\Z}(H_n(X),G)\to0 .
+\]
+它作为阿贝尔群的正合列可分裂，分裂一般不自然。以下省略 $\Z$ 下标，记 $Z_n=\ker\bd_n$，$B_n=\im\bd_{n+1}$。
+
+\subt{为什么求值满射}
+$B_{n-1}$ 是自由阿贝尔群的子群，故自由。于是
+\[
+ 0\to Z_n\to C_n\xrightarrow{\bd_n}B_{n-1}\to0
+\]
+可分裂。选定投影 $C_n\to Z_n$，再投到 $H_n$ 并接给定同态 $H_n\to G$。所得上链在 $B_n$ 上为零，故是余循环。这一选择给出 $\kappa$ 的截面。
+
+\subt{为什么核中出现扩张群}
+若 $[u]$ 在求值核中，则 $u$ 在整个 $Z_n$ 上为零，唯一写成 $u=h\bd_n$，其中 $h\colon B_{n-1}\to G$。它是余边界当且仅当 $h$ 可延拓到 $C_{n-1}$。由上面的分裂，能延拓到 $Z_{n-1}$ 就够了。故核为
+\[
+ \frac{\Hom(B_{n-1},G)}
+ {\im\bigl(\Hom(Z_{n-1},G)\longrightarrow\Hom(B_{n-1},G)\bigr)} .
+\]
+由自由分解 $0\to B_{n-1}\to Z_{n-1}\to H_{n-1}\to0$，这正是 $\Ext^1(H_{n-1},G)$ 的余核定义。限制及分解 $u=h\bd_n$ 与链映射相容，故短正合列自然。
+
+\key{常用值}自由群在此指自由阿贝尔群，第一变量自由时 $\Ext^1$ 为零。用 $\Z\xrightarrow{m}\Z$ 得 $\Ext^1(\Z/m\Z,G)=G/mG$（$m>0$）。
+
+\unitpage{4\quad 转置边界矩阵能算出什么}
+\subt{胞腔上链}
+对 CW 复形，用 $\Hom_{\Z}(\cell_n(X),G)$ 构成胞腔上链。其上同调与奇异上同调同构。就加法群而言，对两种自由链复形分别用第 3 节的分裂和上一讲的同调比较即可得到同构。自然比较可由骨架的上同调正合列得到。
+
+有限情形取有向胞腔基，用列向量记录上链的取值。若 $d_{n+1}$ 的矩阵为 $D_{n+1}$，则
+\[
+ [\delta^n]=D_{n+1}^{\mathsf T}.
+\]
+这是因为上链 $u$ 在第 $j$ 个胞腔边界上的值为 $\sum_i(D_{n+1})_{ij}u_i$。无限情形要用直积，每个输出坐标仍只涉及有限项。
+
+\subt{实射影平面}
+$\RP^2$ 每维各有一个胞腔（$0,1,2$ 维），$d_2=2$，$d_1=0$。上链复形为
+\[
+ 0\longrightarrow G\xrightarrow{0}G\xrightarrow{2}G\longrightarrow0 .
+\]
+故 $H^0=G$，$H^1=G[2]=\{g:2g=0\}$，$H^2=G/2G$。特别地，
+\[
+ \begin{array}{c|ccc}
+ G&H^0&H^1&H^2\\ \hline
+ \Z&\Z&0&\Z/2\Z\\
+ \F_2&\F_2&\F_2&\F_2\\
+ \Q&\Q&0&0
+ \end{array}
+\]
+尽管 $H_2(\RP^2;\Z)=0$，二次整数上同调仍有一个非零类。它来自一次整数同调中的二阶挠元。
+
+\subt{域上的对偶}
+在域 $k$ 上直接对 $C_*(X;k)$ 取 $k$ 线性对偶。向量空间的短正合列总分裂，故 $H^n(X;k)\cong\Hom_k(H_n(X;k),k)$。这里同调和上同调用的是同一个域。
+
+\unitpage{5\quad 两种长正合列}
+\subt{空间对}
+对 $A\subseteq X$，相对上链 $C^n(X,A;G)$ 是在 $C_n(A)$ 上为零的上链。限制到 $A$ 是满射，因为在其余奇异单形上可以任意补值。由此有短正合列
+\[
+ 0\to C^*(X,A;G)\to C^*(X;G)\to C^*(A;G)\to0.
+\]
+省去系数，得到
+\[
+ \cdots\to H^n(X,A)\to H^n(X)\to H^n(A)
+ \xrightarrow{\Delta}H^{n+1}(X,A)\to H^{n+1}(X)\to\cdots .
+\]
+若 $u$ 是 $A$ 上的余循环，任取延拓 $\widehat u$，则 $\delta\widehat u$ 在 $A$ 上为零，$\Delta[u]=[\delta\widehat u]$。更换延拓只改变一个相对余边界。由正合性，$\Delta[u]=0$ 恰好表示该类可从 $X$ 上限制得到。
+
+\subt{改变系数}
+给短正合列 $0\to G'\xrightarrow{i}G\xrightarrow{p}G''\to0$。奇异链群自由，逐个生成元选原像可知上链也逐次短正合。因此固定 $X$ 有
+\[
+ \cdots\to H^n(X;G)\xrightarrow{p_*}H^n(X;G'')
+ \xrightarrow{\beta}H^{n+1}(X;G')\xrightarrow{i_*}H^{n+1}(X;G)\to\cdots .
+\]
+这里的下标表示改变系数。连接同态称为 Bockstein 同态。提升余循环 $u$ 到 $G$ 值上链 $U$，由 $p(\delta U)=0$ 可唯一写成 $\delta U=iV$。由 $i$ 单射得 $\delta V=0$，取 $\beta[u]=[V]$。若将 $U$ 改为 $U+iW$，则 $V$ 改为 $V+\delta W$。
+
+\key{模二提升}对 $0\to\Z\xrightarrow{2}\Z\xrightarrow{\rho}\F_2\to0$，有
+\[
+ \beta[u]=[(\delta U)/2].
+\]
+先在整数中取余边界，再逐项除二。第 10 节将把这个公式和乘法联系起来。
+
+\unitpage{6\quad 杯积的前面与后面}
+给 $u\in C^p(X;R)$，$v\in C^q(X;R)$。在一个奇异 $(p+q)$ 单形 $\sigma$ 上，用前 $p$ 维面与后 $q$ 维面定义杯积
+\[
+ \boxed{(u\smile v)(\sigma)=u(\sigma[0,\ldots,p])\,v(\sigma[p,\ldots,p+q]).}
+\]
+两个面共享第 $p$ 个顶点。先在基单形上相乘，再线性延拓到链。特别地，当 $p=q=1$ 时，只需读三角形的 $01$ 边与 $12$ 边。
+
+\subt{带符号的莱布尼茨法则}
+令 $N=p+q+1$，用 $u[i,\ldots,j]$ 简写限制后的值。展开 $(\delta u)\smile v$ 与 $(-1)^p u\smile\delta v$，得到
+\[
+ \begin{aligned}
+ &\sum_{i=0}^{p+1}(-1)^i u[0,\ldots,\widehat i,\ldots,p+1]\,v[p+1,\ldots,N]\\
+ {}+{}&\sum_{i=p}^{N}(-1)^i u[0,\ldots,p]\,v[p,\ldots,\widehat i,\ldots,N].
+ \end{aligned}
+\]
+第一和的末项与第二和的首项相消。其余各项依次对应删去 $0$ 到 $N$ 的各个顶点，故
+\[
+ \delta(u\smile v)=(\delta u)\smile v+(-1)^p u\smile(\delta v).
+\]
+余循环的积仍是余循环。若其中一个换成余边界，另一个闭合，则乘积是余边界。因此 $[u]\smile[v]=[u\smile v]$ 良定义。
+
+\subt{环结构}
+三个连续面在第 $p$ 和第 $p+q$ 个顶点处分段，直接给出结合律。处处为 $1_R$ 的零次上链是单位元。限制到面与后复合可交换，故
+\[
+ f^*(\alpha\smile\beta)=f^*\alpha\smile f^*\beta .
+\]
+由第 2 节，上同调环是同伦不变量。胞腔矩阵的转置给出加法计算，要算乘法还需上述面公式或等价的对角映射信息。
+
+\unitpage{7\quad 分次交换性从哪里来}
+\key{定理}若 $\alpha\in H^p(X;R)$，$\beta\in H^q(X;R)$，则
+\[
+ \alpha\smile\beta=(-1)^{pq}\beta\smile\alpha .
+\]
+前后面的顺序在上链上有实际区别。下面证明交换次序造成的差可由链同伦消去。
+
+\subt{链上的对角映射}
+令 $C=C_*(X)$。在 $C\otimes C$ 上取
+$\bd(a\otimes b)=\bd a\otimes b+(-1)^{|a|}a\otimes\bd b$，其中 $|a|$ 为次数。定义
+\[
+ D\sigma=\sum_{i=0}^n\sigma[0,\ldots,i]\otimes\sigma[i,\ldots,n],
+ \quad \tau(a\otimes b)=(-1)^{|a||b|}b\otimes a .
+\]
+$D$ 称为 Alexander--Whitney 对角映射。按上一节同样的删点消项有 $\bd D=D\bd$，直接代入也有 $\bd\tau=\tau\bd$。$D$ 与 $\tau D$ 在零维相同。
+
+\subt{在标准单纯形上逐维填充}
+记 $E=D-\tau D$，从 $K_0=0$ 开始构造 $\bd K+K\bd=E$。若低维已构造，令 $\iota_n=\id_{\Delta^n}$，则
+\[
+ w=E\iota_n-K\bd\iota_n
+\]
+是循环，因为 $\bd E=E\bd$ 且 $\bd K\bd=E\bd$。当 $n>0$ 时，$C_*(\Delta^n)^{\otimes2}$ 的正维同调为零。事实上，由棱柱同伦和单点链复形的交替边界，$C_*(\Delta^n)$ 链同伦等价于集中在零维的 $\Z$，逐因子张量保持链同伦等价。
+
+取 $\bd k_n=w$，置 $K\sigma=(\sigma_\#\otimes\sigma_\#)k_n$，即得所需恒等式。以余循环 $u\otimes v$ 求值于 $E$，$\bd K$ 项消失，剩下的正是 $(u\otimes v)K$ 的余边界，定理得证。
+
+\key{推论}若 $p$ 为奇数，则 $2\alpha^2=0$。只有排除相应的二阶挠元后，才能由此推出 $\alpha^2=0$。
+
+\unitpage{8\quad 在环面的两个三角形上算杯积}
+用 $Q\colon I^2\to\T^2$ 表示对边粘贴的商映射。记 $A=(0,0)$，$B=(1,0)$，$C=(0,1)$，$D=(1,1)$。方括号表示仿射三角形再接 $Q$。取
+\[
+ z=[A,B,D]-[A,C,D].
+\]
+两条对角边相消，$[B,D]=[A,C]$，$[C,D]=[A,B]$ 作为参数化道路也分别相同。因此 $\bd z=0$。用负号配合同向参数化，避免把反向道路直接当作原奇异链的负元。
+
+\subt{给圆周造一个整数余循环}
+在 $S^1$ 上选取函数 $s$，使 $e^{2\pi i s(x)}=x$，$s(1)=0$，无需连续。对道路 $\gamma$ 任取实数提升 $\widetilde\gamma$，令
+\[
+ u(\gamma)=\widetilde\gamma(1)-\widetilde\gamma(0)
+             -s(\gamma(1))+s(\gamma(0)).
+\]
+它取整数值且与提升选择无关。任一奇异三角形可整体提升到 $\R$，使用同一个提升计算三边，端点差相消，故 $\delta u=0$。它在正绕一圈的道路上取 $1$，因而代表 $H^1(S^1)$ 的生成元。
+
+\subt{按前后两条边读数}
+令 $a,b$ 为 $u$ 沿第一、第二投影的拉回，也用相同字母表示其类。它们在水平和竖直环路上的取值构成单位矩阵，故构成 $H^1(\T^2)$ 的基。
+\[
+ \begin{array}{c|cc|cc}
+ \text{三角形}&(a,b)_{01}&(a,b)_{12}&a\smile b&b\smile a\\ \hline
+ [A,B,D]&(1,0)&(0,1)&1&0\\
+ {[A,C,D]}&(0,1)&(1,0)&0&1
+ \end{array}
+\]
+于是 $\ev{ab}{[z]}=1$，$\ev{ba}{[z]}=-1$。因 $H_2$ 与 $H^2$ 均为 $\Z$，求值为 $1$ 也证明 $[z]$ 和 $ab$ 分别为生成元。又 $a^2=b^2=0$，故 $H^*(\T^2;\Z)\cong\Lambda_{\Z}(a,b)$。
+
+\unitpage{9\quad 乘法怎样区分空间和映射}
+\subt{楔和中的乘积}
+令 $Y=S^1\vee S^1\vee S^2$，$i\colon S^2\hookrightarrow Y$ 为包含。将两个圆周压成一点得到 $r\colon Y\to S^2$，有 $ri=\id$。所以 $i^*r^*=\id$。在二次上同调中两群都是 $\Z$，故 $i^*$ 为同构。
+
+任取 $x,y\in H^1(Y)$，由于 $H^1(S^2)=0$，
+\[
+ i^*(xy)=i^*x\,i^*y=0 .
+\]
+由单射性得 $xy=0$。环面上却有 $ab\ne0$，所以两个空间的分次上同调环不同构，因而不同伦等价。这个证明只用上同调及其乘法，无需计算非交换基本群。
+
+\subt{从一次拉回读取环面映射度}
+设 $f\colon\T^2\to\T^2$，按列写出 $f^*$ 在基 $a,b$ 下的矩阵
+\[
+ M=\begin{pmatrix}r&s\\t&u\end{pmatrix},
+ \qquad f^*a=ra+tb,\qquad f^*b=sa+ub .
+\]
+用上一节的乘法表，
+\[
+ f^*(ab)=(ra+tb)(sa+ub)=(ru-st)ab.
+\]
+以 $[z]$ 为定向基本类，定义 $f_*[z]=(\deg f)[z]$。由配对的自然性，
+\[
+ \deg f=\ev{ab}{f_*[z]}=\ev{f^*(ab)}{[z]}=\det M .
+\]
+例如交换两个坐标使 $a,b$ 互换，度为 $-1$。映射 $(z,w)\mapsto(z^m,w^n)$ 的度为 $mn$。
+
+\key{方向检查}若给定的是 $f_*$ 在水平、竖直环路基下的矩阵 $L$，则 $M=L^{\mathsf T}$。行列式不变，但具体的拉回坐标会受转置影响。
+
+\unitpage{10\quad 实射影平面上的非零杯平方}
+设 $x\in H^1(X;\F_2)$。第 7 节的符号在模二时消失，不能据此判断 $x^2$。这里用第 5 节的整数连接同态证明
+\[
+ \boxed{x^2=\rho_*\beta(x)\in H^2(X;\F_2).}
+\]
+这个公式适用于任意空间的一次模二类。
+
+\subt{只需检验一个三角形}
+取代表 $u$，逐条道路将值提升为 $0$ 或 $1$，得到整数上链 $U$。对一个三角形记
+\[
+ A=U[0,1],\qquad B=U[1,2],\qquad C=U[0,2].
+\]
+因为 $\delta u=0$，$C$ 为 $A+B$ 模二的标准代表。对 $A,B\in\{0,1\}$，恰有 $C=A+B-2AB$。所以
+\[
+ \frac{(\delta U)[0,1,2]}{2}=\frac{B-C+A}{2}=AB .
+\]
+模二后右边就是 $(u\smile u)[0,1,2]$。这在每个基单形上成立，故得到所述恒等式。
+
+\subt{应用于实射影平面}
+取 $X=\RP^2$，此段省略空间变量。第 4 节给出的系数正合列片段为
+\[
+ 0=H^1(\Z)\to H^1(\F_2)\xrightarrow{\beta}H^2(\Z)
+ \xrightarrow{2}H^2(\Z)\xrightarrow{\rho_*}H^2(\F_2)\to H^3(\Z)=0 .
+\]
+中间乘二为零，因为 $H^2(\Z)=\Z/2\Z$。所以 $\beta$ 与 $\rho_*$ 都是同构。若 $x$ 是一次非零类，就有 $x^2\ne0$。再由三次及以上群为零，
+\[
+ H^*(\RP^2;\F_2)\cong\F_2[x]/(x^3),\qquad |x|=1 .
+\]
+这里的乘法已由上链计算确定。仅知道前三个次数各有一维，还无法决定 $x^2$ 是否为零。
+
+\unitpage{11\quad 外积与乘积空间}
+给 $\alpha\in H^p(X;R)$，$\beta\in H^q(Y;R)$，用两投影定义外积
+\[
+ \alpha\times\beta=\pi_X^*\alpha\smile\pi_Y^*\beta
+ \in H^{p+q}(X\times Y;R).
+\]
+当 $Y=X$，对角映射 $\Delta_X(x)=(x,x)$ 与两投影的复合都是恒等映射。因此
+\[
+ \Delta_X^*(\alpha\times\beta)=\alpha\smile\beta .
+\]
+这说明空间自身的对角映射如何把两个因子上的类变成同一个空间上的乘积。
+
+\subt{张量积环的符号}
+将两个外积相乘时，需要把中间两项交换一次，因而
+\[
+ (\alpha\times\beta)(\gamma\times\eta)
+ =(-1)^{|\beta||\gamma|}(\alpha\gamma)\times(\beta\eta).
+\]
+这也是分次张量积环的乘法约定。
+
+\key{域系数的 Künneth 定理（引用）}若 $X,Y$ 为有限 CW 复形，$k$ 为域，则外积给出分次环同构
+\[
+ H^*(X;k)\otimes_k H^*(Y;k)\xrightarrow{\cong}H^*(X\times Y;k).
+\]
+张量积取上述带符号的乘法。此处限定有限复形以避免无限维对偶问题。整数系数且存在挠元时不能直接套用此式。
+
+\subt{例：两个球面的乘积}
+令 $m,n\ge1$，将两个球面的顶次生成元分别拉回为 $u,v$。由定理，$1,u,v,uv$ 构成 $H^*(S^m\times S^n;k)$ 的向量空间基，且
+\[
+ u^2=v^2=0,\qquad vu=(-1)^{mn}uv .
+\]
+平方为零来自各自球面的维数限制。即使 $m=n$ 且 $H^{2m}$ 非零，两个投影拉回的类仍各自平方为零。
+
+\unitpage{12\quad 射影空间中的幂}
+\subt{先区分已知的加法与待证的乘法}
+由上一讲的胞腔边界，$\RP^n$ 的模二上同调从零到 $n$ 次每次一维，$\CP^n$ 的整数上同调在 $0,2,\ldots,2n$ 次各为 $\Z$，其余为零。为确定乘法，还需知道低次生成元的幂在何时消失。
+
+\key{射影空间上同调环定理（一般情形引用）}对 $n\ge1$，
+\[
+ \begin{aligned}
+ H^*(\RP^n;\F_2)&\cong\F_2[x]/(x^{n+1}),& |x|&=1,\\
+ H^*(\CP^n;\Z)&\cong\Z[h]/(h^{n+1}),& |h|&=2.
+ \end{aligned}
+\]
+其中 $x$ 是唯一的一次非零类，$h$ 取超平面类。第 10 节已经独立证明了实射影平面的情形。
+
+\subt{为何会出现连续的非零幂}
+以下给出依赖庞加莱对偶与横截相交公式的几何解释。该公式把子流形对偶类的杯积识别为横截交集的对偶类。实情形用模二系数计数，复情形用复定向给出的整数符号。
+
+在射影 $n$ 空间中取 $j$ 个独立的坐标超平面，交集是射影 $(n-j)$ 空间。它们横截相交，各超平面代表同一对偶类。当 $j=n$ 时恰交于一点，模二计数为 $1$，复定向下计数为 $+1$。所以最高幂在基本类上的求值为 $1$。在复情形，若中间某个幂是生成元的非平凡整数倍，则再乘到最高次也必为该整数的倍数，矛盾。
+
+\subt{应用：复射影空间的自映射}
+若 $f\colon\CP^n\to\CP^n$ 满足 $f^*h=dh$，则 $f^*(h^j)=d^jh^j$。因 $h^n$ 是顶次生成元，$\deg f=d^n$。尤其 $\CP^2$ 的自映射不可能有负度。
+
+\unitpage{13\quad 相对杯积与开覆盖的限制}
+若 $u$ 在 $A$ 的链上为零，$v$ 在 $B$ 的链上为零，则 $u\smile v$ 在完全落于 $A$ 或完全落于 $B$ 的单形上为零。对跨越两者的单形，不能直接断言这一点。
+
+\subt{用小链补上这一步}
+设 $A,B$ 是 $X$ 的开集。令 $L=C_*(A)+C_*(B)$。第十二讲的小链定理给出 $L\to C_*(A\cup B)$ 的同调同构。比较短正合列可知
+\[
+ C_*(X)/L\longrightarrow C_*(X)/C_*(A\cup B)
+\]
+也诱导同调同构。两侧逐维都是自由群，因为模掉的是部分基生成的子群。由第 3 节的自然性和短五引理，对偶后诱导上同调同构。前后面公式先在左侧商链上给出上链，再由此同构得到
+\[
+ H^p(X,A;R)\otimes_R H^q(X,B;R)
+ \xrightarrow{\smile}H^{p+q}(X,A\cup B;R).
+\]
+忘掉相对条件得到通常杯积。良定义性仍由第 6 节的莱布尼茨法则保证。
+
+\subt{杯长给出的下界}
+设 $X=U_1\cup\cdots\cup U_r$，各 $U_i$ 开，且包含 $U_i\to X$ 都零伦。对任意正次类 $\alpha_i$，其在 $U_i$ 上的限制为零，因为常值映射经过单点空间。由空间对正合列，可提升为相对类 $\widehat\alpha_i\in H^{|\alpha_i|}(X,U_i;R)$。逐次取相对杯积，结果落入
+\[
+ H^{\sum_i|\alpha_i|}(X,X;R)=0 .
+\]
+因此 $\alpha_1\cdots\alpha_r=0$。若存在 $\ell$ 个正次类的非零乘积，这类开覆盖至少需要 $\ell+1$ 个成员。可取得的因子数的上确界称为杯长。
+
+例如 $h^n\ne0$ 说明 $\CP^n$ 至少需要 $n+1$ 个这样的开集。取各齐次坐标非零的标准仿射开集，每个同胚于 $\C^n$，恰好达到下界。
+
+\unitpage{练习}
+\subt{1\quad 基础题：从一张圆盘到上同调}
+取第十三讲的 $X_m=S^1\cup_{z\mapsto z^m}D^2$，$m\ge2$。对任意阿贝尔群 $G$ 计算 $H^q(X_m;G)$。再取 $G=\Z/6\Z$，分别讨论 $m=2,3,5$。为什么 $H^2(X_m;\Z)$ 的非零类不能通过对整数二循环求值检测？
+
+\subt{2\quad 基础题：一次拉回与行列式}
+对环面映射 $f(z,w)=(z^2w^3,zw^{-1})$，沿第 8 节的两个基环路计算 $f_*$ 在 $H_1$ 上的矩阵。求 $f^*a,f^*b$ 及 $\deg f$。再计算
+\[
+ (2a-b)\smile(a+3b)
+\]
+在第 8 节的循环 $z$ 上的取值。
+
+\subt{3\quad 进阶题：两个偶数次类的平方}
+取 $S^2\times S^2$ 上由两投影拉回的二次有理生成元 $u,v$。求所有平方为零的二次有理类。用这一结果说明 $S^2\times S^2$ 和 $S^2\vee S^2\vee S^4$ 不同伦等价。若把系数换为 $\F_2$，能否仍用平方完成区分？
+
+\key{提示}先求 $(su+tv)^2$，再分别检验单个平方和两个不同类的乘积。
+
+\subt{4\quad 补充题：覆盖与乘积的消失}
+证明 $\RP^n$（$n\ge1$）至少需要 $n+1$ 个在其中包含映射零伦的开集才能覆盖，并构造恰含这么多个成员的覆盖。再证明，对任意连续映射 $g\colon\RP^n\to\RP^m$，若 $1\le m<n$，则其一次模二上同调拉回必为零。
+
+\key{提示}后一问比较目标空间中为零的最低次幂与它在源空间中的拉回。
+
+\unitpage{参考解答}
+\subt{1\quad 乘法同态的核与余核}
+上链复形为 $G\xrightarrow{0}G\xrightarrow{m}G$，故依次得到 $G,G[m],G/mG$，更高次全零。这里 $G[m]=\{g:mg=0\}$。当 $G=\Z/6\Z$ 时，核和余核均为阶 $\gcd(m,6)$ 的循环群，三个例子中依次为 $\Z/2\Z$、$\Z/3\Z$ 和零群。整数二同调为零，而二次整数上同调为 $\Z/m\Z$，全部来自 $\Ext^1(\Z/m\Z,\Z)$。
+
+\subt{2\quad 注意列向量的方向}
+水平环路的两个绕数为 $(2,1)$，竖直环路为 $(3,-1)$。故
+\[
+ [f_*]=\begin{pmatrix}2&3\\1&-1\end{pmatrix},\quad
+ f^*a=2a+3b,\quad f^*b=a-b .
+\]
+相乘得到 $-5ab$，故度为 $-5$。所问的另一个乘积为 $6ab-ba=7ab$，求值为 $7$。
+
+\subt{3\quad 偶数次的交叉项}
+因 $vu=uv$ 且 $u^2=v^2=0$，有 $(su+tv)^2=2stuv$。在 $\Q$ 上恰有 $st=0$ 时平方为零，故解集为两条坐标轴之并。楔和的四次类由限制到 $S^4$ 检测，而所有二次类在 $S^4$ 上限制为零，故所有二次乘积都为零。乘积空间中 $(u+v)^2\ne0$，所以两空间不同伦等价。模二后每个二次类的平方都为零，但 $uv\ne0$ 仍能区分两空间。
+
+\subt{4\quad 幂的自然性}
+由 $x^n\ne0$ 和第 13 节可得覆盖下界。每个坐标非零的标准开集同胚于 $\R^n$，这 $n+1$ 个开集给出所求覆盖。若目标的一次生成元 $y$ 满足 $g^*y\ne0$，则 $g^*y=x$。于是
+\[
+ 0=g^*(y^{m+1})=x^{m+1}\ne0 ,
+\]
+其中最后一步用 $m+1\le n$。矛盾，故拉回为零。
+\end{document}
