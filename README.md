@@ -22,6 +22,7 @@
 | 拓扑学基础（一）集合论 | 从实轴折叠与二进制串出发，介绍集合族、逆像、商集、乘积、基数、偏序、选择公理、滤子与网，导出乘积拓扑。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/set-basics.pdf) · [查看 TeX](raw-data/topology/set-basics.tex) |
 | 拓扑学基础（二）拓扑空间与连续映射 | 从半开区间绕成圆的连续双射出发，讨论开集基、闭包、连续性判据、同胚、子空间、乘积与商拓扑、分离性、紧致性和连通性，构造实射影空间的局部坐标。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/topology-basics.pdf) · [查看 TeX](raw-data/topology/topology-basics.tex) |
 | 拓扑学基础（三）连通性与紧致性 | 从拓扑学家的正弦曲线出发，讨论连通分支与道路分支、超滤子与乘积紧致性、度量空间的紧致性判据、单点紧化和拟分支，确定实可逆矩阵群的两个分支。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/connected-compact.pdf) · [查看 TeX](raw-data/topology/connected-compact.tex) |
+| 拓扑学基础（四）可数性公理与分离公理 | 从下限直线及其平方出发，讨论可数性条件与分离公理，证明乌雷松引理、蒂策延拓定理、立方体嵌入判据与乌雷松可度量化定理。末附四道练习及解答。 | [阅读 PDF](raw-data/topology/countability-separation.pdf) · [查看 TeX](raw-data/topology/countability-separation.tex) |
 
 ## 编译
 
@@ -35,6 +36,8 @@ xelatex -halt-on-error topology-basics.tex
 xelatex -halt-on-error topology-basics.tex
 xelatex -halt-on-error connected-compact.tex
 xelatex -halt-on-error connected-compact.tex
+xelatex -halt-on-error countability-separation.tex
+xelatex -halt-on-error countability-separation.tex
 
 cd ../field-theory
 xelatex -halt-on-error field-basics.tex
