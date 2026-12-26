@@ -1,0 +1,518 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第十九讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第十九讲　导出概形、导出叠与谱代数几何}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\RH}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\dtens}{\otimes^{\mathbf L}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\hcat}{\operatorname{h}}
+\newcommand{\Hoc}{\operatorname{Ho}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Ner}{\mathrm N}
+\newcommand{\Spaces}{\mathcal S}
+\newcommand{\Specat}{\mathbf{Sp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\susp}{\Sigma^\infty}
+\newcommand{\loops}{\Omega^\infty}
+\newcommand{\MSp}{\operatorname{map}}
+\newcommand{\HZ}{H\mathbb Z}
+\newcommand{\dtensor}{\otimes^{\mathbf L}}
+\newcommand{\Fs}{\mathbf{Fin}_*}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Mods}{\mathbf{Mod}}
+\newcommand{\CAlg}{\mathbf{CAlg}}
+\newcommand{\En}[1]{\mathbb E_{#1}}
+\newcommand{\HF}{H\mathbb F_2}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\sAlg}{\mathbf{sCAlg}_k}
+\newcommand{\dSpec}{\operatorname{Spec}^{\mathrm{der}}}
+\newcommand{\sSpec}{\operatorname{Spec}^{\mathrm{sp}}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\virdim}{\operatorname{vdim}}
+\newcommand{\Aff}{\mathbf{dAff}_k}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第十九讲\quad 导出概形、导出叠与谱代数几何}
+
+在仿射平面 $\A^2_k$ 中取直线 $L=\{y=0\}$。第十五讲曾把同一个理想写为 $(y)$ 和 $(y,xy)$。当时要计算直线自身的余切复形，必须消去冗余的生成元。现在把这两个方程当作两次分别指定的约束，情形会怎样？
+
+\subt{同一条直线，两种几何问题}
+第一种问题是给定直线 $L$，求它的几何性质。第二种问题是给定映射
+\[
+ s:\A^2_k\longrightarrow\A^2_k,\qquad (x,y)\longmapsto(y,xy),
+\]
+求它在原点上的同伦纤维。普通纤维仍由 $k[x,y]/(y,xy)=k[x]$ 给出。可是对同伦纤维而言，使第一分量等于零与使第二分量等于零的两份识别也参加计算。第二个方程对第一个方程的依赖会留下一项高阶资料。
+
+到第 8 页，我们将直接算出这个导出零点空间的结构层只有两层非零的同伦模。零次与一次都是 $k[x]$。这与第十五讲并不矛盾。一个问题的输入是商环，另一个问题的输入还包括指定的映射和取纤维的过程。
+
+\subt{本讲的两种系数}
+前半讲固定域 $k$，以单纯交换 $k$ 代数为坐标环。后半讲将基底换成连通交换环谱，说明哪些论证仍可使用、哪些自由代数必须重新计算。全讲的空间指同伦型，$\Map$ 指映射空间。环的张量积若带 $\mathbf L$，表示在相应代数无穷范畴中的同伦推出。普通环默认看作离散对象。
+
+\unitpage{1\quad 导出坐标环保留哪些资料}
+记 $\sAlg$ 为单纯交换 $k$ 代数按弱等价局部化所得的无穷范畴。弱等价在底层单纯集上检验。设 $A\in\sAlg$，记 $U(A)$ 为它的底层空间。取加法零元为基点，得到
+\[
+ \pi_iA=\pi_iU(A)=H_i(N A),\qquad i\geq0 ,
+\]
+其中 $N$ 表示第十六讲的单纯模正规化。沿用上同调记号时，这一项位于 $-i$ 次。$\pi_0A$ 是普通交换环，每个 $\pi_iA$ 都是 $\pi_0A$ 模。这些模及其乘法并不自动指定所有高阶相容资料。
+
+\subt{离散环与截断}
+常值单纯环给出普通交换 $k$ 代数到 $\sAlg$ 的全忠实嵌入。对普通环 $R$，映射空间 $\Map_{\sAlg}(A,R)$ 是离散的，而且
+\[
+ \Map_{\sAlg}(A,R)\simeq
+ \Hom_{k\text{-}\mathbf{Alg}}(\pi_0 A,R).
+\]
+这正是零次截断的泛性质。自然映射 $A\to\pi_0A$ 消掉所有正次同伦群。若 $A$ 本来是普通环，即使它有幂零元，这一步也什么都不改变。例如 $k[t]/(t^2)$ 的类 $t$ 仍然存在。
+
+\subt{只多一个同伦群的例子}
+给定普通环 $R$、$R$ 模 $M$ 和 $n>0$，用 Dold--Kan 对应把 $M$ 放在同调次数 $n$ 得到单纯模 $M[n]$。逐层取分裂平方零扩张
+\[
+ A=R\oplus M[n],\qquad
+ (r,u)(s,v)=(rs,rv+su).
+\]
+于是 $\pi_0A=R$，$\pi_nA=M$，其他正次群为零。把 $M$ 放在零次得到的是普通平方零环，放在一次则会改变某些映射空间中的环路。下一页给出能直接区分它们的测试。
+
+\unitpage{2\quad 导出仿射概形与点函子}
+定义 $\Aff=(\sAlg)^{\mathrm{op}}$。与 $A$ 对应的对象记为 $\dSpec A$，它的点函子由无穷范畴版米田嵌入给出：
+\[
+ (\dSpec A)(B)=\Map_{\sAlg}(A,B).
+\]
+对测试代数 $B$ 协变，对坐标环 $A$ 反变。自然变换的空间恢复仿射概形之间的映射空间，所以改变测试代数时的相容性也是几何对象的一部分。
+
+\subt{仿射直线可以检测环路}
+多项式代数 $k[t]$ 是在一个零次生成元上的自由单纯交换代数。自由与遗忘的伴随给出
+\[
+ \A^1_k(B)=\Map_{\sAlg}(k[t],B)\simeq U(B).
+\]
+于是对 $B=k\oplus k[1]$，点空间的分支由 $k$ 的元素标记，且每个分支的基本群都是加法群 $(k,+)$。每个点代表一个坐标的选择，点之间还可以有非平凡的自同伦。
+
+反过来，若只用普通环 $R$ 测试，则 $\dSpec(k\oplus k[1])$ 和 $\Sp k$ 的 $R$ 值点都只有一个。它们在导出仿射范畴中不等价，因为坐标环的一次同伦群不同。这里两个例子交换了测试环与坐标环的位置。
+
+\subt{经典截断的方向}
+对 $X=\dSpec A$，令 $t_0X=\Sp\pi_0 A$。环映射 $A\to\pi_0A$ 反向给出 $t_0X\to X$。任意普通仿射概形 $T$ 到 $X$ 的映射都唯一地经 $t_0X$ 分解，唯一性按映射空间理解。故
+\[
+ \Map(T,t_0X)\simeq\Map(T,X).
+\]
+特别地，普通点集只能观察截断。要检验导出仿射之间的等价，还要检查高次同伦模。
+
+\unitpage{3\quad 主开集与导出结构层}
+令 $A\in\sAlg$，取 $f\in\pi_0A$。在所有使 $f$ 变成可逆元的 $A$ 代数中，初始对象称为局部化 $A[f^{-1}]$。更具体地，给定 $A\to B$，从该局部化到 $B$ 的 $A$ 代数映射空间在 $f$ 的像可逆时可缩，否则为空。
+
+\subt{逐层局部化的公式}
+选取 $f$ 的零单形代表，将 $k[t]$ 映到 $A$。可用
+\[
+ A[f^{-1}]\simeq A\dtens_{k[t]}k[t,t^{-1}]
+\]
+计算。普通局部化平坦，因此正规化后取同调与局部化交换，得到
+\[
+ \pi_i(A[f^{-1}])\cong(\pi_i A)_f,\qquad i\geq0 .
+\]
+泛性质保证不同代表给出等价的局部化。重复两次局部化等于把 $fg$ 一次变成单位，这对应 $D(f)\cap D(g)=D(fg)$。
+
+\subt{空间不变，开集上的函数发生变化}
+在 $|X|=|\Sp\pi_0A|$ 的主开集基上，定义
+\[
+ \OO_X(D(f))=A[f^{-1}].
+\]
+导出仿射的 Zariski 下降定理保证它延拓为单纯交换环值的结构层。其同伦层（将开集上逐项取同伦群的预层层化）满足
+\[
+ \pi_0\OO_X=\OO_{\Sp\pi_0 A},\qquad
+ \pi_i\OO_X\cong\widetilde{\pi_iA}.
+\]
+后一个波浪号就是第十讲从模构造拟凝聚层的记号。特别地，在素理想 $\mathfrak p$ 处，茎的第 $i$ 个同伦群为 $(\pi_i A)_{\mathfrak p}$。
+
+例如 $A=k[x]\oplus(k[x]/(x))[1]$。在 $D(x)$ 上一次同伦模消失，而在原点的茎中它等于 $k$。因此底空间虽是整条直线，额外的导出结构却只支撑在原点。
+
+\unitpage{4\quad 导出概形怎样由仿射片粘成}
+在 Zariski 几何中，可以把导出概形看成局部同构于上页导出仿射的局部环化空间。这里的结构层取值于导出交换环，局部性在零次同伦环的茎上检验。特别地，要求
+\[
+ t_0X=(|X|,\pi_0\OO_X)
+\]
+是普通概形，正次同伦层为拟凝聚 $\pi_0\OO_X$ 模。下面的例子直接按仿射片构造。
+
+\subt{带有一次平方零方向的射影直线}
+在 $\PP^1_k$ 的两张仿射图上分别取
+\[
+ A_0=k[t]\oplus k[t]e_0[1],\qquad
+ A_1=k[u]\oplus k[u]e_1[1].
+\]
+这里 $e_i$ 标记一次同伦模的基，两个一次项的乘积为零。在交集上规定 $u=t^{-1}$，并令 $e_1=t^{-1}e_0$。因过渡因子在交集上可逆，这给出平方零代数的同构，逆向用 $e_0=t e_1$。粘合得到 $X$。
+
+零次结构层正是射影直线的结构层。为辨认一次同伦层，把两张图上的重言线丛标架分别写为 $(1,t)$ 和 $(u,1)$。在交集上 $(u,1)=t^{-1}(1,t)$，故
+\[
+ t_0X=\PP^1_k,\qquad \pi_1\OO_X=\OO_{\PP^1}(-1).
+\]
+换成 $e_1=e_0$，截断依然相同，一次同伦层却变成平凡线丛。两种结构不能由覆盖上各自的同伦群列表区分，必须保留过渡映射。
+
+\subt{一个方便的检验}
+对给定态射 $X\to Y$，若截断为同构，在这个识别下各次同伦层的映射又都是同构，则它为等价。可在共同仿射开片上用局部化公式及单纯环的弱等价判据验证。
+
+\unitpage{5\quad 纤维积与导出张量积}
+给定导出交换环的图 $B\leftarrow A\to C$。取相反范畴便得到
+\[
+ \dSpec B\times_{\dSpec A}\dSpec C
+ \simeq\dSpec(B\dtens_A C).
+\]
+左边在导出概形中计算。把右边的坐标环映到任意测试环 $T$，由推出的泛性质得到
+\[
+ \Map(B\dtens_A C,T)\simeq
+ \Map(B,T)\times^h_{\Map(A,T)}\Map(C,T).
+\]
+一个点包含两支代数映射，还要指定它们在 $A$ 上限制之间的路径。普通 $T$ 只能看见离散的映射空间，因而给出普通拉回。
+
+\subt{先求截断，还是先求交}
+$\pi_0$ 是离散代数嵌入的左伴随，保持推出。因此
+\[
+ \pi_0(B\dtens_A C)=\pi_0B\otimes_{\pi_0A}\pi_0 C.
+\]
+所以导出纤维积的经典截断就是经典截断的普通纤维积。反过来，先把普通环看成导出环再作导出张量积，结果则可能带有正次同伦。
+
+对普通交换环 $A,B,C$，有基本公式
+\[
+ \pi_i(B\dtens_A C)\cong\Tor_i^A(B,C).
+\]
+可用自由单纯 $A$ 代数分解 $P_\bullet\to B$，再逐层与 $C$ 张量。各层多项式代数作为 $A$ 模自由，正规化是逐次直和因子，故得到投射分解。正规化与这次张量相容，取同调就给出公式。这个论证计算了同伦群，环的高阶乘法仍由代数分解提供。
+
+若一边在 $A$ 上平坦，所有正次 Tor 都为零，导出交退化成普通交。更一般地，正次 Tor 全部消失称为 Tor 无关。下一页将用两个具体的交比较这一条件与几何横截性。
+
+\unitpage{6\quad 横截、相切与自交}
+令 $P=k[x,y]$，直线 $L$ 由 $y=0$ 定义。对平面中的任意闭子概形 $\Sp C$，用 $P/(y)$ 的自由分解可知，它与 $L$ 的导出交的底层模复形为
+\[
+ [\,C\xrightarrow{y}C\,]\qquad\text{在上同调次数 }-1,0 .
+\]
+零次同伦模是 $C/yC$，一次同伦模是 $y$ 在 $C$ 中的零化子。其余同伦群都为零。
+
+\subt{第一种交\quad 两条坐标轴}
+取 $C=P/(x)=k[y]$，乘 $y$ 单射，余核为 $k$。交点是一个普通的简约点。两条直线在原点的切方向张成整个平面。
+
+\subt{第二种交\quad 直线与抛物线}
+取 $C=P/(y-x^2)=k[x]$，微分变成乘 $x^2$，仍为单射。交点的坐标环为 $k[x]/(x^2)$，有一个非零的幂零元，但高次同伦群仍全为零。两条曲线在原点有相同的切线。由此可见，几何上不横截并不迫使正次 Tor 非零。
+
+\subt{第三种交\quad 直线与自身}
+取 $C=P/(y)=k[x]$，微分变成零。于是
+\[
+ \pi_0\OO(L\times_{\A^2}^{\mathbf R}L)=k[x],\qquad
+ \pi_1\OO(L\times_{\A^2}^{\mathbf R}L)=k[x].
+\]
+此处 $\OO(-)$ 表示仿射坐标环，上标 $\mathbf R$ 用来强调取导出交。经典交是整条直线，且其坐标环没有非零幂零元。额外的一次同伦模记录同一约束被施加两遍。
+
+三次计算使用的自由分解完全一致。区分三者只需检查乘 $y$ 的核与余核。第二种交的长度二来自余核，第三种交的额外信息来自核，两种现象可以清楚地区分。
+
+\unitpage{7\quad 导出零点与 Koszul 复形}
+令 $P=k[x_1,\ldots,x_n]$，给定 $f_1,\ldots,f_r\in P$。它们指定映射 $s:\A^n\to\A^r$。将 $s$ 与原点作导出纤维积，所得坐标环为
+\[
+ B=P\dtens_{k[t_1,\ldots,t_r]}k,\qquad
+ t_i\mapsto f_i\text{ 与 }t_i\mapsto0 .
+\]
+用正则序列 $t_1,\ldots,t_r$ 的 Koszul 分解来计算，$B$ 的底层复形由
+\[
+ K_P(f)=\bigl(\bigwedge\nolimits_P^\bullet P^r,d\bigr),
+ \qquad |e_i|=-1,\qquad d(e_i)=f_i
+\]
+表示，$d$ 按分次 Leibniz 法则延拓。此处只用复形计算同伦模，不假定任意特征下严格交换微分分次代数都能代替单纯交换代数。
+
+\subt{回到开篇的两个方程}
+令 $P=k[x,y]$，$f_1=y,f_2=xy$。Koszul 复形具体为
+\[
+ P\xrightarrow{(-xy,y)^t}P^2\xrightarrow{(y,xy)}P .
+\]
+因为 $y$ 不是零因子，第一支箭头单射。第二支箭头的核由 $(-x,1)$ 自由生成，第一支箭头的像正是这个生成元的 $y$ 倍。因此
+\[
+ \pi_0 B=P/(y),\qquad \pi_1 B=P/(y),\qquad
+ \pi_i B=0\quad(i\geq2).
+\]
+代表一次类的元素是 $e_2-xe_1$，它把方程之间的关系 $xy-x\cdot y=0$ 直接写成一个循环。
+
+若一开始只指定一个函数 $y$，复形是 $P\xrightarrow{y}P$，就没有一次类。作为普通闭子概形，两份方程定义同一条直线。作为两个不同映射的导出零点，它们有不同的同伦层。这个差异由输入的模问题决定。
+
+\unitpage{8\quad 余切复形与虚维数}
+设 $Z$ 是上一页的导出零点，坐标环为 $B$。导出换底和传递三角给出
+\[
+ B^{\oplus r}\xrightarrow{(df_i)}
+ \Omega^1_{P/k}\otimes_P B\longrightarrow L_{B/k}
+ \longrightarrow B^{\oplus r}[1].
+\]
+具体地，原点在 $\A^r$ 中是正则闭浸入，故 $L_{k/k[t_1,\dots,t_r]}\simeq k^r[1]$。换底后得到 $L_{B/P}\simeq B^r[1]$，再将传递三角旋转，首箭头就是把第 $i$ 个基向量送到 $df_i$ 的映射。这里无需假设 $f_i$ 在 $P$ 中构成正则序列。
+
+\subt{切方向与线性化障碍}
+在 $k$ 点 $z$ 处取导出纤维并对偶，得到次数 $0,1$ 上的切复形
+\[
+ \mathbb T_{Z,z}\simeq[\,k^n\xrightarrow{J_s(z)}k^r\,].
+\]
+零次上同调是切空间，一次上同调是线性化方程的障碍空间。秩零化度公式给出
+\[
+ \dim H^0(\mathbb T_{Z,z})-\dim H^1(\mathbb T_{Z,z})=n-r .
+\]
+这就是此导出零点的虚维数。一般称局部有限展示且余切复形完美、Tor 振幅在 $[-1,0]$ 的导出概形态射为拟光滑态射。振幅条件指与任意离散模作导出张量后，上同调仅可能在所列区间内。
+
+\subt{一条虚维数为零的直线}
+在开篇的 $z=(a,0)$ 处，$J_s(z)$ 把 $(u,v)$ 送到 $(v,av)$。核与余核各为一维，故虚维数为零。普通直线自身则光滑且维数为一。额外的一维余核并不迫使实际提升失败，例如取 $y=0$ 就可任意提升横坐标。这呼应第十四讲中障碍空间与实际障碍类的区别。
+
+\unitpage{9\quad 拟凝聚复形与完美复形}
+在导出仿射 $X=\dSpec A$ 上，拟凝聚复形的稳定无穷范畴由模给出
+\[
+ \QC(X)\simeq\Mods_A .
+\]
+这里使用允许双向无界的导出模范畴。具体地，先把单纯交换环送到相应的连通交换环谱，再取模谱。若 $A$ 离散，就恢复第十八讲的 $\Dcat_\infty(A)$。模 $M$ 在主开集上的限制由 $M\dtens_A A[f^{-1}]$ 给出。
+
+\subt{仿射态射的拉回与推前}
+对 $A\to B$ 所对应的 $g:\dSpec B\to\dSpec A$，有
+\[
+ g^*M=B\dtens_A M,\qquad g_*N=N\text{（沿 }A\to B\text{ 限制标量）}.
+\]
+因此 $g^*\dashv g_*$。若再给 $A\to C$，记 $D=B\dtens_A C$。在对应的导出拉回方块中，先推前再换底与先换底再推前的比较由
+\[
+ C\dtens_A N\simeq (C\dtens_A B)\dtens_B N
+\]
+给出，右边最后视为 $C$ 模。这是仿射换底公式，直接来自相对张量积的结合律。
+
+\subt{为何要用导出拉回方块}
+若把 $D$ 换成普通张量积，公式可能失效。取 $A=k[t]$、$B=C=N=k$，$t$ 作用为零。左边有一次同伦群 $k$，普通张量积替换后的右边却只有零次的 $k$。第十五讲的点自交在这里具体表现为换底映射丢失了一项。
+
+一般导出概形上的拟凝聚复形由各仿射片的模和相容的拉回等价粘合。若在仿射片上局部是由有限个自由模移位经有限余纤维和收缩得到的完美模，就称为完美复形。完美性在任意拉回下保持，因为扩张标量保持单位、有限余极限与收缩。
+
+\unitpage{10\quad 导出预叠和下降条件}
+一个导出预叠是函子 $F:\sAlg\to\Spaces$，等价地是导出仿射范畴上的空间值预层。即使 $F$ 由一个导出仿射概形表示，它也可能在某个测试环上有非平凡的高阶同伦群。要讨论下降，须先选定允许的覆盖。
+
+\subt{本讲使用的平展拓扑}
+称 $A\to B$ 为导出平展映射，若 $\pi_0 A\to\pi_0 B$ 是普通平展映射，并且对每个 $i>0$，自然映射
+\[
+ \pi_i A\otimes_{\pi_0 A}\pi_0 B\longrightarrow\pi_i B
+\]
+是同构。覆盖族还要求对应的经典仿射概形族联合满射。主开覆盖是其中的例子。在仿射底上可取有限子覆盖，再将这些仿射片作不交并，写成单支覆盖 $U=\dSpec B\to X=\dSpec A$。
+
+\subt{从双交一直比较到所有重交}
+取覆盖的 $\check{\mathrm C}$ech 神经 $U_q=U\times_X\cdots\times_X U$，共 $q+1$ 个因子。其坐标环为 $B^{\dtens_A(q+1)}$。本讲称满足下式的预叠为平展导出叠：
+\[
+ F(A)\xrightarrow{\sim}
+ \Tot\left(
+ F(B)\ \rightrightarrows\ F(B\dtens_A B)
+ \ \cdots\right)
+ =\lim_{[q]\in\Delta}F(B^{\dtens_A(q+1)}).
+\]
+这里 $\Tot$ 是余单纯空间的同伦极限。对象在第一层，双交上给出识别，三重交上给出两种识别相容的同伦，之后还须保持所有更高相容性。
+
+集合值时这退化为等化子，群胚值时恢复第十二讲的下降资料。一般空间值时，仅写一个三重交上的等式未必足够。本讲采用覆盖的 $\check{\mathrm C}$ech 下降约定。若要求所有超覆盖上的下降，称为超下降，两种约定在一般站点上须加以区别。
+
+\unitpage{11\quad 群作用怎样产生导出商叠}
+令 $G$ 是导出群对象，左作用在导出叠 $X$ 上。作用群胚的对象为 $X$，箭头为 $G\times X$，两张面分别给出 $x$ 和 $gx$。可复合的 $q$ 支箭头由 $G^q\times X$ 参数化。定义
+\[
+ [X/G]=\left|[q]\longmapsto G^q\times X\right|_{\mathrm{Sh}} .
+\]
+下标强调在叠范畴中作几何实现。也可先逐个测试环取作用的同伦商，再作叠化。叠化允许局部平凡而整体非平凡的挠子出现。
+
+\subt{分类叠保留什么}
+取 $X=*$ 得到 $BG$。对任一测试对象 $T$，$BG(T)$ 是 $G$ 挠子及其等价构成的空间，这里挠子按所选拓扑局部平凡。取平凡挠子作基点，则
+\[
+ \Omega BG(T)\simeq G(T).
+\]
+例如对普通域 $k$ 和 $G=\gm$，一维向量空间都可平凡化，故 $B\gm(k)$ 只有一个分支，但其基本群是 $k^\times$。这份自同构信息在普通同构类集合中已经丢失。
+
+\subt{两种高阶信息可以同时出现}
+在单纯交换代数框架中，$\gm=\Sp k[t,t^{-1}]$ 的 $A$ 值点是 $U(A)$ 中对应 $\pi_0 A$ 可逆元的那些分支。取 $A=k\oplus k[1]$，便有
+\[
+ \pi_0\gm(A)=k^\times,\qquad \pi_1(\gm(A),1)\cong(k,+).
+\]
+于是以平凡挠子为基点，$B\gm(A)$ 的一次同伦群为 $k^\times$，二次同伦群为 $(k,+)$。前者来自普通标量自同构，后者由测试环的一次同伦群经分类空间移高一度。这个例子也说明，导出叠在普通环上取群胚值，并不迫使它在所有导出环上仍只取群胚值。
+
+\unitpage{12\quad 怎样判断一个导出叠具有几何图册}
+下降只规定局部资料怎样粘合。若想用仿射开片或光滑参数空间研究一个叠，还要检验其对角线和图册。下面以常用的一层情形为例，避开不同文献对几何层数的编号差异。
+
+\subt{对角线控制两族之间的等价}
+给定 $x,y:T\to F$，考虑导出拉回
+\[
+ \begin{tikzcd}
+ P\arrow[r]\arrow[d]&F\arrow[d,"\Delta"]\\
+ T\arrow[r,"{(x,y)}"']&F\times F .
+ \end{tikzcd}
+\]
+在 $T'\to T$ 上，$P$ 的相对点空间就是 $F(T')$ 中连接 $x|_{T'}$ 和 $y|_{T'}$ 的路径空间。要求对角线由导出代数空间表示，就是要求对任意导出仿射 $T$ 和 $x,y$，这样的 $P$ 都是导出代数空间。这里导出代数空间可用带有平展满射图册的平展等价关系商来理解。
+
+\subt{光滑图册}
+在上述对角线条件下，若还有一族导出仿射 $U_i\to F$，沿任意导出仿射 $T\to F$ 拉回后给出光滑且联合满射的导出代数空间族，就得到通常的一层导出 Artin 叠。若可取平展图册，则为导出 Deligne--Mumford 叠。导出仿射间的光滑性可用第 11 页的同伦群换底公式及零次环映射的光滑性检验。
+
+\subt{检验分类叠的图册}
+平凡挠子给出 $*\to B\gm$。沿一条线丛 $\Lcal$ 对应的 $T\to B\gm$ 拉回，得到它的标架空间，局部为 $T\times\gm$，因而光滑满射。任意两条线丛之间的等价空间也局部是 $\gm$ 挠子，能由导出概形表示。所以 $B\gm$ 有上述光滑图册。其稳定子 $\gm$ 在域上有正维，故不满足 Deligne--Mumford 叠所需的非分歧对角线条件。
+
+\unitpage{13\quad 谱代数几何的仿射对象}
+现在更换坐标环的范畴。设 $A$ 为连通交换环谱，即 $\Specat$ 中的 $\En\infty$ 代数且 $\pi_iA=0$ 对 $i<0$ 成立。谱仿射概形组成的无穷范畴是连通交换环谱范畴的反范畴，点函子为
+\[
+ (\sSpec A)(B)=\Map_{\CAlg(\Specat)}(A,B).
+\]
+若固定基环谱 $R$，则在交换 $R$ 代数中取映射空间。绝对情形的初始环谱是球谱 $\Sph$，所以终谱仿射概形是 $\sSpec\Sph$。
+
+\subt{局部化与粘合}
+对 $f\in\pi_0A$，交换环谱局部化 $A[f^{-1}]$ 的底层 $A$ 模可由乘 $f$ 的望远镜计算，
+\[
+ A\longrightarrow A\longrightarrow A\longrightarrow\cdots .
+\]
+这里每支箭头是模映射，通常并不保持环的单位。谱的同伦群与滤过余极限交换，故 $\pi_i(A[f^{-1}])=(\pi_iA)_f$。于是仍可在 $|\Sp\pi_0A|$ 的主开集上放置这些局部化，得到交换环谱值的结构层。用这样的仿射片沿开集粘合就得到连通谱概形。
+
+\subt{球谱上的整数几何}
+$\pi_0\Sph=\Z$，故 $\sSpec\Sph$ 的经典截断为 $\Sp\Z$。但是第十七讲算过 $\pi_1\Sph=\Z/2$，因此
+\[
+ \pi_1\OO_{\sSpec\Sph}\cong\widetilde{\Z/2}.
+\]
+在 $D(2)$ 上这层消失，在素点 $(2)$ 的茎中它是 $\Z/2$。相比之下，$\sSpec\HZ$ 的所有正次同伦层均为零。两者有相同的普通谱，沿单位映射 $\Sph\to\HZ$ 得到的几何态射却不是等价。
+
+谱概形上的拟凝聚复形在仿射片上正是模谱。故这一次局部化也把第十八讲的模谱与标量扩张直接带入了几何。
+
+\unitpage{14\quad 两种导出坐标环何时一致}
+回到固定域 $k$。把单纯交换 $k$ 代数的加法结构送到模谱，并保留乘法的相干资料，给出比较函子
+\[
+ \Theta:\sAlg\longrightarrow
+ \CAlg(\Mods_{Hk})_{\geq0}.
+\]
+右侧指底层模谱连通的交换 $Hk$ 代数。它满足 $\pi_i\Theta(A)\cong\pi_i A$，对离散环 $R$ 给出 $HR$。这里引用特征零的比较定理，若 $k$ 为特征零域，这个函子是等价。两边也都可用非正上同调次数的交换微分分次 $k$ 代数来描述。
+
+\subt{在特征二比较一个自由生成元}
+令 $k=\mathbb F_2$，$K=Hk$。单纯交换代数中的自由零次生成元给出离散多项式环 $k[t]$，所以 $\Theta(k[t])=H(k[t])$ 没有正次同伦群。谱这一边，在一个自由秩一 $K$ 模上取自由交换 $K$ 代数，底层模谱则为
+\[
+ \Sym_K(K)\simeq\bigoplus_{m\geq0}(K^{\wedge_K m})_{h\Sigma_m}
+ \simeq\bigoplus_{m\geq0}K\wedge\susp_+B\Sigma_m .
+\]
+这里 $\Sigma_m$ 是对称群。第二个等价利用了单位对象上的置换作用相干地平凡。仅看 $m=2$ 的直和项，便有
+\[
+ \pi_1(K\wedge\susp_+B\Sigma_2)
+ =H_1(\mathbb{RP}^{\infty};\mathbb F_2)=\mathbb F_2 .
+\]
+因此从 $\Sym_K(K)$ 把生成元送到 $t$ 的比较映射在零次给出多项式环的同构，在一次却不可能是同构。
+
+\subt{对点函子的影响}
+两边的自由对象分别表示各自测试代数的底层空间函子。若比较函子是等价，又保持底层空间，就须把这两个代表对象对应起来。上面的计算说明一般正特征下不能作这样的推断。写谱几何中的仿射直线时，必须指明要表示的点函子。
+
+\unitpage{15\quad 改变几何基底会怎样改变交点}
+取 $K=\HF$，$P=\sSpec K$。现在把第十八讲的三种相对砸积画成几何图。由 $\Sph\to\HZ\to K$ 有
+\[
+ P\longrightarrow \sSpec\HZ\longrightarrow \sSpec\Sph .
+\]
+对每个基底 $S$，考虑 $P\times_S P$。若 $S=\sSpec R$，其坐标环是交换环谱的推出 $K\wedge_R K$。这里使用了交换 $R$ 代数的余积由相对张量积给出的定理。
+
+\subt{经典截断都只有一个点}
+三种情形的零次环都是 $\mathbb F_2$，故经典截断都是 $\Sp\mathbb F_2$。正次结构层由下列计算区分。
+
+\key{以 $P$ 为底} $K\wedge_KK\simeq K$，这是离散点。
+
+\key{以 $\sSpec\HZ$ 为底} 对乘二的余纤维序列作标量扩张，得到 $K\wedge_{\HZ}K\simeq K\oplus\Sigma K$ 作为 $K$ 模的分解。一次同伦群为 $\mathbb F_2$，更高次为零。它与普通环 $\Z$ 上的导出张量计算一致。
+
+\key{以 $\sSpec\Sph$ 为底} 由第十八讲引用的 Milnor 定理，
+\[
+ \pi_*(K\wedge_{\Sph}K)
+ =\mathbb F_2[\xi_1,\xi_2,\ldots],\qquad |\xi_i|=2^i-1.
+\]
+因此在这个点上，每个正次数都有非零的结构层。即使两边都是离散环谱，几何基底仍会影响相交后出现的高阶信息。
+
+\subt{回看开篇}
+在 $y,xy$ 的例子中，改变的是指定的方程组。在三个谱自交中，改变的是取纤维积所依赖的基底。两次计算都说明，经典零点集或经典坐标环相同时，要恢复导出交，还需要知道原来的映射图。
+
+{\small\color{sea}延伸阅读\quad
+\href{https://arxiv.org/abs/1401.1044}{To$\ddot{\mathrm e}$n，Derived algebraic geometry}，
+\href{https://www.math.ias.edu/~lurie/papers/SAG-rootfile.pdf}{Lurie，Spectral Algebraic Geometry}。}
+\end{document}
