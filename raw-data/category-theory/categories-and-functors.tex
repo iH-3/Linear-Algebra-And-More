@@ -1,0 +1,312 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}第一讲　范畴和函子}
+\fancyhead[R]{\small\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第一讲\quad 范畴和函子}
+
+在画抛物线时，我们常让一个参数 $t$ 在实数中变化，把点 $(t,t^2)$ 描在纸上。现在给平面上的点涂色，颜色的深浅用一个数 $p(x,y)$ 表示。要知道沿抛物线走时颜色怎样变化，只需把参数代进去。
+\[
+\begin{tikzcd}[column sep=large]
+\mathbb R \arrow[r,"c"] \arrow[dr,swap,"p\circ c"] &
+\mathbb R^2 \arrow[d,"p"]\\
+&\mathbb R
+\end{tikzcd}
+\qquad
+\begin{aligned}
+ c(t)&=(t,t^2),\\
+ p(x,y)&=x^2+xy,\\
+ (p\circ c)(t)&=t^2+t^3.
+\end{aligned}
+\]
+把 $c$ 固定，改让 $p$ 变化。若只考虑多项式，刚才的一次代入便给出一个新的映射
+\[
+ c^*\colon\mathbb R[x,y]\longrightarrow\mathbb R[t],
+ \qquad p\longmapsto p(t,t^2).
+\]
+点从直线走到平面，函数却从平面回到直线。我们还可以从这个反向的映射读出曲线的方程。因为 $c^*(y-x^2)=0$，像上的每个点都满足 $y=x^2$。反过来，把 $p$ 看成关于 $y$ 的多项式，除以首一式 $y-x^2$ 得
+\[
+ p(x,y)=(y-x^2)q(x,y)+r(x).
+\]
+代入后只剩 $r(t)$，所以 $\ker c^*=(y-x^2)$。这就把一个几何问题变成了环同态的核的计算。
+
+\subt{本讲的线索}
+第 2 至 4 页从复合出发，说明怎样用箭头识别对象。第 5 至 7 页解释代入为何反向，并讨论一个函子能保留多少信息。第 8 至 10 页回到曲线，看看让参数取值于不同的代数时，可以从解集中读出什么。
+
+以下 $k$ 表示域。除特别说明外，环和代数均交换且含幺，同态保持单位元，$k$ 代数同态还要保持给定的 $k$ 代数结构。
+
+\unitpage{1\quad 从可以复合的映射说起}
+线性映射可以复合，连续映射也可以复合。两种复合都遵守结合律，但判断一个映射是否合格，所用的条件不同。把允许的映射写进定义，就得到一个范畴。
+
+\key{定义}范畴 $\C$ 有一类对象。对每一对对象 $X,Y$，给定态射集 $\Hom_\C(X,Y)$，其中的元素写作 $f:X\to Y$。对每个对象给定恒等态射 $\id_X:X\to X$，对每三个对象给定复合运算
+\[
+ \Hom_\C(Y,Z)\times\Hom_\C(X,Y)\longrightarrow\Hom_\C(X,Z),
+ \qquad(g,f)\longmapsto g\circ f.
+\]
+只要箭头首尾相接，就要求
+\[
+ h\circ(g\circ f)=(h\circ g)\circ f,\qquad
+ \id_Y\circ f=f=f\circ\id_X.
+\]
+若 $e,e'$ 都是 $X$ 上的恒等态射，则 $e=e\circ e'=e'$。后文也把 $g\circ f$ 简记为 $gf$，先做右边的 $f$。
+
+\subt{同一个集合可以带有不同的结构}
+\begin{tabular}{@{}lll@{}}
+范畴 & 对象 & 态射\\[3pt]
+$\Set$ & 集合 & 映射\\
+$\mathbf{Top}$ & 拓扑空间 & 连续映射\\
+$\Vect$ & $k$ 向量空间 & $k$ 线性映射\\
+$\Mod$ & 固定环 $R$ 上的模 & $R$ 线性映射\\
+$\Alg$ & $k$ 代数 & $k$ 代数同态
+\end{tabular}
+
+取 $k=\mathbb R$。平方映射 $x\mapsto x^2$ 是实直线上的连续映射，却不能作为实向量空间上的线性映射。即使源和靶的底集已经写明，仍须指明在哪个范畴里工作。
+
+\subt{大小约定}
+这里要求任意两个固定对象间的态射构成集合，称为局部小范畴。若对象也构成集合，就称为小范畴。所有小集合组成的范畴通常按大范畴处理。本讲只在固定的大小范围内取集合，必要时在更大的范围内谈论整个范畴。
+
+\subt{子范畴}
+从一个范畴中选取一些对象和它们之间的一些态射，若保留所选对象的恒等态射，并对复合封闭，就得到子范畴。若所选对象之间原有的态射全部保留，就称为满子范畴。
+
+\unitpage{2\quad 箭头还可以表示什么}
+\subt{偏序给出箭头的存在性}
+对偏序集 $(P,\leq)$，以元素为对象。当 $a\leq b$ 时规定有唯一的箭头 $a\to b$，否则没有。自反性保证恒等箭头存在，传递性保证可以复合，结合律来自同一起点和终点间至多有一支箭头。
+
+例如，空间 $X$ 的开集按包含关系组成范畴 $\mathcal O(X)$。对 $W\subseteq V\subseteq U$，先包含进 $V$ 再包含进 $U$，与直接包含进 $U$ 相同。以后讨论局部函数时，正要用到这一点。
+
+\subt{一个对象也可以有许多箭头}
+给定幺半群 $M$，造一个只有对象 $*$ 的范畴，规定
+\[
+ \Hom(*,*)=M,\qquad g\circ f=gf,\qquad \id_*=1_M.
+\]
+范畴公理逐条就是乘法结合律与单位元公理。反过来，在任意范畴里，$\operatorname{End}(X)=\Hom(X,X)$ 都是幺半群。它的可逆元组成自同构群 $\operatorname{Aut}(X)$。
+
+\subt{由唯一箭头识别的对象}
+若从 $I$ 到每个对象恰有一支箭头，就称 $I$ 为始对象。若从每个对象到 $T$ 恰有一支箭头，就称 $T$ 为终对象。集合中空集是始对象，单点集是终对象。模范畴中零模兼有两种性质，称为零对象。
+
+两个始对象之间各有唯一的往返箭头。两个复合都是从始对象到自身的箭头，只能是恒等态射。故始对象在唯一同构的意义下唯一，终对象同理。
+
+\subt{交换图记录不同路径的相等}
+给定 $R$ 线性映射 $f:M\to N$ 和子模 $U\subseteq M,\ V\subseteq N$，希望下图交换，其中竖箭头是商映射。
+\[
+\begin{tikzcd}
+ M\arrow[r,"f"]\arrow[d,swap,"q_M"]&N\arrow[d,"q_N"]\\
+ M/U\arrow[r,dashed,swap,"\bar f"]&N/V
+\end{tikzcd}
+\qquad \bar f q_M=q_N f.
+\]
+等式迫使 $\bar f(m+U)=f(m)+V$。把 $m$ 换成 $m+u$，右边不变恰好要求每个 $u\in U$ 都满足 $f(u)\in V$。因此存在这样的箭头当且仅当 $f(U)\subseteq V$，而且一旦存在便唯一。
+
+这个方块把两个问题分开了。交换性给出唯一可能的公式，子模条件保证公式与代表元的选择无关。
+
+\unitpage{3\quad 同构、消去律与对偶}
+若 $f:X\to Y$ 有逆箭头 $g:Y\to X$，即 $gf=\id_X$ 且 $fg=\id_Y$，就称 $f$ 为同构，记 $X\simeq Y$。若 $l$ 是左逆，$r$ 是右逆，则
+\[
+ l=l(fr)=(lf)r=r.
+\]
+这也证明了逆的唯一性。在偏序范畴中，同构意味着两边互相小于等于，故对象相等。在向量空间范畴中，两个不同的空间可以同构。
+
+\subt{用别的箭头测试一支箭头}
+称 $f$ 为单态射，若对每个 $T$ 和任意 $a,b:T\to X$，都有 $fa=fb\Rightarrow a=b$。称 $f$ 为满态射，若对每个 $T$ 和任意 $u,v:Y\to T$，都有 $uf=vf\Rightarrow u=v$。有左逆就单，有右逆就满，分别在等式两边复合相应的逆即可。
+
+在 $\Mod$ 中，单态射恰为单射。单射显然可消去。反之，若 $0\ne x\in\ker f$，则 $R\to X$ 的两支箭头 $r\mapsto rx$ 与零映射不同，复合 $f$ 后却相同。类似地，若 $f$ 不满射，商映射 $Y\to Y/f(X)$ 与零映射见证了它不是满态射。满射显然是满态射。
+
+\subt{为什么要指明范畴}
+在交换幺环范畴里，包含 $\Z\hookrightarrow\mathbb Q$ 是单态射，也是满态射。事实上，两个从 $\mathbb Q$ 到环 $B$ 的同态若在整数上相同，则它们在 $m/n$ 上都必须取值为
+\[
+ (m\,1_B)(n\,1_B)^{-1}\qquad(n\ne0).
+\]
+逆元的存在由同态存在保证。但包含映射没有逆，因为 $1/2$ 不在像里。因此单且满仍可能不是同构。
+
+\subt{反范畴}
+令 $\C\op$ 的对象不变，$\Hom_{\C\op}(X,Y)=\Hom_\C(Y,X)$，并规定 $f\op\circ g\op=(g\circ f)\op$。这就定义了反范畴。把单态射定义中的箭头全部反转便得到满态射的定义。对偶时，复合顺序也必须跟着反转。
+
+\unitpage{4\quad 函子必须说明怎样搬运箭头}
+\key{定义}协变函子 $F:\C\to\D$ 给每个对象 $X$ 指定对象 $FX$，给每支箭头 $f:X\to Y$ 指定箭头 $Ff:FX\to FY$，并满足
+\[
+ F(\id_X)=\id_{FX},\qquad F(gf)=(Fg)(Ff).
+\]
+因此交换图经 $F$ 仍然交换。若 $f$ 有逆，对两条逆等式施用 $F$，就得到 $(Ff)^{-1}=F(f^{-1})$。所有函子都保持同构。
+
+恒等函子 $\id_\C$ 在对象和态射上都原样作用。常值函子把每个对象送到同一个 $D$，把每支箭头送到 $\id_D$。若又有 $G:\D\to\mathcal E$，则逐次作用得到复合函子 $GF$，例如
+\[
+ GF(gf)=G((Fg)(Ff))=(GFg)(GFf).
+\]
+
+\subt{把商映射方块变成函子}
+取模与子模之对 $(M,U)$ 为对象，取满足 $f(U)\subseteq V$ 的线性映射 $f:(M,U)\to(N,V)$ 为态射。恒等映射满足此条件，两个这样的映射复合后仍满足，因为 $g(f(U))\subseteq g(V)\subseteq W$。
+
+第 3 页的方块给出 $Q(M,U)=M/U$ 和 $Q(f)=\bar f$。恒等映射把每个陪集送回自身，并且
+\[
+ Q(g)Q(f)(m+U)=g(f(m))+W=Q(gf)(m+U).
+\]
+所以 $Q$ 是函子。若允许任意线性映射，取 $(R,R)\to(R,0)$ 的底层恒等映射，其中 $R\ne0$，公式就会把同一个陪集同时送到 $0$ 和 $1$。选对源范畴是构造的一部分。
+
+\subt{再看单对象范畴}
+把群 $G$ 看成单对象范畴 $BG$。函子 $BG\to\Vect$ 选出空间 $V$，并给出 $G\to\operatorname{GL}(V)$ 的群同态，因为群元素有逆且函子保持复合。反过来，每个这样的表示都给出一个函子。换成 $\Set$ 就得到群在集合上的左作用。
+\unitpage{5\quad 反变函子与两个变量}
+从 $\C$ 到 $\D$ 的反变函子就是协变函子 $\C\op\to\D$。用原范畴的箭头写，$f:X\to Y$ 给出 $F(f):F(Y)\to F(X)$，并且
+\[
+ F(\id_X)=\id_{FX},\qquad F(gf)=F(f)F(g).
+\]
+沿 $X\xrightarrow{f}Y\xrightarrow{g}Z$ 拉回一个函数时，先沿 $g$ 拉回到 $Y$，再沿 $f$ 拉回到 $X$。这正是上式的次序。
+
+\subt{限制函数与拉回函数}
+给空间 $X$ 的开集 $U$ 配上连续实值函数环 $C(U)$。包含 $V\subseteq U$ 给出限制 $C(U)\to C(V)$。若 $W\subseteq V$，则 $(p|_V)|_W=p|_W$。这就给出开集范畴上的反变函子，通常称为环的预层。
+
+把包含换成任意连续映射 $f:X\to Y$，仍有环同态 $f^*:C(Y)\to C(X)$，$p\mapsto p\circ f$。例如 $f$ 为常值映射时，所有拉回函数都是常值函数。开集上的限制正是这个构造应用于包含映射的结果。
+
+\subt{同一个 Hom 怎样同时协变和反变}
+固定 $T$，映射 $u:X\to Y$ 给出两种方向不同的运算
+\[
+\begin{aligned}
+ \Hom(T,X)&\to\Hom(T,Y),& a&\mapsto ua,\\
+ \Hom(Y,T)&\to\Hom(X,T),& b&\mapsto bu.
+\end{aligned}
+\]
+第一行在靶处复合，第二行在源处复合。取向量空间并令 $T=k$，第二行就是熟悉的对偶映射 $u^*:Y^*\to X^*$，这里还保留了线性结构。
+
+积范畴的对象和箭头都成对给出，逐分量复合。于是可把两行合写成双函子 $\Hom_\C:\C\op\times\C\to\Set$。给定 $s:X'\to X$、$t:Y\to Y'$，它把 $h:X\to Y$ 送到 $ths:X'\to Y'$。两步作用的结果是
+\[
+ t'(ths)s'=(t't)h(ss').
+\]
+这同时验证了复合律，也解释了第一个变量为何要取反范畴。
+
+\unitpage{6\quad 函子保留了多少信息}
+函子 $F:\C\to\D$ 在每一对对象之间给出映射
+\[
+ F_{X,Y}:\Hom_\C(X,Y)\longrightarrow\Hom_\D(FX,FY).
+\]
+若这些映射全是单射，称 $F$ 忠实。若全是满射，称 $F$ 充分（也称满）。若全是双射，称 $F$ 全忠实。另一个关于对象的条件叫本质满，即每个 $D\in\D$ 都同构于某个 $FX$。
+
+\subt{忘掉结构之后}
+忘却函子 $\Vect\to\Set$ 忠实，因为线性映射由它对每个向量的取值确定。它不充分，因为 $k\to k$ 的常值映射 $x\mapsto1$ 不线性。若只取 $\Vect$ 中的有限维空间，仍保留它们之间的全部线性映射，就得到一个满子范畴。其包含函子全忠实，却漏掉了所有无限维空间的同构类。
+
+\key{命题}全忠实函子反映同构，即若 $Ff$ 可逆，则 $f$ 可逆。
+
+\key{证明}由充分性，$(Ff)^{-1}=Fg$ 对某个 $g:Y\to X$ 成立。于是 $F(gf)=F(\id_X)$，由忠实性有 $gf=\id_X$。同理 $fg=\id_Y$。这两步分别用到了逆箭头能找到原像，以及箭头相等能从像中读回。
+
+忠实性单独不够。离散实直线到通常实直线的恒等函数是连续双射，逆函数不连续。忘却拓扑后，它却成为集合的同构。
+
+\subt{矩阵给出的范畴}
+以非负整数为对象，以 $m\times n$ 矩阵作 $n\to m$ 的箭头，复合用矩阵乘法。把 $n$ 送到 $k^n$，把 $A$ 送到 $v\mapsto Av$，得到通向有限维向量空间范畴的函子。
+
+任给 $k^n\to k^m$ 的线性映射，各标准基向量的像依次给出矩阵的列，所以这个函子全忠实。每个有限维空间选基后都同构于某个 $k^n$，所以它也本质满。前一个论证只用标准基，后一个论证才涉及为一般空间选基。
+
+\unitpage{7\quad 从多项式映射到代数同态}
+用 $\A^n$ 表示带有 $n$ 个坐标的仿射空间。先约定一个具体范畴 $\mathcal P_k$。对象为 $\A^n$，$n\ge0$，一支箭头 $f:\A^n\to\A^m$ 是一组形式多项式
+\[
+ (f_1,\ldots,f_m),\qquad f_i\in k[x_1,\ldots,x_n].
+\]
+复合用代入，恒等箭头是坐标组 $(x_1,\ldots,x_n)$。逐个变量代入可知，连续两次代入与先合成代入式再代入相同，故复合满足结合律。
+
+\subt{代入给出全忠实的反变函子}
+记 $P_n=k[x_1,\ldots,x_n]$，靶空间的变量改记为 $y_j$。令
+\[
+ f^*:P_m\longrightarrow P_n,\qquad
+ p\longmapsto p(f_1,\ldots,f_m).
+\]
+代入保持加法、乘法及常数。若再有 $g:\A^m\to\A^\ell$，则对每个 $p\in P_\ell$，
+\[
+ (gf)^*p=p(g_1(f),\ldots,g_\ell(f))=f^*(g^*p).
+\]
+恒等代入不改变多项式，故得到函子 $\mathcal P_k\op\to\Alg$。
+
+给定任意 $k$ 代数同态 $\phi:P_m\to P_n$，取 $f_j=\phi(y_j)$。由于 $\phi$ 保持系数和环运算，必有 $\phi(p)=p(f_1,\ldots,f_m)$。又因为 $f^*(y_j)=f_j$，这组多项式唯一。于是
+\[
+ \Hom_{\mathcal P_k}(\A^n,\A^m)
+ \ \simeq\ \Hom_{\Alg}(P_m,P_n).
+\]
+这正是全忠实性。取 $m=1$ 时，几何上到直线的箭头正对应于一个多项式。
+
+\subt{形式多项式与取值函数}
+在 $k=\mathbb F_2$ 上，$x^2$ 和 $x$ 在两个域元素上取值都相等，却给出不同的形式箭头。若规定在域上取值相同的箭头相等，拉回 $y$ 的结果便无法确定。下一页将扩大允许代入的范围。
+
+\unitpage{8\quad 用代数作参数的点}
+固定 $P_n$ 中的理想 $I$。对每个 $k$ 代数 $A$，记
+\[
+ X_I(A)=\{a\in A^n:\ p(a)=0\text{ 对所有 }p\in I\}.
+\]
+只检查 $I$ 的一组生成元就够了，因为代入保持求和和乘法。给定 $k$ 代数同态 $\alpha:A\to B$，逐坐标施用 $\alpha$，得到
+\[
+ X_I(\alpha):X_I(A)\longrightarrow X_I(B),\qquad
+ (a_i)_i\longmapsto(\alpha(a_i))_i.
+\]
+这确实把解送到解，因为 $p(\alpha(a_1),\ldots,\alpha(a_n))=\alpha(p(a))$。逐坐标作用保持恒等与复合，所以 $X_I:\Alg\to\Set$ 是协变函子，称为这个方程组的点函子。
+
+\subt{一个解就是一个同态}
+置 $B_I=P_n/I$，以 $\bar x_i$ 表示坐标的剩余类。若 $a$ 是解，代入同态 $P_n\to A$ 在 $I$ 上为零，从而给出
+\[
+ \phi_a:B_I\longrightarrow A,\qquad \bar p\longmapsto p(a).
+\]
+反之，给定 $\phi:B_I\to A$，取 $a_i=\phi(\bar x_i)$。对 $p\in I$ 有 $p(a)=\phi(\bar p)=0$。两个构造互逆，因为同态由各 $\bar x_i$ 的像唯一确定。还可以直接检查下图交换。
+\[
+\begin{tikzcd}[column sep=huge]
+ X_I(A)\arrow[r,"a\mapsto\phi_a"]\arrow[d,swap,"X_I(\alpha)"]&
+ \Hom_{\Alg}(B_I,A)\arrow[d,"\alpha\circ(-)"]\\
+ X_I(B)\arrow[r,swap,"b\mapsto\phi_b"]&\Hom_{\Alg}(B_I,B)
+\end{tikzcd}
+\]
+确实，两条路所得同态都把 $\bar x_i$ 送到 $\alpha(a_i)$。这就说明点函子由代数 $B_I$ 表示。这里固定方程组、改变取值代数，变的是 Hom 的第二个变量。上一页拉回多项式时改变的则是几何空间。两个方向可以同时出现。
+
+\unitpage{9\quad 回到抛物线}
+令 $C(A)=\{(a,b)\in A^2:b=a^2\}$。对每个 $k$ 代数 $A$，有互逆的两支映射
+\[
+ A\longrightarrow C(A),\quad t\longmapsto(t,t^2),
+ \qquad C(A)\longrightarrow A,\quad(a,b)\longmapsto a.
+\]
+更换取值代数时参数化仍然相容，因为 $\alpha(t^2)=\alpha(t)^2$。在代数一侧，与这两支映射对应的是
+\[
+ k[x,y]/(y-x^2)\longrightarrow k[t],\quad
+ \bar x\mapsto t,\ \bar y\mapsto t^2,\qquad
+ k[t]\longrightarrow k[x,y]/(y-x^2),\quad t\mapsto\bar x.
+\]
+两次复合分别固定各自的代数生成元，特别是 $\bar y$ 被送到 $\bar x^2=\bar y$。这就在任意域上解释了开篇的计算。
+
+\subt{只看域值点会遗漏什么}
+比较直线上的两个方程 $x=0$ 和 $x^2=0$。在每个扩域上，两者都只有零解。取 $A=k[\varepsilon]/(\varepsilon^2)$，仍用 $\varepsilon$ 表示变量的剩余类。此时 $\varepsilon\ne0$ 却满足 $\varepsilon^2=0$。第二个方程允许这个解，第一个不允许。它也让第 8 页在 $\mathbb F_2$ 上无法区分的两个取值公式有了不同的值。
+
+\subt{从所有解读回方程}
+已知每个 $X_I(A)$ 在 $A^n$ 中的位置，就能精确恢复 $I$。事实上，
+\[
+ I=\{p\in P_n:\ \text{对每个 }A\in\Alg\text{ 和每个 }a\in X_I(A),
+ \ p(a)=0\}.
+\]
+左边包含于右边来自定义。反过来，只要取 $A=B_I$ 和 $a=(\bar x_1,\ldots,\bar x_n)$。这组坐标本身就是解，在它上面代入 $p$ 得到 $\bar p$。若 $\bar p=0$，则 $p\in I$。此处允许零代数，以涵盖单位理想。
+
+这个证明用到了坐标。若只保留抽象点函子的同构类，抛物线与直线便已无法区分。记住解怎样嵌在坐标空间里，才知道要在什么地方代入一个指定的多项式。
+\end{document}
