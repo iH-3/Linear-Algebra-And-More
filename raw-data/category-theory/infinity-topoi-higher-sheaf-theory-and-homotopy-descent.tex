@@ -1,0 +1,509 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第二十讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第二十讲　无穷拓扑斯、高阶层论与同伦下降}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\RH}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\dtens}{\otimes^{\mathbf L}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\hcat}{\operatorname{h}}
+\newcommand{\Hoc}{\operatorname{Ho}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Ner}{\mathrm N}
+\newcommand{\Spaces}{\mathcal S}
+\newcommand{\Specat}{\mathbf{Sp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\susp}{\Sigma^\infty}
+\newcommand{\loops}{\Omega^\infty}
+\newcommand{\MSp}{\operatorname{map}}
+\newcommand{\HZ}{H\mathbb Z}
+\newcommand{\dtensor}{\otimes^{\mathbf L}}
+\newcommand{\Fs}{\mathbf{Fin}_*}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Mods}{\mathbf{Mod}}
+\newcommand{\CAlg}{\mathbf{CAlg}}
+\newcommand{\En}[1]{\mathbb E_{#1}}
+\newcommand{\HF}{H\mathbb F_2}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\sAlg}{\mathbf{sCAlg}_k}
+\newcommand{\dSpec}{\operatorname{Spec}^{\mathrm{der}}}
+\newcommand{\sSpec}{\operatorname{Spec}^{\mathrm{sp}}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\virdim}{\operatorname{vdim}}
+\newcommand{\Aff}{\mathbf{dAff}_k}
+\newcommand{\Ps}{\mathcal P}
+
+\newcommand{\Cech}{\check{\mathrm C}}
+\newcommand{\AutG}{\operatorname{Aut}}
+\newcommand{\cosk}{\operatorname{cosk}}
+
+\newcommand{\Gm}{\mathbb G_m}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第二十讲\quad 无穷拓扑斯、高阶层论与同伦下降}
+
+在圆周上取两个不同的点 $a,b$，令 $U=S^1\setminus\{a\}$，$V=S^1\setminus\{b\}$。交集有两个连通分支 $I,J$。在每条开弧上都放两张互不相交的纸片，分别标上 $0,1$。沿着 $I$ 将同号的纸片接起来。沿着 $J$ 有两种接法，可以仍按同号接，也可以把两个标号对调。
+
+\subt{两种整体对象，相同的局部同构类}
+第一种接法得到两个圆，各自一对一地覆盖底圆。第二种得到一个圆，绕底圆两周才回到起点。后者可以用 $z\mapsto z^2$ 表示。两种覆盖的总空间连通分支数不同，所以它们不同构。可是限制到 $U$ 和 $V$ 后，它们都成为平凡二重覆盖。
+
+若只给每个开集配上二重覆盖的同构类集合，就会把两种整体对象送到相同的局部资料。若还保留局部同构，以及在交集上改变标号的方式，就能同时恢复两种接法。本讲会算出这两种覆盖的自同构群，并把它们放在同一个截面空间里。
+
+\subt{从一次识别到高阶下降}
+第十一讲用集合值层刻画局部截面的粘合，第十二讲的叠允许在重叠处指定同构。第十九讲使用了空间值层，其中两种同构之间还可能有路径，路径之间又可能有同伦。我们将从这三种粘合问题出发，说明无穷拓扑斯、有效满态和超覆盖的作用。
+
+沿用第十六讲的约定，$\Spaces$ 表示空间即同伦型组成的无穷范畴。以下极限、余极限、纤维积与映射空间都取无穷范畴意义。为突出下降的内容，先用普通小站点书写公式，再把它们放回无穷拓扑斯内部。
+
+\unitpage{1\quad 空间值预层与覆盖筛}
+设 $(\C,J)$ 为小站点。将普通范畴用其神经看作无穷范畴，记
+\[
+ \Ps(\C)=\Fun(\C\op,\Spaces).
+\]
+一个预层 $F$ 给出空间 $F(U)$，每个 $f:V\to U$ 给出限制 $F(U)\to F(V)$，并带有复合限制所需的相干性。$F(U)$ 中的点称为截面，两点间的路径记录识别，更高同伦也保留在内。
+
+\subt{从米田引理写出层条件}
+可表预层 $\yo U$ 在 $V$ 处取离散空间 $\Hom_\C(V,U)$。给定覆盖筛 $S\subseteq\yo U$，空间值层条件要求
+\[
+ F(U)\simeq\Map_{\Ps(\C)}(\yo U,F)
+ \longrightarrow\Map_{\Ps(\C)}(S,F)
+ \tag{1}
+\]
+为等价。左边由米田引理给出。记 $\C_S$ 为 $\C/U$ 中由 $S$ 所含箭头组成的满子范畴。把筛写成其中各个可表预层的余极限，便有
+\[
+ \Map_{\Ps(\C)}(S,F)\simeq
+ \lim_{(V\to U)\in\C_S^{\mathrm{op}}}F(V).
+\]
+例如在测试对象 $W$ 上，每支属于 $S$ 的 $W\to U$ 都有一个经自身分解的初始选择，故其分解范畴的神经可缩。这说明上述可表预层的余极限确实给出 $S$。
+
+\subt{何谓唯一粘合}
+给定右边的一个点 $s$，所有整体粘合连同它们到 $s$ 的指定识别构成式 (1) 在 $s$ 上的同伦纤维。若式 (1) 为等价，这个纤维可缩。于是存在粘合，任意两种粘合可比较，比较之间的歧义也在各阶受到控制。
+
+若各 $F(V)$ 离散，右边就是通常的相容族集合。可缩的离散空间恰为单点，这时正好恢复第十一讲的存在唯一性。空筛覆盖 $U$ 时，空图的极限是终空间，故 $F(U)\simeq *$。
+
+\unitpage{2\quad 把筛条件写成重叠上的全化}
+设 $\C$ 有纤维积，拓扑由覆盖族生成。对覆盖 $\{U_i\to U\}$，在预层范畴中令 $P=\coprod_i\yo U_i$。取 $P\to\yo U$ 的增广 $\check{\mathrm C}$ech 神经
+\[
+ P_q=\underbrace{P\times_{\yo U}\cdots\times_{\yo U}P}_{q+1\text{ 个因子}}
+ \simeq\coprod_{i_0,\ldots,i_q}\yo U_{i_0\ldots i_q},
+\]
+其中 $U_{i_0\ldots i_q}$ 是相应的重纤维积。面映射删去一个因子，退化映射重复一个因子。
+
+\subt{为什么它的实现是生成筛}
+在测试对象 $V$ 处固定 $f:V\to U$。令 $L_f$ 为所有 $(i,g:V\to U_i)$ 的集合，要求复合为 $f$。上述增广图在 $f$ 上方的第 $q$ 层为 $L_f^{q+1}$。若 $L_f$ 为空，各层均空。若非空，选一个元素插在最前面，就给出额外退化，故实现可缩。也可将其看成任意两对象间恰有一支箭头的非空群胚的神经。
+
+预层余极限逐对象计算，因此 $|P_\bullet|$ 等价于覆盖族生成的筛。将它映到 $F$ 中，得到覆盖族形式的层条件
+\[
+ F(U)\xrightarrow{\sim}\Tot(C^\bullet),\qquad
+ C^q=\prod_{i_0,\ldots,i_q} F(U_{i_0\ldots i_q}).
+\]
+这里 $\Tot(C^\bullet)=\lim_{[q]\in\Delta}C^q$ 称为全化（totalization）。对生成预拓扑的每个基本覆盖检验该式，等价于对全部覆盖筛检验式 (1)。
+
+\subt{三重交上还需要什么}
+零层给出 $s_i$，一层给出双交上的路径 $\alpha_{ij}:s_j\to s_i$。二层比较 $\alpha_{ij}\alpha_{jk}$ 和 $\alpha_{ik}$。在群胚里两者须相等，在一般空间中要给出连接它们的同伦，并在更高重交上继续相容。退化映射还控制重复指标处的单位条件。
+
+\unitpage{3\quad 无穷拓扑斯与左正合局部化}
+空间值层在 $\Ps(\C)$ 中组成满子范畴 $\Sh(\C,J;\Spaces)$。层化定理给出伴随
+\[
+ a:\Ps(\C)\ \rightleftarrows\ \Sh(\C,J;\Spaces):i,
+ \qquad a\dashv i ,
+\]
+其中 $i$ 为全忠实包含，$a$ 保持有限极限。这样的反射称为左正合局部化。层化把覆盖筛到可表预层的包含送到等价，因为对任何层映出时，式 (1) 已是等价。
+
+\subt{一般定义}
+若一个无穷范畴 $\X$ 等价于某个小无穷范畴 $\D$ 的空间值预层范畴 $\Ps(\D)$ 的可达左正合局部化，就称它为\textbf{无穷拓扑斯}。这里可达性是大小条件，可用局部化自函子 $ia$ 保持某个正则基数 $\kappa$ 对应的 $\kappa$ 滤过余极限来表达。
+
+例如 $\Spaces$ 是一点范畴上的预层范畴。空间 $T$ 上的层给出 $\Sh(T;\Spaces)$。一般定义容许小无穷范畴作指标，也容许比普通站点覆盖筛更一般的左正合局部化。
+
+\subt{怎样计算极限和余极限}
+小极限可以在预层中逐对象计算，因为式 (1) 两侧的映射空间函子都保持极限。小余极限则先逐对象计算，再层化。对图 $D$ 和层 $G$，有
+\[
+ \Map_\X(a\colim iD,G)
+ \simeq\Map_{\Ps(\D)}(\colim iD,iG)
+ \simeq\lim_j\Map_\X(D_j,G),
+\]
+末项按指标范畴的反向取极限。这就是余极限的泛性质。
+
+例如取两个终层的余积，逐对象先得到常值二元集合。层化后截面可在不同开闭分支上分别选值。对两点离散空间，整体截面因而有四个。这和普通层论的计算一致。
+
+\unitpage{4\quad 截断把高阶层论分层}
+对 $n\geq0$，空间 $K$ 称为 $n$ 截断的，若在每个基点处所有 $i>n$ 的同伦群都为零。约定 $(-1)$ 截断指空或可缩，$(-2)$ 截断指可缩。在无穷拓扑斯 $\X$ 中，若每个 $\Map_\X(T,F)$ 都是 $n$ 截断空间，就称 $F$ 为 $n$ 截断对象。
+
+\subt{从子终对象到群胚叠}
+在普通站点上，可用 $T=a\yo U$ 逐项检验，因为 $\Map(T,F)\simeq F(U)$，且截断空间对极限封闭。负一次截断层在每处只回答是否有截面，对应终对象的子对象。在开集站点上，这样的层由一个开集决定。
+
+零截断层等价于集合值层，构成通常的 Grothendieck 拓扑斯。一次截断空间等价于群胚的神经。因此一次截断层正对应第十二讲的群胚叠。任意空间值层可有高于一次的同伦群。
+
+\subt{截断要在层内完成}
+包含 $\X_{\leq n}\hookrightarrow\X$ 有左伴随 $\tau_{\leq n}^{\X}$，具备泛性质
+\[
+ \Map_\X(\tau_{\leq n}^{\X}F,G)\simeq\Map_\X(F,G)
+ \qquad(G\in\X_{\leq n}).
+\]
+对站点上的层，可以先逐对象取空间的截断，再层化：
+\[
+ \tau_{\leq n}^{\X}F\simeq a\bigl(U\mapsto\tau_{\leq n}(F(U))\bigr).
+\]
+这是因为左正合层化保持截断对象，再用两次伴随即可验证泛性质。左正合函子保持截断性可由对角线判据归纳，映射为 $n$ 截断当且仅当其相对对角线为 $(n-1)$ 截断（$n\geq-1$）。
+
+特别地，$\pi_0(F(U))$ 只是局部同构类预层在 $U$ 处的值。它不一定等于 $(\tau_{\leq0}^{\X}F)(U)$。开篇的二重覆盖将给出明确的差别。
+
+\unitpage{5\quad 同伦层与局部等价}
+若 $F$ 为带基点的空间值层，基点写成 $x:\one\to F$。在层范畴内取环路对象 $\Omega_xF=\one\times_F\one$，两支箭头都是 $x$。由极限逐对象计算，$(\Omega_x F)(U)$ 就是以 $x|_U$ 为基点的环路空间。定义
+\[
+ \underline{\pi}_0 F=\tau_{\leq0}^{\X}F,\qquad
+ \underline{\pi}_i(F,x)=\tau_{\leq0}^{\X}\Omega_x^i F
+ \quad(i\geq1).
+\]
+后者是预层 $U\mapsto\pi_i(F(U),x|_U)$ 的层化。一次是群层，二次起是阿贝尔群层。若只在 $U$ 上给出基点，就到切片站点 $\C/U$ 上作相同的构造。
+
+\subt{为什么必须允许局部基点}
+某些对象没有整体截面，却在覆盖上处处有截面。例如一个没有整体标架的线丛，其标架挠子局部平凡。若只对整体基点检查同伦群，甚至无法开始计算。对一般态射 $f:F\to G$，应先比较分支层，再对每个局部基点比较相应的群层。
+
+在普通站点的空间值层范畴中，若 $f$ 诱导分支层的同构，并在所有局部基点处诱导各正次同伦层的同构，就称它为局部弱等价。这也是后面无穷连通映射在这个模型中的判据。
+
+\subt{局部消失的准确含义}
+设 $c\in\pi_i(F(U),x)$。它在同伦层中的像为零，意味着存在覆盖，使它限制到各片后可缩到常映射。各片上的零伦本身未必能相容地选取。因此从同伦层消失到截面空间中对应同伦群消失，还隔着一个粘合问题。
+
+对于两个有共同有限截断上界的层，局部弱等价必为等价。对一般层，这个结论涉及超完备性。为说明它缺少的条件，先要理解怎样在无穷拓扑斯内部描述一个覆盖。
+
+\unitpage{6\quad 有效满态是内部的覆盖}
+在无穷拓扑斯 $\X$ 中，对任意 $p:U\to X$，记
+\[
+ U_q=\underbrace{U\times_X\cdots\times_X U}_{q+1\text{ 个因子}}.
+\]
+若其 $\check{\mathrm C}$ech 神经的增广诱导 $|U_\bullet|\xrightarrow{\sim}X$，则称 $p$ 为有效满态。由几何实现的泛性质，这等价于对每个 $F\in\X$ 有
+\[
+ \Map_\X(X,F)\simeq\Tot\Map_\X(U_\bullet,F).
+\]
+因此给出 $X$ 上的映射，与在这个覆盖上给出相容的一整套映射等价。
+
+\subt{从外部覆盖得到内部满态}
+对站点上的覆盖族 $\{U_i\to U\}$，有有效满态
+\[
+ \coprod_i a\yo U_i\longrightarrow a\yo U .
+\]
+事实上，第 3 页在预层中得到的实现是生成筛。层化保持有限极限，故把每层重叠送到新的重叠。它又是左伴随，保持余积和几何实现。最后生成筛经层化与 $a\yo U$ 等价，结论得证。
+
+在普通站点的层范畴中，一个态射为有效满态当且仅当它在分支层上为满态。也就是说，对目标中的任一局部截面，可以在某个覆盖上选取原像及其到指定截面的路径。这里没有要求这些原像在选取时已能粘合。
+
+\subt{空间中的一个重要例子}
+在 $\Spaces$ 中，有效满态等价于在 $\pi_0$ 上满射。可逐个取同伦纤维来检查。非空纤维选一个点，便可用额外退化将其到一点的 $\check{\mathrm C}$ech 神经收缩。空纤维则始终给出空空间。这里用到空间中拉回保持余极限。
+
+因此若 $Y$ 道路连通，任取 $y:*\to Y$ 都是有效满态。即使 $Y$ 具有很复杂的高阶同伦群，也可从这个覆盖及其自重叠恢复它。关键在于 $*\times_Y *$ 通常远比一个点丰富。
+
+\unitpage{7\quad 群胚对象与有效下降}
+在普通范畴中，可以把一组等价关系取商。在高阶层论中，要把对象、箭头及所有可复合的箭头串一起保存。一个群胚对象是内部群胚的单纯描述 $G_\bullet$。其 Segal 条件要求
+\[
+ G_n\xrightarrow{\sim}
+ \underbrace{G_1\times_{G_0}\cdots\times_{G_0}G_1}_{n\text{ 项}}
+ \qquad(n\geq2),
+\]
+其中相邻箭头的终点与起点相配。还要求箭头可逆。具体说，对任意测试对象 $T$，所得单纯空间 $\Map(T,G_\bullet)$ 的 Segal 同伦范畴应为群胚。只要求串的分解条件还允许不可逆箭头。
+
+\subt{商能否恢复原来的关系}
+令 $Q=|G_\bullet|$。若自然比较
+\[
+ G_n\longrightarrow
+ \underbrace{G_0\times_Q\cdots\times_QG_0}_{n+1\text{ 项}}
+\]
+在每个次数都是等价，就称这个群胚对象有效。此时 $G_0\to Q$ 是有效满态，且可以从这支态射的 $\check{\mathrm C}$ech 神经恢复整个群胚。无穷拓扑斯的基本性质是所有群胚对象都有效。
+
+\subt{Giraud 判据}
+这里引用无穷范畴版本的 Giraud 定理。一个可呈示无穷范畴是无穷拓扑斯，当且仅当其余极限普遍、余积不交、群胚对象有效。可呈示指可达且有所有小余极限。普遍性指任意基变换函子 $\X_{/X}\to\X_{/Y}$ 保持小余极限。不交性指余积包含是单态，且不同项在余积内的拉回是始对象。
+
+这三条分别说明粘合可换底、不同片在不交并中没有额外重叠，以及相容的群胚关系能够由商映射恢复。例如群 $G$ 作用在一点上，箭头对象是 $G$，商为 $BG$。若只取普通轨道集合就得到一点，无法由它与自身的拉回恢复 $G$。
+
+\unitpage{8\quad 分类对象与挠子}
+令 $G$ 为 $\X$ 中的群对象。可以用单纯对象描述它，零层为终对象 $\one$，一层为 $G$，第 $q$ 层为 $G^q$。内面合并相邻群元素，端面删去边端元素，退化插入单位。其实现记作 $BG$。群胚有效性给出
+\[
+ \one\longrightarrow BG\text{ 为有效满态},\qquad
+ \Omega BG=\one\times_{BG}\one\simeq G .
+\]
+反向，若 $Y$ 有基点且连通，即 $\tau_{\leq0}^{\X}Y\simeq\one$，则基点 $\one\to Y$ 是有效满态。它的重叠由 $\Omega Y$ 的各次幂给出，故 $B\Omega Y\simeq Y$。
+
+\subt{从分类映射得到挠子}
+给定 $f:T\to BG$，取拉回
+\[
+ \begin{tikzcd}
+ P\arrow[r]\arrow[d]&\one\arrow[d]\\
+ T\arrow[r,"f"']&BG .
+ \end{tikzcd}
+\]
+由有效满态的换底稳定性，$P\to T$ 是有效满态。再作一次拉回得到 $P\times_T P\simeq P\times G$，比较由 $(p,g)\mapsto(p,pg)$ 给出。换言之，两份局部提升之间的差由群作用控制。
+
+反过来，设右 $G$ 对象 $P\to T$ 满足上述两个条件。其作用群胚 $P\times G^\bullet$ 与 $P\to T$ 的 $\check{\mathrm C}$ech 神经相符，故实现为 $T$。忘掉 $P$ 分量就产生 $T\to BG$。这里使用挠子分类定理，这两种构造在空间层次互逆：
+\[
+ \Map_\X(T,BG)\simeq\{\text{$T$ 上的 $G$ 挠子及其等价}\}.
+\]
+
+在普通站点上，即使 $G$ 是离散群层，$BG$ 的截面也必须允许非平凡挠子。逐开集把群 $G(U)$ 直接变成单对象群胚只能先描述平凡挠子，得到全部挠子还需层化。
+
+\unitpage{9\quad 圆周上的两种粘合及其自同构}
+回到圆周开覆盖 $U,V$，记 $W=U\cap V=I\amalg J$。令 $A=\Z/2$，$G$ 为局部常值 $A$ 值函数层。二重覆盖有典范的换片对合，因而可看成 $G$ 挠子。设 $F=BG$，记 $BA$ 为普通离散群 $A$ 的分类空间。
+
+\subt{在四个开弧上计算}
+开弧上的二重覆盖平凡，平凡覆盖的自同构群就是 $A$。所以 $F(U)\simeq F(V)\simeq BA$，而 $F(W)\simeq BA\times BA$。两个开集的并在层中是沿交集作的推出，故
+\[
+ F(S^1)\simeq BA\times^h_{BA\times BA}BA ,
+\]
+其中两支映射都是对角映射。若用群胚计算这个同伦拉回，就要给两份平凡覆盖指定在 $I,J$ 上的识别，即取 $(a,b)\in A^2$。
+
+在 $U,V$ 上分别把标号平移 $u,v\in A$，则两项同时改变为
+\[
+ (a,b)\longmapsto (a+u-v,b+u-v).
+\]
+因此 $b-a$ 不变。反过来，取 $u-v=-a$ 可将资料化成 $(0,b-a)$。于是恰有两个同构类，分别由 $(0,0)$ 与 $(0,1)$ 代表。它们对应开篇的不交换与交换两种接法。
+
+固定任一代表，要使两个识别都保持不变，就必须且只须 $u=v$。所以每个对象的自同构群是对角子群 $A$。综上
+\[
+ F(S^1)\simeq BA\amalg BA .
+\]
+
+\subt{先取分支会怎样}
+每个挠子局部平凡，所以 $\underline{\pi}_0F$ 是终层。然而 $\pi_0(F(S^1))$ 有两个元素。若在取同伦拉回之前把三个局部空间都换成分支集合，图中只有三个单点，便只能得到一个元素，连同两份自同构群也一起丢失了。
+
+\unitpage{10\quad 层上同调怎样从截面空间产生}
+给定普通站点上的阿贝尔群层 $A$，记 $\X=\Sh(\C,J;\Spaces)$。交换群结构允许反复取分类对象，得到内部 Eilenberg--Mac Lane 对象
+\[
+ K(A,0)=A,\qquad K(A,n+1)=B K(A,n).
+\]
+这里每一步都保留交换群结构。由环路与分类对象的对应，$K(A,n)$ 在 $n>0$ 时连通，唯一可能非零的正次同伦层为第 $n$ 层的 $A$。
+
+\subt{取整体截面以后}
+记 $\Gamma F=\Map_\X(\one,F)$。引用层上同调的表示定理，对普通站点上的阿贝尔群层有
+\[
+ H^n(\C,J;A)\cong\pi_0\Gamma K(A,n).
+\]
+左边是第七讲意义下整体截面函子的右导出函子。右边用空间值层计算。因为 $\Gamma$ 保持极限，特别是环路，所以在零截面处
+\[
+ \pi_i\Gamma K(A,n)\cong
+ \begin{cases}
+ H^{n-i}(\C,J;A),&0\leq i\leq n,\\
+ 0,&i>n .
+ \end{cases}
+\]
+这解释了同一个截面空间为什么同时含有几个次数的上同调。即使 $K(A,n)$ 在层内连通，它的整体截面空间也可以有许多分支。
+
+\subt{再算一次圆周}
+取上一页的 $G=\underline{\Z/2}$。由 $K(G,1)=BG$，两种粘合给出 $H^1(S^1;G)\cong\Z/2$，每种粘合的自同构给出 $H^0(S^1;G)\cong\Z/2$。第一项的群运算在过渡函数上就是逐片相加，因此 $b-a$ 的计算也给出了群同构。
+
+若 $G$ 只是非交换群层，$BG$ 仍分类挠子，$\pi_0\Gamma BG$ 有平凡挠子指定的基点。此时一般没有自然的阿贝尔群运算，也不能沿用上面的反复分类构造。
+
+\unitpage{11\quad 超覆盖允许逐层细化}
+普通覆盖一旦选定 $U_0\to X$，其 $\check{\mathrm C}$ech 神经在高次的全部重叠就被决定。超覆盖允许在每一步重新选取覆盖，因而能处理只在更小的开片上才有定义的比较。
+
+\subt{匹配对象}
+在 $\X$ 中给出增广单纯对象 $U_\bullet\to X$。在切片 $\X_{/X}$ 中，仅保留低于 $n$ 次的各层并沿包含作右 Kan 延拓，记第 $n$ 层结果为
+\[
+ M_n(U)=\bigl(\cosk_{n-1}^{\,X} U_\bullet\bigr)_n .
+\]
+约定 $M_0=X$。等价地，$M_n$ 是按 $\Delta^n$ 的所有真面取相容边界资料的极限，极限在 $X$ 上方计算。称 $U_\bullet\to X$ 为超覆盖，若每一支 $U_n\to M_n(U)$ 都是有效满态。
+
+零次要求 $U_0$ 覆盖 $X$。一次要求 $U_1\to U_0\times_XU_0$ 为覆盖。二次的匹配对象记录三个顶点以及三条端点相容的边，$U_2$ 要覆盖所有这样的三角形边界。更高次则依次处理相容的球面边界。单纯对象还必须带有相容的退化映射，不能只任取一批互不相关的覆盖。
+
+\subt{具体的一次细化}
+例如在空间 $T$ 中取开覆盖 $\{V_i\}$。把 $U_0$ 取为各开片在层范畴中的余积。对每个 $V_i\cap V_j$ 再取开覆盖 $\{W_{ij,a}\}_a$，对角处保留 $W_{ii,0}=V_i$ 以给出退化。令 $U_1$ 为这些开片的余积。则二次的匹配对象由形如
+\[
+ W_{ij,a}\cap W_{jk,b}\cap W_{ik,c}
+\]
+的开片组成。可以直接在下一层取匹配对象，并在以后各层也取匹配对象，即作相对一次余骨架。这样就得到一份超覆盖。若从一次起全取匹配对象，则恢复通常的 $\check{\mathrm C}$ech 神经。
+
+\unitpage{12\quad 超下降与超完备化}
+对超覆盖 $U_\bullet\to X$，若下式为等价，就说 $F$ 对这份超覆盖满足下降：
+\[
+ \Map_\X(X,F)\longrightarrow\Tot\Map_\X(U_\bullet,F).
+\]
+右边也就是 $\Map_\X(|U_\bullet|,F)$。因此问题归结为实现映射 $|U_\bullet|\to X$ 在映入 $F$ 时能否被当作等价。
+
+\subt{无穷连通映射}
+对 $f:Y\to X$，在切片 $\X_{/X}$ 内把 $Y$ 视为对象。若它的每个有限阶截断都是该切片中的终对象 $\id_X$，称 $f$ 为无穷连通映射。这个定义使用相对截断，控制的是映射的各个同伦纤维。在普通站点上，这正是第 6 页用局部同伦层描述的条件。
+
+若对所有这样的 $f$，预复合 $\Map(X,F)\to\Map(Y,F)$ 都为等价，称 $F$ 超完备。超完备对象组成的满子范畴记为 $\X^\wedge$。其包含有左正合左伴随，称为超完备化。
+
+\subt{超覆盖定理}
+引用无穷拓扑斯的超覆盖定理。每份超覆盖的实现映射都是无穷连通的。对象 $F$ 超完备当且仅当它对所有超覆盖满足下降。因此超完备的无穷拓扑斯中，每份超覆盖的实现都等价于其增广目标。一般无穷拓扑斯中，普通覆盖的 $\check{\mathrm C}$ech 神经由有效性便能恢复目标，超覆盖的实现却未必如此。
+
+\subt{为什么有限截断时不见差异}
+若 $F$ 为 $n$ 截断，则 $X\times F\to X$ 是切片中的 $n$ 截断对象。将 $Y$ 映入它等价于把 $Y$ 在切片中先作 $n$ 截断再映入。对无穷连通的 $Y\to X$，这个截断就是 $X$，所以 $\Map(Y,F)\simeq\Map(X,F)$。因此每个有限截断层都自动满足超下降，特别包括集合值层与群胚叠。
+
+\unitpage{13\quad 点、茎和 Postnikov 塔}
+无穷拓扑斯间的几何态射 $f:\X\to\Y$ 是一对伴随 $f^*:\Y\rightleftarrows\X:f_*$，其中左伴随 $f^*$ 保持有限极限。点是从 $\Spaces$ 出发的几何态射。对拓扑空间 $T$，每个 $t\in T$ 给出一个点，其逆像为茎
+\[
+ F_t\simeq\colim_{t\in U}F(U).
+\]
+这里邻域按逆包含排序。有限个邻域可取交，故这是滤过余极限，能与空间中的有限极限交换。右伴随把空间 $K$ 送到在含 $t$ 的开集上取 $K$、其余开集上取终空间的层。
+
+\subt{逐茎等价能推出什么}
+同伦群与带基点空间的滤过余极限交换，普通层化也不改变茎。因此对定义在邻域上的基点 $x$，有
+\[
+ (\underline{\pi}_i(F,x))_t\cong\pi_i(F_t,x_t).
+\]
+茎中的任意基点都可在某个邻域中表示到同伦。若 $F\to G$ 在每个茎上为等价，由普通集合值层和群层的逐茎判据，它诱导所有同伦层的同构。故它是无穷连通的，超完备化后成为等价。若两者已经超完备，就可直接断言 $F\simeq G$。不能把第十讲的逐茎判据无条件套到任意空间值层上。
+
+\subt{逐层逼近的限度}
+对任意对象都有比较映射
+\[
+ F\longrightarrow\lim_{n\geq0}\tau_{\leq n}^{\X}F.
+\]
+右边是超完备对象，因为每一层都超完备，且超完备对象对极限封闭。若此映射为等价，就能从截断塔恢复 $F$。一般不能仅凭超完备性就断言所有此类塔都收敛，取茎也未必与无穷逆极限交换。
+
+在具有局部有限同伦维数的无穷拓扑斯中，标准收敛定理保证上述比较为等价。例如若 $T$ 是覆盖维数至多为 $d$ 的仿紧 Hausdorff 空间，则其空间值层范畴的同伦维数至多为 $d$，因而可用这一结论。
+
+\unitpage{14\quad 谱值层与 Mayer--Vietoris 序列}
+把空间值预层换成谱值预层 $E:\C\op\to\Specat$，仍要求覆盖上的全化公式成立，此时极限在谱中计算。因为谱的极限逐层计算，这等价于要求 $\Omega^\infty\Sigma^nE$ 对每个 $n\geq0$ 都是空间值层。由第十七讲对谱对象的描述，得到
+\[
+ \Sh(\C,J;\Specat)\simeq\Specat\bigl(\Sh(\C,J;\Spaces)\bigr).
+\]
+右边表示在空间值层的无穷拓扑斯内部取谱对象。
+
+\subt{两个开集时只需一个方块}
+令 $T=U\cup V$，$W=U\cap V$。在开集预层中，$\yo U\amalg_{\yo W}\yo V$ 正是两开集生成的筛，因为两个包含逐项都是单射。层化后得到 $\yo T$。因此 $E(T)$ 是 $E(U)\to E(W)\leftarrow E(V)$ 的同伦拉回。谱的稳定性将它写成纤维序列
+\[
+ E(T)\longrightarrow E(U)\oplus E(V)
+ \xrightarrow{\,r_U-r_V\,} E(W).
+\]
+取同伦群便得到 Mayer--Vietoris 长正合列。右箭头用差值，是因为两份限制相容等价于它们的差有指定的零伦。
+
+\subt{用同一覆盖再算圆周}
+取表示常系数整数层上同调的谱值层，约定 $\pi_{-q}E(U)=H^q(U;\Z)$。在开篇的圆周覆盖中，两片均为可缩开弧，交集是两条开弧的不交并。因各片的正次上同调消失，得到
+\[
+ 0\to H^0(S^1;\Z)\to\Z^2
+ \xrightarrow{d}\Z^2\to H^1(S^1;\Z)\to0,\quad
+ d(u,v)=(u-v,u-v).
+\]
+核是对角子群，余核由 $(a,b)\mapsto b-a$ 识别为 $\Z$。故两个群都为 $\Z$。把整数换成模二系数，就再次得到第 10 页的差值公式。这里的一次群来自局部零次截面之间无法同时消去的差。
+
+\unitpage{15\quad 回到导出叠的同伦下降}
+设 $A\to B$ 是第十九讲中的单支导出平展覆盖。以下在选定大小的导出仿射站点中工作。令 $X=\dSpec A$，$U=\dSpec B$，并写
+\[
+ B_q=\underbrace{B\dtens_A\cdots\dtens_A B}_{q+1\text{ 个因子}}.
+\]
+在相应的无穷拓扑斯中，$U\to X$ 是有效满态，这里用到平展拓扑的次典范性。因而对任意平展导出叠 $F$，有
+\[
+ F(A)\simeq\Tot\bigl([q]\longmapsto F(B_q)\bigr).
+\]
+这个公式是在环上写出的同伦下降。每一层的导出张量积用来构造重叠，层与层之间的全化用来粘合。即使重叠的坐标环都离散，取值空间仍可能具有高阶同伦群。
+
+\subt{一个可直接展开的导出例子}
+令 $A=k[t]\oplus k[t][1]$ 为分裂平方零代数，取 $U=D(t)$、$V=D(1-t)$。两者覆盖 $X$，交集为 $D(t(1-t))$。取导出仿射直线的点函子 $F(C)=U_{\rm alg}(C)$，这里 $U_{\rm alg}$ 表示代数的底层空间。沿两开集作下降得到
+\[
+ F(A)\simeq F(A_t)\times^h_{F(A_{t(1-t)})}F(A_{1-t}).
+\]
+零次和一次同伦模在各片上都是相应的局部化多项式环。对两层同时适用的正合列是
+\[
+ 0\to k[t]\to k[t]_t\oplus k[t]_{1-t}
+ \xrightarrow{\,(a,b)\mapsto a-b\,}k[t]_{t(1-t)}\to0.
+\]
+右端满射来自 $t^m$ 与 $(1-t)^n$ 互素，故分母可以拆成两项。由底层单纯加法群的同伦长正合列，拉回的零次和一次群均为 $k[t]$。若只保留普通环值点，第二层便完全看不见。
+
+{\small\color{sea}延伸阅读\quad
+\href{https://www.math.ias.edu/~lurie/papers/highertopoi.pdf}{Lurie，Higher Topos Theory}，第 6、7 章。
+\href{https://arxiv.org/abs/math/0205027}{Dugger、Hollander 与 Isaksen，Hypercovers and simplicial presheaves}。}
+\end{document}

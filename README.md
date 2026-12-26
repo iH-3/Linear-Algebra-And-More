@@ -83,6 +83,7 @@ v2 保留五篇十七章及原题号，补充定义动机、关键证明和跨�
 | 面向代数学和几何学的范畴论常识 · 第十七讲 | 稳定无穷范畴、谱与稳定同伦论。从悬挂与环路讲到球谱、映射谱、广义同调、Moore 谱和 Postnikov 塔。 | [阅读 PDF](raw-data/category-theory/stable-infinity-categories-spectra-and-stable-homotopy-theory.pdf) · [查看 TeX](raw-data/category-theory/stable-infinity-categories-spectra-and-stable-homotopy-theory.tex) |
 | 面向代数学和几何学的范畴论常识 · 第十八讲 | 对称幺半无穷范畴、环谱与模谱。从有限带基点集与相干乘法讲到相对砸积、系数变换、完美模与对偶性。 | [阅读 PDF](raw-data/category-theory/symmetric-monoidal-infinity-categories-ring-spectra-and-module-spectra.pdf) · [查看 TeX](raw-data/category-theory/symmetric-monoidal-infinity-categories-ring-spectra-and-module-spectra.tex) |
 | 面向代数学和几何学的范畴论常识 · 第十九讲 | 导出概形、导出叠与谱代数几何。从导出零点与自交讲到拟光滑性、平展下降、几何图册及谱概形。 | [阅读 PDF](raw-data/category-theory/derived-schemes-derived-stacks-and-spectral-algebraic-geometry.pdf) · [查看 TeX](raw-data/category-theory/derived-schemes-derived-stacks-and-spectral-algebraic-geometry.tex) |
+| 面向代数学和几何学的范畴论常识 · 第二十讲 | 无穷拓扑斯、高阶层论与同伦下降。从圆周二重覆盖讲到空间值层、有效满态、超覆盖、超完备化与谱值层。 | [阅读 PDF](raw-data/category-theory/infinity-topoi-higher-sheaf-theory-and-homotopy-descent.pdf) · [查看 TeX](raw-data/category-theory/infinity-topoi-higher-sheaf-theory-and-homotopy-descent.tex) |
 | 范畴论基础 | 从线性空间选基与双对偶出发，介绍范畴等价、极限、米田引理、伴随、正合性与模函子。末附三道练习及解答。 | [阅读 PDF](raw-data/category-theory/category-basics.pdf) · [查看 TeX](raw-data/category-theory/category-basics.tex) |
 | 群论基础 | 从正三角形的对称出发，介绍同构定理、群作用、Sylow 定理、半直积、有限生成阿贝尔群、可解群与线性表示。末附四道练习及解答。 | [阅读 PDF](raw-data/group-theory/group-basics.pdf) · [查看 TeX](raw-data/group-theory/group-basics.tex) |
 | 环论基础 | 从模十二的幂等元出发，介绍商环、中国剩余定理、唯一分解、多项式环、诺特环、局部化、素谱与矩阵环。末附四道练习及解答。 | [阅读 PDF](raw-data/ring-theory/ring-basics.pdf) · [查看 TeX](raw-data/ring-theory/ring-basics.tex) |
@@ -239,6 +240,8 @@ xelatex -halt-on-error symmetric-monoidal-infinity-categories-ring-spectra-and-m
 xelatex -halt-on-error symmetric-monoidal-infinity-categories-ring-spectra-and-module-spectra.tex
 xelatex -halt-on-error derived-schemes-derived-stacks-and-spectral-algebraic-geometry.tex
 xelatex -halt-on-error derived-schemes-derived-stacks-and-spectral-algebraic-geometry.tex
+xelatex -halt-on-error infinity-topoi-higher-sheaf-theory-and-homotopy-descent.tex
+xelatex -halt-on-error infinity-topoi-higher-sheaf-theory-and-homotopy-descent.tex
 xelatex -halt-on-error category-basics.tex
 xelatex -halt-on-error category-basics.tex
 ```
