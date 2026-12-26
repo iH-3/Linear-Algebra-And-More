@@ -77,6 +77,7 @@ v2 保留五篇十七章及原题号，补充定义动机、关键证明和跨�
 | 面向代数学和几何学的范畴论常识 · 第十一讲 | Grothendieck 拓扑、站点与拓扑斯。从平方映射的自重叠讲到覆盖筛、站点上的层化、子对象分类子与几何态射。 | [阅读 PDF](raw-data/category-theory/grothendieck-topologies-sites-and-toposes.pdf) · [查看 TeX](raw-data/category-theory/grothendieck-topologies-sites-and-toposes.tex) |
 | 面向代数学和几何学的范畴论常识 · 第十二讲 | 纤维化范畴、下降理论与叠。从莫比乌斯线丛讲到笛卡尔提升、有效下降、分类叠与商叠、忠实平坦下降和代数叠。 | [阅读 PDF](raw-data/category-theory/fibred-categories-descent-and-stacks.pdf) · [查看 TeX](raw-data/category-theory/fibred-categories-descent-and-stacks.tex) |
 | 面向代数学和几何学的范畴论常识 · 第十三讲 | 模函子、模空间与模叠。从直线族与泛商讲到 Grassmann 概形、线丛的分类叠、椭圆曲线的粗模空间与一阶变形。 | [阅读 PDF](raw-data/category-theory/moduli-functors-spaces-and-stacks.pdf) · [查看 TeX](raw-data/category-theory/moduli-functors-spaces-and-stacks.tex) |
+| 面向代数学和几何学的范畴论常识 · 第十四讲 | 变形函子、切空间与障碍理论。从对偶数和小扩张讲到雅可比余核、模与向量丛的提升障碍、形式变形环与 Schlessinger 判据。 | [阅读 PDF](raw-data/category-theory/deformation-functors-tangent-spaces-and-obstructions.pdf) · [查看 TeX](raw-data/category-theory/deformation-functors-tangent-spaces-and-obstructions.tex) |
 | 范畴论基础 | 从线性空间选基与双对偶出发，介绍范畴等价、极限、米田引理、伴随、正合性与模函子。末附三道练习及解答。 | [阅读 PDF](raw-data/category-theory/category-basics.pdf) · [查看 TeX](raw-data/category-theory/category-basics.tex) |
 | 群论基础 | 从正三角形的对称出发，介绍同构定理、群作用、Sylow 定理、半直积、有限生成阿贝尔群、可解群与线性表示。末附四道练习及解答。 | [阅读 PDF](raw-data/group-theory/group-basics.pdf) · [查看 TeX](raw-data/group-theory/group-basics.tex) |
 | 环论基础 | 从模十二的幂等元出发，介绍商环、中国剩余定理、唯一分解、多项式环、诺特环、局部化、素谱与矩阵环。末附四道练习及解答。 | [阅读 PDF](raw-data/ring-theory/ring-basics.pdf) · [查看 TeX](raw-data/ring-theory/ring-basics.tex) |
@@ -221,6 +222,8 @@ xelatex -halt-on-error fibred-categories-descent-and-stacks.tex
 xelatex -halt-on-error fibred-categories-descent-and-stacks.tex
 xelatex -halt-on-error moduli-functors-spaces-and-stacks.tex
 xelatex -halt-on-error moduli-functors-spaces-and-stacks.tex
+xelatex -halt-on-error deformation-functors-tangent-spaces-and-obstructions.tex
+xelatex -halt-on-error deformation-functors-tangent-spaces-and-obstructions.tex
 xelatex -halt-on-error category-basics.tex
 xelatex -halt-on-error category-basics.tex
 ```

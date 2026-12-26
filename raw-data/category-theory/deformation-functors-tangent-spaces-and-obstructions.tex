@@ -1,0 +1,481 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第十四讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第十四讲　变形函子、切空间与障碍理论}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第十四讲\quad 变形函子、切空间与障碍理论}
+
+在平面曲线 $X:xy=0$ 的原点，能否沿对角线方向出发？两条坐标轴都不朝这个方向延伸。可是用第十三讲的对偶数环 $D=k[t]/(t^2)$ 检验，代入 $x=t,\ y=t$，乘积恰好为零。这个方向确实是一个切向量。
+
+\subt{多保留一阶}
+改在 $D_2=k[t]/(t^3)$ 中计算。任何约化到上述切向量的候选解都形如
+\[
+ x=t+at^2,\qquad y=t+bt^2,\qquad a,b\in k .
+\]
+无论怎样选 $a,b$，乘积都是 $t^2\ne0$。这个无法消去的二次项就是一次提升的障碍。换成任意切向量 $(ut,vt)$，同样的计算给出
+\[
+ (ut+at^2)(vt+bt^2)=uvt^2\quad\bmod t^3 .
+\]
+所以原点的切空间是整个 $k^2$，能提升到二阶的方向却只组成两条坐标轴。在本例中，沿任一坐标轴还可以一直延伸下去。别的方程可能要到更高阶才显出限制。
+
+\subt{三个有区别的问题}
+给定一个对象及它在某个小参数空间上的变形，先问扩大参数空间后是否存在提升。若存在，两个提升相差什么？固定某个提升后，还有哪些自同构在原参数空间上看不出来？
+
+本讲先从点的坐标计算建立变形函子与障碍类，再把同样的问题放进模的表示和向量丛的粘合中。最后讨论如何用一个完备局部环同时记录各阶变形。全讲 $k$ 为任意域，采用等特征的局部 Artin $k$ 代数，计算中不需要除以阶乘。
+
+\unitpage{1\quad 小参数空间和小扩张}
+记 $\Art$ 为剩余域指定为 $k$ 的交换局部 Artin $k$ 代数范畴，态射是诱导剩余域恒等的局部 $k$ 代数同态。记 $A$ 的极大理想为 $\m_A$。它是幂零理想，$A$ 作为 $k$ 向量空间有限维。$\Sp A$ 只有一个点，但其结构层保留了各阶无穷小信息。
+
+\subt{方向与阶数}
+记 $D_n=k[t]/(t^{n+1})$，其中 $D_0=k$，$D_1=D$，也写 $\eps=t\bmod t^2$。环的满射 $D_{n+1}\to D_n$ 对应闭嵌入 $\Sp D_n\hookrightarrow\Sp D_{n+1}$。给定较厚一层上的族，限制到较薄一层总是可行。沿相反方向寻找族就称为提升。
+
+考虑短正合列
+\[
+ 0\longrightarrow I\longrightarrow B\xrightarrow{p}A\longrightarrow0
+\]
+中的满射 $p$。若 $I^2=0$，称为平方零扩张，此时 $I$ 是自然的 $A$ 模。若进一步有 $\m_B I=0$，则作用经 $k$ 分解。本讲称后一种为小扩张，允许核有多个维度，核为一维时称为一步小扩张。
+
+例如 $D_3\to D_1$ 的核为 $(t^2,t^3)$，平方为零，但乘以 $t$ 后仍有 $t^3$，故它不是小扩张。插入 $D_2$ 就得到两次一步小扩张。
+
+\subt{为什么一步一步就够了}
+若 $B\twoheadrightarrow A$ 的核 $J$ 非零，在序列 $J,\m_BJ,\m_B^2J,\ldots$ 中取最后一个非零项。任选其中非零元 $u$，则 $\m_Bu=0$，故 $ku$ 是 $B$ 的一维理想。把满射分解为
+\[
+ B\longrightarrow B/(ku)\longrightarrow A .
+\]
+第二支的核维数减少一。归纳可把任意满射分解成一步小扩张。分解未必唯一，但要证明每个满射上都能提升，只需解决这些基本步骤。
+
+\unitpage{2\quad 固定特殊纤维的变形函子}
+设 $\M$ 为上一讲的模叠，固定 $x\in\M(k)$。对 $A\in\Art$，考虑带标记的对象
+\[
+ (\xi,\iota),\qquad \xi\in\M(\Sp A),\quad
+ \iota:\xi|_k\xrightarrow{\sim}x .
+\]
+从 $(\xi,\iota)$ 到 $(\eta,\kappa)$ 的箭头是同构 $a:\xi\to\eta$，满足 $\kappa\circ a|_k=\iota$。所得群胚记为 $\mathcal D_x(A)$。取同构类便得到协变函子
+\[
+ \Def_x:\Art\to\Set,\qquad
+ A\longmapsto\pi_0\mathcal D_x(A).
+\]
+环同态 $A\to B$ 对应沿 $\Sp B\to\Sp A$ 拉回。$\Def_x(k)$ 是单点集，$k\to A$ 给出一个指定的平凡变形。
+
+\subt{标记改变了哪些同构可以使用}
+取 $x$ 为向量空间 $V$ 上的零算子。考虑自由 $D$ 模 $V\bk D$ 上约化后为零的算子，它们都写成 $\eps H$。若固定特殊纤维的标准识别，允许的换基为 $1+\eps P$。计算得
+\[
+ (1+\eps P)(\eps H)(1-\eps P)=\eps H .
+\]
+所以不同的 $H$ 给出不同的带标记变形。忘掉标记后，常数矩阵 $g\in\GL(V)$ 也可使用，$H$ 与 $gHg^{-1}$ 就会被识别。即使固定标记，$1+\eps P$ 仍是自同构，群胚保留了这层信息。
+
+\subt{固定点和移动空间}
+若 $\M$ 是概形 $X$，固定 $x\in X(k)$，变形函子简化为
+\[
+ F_x(A)=\{f:\Sp A\to X\mid f|_{\Sp k}=x\}.
+\]
+这里 $X$ 保持固定，变化的是其中的点。若要变形概形 $X$ 本身，则通常要考察平坦的 $A$ 概形族及特殊纤维与 $X$ 的识别。两种问题即使使用相同的测试环，也会给出不同的切空间。
+
+\unitpage{3\quad 对偶数值何时构成向量空间}
+设 $F:\Art\to\Set$ 且 $F(k)=\{*\}$。先称 $T_F=F(D)$ 为切集，零元由 $k\to D$ 指定。一般集合值函子并不自动给出加法。为看清需要的条件，对有限维 $k$ 向量空间 $V$ 记
+\[
+ k[V]=k\oplus V,\qquad
+ (a,v)(b,w)=(ab,aw+bv).
+\]
+这里采用平方零代数记号，$V$ 中任意两个元素的乘积都为零。线性映射诱导代数同态，且 $k[V\oplus W]=k[V]\times_k k[W]$。
+
+\subt{把两个方向放在同一个环里}
+假设自然映射
+\[
+ F(k[V\oplus W])\longrightarrow F(k[V])\times F(k[W])
+ \tag{1}
+\]
+对所有 $V,W$ 都是双射。对 $u,v\in T_F$，在 $k[\eps_1,\eps_2]/(\eps_1,\eps_2)^2$ 上便有唯一元素同时投影到 $u,v$。沿 $\eps_1,\eps_2\mapsto\eps$ 送到 $D$，其像定义为 $u+v$。沿 $\eps\mapsto c\eps$ 则定义数乘 $cu$。
+
+结合律可在三个方向上验证，两种括号都把三个基向量送到同一个 $\eps$。交换两个方向得到交换律。零映射经 $k$ 分解，故给出零元。把一个方向对角送到两个方向，再分别乘 $a,b$ 并相加，合成就是乘 $a+b$。其余分配律与乘法结合律同理由线性映射的复合得到，特别地乘 $-1$ 给出加法逆元。
+
+\subt{无须选基的公式}
+对 $w\in V$，沿 $\eps\mapsto w$ 把 $u$ 送入 $F(k[V])$。上述运算同样使后者成为向量空间，所得配对对两变量均线性。选基再用式 (1) 可知它诱导自然同构
+\[
+ T_F\bk V\xrightarrow{\sim}F(k[V]).
+\]
+构造本身与基无关。两个满足式 (1) 的函子间的自然变换因与这些环映射交换，在切空间上自动诱导线性映射。
+
+\unitpage{4\quad 点的变形由完备局部环控制}
+设 $X$ 为局部有限型 $k$ 概形，$x\in X(k)$。记 $R=\OO_{X,x}$，$\m=\m_x$。因 $\Sp A$ 只有一个点，以 $x$ 为特殊点的映射落在 $x$ 的任意仿射开邻域中。该邻域上不在 $x$ 处消失的函数映为单位，故由局部化的泛性质得到
+\[
+ F_x(A)\cong\Hom_{\mathrm{loc},k}(R,A)
+ \cong\Hom_{\mathrm{cont},k}(\widehat R,A),\qquad
+ \widehat R=\varprojlim_n R/\m^{n+1}.
+\]
+第二步因为 $\m_A^{n+1}=0$ 时，每个局部同态都经 $R/\m^{n+1}$ 分解。右边取连续局部同态，$A$ 取离散拓扑。
+
+\subt{余切空间和切空间}
+取 $A=k[V]$，局部同态在 $\m$ 上取值于 $V$，并消去 $\m^2$。反过来，每个线性映射 $\ell:\m/\m^2\to V$ 都给出同态 $c+r\mapsto(c,\ell(\bar r))$，其中 $c\in k,r\in\m$。乘法成立正是因为两边的二次项都消失。因此
+\[
+ F_x(k[V])=\Hom_k(\m/\m^2,V),\qquad
+ T_xX\cong(\m/\m^2)^\vee .
+\]
+这也验证了式 (1)。$\m/\m^2$ 称为该点的余切空间。
+
+\subt{相同的切空间，不同的形式邻域}
+考虑原点处的仿射直线和双重点 $\Sp k[z]/(z^2)$。两者的完备局部环分别为 $k[[z]]$ 与 $k[[z]]/(z^2)$，余切空间都由 $z$ 的类张成。对 $A=D_2$，前者允许 $z\mapsto at+bt^2$，后者还要求 $a^2=0$，即 $a=0$。因此切空间自然只记下第一层信息，下一层才看到二次关系。
+
+\unitpage{5\quad 提升、形式光滑与障碍类}
+固定小扩张 $p:B\twoheadrightarrow A$，核为 $I$，以及 $\xi\in F(A)$。记
+\[
+ \operatorname{Lift}_p(\xi)=\{\widetilde\xi\in F(B)\mid
+ F(p)(\widetilde\xi)=\xi\}.
+\]
+若对所有小扩张和所有 $\xi$ 这个集合都非空，称 $F$ 形式光滑，或称此变形问题无障碍。由第 2 页的分解，这等价于对所有满射都有提升。
+
+更一般地，对自然变换 $\alpha:F\to G$，形式光滑要求
+\[
+ F(B)\longrightarrow F(A)\times_{G(A)}G(B)
+\]
+满射。此时目标中的变形怎样提升已经指定，须在源中找与它相容的提升。取 $G$ 为终函子就回到前一定义。
+
+\subt{一种常用的障碍理论}
+给定 $k$ 向量空间 $W$，对每个上述问题指定元素
+\[
+ o_p(\xi)\in W\bk I .
+\]
+要求它对小扩张的交换方块自然。具体地，若 $B\to B'$ 与 $A\to A'$ 相容，诱导 $u:I\to I'$，则 $\xi$ 在 $F(A')$ 中的像 $\xi'$ 满足
+\[
+ o_{p'}(\xi')=(1_W\otimes u)o_p(\xi).
+\]
+存在提升时障碍必须消失。若障碍消失也足以保证存在提升，就称这套障碍理论完备。以下给出的方程和模的计算都满足双向判据。
+
+\subt{障碍空间与实际障碍}
+若有完备障碍理论且 $W=0$，则每次都能提升。逆向推断需要小心。把 $W$ 换成 $W\oplus W'$，把障碍换成 $(o_p(\xi),0)$，仍然给出同样的判据。所以要证明某次提升确实不可能，须指出一个实际非零的障碍类。还要说明这个类不依赖计算中所作的选择。
+
+\unitpage{6\quad 方程组的障碍在雅可比余核中}
+令 $X\subseteq\A^n$ 由 $f=(f_1,\ldots,f_r)=0$ 定义，$x\in X(k)$。记
+\[
+ J=J_f(x):k^n\to k^r,\qquad
+ J_{ij}=\frac{\partial f_i}{\partial z_j}(x).
+\]
+在 $D$ 中代入 $x+\eps v$ 得 $f(x+\eps v)=\eps Jv$，故 $T_xX=\ker J$。
+
+\subt{先提升坐标，再修正方程}
+给定小扩张 $B\twoheadrightarrow A$ 及 $a\in F_x(A)$。任取坐标提升 $\widetilde a\in B^n$。因 $f(a)=0$，有 $f(\widetilde a)\in I^r$。所有其余坐标提升都形如 $\widetilde a+h$，其中 $h\in I^n$。逐项展开得到
+\[
+ f(\widetilde a+h)=f(\widetilde a)+(J\otimes1_I)h .
+ \tag{2}
+\]
+含两个 $h$ 的项由 $I^2=0$ 消失。一次项的系数原在 $\widetilde a$ 处取值，但它与在 $x$ 处的值之差属于 $\m_B$，乘 $I$ 后为零。后一理由正是使用小扩张的地方。
+
+于是定义
+\[
+ o_p(a)=[f(\widetilde a)]\in\coker J\bk I.
+\]
+由式 (2) 知它与坐标提升无关。沿扩张的交换方块把所选坐标映过去仍是坐标提升，多项式求值与环同态交换，故障碍自然。此类为零等价于 $Jh=-f(\widetilde a)$ 有解，恰好等价于存在提升。
+
+\subt{提升集合的结构}
+若已有一个解 $\widehat a$，全部解为 $\widehat a+(\ker J\bk I)$。因而非空的提升集合是 $T_xX\bk I$ 的主齐性空间。任意两个提升可唯一作差，但没有预先指定哪个提升应当作零点。若 $J$ 满射，任意残差都可修正，故 $F_x$ 形式光滑。
+
+\unitpage{7\quad 同一公式给出的三种结果}
+\subt{光滑点有很多提升}
+在抛物线 $y-x^2=0$ 的原点，$J=(0,1)$。一阶解为 $(ut,0)$。在 $D_2$ 上写成 $(ut+at^2,bt^2)$，残差为 $(b-u^2)t^2$，只须令 $b=u^2$。横坐标中的 $a$ 任意，正好留下一维切空间的自由度。任意阶也可先提升横坐标，再取它的平方。
+
+\subt{障碍可以推迟出现}
+在原点考虑 $z^m=0$，其中 $m\geq2$。方向 $z=t$ 可以一直提升到 $D_{m-1}$。从这里到 $D_m$ 的候选提升为 $t+ct^m$，但
+\[
+ (t+ct^m)^m=t^m\ne0\quad\text{在 }D_m\text{ 中}.
+\]
+雅可比为零，没有一次修正可以改变这个残差。任意预先指定的有限阶检验，都可能漏掉更晚出现的关系。
+
+对开篇的 $xy=0$ 也有 $J=0$。从 $D$ 到 $D_2$ 的障碍映射在选定核的基 $t^2$ 后写成 $(u,v)\mapsto uv$。它是二次映射，零点集一般不对加法封闭。障碍取值于向量空间并不意味着它对变形参数线性。
+
+\subt{冗余方程会增大障碍空间}
+把直线 $y=0$ 改写成一组方程 $y=0,\ xy=0$。在原点有
+\[
+ J=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad\coker J\cong k .
+\]
+对任一坐标提升，$\widetilde y\in I$ 且 $\widetilde x\in\m_B$，故 $\widetilde x\widetilde y=0$。残差 $(\widetilde y,0)$ 总在像中。删去第二个方程，就连余核也变为零。这两个表示给出相同的函子和相同的提升判据。
+
+\unitpage{8\quad 怎样比较两个抽象提升}
+仍设 $B\twoheadrightarrow A$ 的核为 $I$，$\m_B I=0$。两次提升在 $A$ 上一致，故可尝试把它们同时放到 $B\times_A B$ 上。环同构
+\[
+ B\times_A B\xrightarrow{\sim}B\times_k k[I],\qquad
+ (b,b')\longmapsto\bigl(b,(\bar b,b'-b)\bigr)
+ \tag{3}
+\]
+把第二个分量改写成一个无穷小差值。这里 $\bar b$ 是剩余域中的像。若 $b'=b+i,\ c'=c+j$，则 $b'c'-bc=\bar b j+\bar c i$，故式 (3) 保持乘法。逆映射把差值加回去。
+
+\subt{一个足以保证唯一作差的条件}
+设 $F(k)$ 为单点，并假设对每个 $A_1\to A\leftarrow A_2$ 且 $A_2\to A$ 满射，自然映射
+\[
+ F(A_1\times_A A_2)\longrightarrow
+ F(A_1)\times_{F(A)}F(A_2)
+ \tag{4}
+\]
+均为双射。这称为齐性条件。它蕴含第 4 页的式 (1)。对式 (3) 两端应用式 (4)，得到
+\[
+ F(B)\times_{F(A)}F(B)\cong F(B)\times(T_F\bk I).
+\]
+这个双射保持第一分量。因此固定一个提升后，其余提升与所有差值一一对应。对三次提升用同一构造记录两个相邻差值。首尾之差由 $I\oplus I\to I$ 的加法给出，因为在环中 $b_3-b_1=(b_3-b_2)+(b_2-b_1)$。故所得作用自由且传递。
+
+\subt{为什么有时必须保留识别}
+若只知道式 (4) 满射，给定两边的类后，在纤维积环上的粘合类可能不唯一。群胚中两个限制之间可以有不同的同构。下面计算模的提升时，将明确指定与原变形的识别，只允许在约化后成为恒等的换基。
+
+\unitpage{9\quad 模的变形与一阶换基}
+固定含幺结合 $k$ 代数 $\Lambda$ 与有限维左模 $M$，记作用为 $\rho:\Lambda\to E=\End_k(M)$。在 $A\in\Art$ 上考虑底层为有限自由 $A$ 模的 $\Lambda\bk A$ 模，附有特殊纤维与 $M$ 的识别。提升 $M$ 的基即可将其写成 $M\bk A$，作用写成提升 $\rho$ 的含幺代数同态 $\rho_A:\Lambda\to E\bk A$。另一套相容的基给出模 $\m_A$ 为恒等的共轭变换。
+
+\subt{线性化乘法公理}
+在 $D$ 上写 $\rho_D(a)=\rho(a)+\eps u(a)$，其中 $u$ 是 $k$ 线性映射，$u(1)=0$。比较 $\rho_D(ab)=\rho_D(a)\rho_D(b)$ 的一次项得到
+\[
+ \rho(a)u(b)-u(ab)+u(a)\rho(b)=0 .
+\]
+若用 $1+\eps P$ 共轭，新的 $u(a)$ 为 $u(a)+P\rho(a)-\rho(a)P$。所以先要解一个线性方程，然后再除去由换基引起的变化。
+
+\subt{把计算写成复形}
+取 $C^0=E$，$C^q$ 为从 $\Lambda^q$ 到 $E$ 的 $k$ 多线性映射，要求任一变量为 $1$ 时取零（$q>0$）。前三个微分为
+\[
+ \begin{aligned}
+ (dP)(a)&=\rho(a)P-P\rho(a),\\
+ (du)(a,b)&=\rho(a)u(b)-u(ab)+u(a)\rho(b),\\
+ (dc)(a,b,e)&=\rho(a)c(b,e)-c(ab,e)\\
+ &\qquad+c(a,be)-c(a,b)\rho(e).
+ \end{aligned}
+\]
+代入并用 $\rho(ab)=\rho(a)\rho(b)$ 和结合律可得 $d^2=0$。这就是正规化的 Hochschild 上链复形的开头。切空间为 $H^1(C^\bullet)=\ker d^1/\im d^0$。平凡变形的无穷小自同构则由 $dP=0$ 给出，即 $H^0(C^\bullet)=\End_\Lambda(M)$。
+
+\unitpage{10\quad 结合律把障碍送入二阶上同调}
+固定小扩张 $B\twoheadrightarrow A$ 及作用 $\rho_A$。先选保持单位的 $k$ 线性提升 $s:\Lambda\to E\bk B$，例如沿一个保持单位的线性截面提升系数。它未必保持乘法，令
+\[
+ c(a,b)=s(a)s(b)-s(ab)\in E\bk I .
+\]
+因 $s(1)=1$，得到正规化二次上链。这里 $I$ 只作为系数，所有微分都由原来的 $\rho$ 计算。
+
+\subt{余循环与选择无关性}
+展开下式，四个乘积差逐项相消：
+\[
+ s(a)c(b,e)-c(ab,e)+c(a,be)-c(a,b)s(e)=0 .
+\]
+在含 $c$ 的乘积中可把 $s$ 换成 $\rho$，故 $dc=0$。若改选 $s'=s+u$，其中 $u$ 取值于 $E\bk I$，则
+\[
+ c'(a,b)=c(a,b)+\rho(a)u(b)-u(ab)+u(a)\rho(b)=c(a,b)+(du)(a,b).
+\]
+二次修正项由 $I^2=0$ 消失。因此障碍为 $[c]\in H^2(C^\bullet)\bk I$。类为零时取 $du=-c$ 就得到真正的作用，反向显然。沿小扩张的态射只须映射系数，故构造自然。
+
+若对 $\rho_A$ 作保持标记的换基，可把换基矩阵提升到 $B$，其行列式仍为单位。用它共轭 $s$，则 $c$ 也被共轭。由于换基在 $k$ 上为恒等且 $\m_BI=0$，$c$ 不变。故类只依赖带标记的变形。
+
+\subt{提升与自同构}
+固定约化到 $\rho_A$ 的识别。若已有一个提升，其余作用与它相差 $du=0$ 的一次上链。允许的换基 $1+P$ 中 $P\in E\bk I$，它把差值改变 $-dP$。故提升的相容同构类构成 $H^1(C^\bullet)\bk I$ 的主齐性空间，约化为恒等的自同构群由 $H^0(C^\bullet)\bk I$ 的加法给出。
+
+\unitpage{11\quad 怎样认出 Ext 群}
+上两页出现的三个上同调群有熟悉的同调代数解释。记 $\bar\Lambda=\Lambda/k1$，从左 $\Lambda$ 模的正规化 bar 分解出发，取
+\[
+ P_q=\Lambda\bk\bar\Lambda^{\otimes q}\bk M,\qquad q\geq0 .
+\]
+左作用只乘在首因子上，故每项都是自由模。增广 $P_0\to M$ 取模作用。
+
+记 $a_0[\bar a_1|\cdots|\bar a_q]m$ 为相应纯张量。边界取相邻因子相乘的交错和，最后一项让 $a_q$ 作用在 $m$ 上。例如
+\[
+ \begin{aligned}
+ \partial(a[b]m)&=ab[\,]m-a[\,](bm),\\
+ \partial(a[b|c]m)&=ab[c]m-a[bc]m+a[b](cm).
+ \end{aligned}
+\]
+方括号内省去上横线。若某个内因子为 $1$，涉及它的两个相邻项相消，其余项为零，故公式良定。连续合并两次时，每种合并以相反符号出现两次，故 $\partial^2=0$。
+
+\subt{分解的正合性}
+在底层 $k$ 向量空间上定义 $s_{-1}(m)=1[\,]m$，并令
+\[
+ s_q(a_0[a_1|\cdots|a_q]m)=1[a_0|a_1|\cdots|a_q]m .
+\]
+计算 $\partial s_q$ 时，合并最左两项给出原张量，其余项恰为 $-s_{q-1}\partial$。所以这是增广复形的收缩同伦，证明正合。
+
+对分解应用 $\Hom_\Lambda(-,M)$，一个映射由首因子取 $1$ 时的值确定。再把末因子 $M$ 移入 $\End_k(M)$，便得到第 10 页的上链和微分。于是
+\[
+ H^q(C^\bullet)\cong\Ext_\Lambda^q(M,M).
+\]
+特别地，$\Ext^2_\Lambda(M,M)=0$ 足以保证此模变形问题无障碍。这个结论使用了前页的显式修正过程，仅仅写出一个二阶群还不足以得出它。
+
+\unitpage{12\quad 一个能算到所有阶的模}
+取 $\Lambda=k[z]/(z^2)$ 和 $M=\Lambda/(z)\cong k$。在局部 Artin 环 $A$ 上，带标记的自由秩一变形由 $z$ 的作用给出。这个作用是乘某个 $a\in\m_A$，且须满足 $a^2=0$。标量换基不改变它，故
+\[
+ \Def_M(A)=\{a\in\m_A\mid a^2=0\}.
+\]
+这正是第 5 页双重点的变形函子，尽管现在每个对象还有约化为恒等的自同构群 $1+\m_A$。
+
+\subt{两种算法指向同一障碍}
+对偶数上的 $a=ut$ 给出所有一阶变形。提升到 $D_2$ 时，任意候选 $ut+vt^2$ 的平方都是 $u^2t^2$。所以只有 $u=0$ 能提升。
+
+从正规化复形看，$\bar\Lambda$ 由 $\bar z$ 张成，每个 $C^q$ 都是一维。微分各项或者让 $z$ 作用在 $M$ 上，或者合并两个 $z$，都得到零，零次微分也为零。因此各阶 $\Ext^q_\Lambda(M,M)\cong k$。取 $s(z)=ut$，第 11 页的公式给出
+\[
+ c(z,z)=s(z)^2-s(z^2)=u^2t^2.
+\]
+由于没有非零二次上边界，$u\ne0$ 时这确实代表非零的二阶类。
+
+\subt{一般一阶作用的二次项}
+在第 10 页的一般情形中，给定一阶变形 $\rho+t u$，取同式作为 $D_2$ 上的线性提升。展开乘积，常数项由原作用相消，一次项由 $du=0$ 相消，剩下
+\[
+ c(a,b)=t^2u(a)u(b).
+\]
+加入 $t^2v$ 后只会再加 $t^2dv$。因此二阶提升等价于上链 $(a,b)\mapsto u(a)u(b)$ 的类为零。这个计算还说明，障碍所处的上同调次数和参数环的截断阶数有不同的含义。处理更高阶的小扩张时，障碍仍在同一个二阶群里。
+
+\unitpage{13\quad 向量丛的障碍来自三重交}
+设 $X$ 是分离的有限型 $k$ 概形，$E$ 是其上秩 $r$ 的向量丛。固定 $X$，只变形 $E$。选有限仿射开覆盖 $\{U_i\}$ 平凡化 $E$，记过渡矩阵为 $g_{ij}$，从第 $j$ 片变到第 $i$ 片。交集仍仿射。在 $X_A=X\times_k\Sp A$ 上的变形可沿用这些开片，因仿射片上投射模的基可沿幂零理想提升。具体地，提升各基向量后由幂零性得到满射，局部同秩故为同构。
+
+\subt{提升过渡函数}
+给定小扩张 $B\to A$。在每个双交上把变形的过渡矩阵任意提升为 $G_{ij}$，取 $G_{ji}=G_{ij}^{-1}$，$G_{ii}=1$。逆存在是因为模幂零理想后行列式可逆。写
+\[
+ G_{ij}G_{jk}=(1+c_{ijk})G_{ik}.
+\]
+误差 $c_{ijk}$ 在第 $i$ 片的坐标中表示 $\mathcal{E}nd(E)\bk I$ 的截面。记 $T_{ij}(v)=g_{ij}vg_{ij}^{-1}$ 为换到第 $i$ 片的表达。在四重交上，比较 $(G_{ij}G_{jk})G_{kl}$ 与 $G_{ij}(G_{jk}G_{kl})$，得到
+\[
+ c_{ijk}+c_{ikl}=T_{ij}(c_{jkl})+c_{ijl}.
+\]
+这是 $\check{\mathrm C}$ech 二余循环条件。把 $G_{ij}$ 改为 $(1+b_{ij})G_{ij}$，直接展开得到
+\[
+ c'_{ijk}=c_{ijk}+T_{ij}(b_{jk})-b_{ik}+b_{ij}.
+\]
+因而误差的类在 $H^2(X,\mathcal{E}nd(E))\bk I$ 中，且为零恰好能修正过渡矩阵。这里用了仿射交上拟凝聚层的高阶上同调消失，故本覆盖的 $\check{\mathrm C}$ech 复形计算层上同调。改变局部标架时可先把换基提升，误差随之共轭，代表同一个自同态层的类。
+
+当误差消失，两组提升之差满足一次余循环条件，换基再除去一次上边界。因此固定约化识别后，提升由 $H^1$ 的差值比较，自同构由 $H^0$ 给出，两者的系数均为 $\mathcal{E}nd(E)\bk I$。
+
+\unitpage{14\quad 用一个环同时记录各阶变形}
+设 $R$ 为剩余域为 $k$ 的完备 Noether 局部 $k$ 代数，赋予极大理想进拓扑。记
+\[
+ h_R(A)=\Hom_{\mathrm{cont},\mathrm{loc},k}(R,A).
+\]
+若 $h_R\cong F$，称 $F$ 由 $R$ 形式表示（prorepresentable）。$R$ 本身未必是 Artin 环，每个测试同态却都经某个 $R_n=R/\m_R^{n+1}$ 分解。
+
+\subt{形式版本的米田引理}
+给出自然变换 $h_R\to F$ 等价于给出一列相容元素
+\[
+ \xi_n\in F(R_n),\qquad \xi_{n+1}|_{R_n}=\xi_n .
+\]
+事实上，把商映射 $R\to R_n$ 送到它的像便得到此列。反过来，若 $f:R\to A$ 经 $\bar f:R_n\to A$ 分解，取 $F(\bar f)(\xi_n)$。相容性保证增大 $n$ 不改变结果，故公式良定且自然。这种相容系统称为形式族。它是否来自某个有限型底上的实际几何族，还需另外的代数化论证。
+
+\subt{形式表示与包络}
+若 $\alpha:h_R\to F$ 形式光滑，且 $d\alpha:T_{h_R}\to T_F$ 为同构，就称 $(R,\alpha)$ 为 $F$ 的包络（hull）。由 $A\to k$ 可逐步提升，故每个 $F(A)$ 中的类都来自某个 $R\to A$。形式光滑还允许指定低阶已有的分类映射再提升，但高阶分类映射未必唯一。
+
+若 $\dim_k T_F=d$，由第 5 页的计算可选 $t_1,\ldots,t_d\in\m_R$ 提升余切空间的一组基。于是
+\[
+ R\cong k[[t_1,\ldots,t_d]]/J,\qquad J\subseteq(t_1,\ldots,t_d)^2.
+\]
+这些元由 Nakayama 引理生成极大理想，逐次逼近各阶系数并用完备性得到满射。余切空间上是同构，故核没有一次项。切空间决定最少参数数目，更高阶关系留在 $J$ 中。
+
+\unitpage{15\quad Schlessinger 判据与形式光滑}
+设 $F:\Art\to\Set$ 且 $F(k)=\{*\}$。对 $A'\to A\leftarrow A''$，记
+\[
+ \theta:F(A'\times_A A'')\longrightarrow F(A')\times_{F(A)}F(A'').
+\]
+以下引用 Schlessinger 定理的等特征版本。四项条件按经典编号列出。
+
+\key{H1} 当 $A''\to A$ 是一步小扩张时，$\theta$ 满射。
+
+\key{H2} 当 $A=k$ 且 $A''=D$ 时，对任意 $A'$，$\theta$ 双射。
+
+\key{H3} $\dim_k F(D)<\infty$。这里 H2 通过逐次添加一个平方零方向给出第 4 页的式 (1)，因而维数有意义。
+
+\key{H4} 当 $A'=A''$ 且两支箭头为同一个一步小扩张时，$\theta$ 双射。
+
+定理断言，存在包络当且仅当 H1 至 H3 成立，存在形式表示当且仅当 H1 至 H4 全部成立。对形式表示的函子，可表函子保持纤维积，故粘合本来就是唯一的。反方向的存在性是定理的主要内容。
+
+\subt{无障碍时为何只剩幂级数}
+若 $F$ 形式光滑且有包络，则 $h_R$ 也形式光滑。给定 $R\to A$，先把对应的 $F$ 中的元素提升到 $B$，再用包络的相对提升性质得到 $R\to B$。
+
+写上页的 $R=P/J$，其中 $P=k[[t_1,\ldots,t_d]]$，$\mathfrak n=(t_1,\ldots,t_d)$。若 $J\ne0$，取其中最低非零阶数 $m\geq2$，选 $f\in J$ 阶数为 $m$。自然映射 $R\to P/\mathfrak n^m$ 若能提升到 $P/\mathfrak n^{m+1}$，每个变量的像只能改变一个 $m$ 阶项。代入 $f$ 后改变的项至少为 $2m-1\geq m+1$ 阶，故其首项仍非零，矛盾。于是 $J=0$。反向，幂级数环上只需任意提升参数即可。
+
+{\small\color{sea}延伸阅读\quad The Stacks Project，
+\href{https://stacks.math.columbia.edu/tag/06G8}{形式变形理论}、
+\href{https://stacks.math.columbia.edu/tag/06JK}{Schlessinger 定理}。}
+\end{document}
