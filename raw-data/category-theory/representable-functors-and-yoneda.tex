@@ -1,0 +1,391 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第三讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}第三讲　可表函子与米田引理}
+\fancyhead[R]{\small\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第三讲\quad 可表函子、米田引理与米田嵌入}
+
+设 $k$ 是域。给定交换含幺 $k$ 代数 $A$，考虑两个集合
+\[
+ D(A)=\{a\in A:a^2=0\},\qquad
+ \Nil(A)=\{a\in A:\text{存在整数 }n\ge1\text{ 使 }a^n=0\}.
+\]
+同态把平方为零的元素送到平方为零的元素，也把幂零元送到幂零元。因此 $D$ 和 $\Nil$ 都是从 $\Alg$ 到 $\Set$ 的协变函子。包含 $D(A)\subseteq\Nil(A)$ 给出一个自然变换。除此之外，还有哪些自然变换 $D\Rightarrow\Nil$？
+
+取 $B=k[t]/(t^2)$，记 $\eps=\bar t$。每个 $a\in D(A)$ 都唯一确定一个同态 $\phi_a:B\to A$，使 $\phi_a(\eps)=a$。若 $\tau:D\Rightarrow\Nil$ 自然，就有
+\[
+\begin{tikzcd}[column sep=large]
+ D(B)\arrow[r,"\tau_B"]\arrow[d,swap,"D(\phi_a)"]&
+ \Nil(B)\arrow[d,"\Nil(\phi_a)"]\\
+ D(A)\arrow[r,swap,"\tau_A"]&\Nil(A)
+\end{tikzcd}
+\qquad
+ \tau_A(a)=\phi_a\big(\tau_B(\eps)\big).
+\]
+把 $B$ 中的元素 $u+v\eps$ 模掉 $\eps$，所得 $u$ 在域 $k$ 中。若原元素幂零，则 $u=0$。反过来，每个 $v\eps$ 的平方都为零。故 $\tau_B(\eps)=v\eps$，从而
+\[
+ \boxed{\ \tau_A(a)=va\quad(v\in k).\ }
+\]
+每个这样的公式都与 $k$ 代数同态相容，且在 $\eps$ 处取值能唯一读出 $v$。
+
+\subt{这次计算用了哪些条件}
+源函子 $D$ 有一个通用的平方零元 $\eps$。至于目标函子 $\Nil$，计算只用到了它能沿同态搬运元素。第 10 页将证明，根本不存在一个能生成所有幂零元的通用幂零元。最后两页再把源换成 $\Nil$，看这时自然变换应当怎样计算。
+
+\unitpage{1\quad 两种 Hom 函子与可表性}
+设 $\C$ 局部小，即固定对象之间的态射构成集合。给定 $X\in\C$，固定 Hom 的一个变量有两种做法。沿用第二讲的下标记号表示协变函子，同时用 $\yo X$ 表示反变函子。
+
+\subt{从固定对象出发}
+令 $h_X=\Hom_\C(X,-):\C\to\Set$。给定 $f:A\to B$，有
+\[
+ h_X(A)\longrightarrow h_X(B),\qquad
+ (u:X\to A)\longmapsto fu.
+\]
+若存在对象 $X$ 和自然同构 $\alpha:h_X\Rightarrow F$，就称 $F:\C\to\Set$ 可表，称 $(X,\alpha)$ 为它的一个表示。开篇中 $D$ 由 $B=k[t]/(t^2)$ 表示，具体的双射是 $\phi\mapsto\phi(\eps)$。沿同态 $g:A\to A'$ 有 $(g\phi)(\eps)=g(\phi(\eps))$，这验证了自然性。
+
+\subt{以固定对象为终点}
+令 $\yo X=\Hom_\C(-,X):\C\op\to\Set$。同一支 $f:A\to B$ 诱导
+\[
+ (\yo X)(B)\longrightarrow(\yo X)(A),\qquad
+ (v:B\to X)\longmapsto vf.
+\]
+若 $P:\C\op\to\Set$ 与某个 $\yo X$ 自然同构，也称 $P$ 可表。一般地，任意集合值反变函子都称为预层。下文简记 $P(f):P(B)\to P(A)$，省略反范畴的标记。
+
+例如在 $\Set$ 中，令 $P(A)$ 为 $A$ 的所有子集，箭头作用取逆像。取 $2=\{0,1\}$，每个函数 $v:A\to2$ 对应子集 $v^{-1}(1)$。因为 $(vf)^{-1}(1)=f^{-1}(v^{-1}(1))$，特征函数给出的双射是自然的，故 $P$ 由 $2$ 表示。
+
+\subt{约定}
+两种说法可以通过把 $\C$ 换成 $\C\op$ 相互转换。下文在需要时放大集合论范围来谈论大范畴上的函子。米田引理还将说明，即使源范畴很大，从一个可表函子出发的自然变换仍可由一个集合参数化。
+
+\unitpage{2\quad 米田引理的协变形式}
+\key{定理}任给 $F:\C\to\Set$ 与 $X\in\C$，下列映射是双射
+\[
+ \Phi_{X,F}:\Nat(h_X,F)\longrightarrow F(X),\qquad
+ \tau\longmapsto\tau_X(\id_X).
+\]
+特别地，不要求 $F$ 可表。先证明双射，再在第 5 页讨论这族双射本身的自然性。
+
+\subt{为什么只看恒等箭头就够了}
+任取 $u:X\to A$。它有两个身份，既是 $\C$ 中的箭头，又是集合 $h_X(A)$ 的元素。把它当作箭头写出 $\tau$ 的自然性方块
+\[
+\begin{tikzcd}[column sep=large]
+ h_X(X)\arrow[r,"\tau_X"]\arrow[d,swap,"h_X(u)"]&
+ F(X)\arrow[d,"F(u)"]\\
+ h_X(A)\arrow[r,swap,"\tau_A"]&F(A).
+\end{tikzcd}
+\]
+左竖箭头把 $\id_X$ 送到 $u\id_X=u$。沿方块的两条路作用于 $\id_X$，得到
+\[
+ \tau_A(u)=F(u)\big(\tau_X(\id_X)\big).
+\]
+右边只含一个待定元素 $\tau_X(\id_X)$。这说明 $\Phi_{X,F}$ 单射，并给出了逆映射的唯一候选公式。
+
+\subt{每个元素确实给出一个自然变换}
+取 $\xi\in F(X)$。对每个 $A$，定义 $\tau^\xi_A:h_X(A)\to F(A)$ 为 $u\mapsto F(u)(\xi)$。任给 $g:A\to B$，有
+\[
+ \tau^\xi_B(gu)=F(gu)(\xi)=F(g)\big(\tau^\xi_A(u)\big).
+\]
+故这一族映射自然。又有 $\tau^\xi_X(\id_X)=F(\id_X)(\xi)=\xi$，于是 $\Phi_{X,F}$ 满射，证明完毕。
+
+在开篇的计算中，$h_B(B)$ 中的 $\id_B$ 通过表示对应到 $\eps\in D(B)$。所以把 $\eps$ 代入自然变换，正是在计算这个双射。
+
+\unitpage{3\quad 米田引理的预层形式}
+\key{定理}对任意预层 $P:\C\op\to\Set$，有双射
+\[
+ \Psi_{X,P}:\Nat(\yo X,P)\longrightarrow P(X),\qquad
+ \sigma\longmapsto\sigma_X(\id_X).
+\]
+这是上一页的定理应用于 $\C\op$。为看清每个箭头的方向，取 $\xi\in P(X)$，把对应的变换完整写出
+\[
+ \sigma^\xi_A:\Hom_\C(A,X)\longrightarrow P(A),\qquad
+ u\longmapsto P(u)(\xi).
+\]
+这次 $u$ 的终点是 $X$。若 $g:B\to A$，则
+\[
+ \sigma^\xi_B(ug)=P(ug)(\xi)=P(g)P(u)(\xi)=P(g)(\sigma^\xi_A(u)).
+\]
+任意自然变换都满足此公式，只需将 $u$ 写为 $\id_X\circ u$，再对 $u$ 使用自然性。
+
+\subt{开集上的一个截面}
+把空间 $S$ 的开集按包含关系组成范畴 $\mathcal O(S)$，固定开集 $U$。因包含箭头至多有一支，预层 $\yo U$ 具有非常简单的取值
+\[
+ (\yo U)(V)=
+ \begin{cases}
+ \{*\},&V\subseteq U,\\
+ \varnothing,&V\not\subseteq U.
+ \end{cases}
+\]
+若 $P$ 是连续实函数预层，则 $\yo U\Rightarrow P$ 对每个 $V\subseteq U$ 选定一个函数 $s_V\in P(V)$。对其余 $V$，从空集到 $P(V)$ 只有一个映射，不需作选择。
+
+自然性要求只要 $W\subseteq V\subseteq U$，就有 $s_W=s_V|_W$。特别取 $V=U$，便知整族函数都来自 $s_U$。反过来，任意 $s_U$ 都能通过限制给出这样一族函数。因此
+\[
+ \Nat(\yo U,P)\cong P(U).
+\]
+整个论证没有用到开覆盖或粘合。把连续实函数换成任意预层，结论仍然成立。
+
+\unitpage{4\quad 双射对哪些变量自然}
+现在让对象与函子都发生变化。先看协变形式，记 $\Phi_{X,F}(\tau)=\tau_X(\id_X)$。
+
+\subt{改变目标函子}
+给定自然变换 $\beta:F\Rightarrow G$，可以先把 $\tau$ 与 $\beta$ 复合，再取恒等箭头处的值，也可以先取值再施用 $\beta_X$。
+\[
+\begin{tikzcd}[column sep=huge]
+ \Nat(h_X,F)\arrow[r,"\Phi_{X,F}"]\arrow[d,swap,"\beta\circ(-)"]&
+ F(X)\arrow[d,"\beta_X"]\\
+ \Nat(h_X,G)\arrow[r,swap,"\Phi_{X,G}"]&G(X)
+\end{tikzcd}
+\]
+这两条路相同，因为 $(\beta\circ\tau)_X(\id_X)=\beta_X(\tau_X(\id_X))$。
+
+\subt{改变表示对象}
+给定 $s:X\to Y$，预复合给出 $s^*:h_Y\Rightarrow h_X$，在 $A$ 处把 $u:Y\to A$ 送到 $us$。再用 $s^*$ 预复合自然变换，方向第二次反转。
+\[
+\begin{tikzcd}[column sep=huge]
+ \Nat(h_X,F)\arrow[r,"\Phi_{X,F}"]\arrow[d,swap,"(-)\circ s^*"]&
+ F(X)\arrow[d,"F(s)"]\\
+ \Nat(h_Y,F)\arrow[r,swap,"\Phi_{Y,F}"]&F(Y)
+\end{tikzcd}
+\]
+从左上角的 $\tau$ 出发，经左下角得到 $\tau_Y(s)$。由第 3 页的公式，它等于 $F(s)(\tau_X(\id_X))$，恰好是另一条路的结果。
+
+\subt{换到预层一侧}
+若 $s:X\to Y$，后复合给出 $\yo s:\yo X\Rightarrow\yo Y$。对 $\sigma:\yo Y\Rightarrow P$，有
+\[
+ \Psi_{X,P}(\sigma\circ\yo s)=\sigma_X(s)
+ =P(s)\big(\Psi_{Y,P}(\sigma)\big).
+\]
+因此预层形式对 $X$ 反变，对 $P$ 协变。两种形式中，只要先标出恒等箭头所在的位置，就能逐步确定各个映射的方向。
+
+\unitpage{5\quad 从一个元素判断可表性}
+米田引理把 $F(X)$ 的元素与从 $h_X$ 到 $F$ 的自然变换配对。其中哪些元素对应自然同构？
+
+\key{通用元素}称 $\xi\in F(X)$ 为通用元素，若对任意对象 $A$ 和任意 $a\in F(A)$，存在唯一箭头 $u:X\to A$ 满足
+\[
+ F(u)(\xi)=a.
+\]
+存在性说明 $h_X(A)\to F(A)$ 满射，唯一性说明它单射。由米田引理，这些映射已经自然。因此 $F$ 可表当且仅当存在这样一对 $(X,\xi)$。若已知表示 $\alpha:h_X\Rightarrow F$，就取 $\xi=\alpha_X(\id_X)$。
+
+\subt{唯一同构究竟要保持什么}
+设 $(X,\xi)$ 和 $(Y,\zeta)$ 都表示 $F$。依次用通用性得到唯一的 $s:X\to Y$ 和 $t:Y\to X$ 满足
+\[
+ F(s)(\xi)=\zeta,\qquad F(t)(\zeta)=\xi.
+\]
+于是 $F(ts)(\xi)=\xi=F(\id_X)(\xi)$。由通用性中的唯一性，$ts=\id_X$。同理 $st=\id_Y$。所以有唯一一个把指定通用元素送到指定通用元素的同构。
+
+若忘掉通用元素，表示对象本身可以有许多自同构。例如向量空间的底集函子由 $(k,1)$ 表示。任一非零标量都给出 $k$ 的线性自同构，其中只有恒等映射把 $1$ 送回 $1$。
+
+\subt{元素范畴中的始对象}
+以 $(A,a)$、$a\in F(A)$ 为对象，取满足 $F(g)(a)=b$ 的 $g:A\to B$ 作 $(A,a)\to(B,b)$ 的态射。由函子公理，恒等和复合保持这一条件，所得范畴称为 $F$ 的元素范畴。通用元素恰好给出它的始对象。
+
+对预层 $P$，若按原范畴的方向取 $g:A\to B$ 且要求 $a=P(g)(b)$，则表示 $P$ 的一对 $(X,\xi)$ 是终对象。此时每个 $a\in P(A)$ 唯一写成 $P(u)(\xi)$，其中 $u:A\to X$。
+
+\unitpage{6\quad 双线性映射为什么引出张量积}
+固定 $k$ 向量空间 $V,W$，让靶空间 $U$ 变化。记 $F(U)$ 为所有双线性映射 $V\times W\to U$ 构成的集合。线性映射 $g:U\to U'$ 通过后复合把 $b$ 送到 $gb$，故 $F:\Vect\to\Set$ 是协变函子。
+
+若 $F$ 由 $(T,\xi)$ 表示，则 $\xi:V\times W\to T$ 必须双线性，并且每个双线性映射 $b:V\times W\to U$ 唯一分解为
+\[
+\begin{tikzcd}[column sep=large]
+ V\times W\arrow[r,"\xi"]\arrow[dr,swap,"b"]&T\arrow[d,dashed,"\bar b"]\\
+ &U.
+\end{tikzcd}
+\]
+这里 $\bar b$ 线性，斜边与上边是双线性映射。三角形中的等式在底集上成立。这正是张量积的通用性质。
+
+\subt{造出通用元素}
+取以集合 $V\times W$ 为基的自由向量空间 $E$，把对应于 $(v,w)$ 的基向量写成 $[v,w]$。令 $R$ 为下列向量生成的子空间，其中 $a,b\in k$，各向量任取
+\[
+\begin{aligned}
+ &[av+bv',w]-a[v,w]-b[v',w],\\
+ &[v,aw+bw']-a[v,w]-b[v,w'].
+\end{aligned}
+\]
+令 $T=E/R$，把 $[v,w]$ 的像记成 $v\otimes w$。这两类关系保证 $\xi(v,w)=v\otimes w$ 双线性。
+
+给定双线性映射 $d:V\times W\to U$，在基上指定 $[v,w]\mapsto d(v,w)$，唯一线性延拓到 $E$。双线性使该延拓在 $R$ 上为零，因而降到商空间。由于所有 $v\otimes w$ 张成 $T$，降下来的线性映射唯一。于是
+\[
+ \Hom_k(V\otimes_k W,U)\cong F(U).
+\]
+通用性证明了每个分量双射。米田引理同时给出这些双射对 $U$ 的自然性。若换一种构造得到另一份张量积，上一页的唯一同构会逐一对应两边的纯张量。
+
+\unitpage{7\quad 米田嵌入}
+记 $\Pre=[\C\op,\Set]$。把对象 $X$ 送到预层 $\yo X=\Hom_\C(-,X)$，把 $s:X\to Y$ 送到后复合
+\[
+ (\yo s)_A:\Hom_\C(A,X)\longrightarrow\Hom_\C(A,Y),
+ \qquad u\longmapsto su.
+\]
+结合律保证 $(su)g=s(ug)$，故 $\yo s$ 自然。恒等箭头给出恒等变换，$(ts)u=t(su)$ 保证复合律。由此得到函子 $\yo:\C\to\Pre$，称为米田嵌入。
+
+\subt{为什么称为嵌入}
+把预层形式的米田引理用于 $P=\yo Y$，得到
+\[
+ \Nat(\yo X,\yo Y)\longrightarrow\Hom_\C(X,Y),
+ \qquad \sigma\longmapsto\sigma_X(\id_X).
+\]
+这是双射，且逆映射恰好是 $s\mapsto\yo s$。因此 $\yo$ 全忠实。具体地，若一族映射
+\[
+ \sigma_A:\Hom_\C(A,X)\longrightarrow\Hom_\C(A,Y)
+\]
+与所有预复合相容，它就必定来自唯一的一支 $X\to Y$。
+
+若 $\yo X\cong\yo Y$，把这个自然同构及其逆分别写成 $\yo s,\yo t$。由忠实性，$ts=\id_X$ 且 $st=\id_Y$。故所有测试对象给出的点集连同换参数的映射，足以恢复对象的同构类。
+
+\subt{协变 Hom 给出的另一个方向}
+固定源对象时，$s:X\to Y$ 诱导 $h_Y\Rightarrow h_X$，于是也有全忠实函子
+\[
+ \C\op\longrightarrow[\C,\Set],\qquad X\longmapsto h_X.
+\]
+第二讲末尾的代数与点函子正是这一方向。两种嵌入都以相应的可表函子为本质像。全忠实性并不保证所有函子都在本质像中。
+
+例如取只有一个对象和恒等箭头的范畴。它的预层由一个集合决定，唯一的可表预层取值为单点集。取值为两点集的预层就不可能可表。
+
+\unitpage{8\quad 广义点怎样看见切向量}
+在范畴 $\C$ 中，称箭头 $u:T\to X$ 为 $X$ 的一个 $T$ 值点。若 $s:X\to Y$ 使每个 $(\yo s)_T$ 都是双射，则 $\yo s$ 是自然同构，故 $s$ 是同构。这里的量词很重要。只检查某一个 $T$，未必能看见所有信息。
+
+\subt{把测试代数从域换成对偶数}
+令 $B=k[\eps]/(\eps^2)$，记 $\pi:B\to k$ 为取常数项。考虑平面曲线 $X$，它的 $A$ 值点是满足 $p(x,y)=0$ 的 $(x,y)\in A^2$。若坐标代数为 $R=k[x,y]/(p)$，则
+\[
+ X(A)\cong\Hom_{\Alg}(R,A)
+      =\Hom_{\Alg\op}(A,R)
+\]
+其中的双射由代入给出。这说明为什么几何中的点常以代数同态的相反方向来读。
+
+固定 $P=(a,b)\in X(k)$。沿 $\pi$ 映到 $P$ 的 $B$ 值点恰有形式 $(a+u\eps,b+v\eps)$。先对单项式作二项式展开，再利用 $\eps^2=0$，得到
+\[
+ p(a+u\eps,b+v\eps)
+ =p(a,b)+\big(p_x(a,b)u+p_y(a,b)v\big)\eps.
+\]
+因此 $X(\pi)$ 在 $P$ 上的纤维可与下列向量空间对应
+\[
+ T_PX=\{(u,v)\in k^2:p_x(P)u+p_y(P)v=0\}.
+\]
+这就是此平面曲线在 $P$ 处的扎里斯基切空间。公式只用形式偏导数，在正特征下也成立。
+
+\subt{同样的域值点，不同的切空间}
+取方程 $y=0$ 和 $y^2=0$。它们在每个扩域上有完全相同的点。在原点，第一式要求 $v=0$，第二式却对 $u,v$ 没有限制。于是前者切空间一维，后者二维。多出的方向来自 $(0,\eps)$ 这样的点，它在投影到域时消失了。
+
+若平面曲线间的多项式映射 $f:X\to Y$ 诱导点函子间的自然变换，则 $Y(\pi)f_B=f_kX(\pi)$。所以 $f_B$ 把 $P$ 上的纤维送入 $f_k(P)$ 上的纤维。逐个坐标作上述展开，所得映射就是雅可比矩阵在切空间上的限制。
+
+\unitpage{9\quad 所有幂零元能否由一个对象表示}
+回到开篇的 $\Nil$。先固定正整数 $n$，记
+\[
+ D_n(A)=\{a\in A:a^n=0\},\qquad B_n=k[t]/(t^n),\qquad t_n=\bar t.
+\]
+代入给出 $h_{B_n}\cong D_n$，通用元素为 $t_n$。特别地，$D_2$ 就是开篇的 $D$。对每个 $A$，都有递增的包含关系
+\[
+ D_1(A)\subseteq D_2(A)\subseteq\cdots,\qquad
+ \Nil(A)=\bigcup_{n\ge1}D_n(A).
+\]
+
+\subt{通用元素会强迫一个统一的指数}
+假设 $\Nil$ 由 $(B,\xi)$ 表示。由于 $\xi$ 本身幂零，存在 $m\ge1$ 使 $\xi^m=0$。若 $a\in\Nil(A)$，由通用性存在 $\phi:B\to A$ 使 $\phi(\xi)=a$，于是
+\[
+ a^m=\phi(\xi^m)=0.
+\]
+但 $B_{m+1}$ 中的 $t_{m+1}$ 幂零而 $t_{m+1}^m\ne0$，矛盾。因此 $\Nil$ 不可表。这个论证甚至只用到了通用性中的存在性。
+
+\subt{逐个对象取并，为什么会丢掉可表性}
+还有一种检验能看出同一个障碍。任给一族代数 $A_i$，到直积的同态由各坐标同态唯一确定，所以对每个可表函子 $F$，由投影诱导的映射
+\[
+ F\Big(\prod_i A_i\Big)\longrightarrow\prod_i F(A_i)
+\]
+必为双射。这里用到了表示同构对各个投影的自然性。
+
+令 $A_i=B_i$，$i\ge1$。右边的元素 $(t_i)_{i\ge1}$ 每个坐标都幂零，左边却没有它的原像。对每个 $m$，第 $m+1$ 个坐标的 $m$ 次幂仍非零。有限个坐标可以取各自指数的最大值，无穷多个坐标就未必有统一上界。
+
+\unitpage{10\quad 从有限次截断拼出自然变换}
+虽然 $\Nil$ 不可表，它却由一列可表子函子组成。设 $F:\Alg\to\Set$ 任意。若有 $\tau:\Nil\Rightarrow F$，可以把它限制在各个 $D_n$ 上。米田引理告诉我们，第 $n$ 个限制由一个元素决定
+\[
+ \xi_n=\tau_{B_n}(t_n)\in F(B_n).
+\]
+这些元素不能任意选取。记 $q_{n+1,n}:B_{n+1}\to B_n$ 为商同态，令 $t_{n+1}\mapsto t_n$。由自然性，
+\[
+ F(q_{n+1,n})(\xi_{n+1})=\xi_n.
+\]
+
+\subt{相容性已经足够}
+反过来，假设给定满足上述等式的元素族。任取 $a\in\Nil(A)$，选取 $n$ 使 $a^n=0$，令 $\phi_{a,n}:B_n\to A$ 为把 $t_n$ 送到 $a$ 的唯一同态。定义
+\[
+ \tau_A(a)=F(\phi_{a,n})(\xi_n).
+\]
+若改取 $m\ge n$，记连续商映射的复合为 $q_{m,n}:B_m\to B_n$，并约定 $q_{n,n}=\id$。由于 $\phi_{a,m}=\phi_{a,n}q_{m,n}$，有
+\[
+ F(\phi_{a,m})(\xi_m)
+ =F(\phi_{a,n})\big(F(q_{m,n})(\xi_m)\big)
+ =F(\phi_{a,n})(\xi_n).
+\]
+于是定义与指数无关。若 $g:A\to A'$，同一个 $n$ 也适用于 $g(a)$，而 $\phi_{g(a),n}=g\phi_{a,n}$，故 $\tau_{A'}(g(a))=F(g)(\tau_A(a))$。
+
+最后取 $A=B_n$、$a=t_n$，此时 $\phi_{a,n}=\id_{B_n}$，确实取回原来的 $\xi_n$。反方向由自然性立即取回原变换。我们证明了
+\[
+ \Nat(\Nil,F)\cong
+ \left\{(\xi_n)\in\prod_{n\ge1}F(B_n):
+ F(q_{n+1,n})(\xi_{n+1})=\xi_n\ \text{对所有 }n\right\}.
+\]
+右边通常记作 $\varprojlim_n F(B_n)$，即这列集合的逆极限。在这里，它的全部含义就是一族彼此相容的取值。
+
+\unitpage{11\quad 幂零元上的自然运算与形式幂级数}
+现在令 $F=\Nil$。在 $B_n$ 中，元素幂零当且仅当常数项为零。必要性来自取常数项的同态 $B_n\to k$，充分性来自 $(t_n)^n=0$。因此
+\[
+ \xi_n=\sum_{j=1}^{n-1}c_j^{(n)}t_n^j,\qquad c_j^{(n)}\in k.
+\]
+这里 $n=1$ 时取空和。商同态 $B_{n+1}\to B_n$ 只删去最高次项，所以相容性恰好要求每个 $c_j^{(n)}$ 在 $n>j$ 时固定为同一个 $c_j$。由上一页的结论，
+\[
+ \boxed{\ \Nat(\Nil,\Nil)\cong t\,k[[t]].\ }
+\]
+右边是常数项为零的形式幂级数的集合。对于 $p(t)=\sum_{j\ge1}c_jt^j$，相应的运算是
+\[
+ \tau^p_A(a)=\sum_{j=1}^{n-1}c_ja^j\qquad(a^n=0).
+\]
+每次代入只需求有限和，结果是 $a$ 的倍数，因而仍然幂零。整个过程没有任何收敛性要求。若只在 $D_2$ 上观察，就只剩下 $a\mapsto c_1a$，正好回到开篇的答案。
+
+\subt{复合怎样作用于级数}
+因为 $q$ 的常数项为零，$q(t)^j$ 的次数低于 $j$ 的各项都为零。故 $p(q(t))$ 的任一系数都只需有限次运算。逐个模掉 $t^n$ 后代入，便得到
+\[
+ \tau^p\circ\tau^q=\tau^{p\circ q},\qquad
+ (p\circ q)(t)=p(q(t)).
+\]
+恒等变换对应 $t$。例如取 $p=t+t^2+t^3+\cdots$，就得到 $a\mapsto a(1-a)^{-1}$。逆变换为 $b\mapsto b(1+b)^{-1}$，直接代入即可验证。两个分母都可逆，因为变量幂零。
+
+因此，从可表函子出发时，恒等箭头处的一个值决定整族映射。到了这个不可表的例子，一个值换成了各阶截断上彼此相容的一列值。每一阶所用的仍是同一个米田引理。
+\end{document}
