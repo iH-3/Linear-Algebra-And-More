@@ -1,0 +1,605 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第九讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}第九讲　幺半范畴与张量范畴}
+\fancyhead[R]{\small\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\Uobj}{\mathbf{1}}
+\newcommand{\ten}{\otimes}
+\newcommand{\dual}{^{\vee}}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\coev}{coev}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Rep}{Rep}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第九讲\quad 幺半范畴、对称幺半范畴与张量范畴}
+
+给定两个有限维 $k$ 向量空间 $V,W$，我们经常把它们合成一个空间。若 $\dim V=m$、$\dim W=n$，两种熟悉的做法给出
+\[
+ \dim(V\oplus W)=m+n,\qquad \dim(V\otimes_k W)=mn.
+\]
+现在想在合成时插入一个空间，使结果保持原样。直和需要零空间，张量积需要一维空间 $k$。这两个答案分别对应加法的零和乘法的一。
+
+\subt{由一维空间引出的一个问题}
+线性映射 $k\to V$ 由 $1$ 的像唯一确定。因此从张量单位 $k$ 出发的箭头可以选出 $V$ 的任意向量。若换成直和的单位 $0$，从它到 $V$ 的箭头只有一支。即使对象和线性映射全都照旧，选择不同的合成运算，单位对象所能记录的信息也不同。
+
+再看一个与维数无关的问题。三次张量积有两种括号放法，通常用
+\[
+ (U\ten V)\ten W\longrightarrow U\ten(V\ten W),
+ \qquad (u\ten v)\ten w\longmapsto u\ten(v\ten w)
+\]
+在两者间转换。四个因子有五种括号放法。若沿不同路径搬动括号，最终的线性映射为什么一定相同？若同时允许交换因子，还需要检查什么？
+
+\subt{本讲的安排}
+先用结合、单位和交换的相容条件回答这些问题，再讨论怎样在一个范畴内部定义代数、模、对偶和迹。后半讲区分几种常见的“张量范畴”用法，最后回到第八讲，解释复形的张量积中负号的来历。
+
+本讲 $k$ 为域，$R$ 为交换幺环。无下标的 $\ten$ 表示所在范畴选定的运算。在向量空间中默认对 $k$ 作张量积。复合 $gf$ 表示先做 $f$，再做 $g$。
+
+\unitpage{1\quad 幺半范畴需要哪些数据}
+在幺半群里，乘法把两个元素送到一个元素。在范畴里，还要知道怎样把两支箭头合成一支。为此先给定一个双函子
+\[
+ \ten:\C\times\C\longrightarrow\C,\qquad
+ (X,Y)\longmapsto X\ten Y,\qquad(f,g)\longmapsto f\ten g.
+\]
+函子性要求 $\id_X\ten\id_Y=\id_{X\ten Y}$，以及
+\[
+ (f'\ten g')(f\ten g)=(f'f)\ten(g'g).
+\]
+特别地，对 $f:X\to X'$、$g:Y\to Y'$，先在左因子上作用，再在右因子上作用，或依相反顺序作用，都得到 $f\ten g$。
+
+\subt{结合约束与单位约束}
+另给定对象 $\Uobj$，称为单位对象，以及三族自然同构
+\[
+\begin{aligned}
+ \alpha_{X,Y,Z}&:(X\ten Y)\ten Z\longrightarrow X\ten(Y\ten Z),\\
+ \lambda_X&:\Uobj\ten X\longrightarrow X,\qquad
+ \rho_X:X\ten\Uobj\longrightarrow X .
+\end{aligned}
+\]
+自然性要求这些识别与各因子上的映射相容。例如对 $f:X\to X'$、$g:Y\to Y'$、$h:Z\to Z'$，须有
+\[
+ \alpha_{X',Y',Z'}((f\ten g)\ten h)
+ =(f\ten(g\ten h))\alpha_{X,Y,Z}.
+\]
+若这些数据还满足下一页的五边形与三角形公理，就称它们给出一个幺半范畴，也称单体范畴。
+
+\subt{模范畴中的三个同构}
+在 $\Mod$ 中，运算取 $\ten_R$，单位取 $R$，结合约束按开篇公式给出，左右单位约束分别是 $r\ten x\mapsto rx$ 和 $x\ten r\mapsto rx$。例如左单位约束的逆把 $x$ 送到 $1\ten x$，因为 $1\ten rx=r\ten x$。
+
+结合约束及其逆可通过张量积的泛性质从三线性映射得到。两边的纯张量分别张成整个模，故在纯张量上验证互逆和自然性就够了。
+
+\unitpage{2\quad 五边形与三角形}
+为使图表易读，本页暂把 $X\ten Y$ 写成 $XY$，并在箭头标签中用 $1$ 表示相应对象的恒等映射。这里保留所有括号。
+
+\subt{四个因子的五种括号放法}
+从 $((WX)Y)Z$ 走到 $W(X(YZ))$，先把 $WX$ 当成一块可以走两步，先改动左边三个因子的括号则要走三步。五边形公理要求这两条路径相同。
+\[
+\begin{tikzcd}[column sep=small,row sep=huge]
+ &((WX)Y)Z\arrow[dl,swap,"{\alpha_{WX,Y,Z}}"]\arrow[rr,"{\alpha_{W,X,Y}\ten 1}"]&&
+ (W(XY))Z\arrow[dr,"{\alpha_{W,XY,Z}}"]&\\
+ (WX)(YZ)\arrow[drr,swap,"{\alpha_{W,X,YZ}}"]&&&&
+ W((XY)Z)\arrow[dll,"{1\ten\alpha_{X,Y,Z}}"]\\
+ &&W(X(YZ))&&
+\end{tikzcd}
+\]
+在向量空间中，两条路径都把 $((w\ten x)\ten y)\ten z$ 送到 $w\ten(x\ten(y\ten z))$。在一般范畴中未必能使用元素，所以把这条等式写进公理。
+
+\subt{中间插入一个单位}
+从 $(X\Uobj)Y$ 回到 $XY$，可以直接消去左边的一份单位，也可以先改变括号，再消去右边的一份单位。三角形公理要求
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ (X\Uobj)Y\arrow[rr,"{\alpha_{X,\Uobj,Y}}"]\arrow[dr,swap,"\rho_X\ten 1"]&&
+ X(\Uobj Y)\arrow[dl,"1\ten\lambda_Y"]\\
+ &XY&
+\end{tikzcd}
+\]
+对于 $R$ 模，沿两条路径分别得到 $(rx)\ten y$ 与 $x\ten(ry)$。它们相等正是张量积中的平衡关系。
+
+自然性本身不能代替五边形。例如在实向量空间中，把每个标准结合约束统一乘 $2$，仍得到自然同构。但是五边形的两条路径分别多出因子 $2^2$ 和 $2^3$，在四个因子都为 $\mathbb R$ 时已经不相等。
+
+\unitpage{3\quad 什么时候可以省略括号}
+\key{Mac Lane 相干定理}在幺半范畴中，固定一列依次出现的形式变量。对它们插入单位、放置括号所得的两个表达式，所有仅由结合约束、单位约束、它们的逆和恒等箭头通过张量与复合构成的平行结构箭头都相等。
+
+这里引用相干定理，不展开一般的组合证明。它使我们可以写 $X\ten Y\ten Z$，并在源和靶需要不同括号时用唯一的结构同构识别。这个约定不会自动提供 $X\ten Y\to Y\ten X$ 的交换映射。
+
+\subt{严格幺半范畴}
+若结合约束和两个单位约束全是恒等箭头，就称幺半结构严格。一个例子是自函子范畴 $[\C,\C]$，取函子复合为张量，取 $\id_\C$ 为单位。两支自然变换的张量就是第二讲的水平复合。严格结合性来自函子复合的结合性。
+
+这个例子也说明，严格结合与能否交换是两个问题。取 $\C=\Set$，令 $F$ 为取空集的常值函子，$G$ 为取单点集的常值函子。则 $FG$ 恒取空集，$GF$ 恒取单点集，两者没有自然同构。必要时在更大的集合论范围内讨论这个函子范畴。
+
+\subt{单位对象的自态射为何交换}
+对 $a,b:\Uobj\to\Uobj$，利用单位约束识别 $\Uobj\ten\Uobj$ 与 $\Uobj$。由单位约束的自然性，$a\ten\id$ 与 $\id\ten b$ 分别对应 $a,b$。这里左右两种识别一致，来自相干定理。双函子的复合律给出
+\[
+ (a\ten\id)(\id\ten b)=a\ten b=(\id\ten b)(a\ten\id).
+\]
+因此 $ab=ba$。即使没有交换任意两个对象的规则，$\End(\Uobj)$ 仍是交换幺半群。在预加性范畴中它是交换环。例如 $\End_R(R)\cong R$，每个自同态都由 $1$ 的像确定。
+
+\unitpage{4\quad 从辫结构到对称结构}
+幺半范畴上的辫结构是一族自然同构
+\[
+ c_{X,Y}:X\ten Y\longrightarrow Y\ten X.
+\]
+自然性说 $c_{X',Y'}(f\ten g)=(g\ten f)c_{X,Y}$。还要求两个六边形公理。按上一页的约定省略结合约束，它们写成
+\[
+\begin{aligned}
+ c_{X,Y\ten Z}&=(\id_Y\ten c_{X,Z})(c_{X,Y}\ten\id_Z),\\
+ c_{X\ten Y,Z}&=(c_{X,Z}\ten\id_Y)(\id_X\ten c_{Y,Z}).
+\end{aligned}
+\]
+第一式把 $X$ 移过整块 $Y\ten Z$ 分解成两次相邻交换，第二式从另一侧做同样的事。将被省略的结合约束补回去，就得到两个六边形。带有辫结构的幺半范畴称为辫幺半范畴。
+
+\subt{两次交换是否回到原处}
+若对所有 $X,Y$ 还满足
+\[
+ c_{Y,X}c_{X,Y}=\id_{X\ten Y},
+\]
+就称 $c$ 为对称结构，所得范畴称为对称幺半范畴。在模范畴中，$x\ten y\mapsto y\ten x$ 给出标准对称。两个六边形和两次交换的等式都可直接在纯张量上验证。
+
+\subt{为什么交换顺序只取决于排列}
+在三个因子 $X,Y,Z$ 上，把交换相邻位置的操作分别写成 $\sigma_1,\sigma_2$。把 $c_{X,Y}$ 作为一支箭头代入 $c_{-,Z}$ 的自然性，得到
+\[
+ c_{Y\ten X,Z}(c_{X,Y}\ten\id_Z)
+ =(\id_Z\ten c_{X,Y})c_{X\ten Y,Z}.
+\]
+用第二个六边形展开两边，便是辫关系 $\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2$。相隔至少两个位置的交换由双函子性可交换。若再有 $\sigma_i^2=1$，这些正是对称群的相邻换位关系。因此在对称情形，给定各位置的排列就确定了相应结构箭头。两个位置上的对象即使相同，也仍要区分交换与恒等。
+
+\unitpage{5\quad 分次向量空间中的交换因子}
+取 $\Z$ 分次向量空间 $V=\bigoplus_{p\in\Z}V^p$，态射保持次数。定义张量积与单位为
+\[
+ (V\ten W)^n=\bigoplus_{p+q=n}V^p\ten_k W^q,\qquad
+ \Uobj=k\text{ 集中在零次}.
+\]
+标准结合约束保持总次数。给定非零标量 $t\in k^\times$，对齐次元素 $v\in V^p,w\in W^q$ 规定
+\[
+ c^t_{V,W}(v\ten w)=t^{pq}\,w\ten v.
+\]
+保持次数的映射不改变系数 $t^{pq}$，故这族映射自然。逆映射在相应分量上用 $t^{-pq}$ 乘交换映射即可。
+
+\subt{六边形变成指数的加法}
+若第三个向量的次数为 $r$，两个六边形分别化为
+\[
+ t^{p(q+r)}=t^{pq}t^{pr},\qquad
+ t^{(p+q)r}=t^{pr}t^{qr}.
+\]
+因此每个这样的 $t$ 都给出辫结构。交换两次则得到
+\[
+ c^t_{W,V}c^t_{V,W}(v\ten w)=t^{2pq}v\ten w.
+\]
+令 $p=q=1$ 即知它是对称结构当且仅当 $t^2=1$。例如在实数域上取 $t=2$，交换两个一次向量再交换回来，会得到原向量张量的四倍。
+
+\subt{两个不同的对称结构}
+取 $t=1$ 时就是通常的交换。取 $t=-1$ 时得到 Koszul 符号 $(-1)^{pq}$。若特征不为二，令 $L$ 是集中在一次的一维空间，则后一种对称满足
+\[
+ c^{t}_{L,L}(v\ten v)=-v\ten v.
+\]
+这里取 $t=-1$。下文直接把带符号的交换记作 $c$。它的平方仍然是恒等。第 17 页将看到，复形上的微分与这种符号有直接关系。
+
+\unitpage{6\quad 幺半函子怎样比较两种张量积}
+设 $\C,\D$ 都是幺半范畴。一个松幺半函子由函子 $F:\C\to\D$、一族自然态射 $\phi_{X,Y}$ 和一支单位态射 $\phi_0$ 组成，方向为
+\[
+ \phi_{X,Y}:FX\ten FY\to F(X\ten Y),\qquad
+ \phi_0:\Uobj_\D\to F(\Uobj_\C).
+\]
+它们应与结合和单位约束相容。省略两边范畴中的结构同构及其在 $F$ 下的像，条件为
+\[
+\begin{aligned}
+ \phi_{X\ten Y,Z}(\phi_{X,Y}\ten\id)&=
+ \phi_{X,Y\ten Z}(\id\ten\phi_{Y,Z}),\\
+ \phi_{\Uobj,X}(\phi_0\ten\id)&=\id_{FX},\qquad
+ \phi_{X,\Uobj}(\id\ten\phi_0)=\id_{FX}.
+\end{aligned}
+\]
+若比较箭头全可逆，称为强幺半函子。若全为恒等，称为严格幺半函子。将比较箭头的方向反过来，并写出相应的对偶条件，得到余松幺半函子。
+
+\subt{与交换相容}
+在对称幺半范畴间，若下图交换，就说该结构还保持对称性
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ FX\ten FY\arrow[r,"{\phi_{X,Y}}"]\arrow[d,swap,"{c^\D_{FX,FY}}"]&
+ F(X\ten Y)\arrow[d,"{F(c^\C_{X,Y})}"]\\
+ FY\ten FX\arrow[r,swap,"{\phi_{Y,X}}"]&F(Y\ten X).
+\end{tikzcd}
+\]
+例如将分次向量空间忘掉次数，底层空间的张量与分次张量的底层空间有典范同构。若源端使用带符号交换，靶端使用普通交换，在特征不为二时，这个强幺半结构不保持对称性。取两个一次向量便可看出负号的差异。
+
+两松幺半函子之间的自然变换 $\eta:F\Rightarrow G$ 称为幺半自然变换，若 $\eta_{X\ten Y}\phi^F_{X,Y}=\phi^G_{X,Y}(\eta_X\ten\eta_Y)$ 且 $\eta_{\Uobj}\phi^F_0=\phi^G_0$。若两个强幺半函子互为拟逆且比较自然同构也幺半，就得到幺半等价。
+
+\unitpage{7\quad 在一个范畴内部定义代数与模}
+在幺半范畴中，给定对象 $A$ 和两支箭头
+\[
+ \mu:A\ten A\to A,\qquad \eta:\Uobj\to A.
+\]
+若在约定的结构同构下满足
+\[
+ \mu(\mu\ten\id_A)=\mu(\id_A\ten\mu),\qquad
+ \mu(\eta\ten\id_A)=\id_A=\mu(\id_A\ten\eta),
+\]
+就称 $(A,\mu,\eta)$ 为幺半群对象，也常称为代数对象。若还有辫结构，则可要求 $\mu c_{A,A}=\mu$，称为交换代数对象。
+
+\subt{同一组等式在不同范畴中表示什么}
+在 $(\Set,\times,\{*\})$ 中，$\eta$ 选出一个元素，$\mu$ 给出二元运算，以上等式正是普通幺半群的公理。在 $(\Vect,\ten,k)$ 中，$\mu$ 相当于一个双线性乘法，$\eta(1)$ 为单位元，得到含幺结合 $k$ 代数。这里允许非交换代数。
+
+若改用带符号交换的分次向量空间，交换条件在齐次元素上读作
+\[
+ ab=(-1)^{pq}ba,\qquad a\in A^p,\quad b\in A^q.
+\]
+若 $a$ 为奇次元素，就有 $2a^2=0$。在特征不为二的域上得到 $a^2=0$。在特征二时，这一步不能推出平方为零。
+
+\subt{模对象与自由模}
+左 $A$ 模是带有作用 $\ell:A\ten M\to M$ 的对象，满足
+\[
+ \ell(\mu\ten\id_M)=\ell(\id_A\ten\ell),\qquad
+ \ell(\eta\ten\id_M)=\id_M.
+\]
+模态射要求与作用交换。在 $A\ten X$ 上取作用 $\mu\ten\id_X$。对任意左模 $M$，沿 $\eta\ten\id_X$ 预复合得到自然双射
+\[
+ \Hom_{A\text{-}\mathbf{Mod}(\C)}(A\ten X,M)\cong\Hom_\C(X,M).
+\]
+其逆把 $g$ 送到 $\ell(\id_A\ten g)$。作用的结合律保证它是模态射，单位律与模态射条件保证两次转换互逆。这就是第五讲自由构造的一个共同形式。
+
+\unitpage{8\quad 扩张标量和限制标量的差别}
+令 $\varphi:R\to S$ 为交换幺环同态。第五讲构造的扩张标量函子 $E(M)=S\ten_R M$ 左伴随于限制标量函子 $U$。现在给源、靶模范畴分别配上自己的张量积。
+
+\subt{扩张标量保持张量积}
+有典范 $S$ 线性映射
+\[
+\begin{aligned}
+ (S\ten_R M)\ten_S(S\ten_R N)&\longrightarrow S\ten_R(M\ten_R N),\\
+ (s\ten m)\ten(t\ten n)&\longmapsto st\ten(m\ten n).
+\end{aligned}
+\]
+外层的 $S$ 平衡关系对应于 $srt=s(rt)$，其中 $r\in S$。内层的 $R$ 平衡关系由 $\varphi$ 和 $S$ 的交换性保证。逆映射将 $s\ten(m\ten n)$ 送到 $(s\ten m)\ten(1\ten n)$，两次复合在纯张量上都是恒等。
+
+单位比较 $S\to S\ten_R R$ 把 $s$ 送到 $s\ten1$。对三个因子，先合并哪两个标量最后都得到它们的乘积。单位与对称条件也分别来自乘法单位律与交换律。因此 $E$ 是强对称幺半函子。
+
+\subt{限制标量给出另一种比较}
+对 $S$ 模 $P,Q$，限制标量有自然映射
+\[
+ U(P)\ten_R U(Q)\longrightarrow U(P\ten_S Q),\qquad
+ p\ten_R q\longmapsto p\ten_S q.
+\]
+单位比较是 $\varphi:R\to U(S)$。在纯张量上验证可知它们给出松对称幺半结构。若 $R=\mathbb R$、$S=\mathbb C$ 且 $P=Q=\mathbb C$，左边实维数为四，右边为二，这个比较映射就不可逆。
+
+\subt{为什么松结构也有用}
+若 $(A,\mu,\eta)$ 是代数对象，松幺半函子给出新乘法 $F(\mu)\phi_{A,A}$ 和新单位 $F(\eta)\phi_0$。结合与单位公理由第 7 页的相容条件保证。对上面的 $U$，这正是把一个 $S$ 代数看成 $R$ 代数。
+
+\unitpage{9\quad 闭结构与内部 Hom}
+设 $\C$ 为对称幺半范畴。若对每个 $X$，函子 $(-)\ten X$ 都有右伴随，记作 $[X,-]$，就称 $\C$ 为闭对称幺半范畴。也就是说，有自然双射
+\[
+ \Hom_\C(T\ten X,Y)\cong\Hom_\C(T,[X,Y]).
+\]
+$[X,Y]$ 是 $\C$ 中的对象，称为内部 Hom。这里方括号内是两个对象，区别于第二讲以两个范畴为参数的函子范畴记号。
+
+\subt{评价、转置与复合}
+取 $T=[X,Y]$，把恒等映射逆转置，得到评价映射
+\[
+ \ev_{X,Y}:[X,Y]\ten X\to Y.
+\]
+给定 $u:T\ten X\to Y$，其转置 $\widehat u:T\to[X,Y]$ 由等式 $\ev_{X,Y}(\widehat u\ten\id_X)=u$ 唯一刻画。将两次评价接起来
+\[
+ [Y,Z]\ten[X,Y]\ten X
+ \xrightarrow{\id\ten\ev_{X,Y}}[Y,Z]\ten Y
+ \xrightarrow{\ev_{Y,Z}} Z,
+\]
+再对最后一个 $X$ 转置，就得到内部复合 $[Y,Z]\ten[X,Y]\to[X,Z]$。令 $T=\Uobj$ 则得 $\Hom_\C(\Uobj,[X,Y])\cong\Hom_\C(X,Y)$。
+
+\subt{两个熟悉的模型}
+在集合的笛卡儿积下，$[X,Y]$ 是函数集。双射把二元函数 $u(t,x)$ 看作随 $t$ 变化的一族函数。在 $\Mod$ 中，$[X,Y]=\Hom_R(X,Y)$ 带逐点模结构。此时双射就是第五讲中的张量与 Hom 伴随。
+
+令 $X^*=[X,\Uobj]$。用交换和评价把 $X^*\ten Y\ten X$ 映到 $Y$，转置得到比较箭头
+\[
+ X^*\ten Y\longrightarrow[X,Y].
+\]
+在向量空间中它将 $\ell\ten y$ 送到 $x\mapsto\ell(x)y$。张量是纯张量的有限和，所以其像只含有限秩映射。取无限维的 $Y=X$，恒等映射不在像中。接下来要找的对偶条件恰好能使这个比较成为同构。
+
+\unitpage{10\quad 对偶对象与两条三角恒等式}
+在幺半范畴中，若有对象 $X\dual$ 及箭头
+\[
+ e:X\dual\ten X\to\Uobj,\qquad b:\Uobj\to X\ten X\dual
+\]
+满足下列两条恒等式，就称 $X\dual$ 为 $X$ 的左对偶，称 $e,b$ 为评价与余评价。本文用评价时对偶所在的一侧命名。
+\[
+\begin{aligned}
+ (\id_X\ten e)(b\ten\id_X)&=\id_X,\\
+ (e\ten\id_{X\dual})(\id_{X\dual}\ten b)&=\id_{X\dual}.
+\end{aligned}
+\]
+右对偶的评价为 $X\ten{}^\vee X\to\Uobj$，余评价为 $\Uobj\to{}^\vee X\ten X$，满足反向排列的两式。每个对象都有左右对偶的幺半范畴称为刚性幺半范畴。在对称情形，用交换箭头反转评价与余评价的因子次序，就能把左对偶变成右对偶。
+
+\subt{对偶怎样给出伴随}
+对 $f:T\ten X\to Y$ 和 $g:T\to Y\ten X\dual$，分别定义
+\[
+ \Phi(f)=(f\ten\id_{X\dual})(\id_T\ten b),\qquad
+ \Psi(g)=(\id_Y\ten e)(g\ten\id_X).
+\]
+代入计算，$\Psi\Phi(f)$ 中作用在 $X$ 上的部分为 $(\id_X\ten e)(b\ten\id_X)=\id_X$。同理 $\Phi\Psi(g)=g$ 来自第二条恒等式。因此
+\[
+ (-)\ten X\dashv(-)\ten X\dual.
+\]
+在闭对称幺半范畴中，右伴随的唯一性给出 $[X,Y]\cong Y\ten X\dual$。取 $Y=\Uobj$ 得 $X^*\cong X\dual$。在上述识别下，逆同构就是上一页的比较箭头预复合一次交换。
+
+对偶对象的选择也由此受到限制。若有两份左对偶，分别取右伴随间与余单位相容的自然同构，再在 $\Uobj$ 处取值，便得到保持对偶数据的同构。它由评价所确定的转置关系唯一决定。
+
+\unitpage{11\quad 哪些模有对偶}
+\key{定理}在 $(\Mod,\ten_R,R)$ 中，$M$ 有对偶当且仅当 $M$ 是有限生成投射模。特别地，向量空间有对偶对象当且仅当维数有限。
+
+\subt{从余评价中读出有限组坐标}
+若 $M$ 有对偶 $D$，把余评价在 $1$ 处的值写成
+\[
+ b(1)=\sum_{j=1}^n m_j\ten d_j,\qquad
+ \ell_j(m)=e(d_j\ten m).
+\]
+张量积中的每个元素都是有限和。第一条三角恒等式给出
+\[
+ m=\sum_{j=1}^n m_j\ell_j(m)\qquad(m\in M).
+\]
+所以 $M\to R^n$，$m\mapsto(\ell_j(m))_j$，与 $R^n\to M$，$(a_j)\mapsto\sum_j a_jm_j$，按此顺序复合是恒等。故 $M$ 是有限自由模的直和因子，因而有限生成且投射。投射性也可直接看出，先在自由模上提升，再限制到该直和因子。
+
+\subt{从分裂构造余评价}
+反过来，选满射 $\pi:R^n\to M$，由投射性选取截面 $s$。令 $m_j$ 为第 $j$ 个标准基向量在 $\pi$ 下的像，$\ell_j$ 为 $s$ 的第 $j$ 个坐标。于是 $\pi s=\id_M$ 给出上面的展开式。
+
+取 $D=M^*=\Hom_R(M,R)$，令 $e$ 为通常的评价，$b(1)=\sum_jm_j\ten\ell_j$。第一条恒等式就是展开式。对任意 $\ell\in M^*$，将 $\ell$ 作用到展开式上得到 $\ell=\sum_j\ell(m_j)\ell_j$，这正是第二条恒等式。
+
+\subt{有限维空间中的无基性}
+取一组基 $v_j$ 与对偶基 $v_j^*$，便有 $b(1)=\sum_j v_j\ten v_j^*$。虽然公式用到基，这个张量在 $V\ten V^*\cong\End_k(V)$ 下对应 $\id_V$，因而与基无关。无限维空间仍有代数对偶空间，但不存在满足两条恒等式的余评价。
+
+\unitpage{12\quad 对称幺半范畴中的迹}
+若 $X$ 有对偶，对任意 $f:X\to X$，定义其范畴迹为下列复合
+\[
+ \Uobj\xrightarrow{b}X\ten X\dual
+ \xrightarrow{f\ten\id}X\ten X\dual
+ \xrightarrow{c_{X,X\dual}}X\dual\ten X
+ \xrightarrow{e}\Uobj.
+\]
+因此 $\tr(f)$ 是 $\End(\Uobj)$ 的元素。令 $\dim_\C X=\tr(\id_X)$，称为范畴维数。这里交换箭头把余评价产生的次序调整到评价所需的次序，使用了选定的对称结构。
+
+\subt{普通迹如何出现}
+在有限维向量空间中，沿上式追踪 $1$，得到
+\[
+ 1\longmapsto\sum_jv_j\ten v_j^*
+ \longmapsto\sum_jf(v_j)\ten v_j^*
+ \longmapsto\sum_jv_j^*\ten f(v_j)
+ \longmapsto\sum_jv_j^*(f(v_j)).
+\]
+末项正是矩阵对角元的和。特别地，维数在 $k$ 中的值是 $(\dim_k V)1_k$，在正特征下它可能为零，即使 $V$ 非零。
+
+\subt{交换规则改变维数}
+设 $V=V^{\bar0}\oplus V^{\bar1}$ 是有限维超向量空间，即按 $\Z/2\Z$ 分次的向量空间，态射保持分次。取带符号交换。齐次基向量和相应对偶基向量的奇偶性相同，评价、余评价仍取通常公式。交换时偶基贡献正号，奇基贡献负号。因此
+\[
+ \tr(f)=\tr(f|_{V^{\bar0}})-\tr(f|_{V^{\bar1}}),\qquad
+ \dim_\C V=(\dim_k V^{\bar0}-\dim_k V^{\bar1})1_k.
+\]
+这就是超迹与超维数。若改用普通交换，同一个分次空间的范畴维数便成为两部分维数之和。比如在特征零时，一条奇直线的超维数为 $-1$，而两条奇直线的张量积是偶直线，超维数为 $1$。
+
+\unitpage{13\quad “张量范畴”还要求哪些条件}
+“张量范畴”在不同课题中有几种用法。有的作者用它泛指带张量运算的幺半范畴，有的在代数几何中默认张量是对称的。为便于比较表示论中的例子，本讲后半采用下列较窄的约定，并单独说明是否对称。
+
+\key{本讲的约定}$k$ 上的张量范畴是本质小的 $k$ 线性阿贝尔范畴，配有刚性幺半结构。要求张量双函子对态射分别 $k$ 线性，每个态射空间有限维，每个对象有有限长度，单位对象单且 $k\to\End(\Uobj)$ 为同构。称对象单，是指它非零且没有非零真子对象。有限长度指有一条从零到该对象的有限子对象链，各相邻商都是单对象。
+
+这里 $k$ 线性指态射集为 $k$ 向量空间，复合分别线性。本质小指可选出集合大小的一族对象代表所有同构类。若再给出对称结构，就称为对称张量范畴。有限维向量空间是基本例子。
+
+\subt{为什么逐个因子张量是正合函子}
+固定 $X$。第 11 页的左对偶给出 $(-)\ten X$ 的右伴随 $(-)\ten X\dual$。右对偶 $\,{}^\vee X$ 的定义又说明 $X$ 是它的左对偶，因此
+\[
+ (-)\ten{}^\vee X\ \dashv\ (-)\ten X\ \dashv\ (-)\ten X\dual.
+\]
+中间函子加性，既是左伴随又是右伴随。由第五、六讲，它保持核与余核，因而正合。同样从另一侧张量也正合。这个推理只用刚性和加性，没有用交换。
+
+\subt{几个边界例子}
+所有向量空间组成的范畴有对称张量积与内部 Hom，但无限维空间不可对偶。有限生成投射 $R$ 模都可对偶，然而组成的满子范畴未必阿贝尔。例如有限生成自由阿贝尔群中，乘二 $\Z\to\Z$ 既单又满却不可逆，满性来自靶群无挠。第六讲的论证在这里仍适用。
+
+因此使用“张量范畴”一词时，需要先核对作者是否假设阿贝尔性、刚性、对称性以及哪些有限性条件。
+
+\unitpage{14\quad 有限群表示给出的对称张量范畴}
+设 $G$ 是有限群，$\Rep_k(G)$ 的对象为有限维 $k$ 表示，态射为交织映射。核与商继承群作用，故它是阿贝尔范畴。非零真子表示的维数严格下降，因而每个对象长度有限。态射空间是有限维线性映射空间的子空间。
+
+\subt{同一个群元素作用于两个因子}
+在 $V\ten_k W$ 上规定
+\[
+ g(v\ten w)=(gv)\ten(gw).
+\]
+若 $f,h$ 分别为交织映射，则 $f\ten h$ 也与该作用交换。单位是带平凡作用的 $k$。普通的结合、单位和交换映射都是交织映射，故给出对称幺半结构。
+
+为使评价与群作用相容，给 $V^*$ 规定对偶作用
+\[
+ (g\ell)(v)=\ell(g^{-1}v).
+\]
+这保证 $(g\ell)(gv)=\ell(v)$。在 $V\ten V^*\cong\End_k(V)$ 下，群作用成为 $T\mapsto gTg^{-1}$，故余评价对应的恒等映射也被固定。于是每个表示都可对偶。单位是一维单对象，且其自同态环为 $k$。选择各维数的矩阵表示可得到集合大小的代表，因此第 14 页的条件全部满足。
+
+\subt{单位对象选出的恰是固定向量}
+交织映射 $k\to V$ 由 $1$ 的像决定，而这个像必须被所有群元素固定。反过来每个固定向量都给出交织映射。因此有自然同构
+\[
+ \Hom_G(k,V)\cong V^G,\qquad
+ \Hom_G(V,W)\cong(W\ten V^*)^G.
+\]
+第二式来自对偶伴随，把一支映射看成一个不变张量。
+
+\subt{刚性不保证短正合列分裂}
+在特征 $p$ 的域上，让阶为 $p$ 的循环群生成元在 $k^2$ 上作用为 $e_1\mapsto e_1$、$e_2\mapsto e_2+e_1$。作用 $p$ 次得到恒等。子表示 $ke_1$ 与商都是平凡表示，但 $e_2+ae_1$ 从来不是固定向量，故商映射没有交织截面。
+
+\unitpage{15\quad 一个不存在辫结构的张量范畴}
+上一页把群作用在线性空间上。现在仍取有限群 $G$，改为用群元素给向量标记次数。设对象为有限维分次向量空间
+\[
+ V=\bigoplus_{g\in G}V_g,\qquad
+ (V\ten W)_s=\bigoplus_{gh=s}V_g\ten_k W_h.
+\]
+映射保持次数。令 $k_g$ 表示只在 $g$ 次有一维的对象。则 $k_g\ten k_h\cong k_{gh}$，单位对象是 $k_e$，其中 $e$ 为群单位元。结合约束保持次数，正因为 $(gh)r=g(hr)$。
+
+\subt{先验证对偶存在}
+规定 $(V\dual)_g=(V_{g^{-1}})^*$。评价只在互逆的两个次数上可能非零，故取值于单位对象。按各齐次分量分别选基，余评价在每个分量上取基与对偶基配对的张量和，每项的次数都是 $gg^{-1}=e$。这便给出左对偶。反过来排列评价和余评价的因子，因 $g^{-1}g=e$ 也得到右对偶。两条恒等式在各分量上就是有限维空间中的公式。
+
+核、余核与直和都逐次数计算，每个对象是有限多个 $k_g$ 的直和。因而这是第 14 页意义下的张量范畴，并且所有短正合列都分裂。
+
+\subt{再看交换是否可能}
+若 $G$ 非交换，取 $g,h$ 满足 $gh\ne hg$。若有辫结构，其中一个分量必须是同构
+\[
+ k_{gh}\cong k_g\ten k_h
+ \xrightarrow{c_{k_g,k_h}} k_h\ten k_g\cong k_{hg}.
+\]
+然而两边的非零分量在不同次数，唯一保持次数的线性映射是零。这就排除了任意辫结构。具体可以取三次对称群 $S_3$ 中的 $g=(12)$、$h=(23)$。
+
+这个例子与上一页互相补充。群表示的普通张量积有对称性，但正合列可能不分裂。非交换群分次的例子中，正合列全部分裂，却连辫结构也不存在。判断这些性质需要分别检查。
+
+\unitpage{16\quad 复形的张量积与 Koszul 符号}
+沿用第八讲的上链记号，设 $X,Y$ 为 $R$ 模复形。按总次数定义
+\[
+ (X\ten_R Y)^n=\bigoplus_{p+q=n}X^p\ten_R Y^q,\qquad
+ d(x\ten y)=d_Xx\ten y+(-1)^p x\ten d_Yy,
+\]
+其中 $x\in X^p$、$y\in Y^q$。直接再作用一次微分，得到
+\[
+ d^2(x\ten y)=d_X^2x\ten y+
+ \big((-1)^{p+1}+(-1)^p\big)d_Xx\ten d_Yy+x\ten d_Y^2y=0.
+\]
+负号使两个交叉项抵消。对三个因子应用同一公式，无论怎样放括号，微分依次作用于三个因子的系数都是 $1,(-1)^p,(-1)^{p+q}$。因此通常的结合约束是复形映射。单位为集中在零次的 $R$。
+
+\subt{交换还要与微分交换}
+取 $c(x\ten y)=(-1)^{pq}y\ten x$。沿两条路径计算
+\[
+\begin{aligned}
+ dc(x\ten y)
+ &=(-1)^{pq}d_Yy\ten x+(-1)^{pq+q}y\ten d_Xx,\\
+ cd(x\ten y)
+ &=(-1)^{(p+1)q}y\ten d_Xx
+   +(-1)^{p+p(q+1)}d_Yy\ten x .
+\end{aligned}
+\]
+对应系数相同，故 $c$ 是复形映射。第 6 页已验证六边形和对称条件，因而复形范畴是对称幺半的。
+
+\subt{移位后的单位会发生什么}
+$R[1]$ 的生成元在 $-1$ 次，所以 $R[1]\ten_R R[1]\cong R[2]$ 上的交换是乘 $-1$。更一般地，交换 $R[m]$ 与 $R[n]$ 给出符号 $(-1)^{mn}$。这说明对称结构允许一个对象与自身交换时出现负号。
+
+若 $A$ 是复形范畴中的代数对象，乘法是复形映射的条件就成为 $d(ab)=d(a)b+(-1)^{|a|}a\,d(b)$，其中 $a$ 齐次，$|a|$ 为它的次数。这样的代数称为微分分次代数。
+
+\unitpage{17\quad 从同伦范畴到导出张量积}
+若 $f-g=dh+hd$ 是上链同伦，固定复形 $Y$，取 $H(x\ten y)=h(x)\ten y$。由于 $h$ 降一次，$dH+Hd$ 中含 $h(x)\ten d_Yy$ 的两项系数分别为 $(-1)^{p-1}$ 与 $(-1)^p$，相加为零。因此
+\[
+ f\ten\id_Y-g\ten\id_Y=dH+Hd.
+\]
+另一侧可用对称结构处理。于是张量积能在同伦范畴 $\Kcat(\Mod)$ 上定义。
+
+\subt{为什么还要替换复形}
+令 $M=\Z/2\Z$，取拟同构 $P\to M$，其中 $P$ 是 $-1,0$ 次上的 $\Z\xrightarrow{2}\Z$。直接与 $M$ 张量，左边在 $-1$ 次的上同调为 $M$，右边为零。所以普通张量积不能直接在一般模的导出范畴上按代表元计算。
+
+第八讲已经证明，$\Dcat^-(\Mod)$ 等价于上有界逐项投射复形的同伦范畴。对其中的 $X,Y$ 选择这样的替代 $P_X,P_Y$，定义
+\[
+ X\ten_R^{\mathbf L}Y\ \simeq\ P_X\ten_R P_Y.
+\]
+这个做法确实给出对称幺半结构。两个投射模的张量积是投射模，因为各自都是自由模的直和因子，张量后仍是自由模的直和因子。若两复形分别在 $a,b$ 次以上为零，则总次数 $n$ 处只有 $n-b\le p\le a$ 这些项，且 $n>a+b$ 时全为零。故上有界逐项投射复形对张量封闭。
+
+替代之间的同伦等价在张量后仍是同伦等价。利用上述范畴等价，可以把结合、单位、对称约束一起搬到 $\Dcat^-(\Mod)$，单位为 $R[0]$。
+
+例如 $P\ten_\Z P$ 在 $-2,-1,0$ 次为 $\Z\to\Z^2\to\Z$。按 $(-1,0),(0,-1)$ 排列中间项，两支微分分别为 $(-2,2)^{\mathsf T}$ 和 $(2,2)$，故 $H^{-1}\cong M$、$H^0\cong M$，其余为零。这与第七讲只解消一个模的计算一致。
+
+\unitpage{18\quad 向量丛的对偶与几何中的张量}
+设 $S$ 是拓扑空间，考虑其上有限秩实向量丛，态射为覆盖 $\id_S$ 的连续丛映射，在每条纤维上线性。对两个向量丛 $E,F$，希望得到满足
+\[
+ (E\ten F)_x=E_x\ten_{\mathbb R} F_x
+\]
+的向量丛。还要说明这些纤维怎样随 $x$ 连续地变化。
+
+\subt{从局部坐标拼出张量积}
+选共同的局部平凡化覆盖 $(U_i)$，过渡矩阵分别为 $g_{ij},h_{ij}$，从第 $j$ 套坐标换到第 $i$ 套坐标。在张量积上取过渡矩阵 $g_{ij}\ten h_{ij}$。它的矩阵元是原矩阵元的乘积，因而连续。在三重交上，
+\[
+ (g_{ij}\ten h_{ij})(g_{j\ell}\ten h_{j\ell})
+ =(g_{ij}g_{j\ell})\ten(h_{ij}h_{j\ell})=g_{i\ell}\ten h_{i\ell}.
+\]
+故各片可以粘合。换平凡化时，同一条双函子公式给出坐标变换间的相容性。结合和交换映射在每片上取向量空间的标准公式，自然性保证它们也能粘合。单位对象是平凡线丛 $S\times\mathbb R$。
+
+\subt{没有全局基也能作余评价}
+对偶丛的过渡矩阵取 $(g_{ij}^{-1})^{\mathsf T}$，使每片的评价相容。余评价在局部基 $e_a$ 下由 $\sum_a e_a\ten e_a^*$ 给出。第 12 页说明这个张量对应于恒等映射，所以换基后不变，各片给出的余评价能粘合成全局丛映射。两条三角恒等式可以逐纤维检查。
+
+由此得到刚性的对称幺半范畴。对丛自映射 $f$，其迹是单位线丛的自态射，等价于连续函数 $x\mapsto\tr(f_x)$。取恒等映射便得到秩函数。若允许秩局部常值，这个函数可以随底空间的连通分支变化。
+
+若 $S=\mathbb R$，单位对象的自态射环是 $C(\mathbb R,\mathbb R)$，远大于标量域。因此这个几何例子不满足第 14 页的窄义张量范畴约定。
+
+\unitpage{19\quad 张量积与第五讲的两种伴随}
+固定一个因子 $X$ 后，什么时候可以把它从 Hom 的源移到靶？下面三种情形可以用来判断具体问题中该选哪一种公式。
+
+\subt{第一种，保留内部 Hom}
+对任意 $R$ 模 $X$ 都有
+\[
+ \Hom_R(T\ten_R X,Y)\cong\Hom_R(T,\Hom_R(X,Y)).
+\]
+例如 $X=\Z/2\Z$、$R=\Z$ 时，内部 Hom 可识别为 $Y$ 中被 $2$ 消去的子群。取 $Y=\Z$，这个子群为零。取 $Y=\Z/2\Z$，这个子群却等于整个 $Y$。因此不能把内部 Hom 一律改写成 $Y\ten_\Z X^*$，因为此处 $X^*=0$。
+
+\subt{第二种，用对偶把 Hom 改写成张量积}
+若 $X$ 有左对偶，第 11 页给出
+\[
+ \Hom_\C(T\ten X,Y)\cong\Hom_\C(T,Y\ten X\dual).
+\]
+在有限维表示中，取 $T=\Uobj$ 就把交织映射化为不变张量。在向量丛中，同一个对应把丛映射 $E\to F$ 化为 $F\ten E\dual$ 的连续截面，因为从平凡线丛出发的丛映射由常值截面 $1$ 的像决定。
+
+\subt{第三种，改变标量环}
+若问题给出的是 $R\to S$ 和一个 $S$ 模 $N$，则第五讲的相应公式为
+\[
+ \Hom_S(S\ten_R M,N)\cong\Hom_R(M,U(N)).
+\]
+这里左右两端工作的模范畴不同。第 9 页又说明，扩张标量时两个模的张量可以先在 $R$ 上做，也可以把两者都扩张到 $S$ 上再做。两种次序之间的典范同构来自强幺半结构。
+
+开篇的直和与张量积都可以给出对称幺半结构。到这里还可以看出更细的差别。在向量空间的直和结构中，单位是零，评价和余评价只能是零映射。第一条三角恒等式便迫使可对偶对象为零。换用张量积，所有有限维空间都可对偶，于是才有熟悉的迹和维数。
+\end{document}
