@@ -1,0 +1,501 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第十五讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\color{ink}第十五讲　Kähler 微分、余切复形与导出变形理论}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\RH}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\dtens}{\otimes^{\mathbf L}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第十五讲\quad Kähler 微分、余切复形与导出变形理论}
+
+在平面中，同一条直线可以写成 $y=0$，也可以写成方程组 $y=xy=0$。在原点计算雅可比矩阵，第一种写法给出满射 $k^2\to k$，第二种写法却给出
+\[
+ k^2\longrightarrow k^2,\qquad (u,v)\longmapsto(v,0).
+\]
+第十四讲已经说明，第二个余核中多出的一维永远收不到非零的提升障碍。有没有一种计算，能在一开始就识别两条方程的依赖关系？
+
+\subt{从方程表转向理想}
+令 $P=k[x,y]$，$J=(y,xy)$，$B=P/J$。在 $J/J^2$ 中有
+\[
+ [xy]=x[y].
+\]
+所以这个 $B$ 模只需一个生成元。沿着原点再取纤维，$[xy]$ 就变为零。若把每条方程分别当成独立的基向量，这个关系就被漏掉了。
+
+还有相反的风险。若把所有关系都微分以后只取余核，某些在一阶计算中消失的关系，到了提升问题中又会起作用。本讲将保留从关系到微分的映射，再解释何时还要继续向左延伸这个复形。
+
+\subt{本讲的约定}
+环均为含幺交换环。先对一般环同态 $A\to B$ 工作，涉及具体几何例子时以域 $k$ 为底。采用上同调次数，微分升一次，$K[1]^i=K^{i+1}$。模放在零次，所以 $M[1]$ 位于 $-1$ 次。对于复形 $K$，约定
+\[
+ \Ext_B^i(K,M)=\Hom_{\Dcat(B)}(K,M[i])=H^i\RH_B(K,M).
+\]
+最后几页讨论导出参数和微分分次李代数，届时会明确指出特征零假设。
+
+\unitpage{1\quad Kähler 微分表示导子}
+取 $B$ 模 $M$。一个 $A$ 导子是加法映射 $\delta:B\to M$，它在 $A$ 的像上为零，且满足
+\[
+ \delta(bb')=b\delta(b')+b'\delta(b).
+\]
+这样的映射自动 $A$ 线性，组成 $B$ 模 $\Der_A(B,M)$。允许目标 $M$ 变化，就得到一个协变函子。
+
+\subt{构造泛导子}
+取以符号 $db$（$b\in B$）为基的自由 $B$ 模，除去下列关系生成的子模，其中 $a$ 来自底环：
+\[
+ d(b+b')-db-db',\qquad d(bb')-b\,db'-b'\,db,\qquad da .
+\]
+所得模记为 $\Omega^1_{B/A}$，映射 $d:b\mapsto db$ 称为泛导子。给定导子 $\delta$，规则 $db\mapsto\delta(b)$ 唯一延拓成自由模上的线性映射，且恰好消去上述关系。因此有关于 $M$ 自然的同构
+\[
+ \Hom_B(\Omega^1_{B/A},M)\xrightarrow{\sim}\Der_A(B,M),
+ \qquad u\longmapsto u\circ d.
+\]
+这个泛性质将微分模连同泛导子确定到唯一同构。
+
+\subt{为什么导子描述一阶变化}
+令 $B\oplus M$ 带乘法 $(b,m)(b',m')=(bb',bm'+b'm)$，把 $A$ 映入第一项。投影到 $B$ 的一个 $A$ 代数截面必形如 $b\mapsto(b,\delta(b))$。保持加法、乘法及底环，恰好等价于 $\delta$ 为 $A$ 导子。
+
+更一般地，若 $f:B\to C$ 是 $A$ 代数映射，$N$ 是 $C$ 模，提升 $f$ 到 $C\oplus N$ 相当于给出 $B\to N$ 的导子，其中 $B$ 经 $f$ 作用。若目标扩张没有指定分裂，就未必能选到第一个提升。此时仍可用导子比较两个已有的提升。
+
+\unitpage{2\quad 从生成元和关系计算微分}
+对 $P=A[x_1,\ldots,x_n]$，导子由 $x_i$ 的像任意且唯一地决定。反复使用 Leibniz 法则便有
+\[
+ \Omega^1_{P/A}=\bigoplus_i P\,dx_i,\qquad
+ df=\sum_i\frac{\partial f}{\partial x_i}\,dx_i.
+\]
+沿乘法集 $S$ 局部化后，$d(s^{-1})=-s^{-2}ds$，因而每个到 $S^{-1}P$ 模的导子都唯一延拓，得到 $\Omega^1_{S^{-1}P/A}\cong S^{-1}\Omega^1_{P/A}$。相同论证适用于任意代数的局部化。
+
+\subt{商环的余法正合列}
+设 $B=P/J$。对 $f,g\in J$，有 $d(fg)=f\,dg+g\,df$，张量到 $B$ 后为零。又 $d(hf)$ 在张量后等于 $\bar h\,df$，故有 $B$ 线性映射
+\[
+ J/J^2\xrightarrow{\partial}\Omega^1_{P/A}\otimes_P B
+ \longrightarrow\Omega^1_{B/A}\longrightarrow0,\qquad
+ [f]\longmapsto df\otimes1 .
+\]
+其正合性来自泛性质。到任意 $B$ 模的 $P$ 上的 $A$ 导子能经 $B$ 分解，当且仅当它消去 $J$，即对应的线性映射消去 $\im\partial$。所以余核表示 $B$ 的导子函子。左端一般不能添零。
+
+\subt{一个导数为零的关系}
+若 $\operatorname{char}k=p>0$，取 $B=k[z]/(z^p)$。由于 $d(z^p)=0$，$\Omega^1_{B/k}=B\,dz$ 是自由模。但是 $z\mapsto t$ 定义了 $B\to k[t]/(t^p)$，它无法提升到 $k[t]/(t^{p+1})$，因为每个候选 $t+ct^p$ 的 $p$ 次幂都是 $t^p\ne0$。自由的微分模本身不足以推出形式光滑。
+
+\unitpage{3\quad 对角线、余切空间与换底}
+记 $\mu:B\otimes_A B\to B$ 为乘法，$K=\ker\mu$。两个因子给出同一个元素在两份坐标中的取值。取其差并忽略二阶项，得到
+\[
+ d_\Delta(b)=1\otimes b-b\otimes1\bmod K^2 .
+\]
+$K/K^2$ 的 $B$ 模结构由 $\mu$ 给出。把两个差相乘就落入 $K^2$，所以 $d_\Delta$ 满足乘积法则。
+
+\subt{对角线理想的泛性质}
+给定 $\delta\in\Der_A(B,M)$，令 $b\otimes c\mapsto b\,\delta(c)$，线性延拓得映射 $D$。直接在纯张量上计算可知
+\[
+ D(uv)=\mu(u)D(v)+\mu(v)D(u).
+\]
+故限制到 $K$ 后消去 $K^2$，并诱导 $B$ 线性映射 $K/K^2\to M$，把 $d_\Delta(b)$ 送到 $\delta(b)$。因 $K$ 由这些差生成，延拓唯一。这证明 $K/K^2\cong\Omega^1_{B/A}$。几何上，微分模是相对对角线的余法模。
+
+\subt{点处的纤维}
+对 $k$ 代数 $B$ 和 $k$ 有理点 $x:B\to k$，令 $\m=\ker x$。映射 $b\mapsto b-x(b)\bmod\m^2$ 是取值于 $\m/\m^2$ 的导子。它与 $[u]\mapsto du\otimes1$ 诱导互逆同构
+\[
+ \Omega^1_{B/k}\otimes_B k\cong\m/\m^2 .
+\]
+取对偶便恢复第十四讲的切空间。这里使用了剩余域就是底域的条件。
+
+\subt{普通换底}
+给定 $A\to A'$，记 $B'=B\otimes_A A'$。到任意 $B'$ 模的 $A'$ 导子由在 $B$ 上的限制唯一确定，反向用 $\delta(b\otimes a')=a'\delta(b)$ 延拓。因此 $\Omega^1_{B'/A'}\cong\Omega^1_{B/A}\otimes_B B'$，无须平坦假设。
+
+\unitpage{4\quad 保留余法映射得到二项复形}
+对多项式表示 $P\twoheadrightarrow B$，核记为 $J$。将第 3 页的前两项放在 $-1,0$ 次，得到朴素余切复形
+\[
+ N_{B/A}(P)=
+ \bigl[J/J^2\xrightarrow{\partial}\Omega^1_{P/A}\otimes_P B\bigr].
+\]
+零次上同调是 $\Omega^1_{B/A}$，负一次上同调是 $\ker\partial$。保留这个核，便能看见那些微分后消失的关系。
+
+\subt{冗余方程与冗余变量}
+开篇的直线满足 $J=(y)$，$J/J^2$ 以 $[y]$ 为基。复形为
+\[
+ B\cdot[y]\longrightarrow B\,dx\oplus B\,dy,\qquad
+ [y]\longmapsto dy .
+\]
+这里左边仅表示以符号 $[y]$ 为基的自由秩一模。它与右边的 $B\,dy$ 组成可缩直和项，余下的就是零次的 $B\,dx$。以 $y,xy$ 为方程表时，$[xy]=x[y]$ 已在余法模中成立。
+
+一般地，若向 $P$ 添加一个变量 $w$ 及关系 $w-h$，换元 $v=w-h$ 后新核是 $(J,v)$。按 $v$ 的常数项和一次项取系数可得新余法模为 $J/J^2\oplus B\cdot[v]$。新复形只增加 $B\xrightarrow{1}B$ 这一可缩项。用两组变量的并集作为共同表示，就能比较不同的多项式表示。
+
+\subt{两个需要分清的操作}
+若 $J$ 由 $r$ 个元素生成，只能直接得到满射 $B^r\to J/J^2$。把这个满射当成同构会重新引入冗余方程。另一方面，$J/J^2$ 未必投射。要对这个二项复形计算导出张量或导出 Hom，不能一概把两个模都当成自由模。
+
+\unitpage{5\quad 余切复形怎样构造}
+微分是对代数施行的操作。为保留关系之间的相容性，先用自由代数逐层分解 $B$，然后在每一层取微分。这里介绍适用于任意特征的单纯构造。
+
+\subt{一个标准的自由分解}
+设 $G(C)=A[\,X_c\mid c\in C\,]$ 是在 $C$ 的底集合上生成的多项式代数。求值 $e:G(C)\to C$ 把 $X_c$ 送到 $c$，而 $\delta:G(C)\to G^2(C)$ 把 $X_c$ 送到 $X_{X_c}$。这是自由与遗忘伴随产生的余单子。令
+\[
+ P_n=G^{n+1}(B),\quad
+ d_i=G^ieG^{n-i},\quad s_i=G^i\delta G^{n-i}
+ \qquad(0\leq i\leq n).
+\]
+在第零层用 $e$ 增广到 $B$。面映射消去一层括号，退化映射增加一层。忘掉代数结构后，$c\mapsto X_c$ 给出额外退化，故增广在底层单纯集合上是同伦等价。
+
+\subt{逐层微分，再正规化}
+用增广将各层系数送到同一个环 $B$。令 $Q_n=\Omega^1_{P_n/A}\otimes_{P_n}B$，得到单纯 $B$ 模。取正规化复形的一种写法
+\[
+ L_{B/A}^{-n}=Q_n\Big/\sum_{i=0}^{n-1}s_iQ_{n-1},
+ \qquad d=\sum_{i=0}^n(-1)^i d_i\quad(n>0).
+\]
+零次不取商，向右微分为零。单纯恒等式保证退化部分构成子复形，也保证 $d^2=0$。所得导出范畴中的对象称为\textbf{余切复形}。
+
+这里引用自由单纯分解的比较定理，换成其他余纤维化的单纯多项式分解会得到同构的导出对象。只取 $B$ 的底层模的投射分解无法直接完成这个构造，因为每一层都需要代数乘法才能定义泛导子。
+
+\unitpage{6\quad 传递三角与低次截断}
+给定 $A\to B\to C$，普通微分有右正合列
+\[
+ C\otimes_B\Omega^1_{B/A}\longrightarrow\Omega^1_{C/A}
+ \longrightarrow\Omega^1_{C/B}\longrightarrow0 .
+\]
+原因是 $C$ 上的 $A$ 导子成为 $B$ 导子，恰好要求它在 $B$ 的像上为零。左端的核则由更多的上同调信息控制。
+
+\subt{余切复形的基本定理}
+以下使用余切复形的传递三角及满射的低次计算。相容的自由分解给出区别三角
+\[
+ C\dtens_B L_{B/A}\longrightarrow L_{C/A}
+ \longrightarrow L_{C/B}\longrightarrow(C\dtens_B L_{B/A})[1].
+\]
+对任意环映射有 $H^0(L_{B/A})=\Omega^1_{B/A}$。若 $P$ 是多项式代数，则 $L_{P/A}\simeq\Omega^1_{P/A}[0]$。若 $P\twoheadrightarrow B$ 的核为 $J$，则 $H^0(L_{B/P})=0$，$H^{-1}(L_{B/P})\cong J/J^2$。
+
+\subt{怎样读出前面的二项复形}
+把三角用于 $A\to P\to B$。第一项是零次的自由模 $F=\Omega^1_{P/A}\otimes_P B$，长正合列给出
+\[
+ 0\to H^{-1}(L_{B/A})\to J/J^2
+ \xrightarrow{\partial}F\to\Omega^1_{B/A}\to0 .
+\]
+连接映射把 $[f]$ 送到 $df\otimes1$。在复形层次上，将 $L_{B/P}$ 截断到 $(J/J^2)[1]$，保留向 $F[1]$ 的连接映射并取同伦纤维，得到
+\[
+ \tau_{\geq-1}L_{B/A}\simeq [J/J^2\to F].
+\]
+这里使用好截断，负一次项要除去从负二次来的像。对一般商环，负二次及更低次数可能还有信息。直接把完整余切复形定义成右边的二项复形就会漏掉这些信息。
+
+\unitpage{7\quad 正则序列与结点的切复形}
+若 $J=(f_1,\ldots,f_r)$ 由正则序列生成，则 $J/J^2$ 以各个 $[f_i]$ 为基，且正则浸入的余切复形定理给出 $L_{B/P}\simeq(J/J^2)[1]$。因此当 $P=A[x_1,\ldots,x_n]$ 时，完整余切复形可写成
+\[
+ L_{B/A}\simeq[B^r\xrightarrow{J_f^{\,t}}B^n].
+\]
+微分矩阵的第 $i$ 列是 $df_i$ 的坐标。局部完全交情形可以逐开片使用这种表示。光滑映射则有 $L_{B/A}\simeq\Omega^1_{B/A}[0]$，微分模局部自由。平展映射的余切复形为零。
+
+\subt{为什么要先取导出纤维}
+令 $B=k[x,y]/(xy)$。因为 $xy$ 在多项式环中不是零因子，
+\[
+ L_{B/k}\simeq[B\xrightarrow{(y,x)^t}B^2].
+\]
+在 $B$ 中，同时被 $x,y$ 消去的元素属于 $(y)\cap(x)=0$，所以 $H^{-1}(L_{B/k})=0$。然而在原点 $o$ 取导出纤维时，两项都是自由模，直接逐项张量得到
+\[
+ L_{B/k}\dtens_B k(o)\simeq[k\xrightarrow{0}k^2].
+\]
+它的负一次上同调是 $k$。这里 $H^{-1}(L)\otimes_B k(o)$ 与 $H^{-1}(L\dtens_B k(o))$ 不同，差别来自普通张量不保持单射。
+
+\subt{对偶以后}
+记点处的切复形为 $\mathbb T_o=\RH_k(L_{B/k}\dtens_B k(o),k)$。它的零次上同调是 $k^2$，一次上同调是 $k$。第十四讲中 $(ut,vt)$ 提升到二阶时的残差 $uvt^2$，正取值于这后一维空间与核 $(t^2)$ 的张量积。若在 $(1,0)$ 处计算，微分秩为一，切空间降为一维，一次上同调消失。
+
+\unitpage{8\quad 换底与导出自交}
+给定 $A\to B$ 和 $A\to A'$，令 $B'=B\otimes_A A'$。若对一切 $i>0$ 都有 $\Tor_i^A(B,A')=0$，余切复形的换底定理给出
+\[
+ L_{B/A}\dtens_B B'\xrightarrow{\sim}L_{B'/A'}.
+\]
+其中任一个代数在 $A$ 上平坦就足够。此条件使自由分解换底后在正同调次数仍然正合。若不满足，应当留意普通纤维积可能已经舍去了信息。
+
+\subt{一个点和自身相交}
+取 $A=k[t]$，$B=A'=k$，两支映射都令 $t=0$。普通换底给出 $B'=k$，因此 $L_{B'/A'}=L_{k/k}=0$。另一方面，$(t)$ 是正则理想，所以 $L_{k/k[t]}\simeq k[1]$。换底映射成为 $k[1]\to0$，显然不是拟同构。
+
+要找到差异的来源，对 $k$ 使用自由分解
+\[
+ 0\longrightarrow k[t]\xrightarrow{\,t\,}k[t]\longrightarrow k\longrightarrow0 .
+\]
+张量到 $k$ 后乘 $t$ 变为零，故导出张量积的底层复形为
+\[
+ k\dtens_{k[t]}k\simeq[k\xrightarrow{0}k]
+ \quad\text{在次数 }-1,0 .
+\]
+零次是普通交点的坐标环，负一次是 $\Tor_1^{k[t]}(k,k)\cong k$。这不是两个不同的普通点，额外的一项记录两次施加同一方程时的依赖。
+
+\subt{保留导出换底}
+把 $B^{\mathrm{der}}=B\dtens_A A'$ 视为导出交换代数，即在代数层次作同伦推出，则有
+\[
+ L_{B^{\mathrm{der}}/A'}\simeq
+ L_{B/A}\dtens_B B^{\mathrm{der}} .
+\]
+这时不用再附加 Tor 消失条件。上面的二项计算只描述导出环的底层复形，乘法和相干性也属于导出环的结构。
+
+\unitpage{9\quad 提升映射的障碍为何在一次群中}
+给定 $A$ 代数满射 $C'\twoheadrightarrow C$，核 $I$ 满足 $I^2=0$，以及 $A$ 代数映射 $f:B\to C$。经 $f$ 把 $I$ 看成 $B$ 模。问题是能否找到 $B\to C'$ 使复合等于 $f$。
+
+\subt{直接构造障碍}
+取多项式表示 $B=P/J$，任选变量的提升，得到 $s:P\to C'$。对 $r\in J$，$s(r)\in I$，故 $s(J^2)=0$。得到 $B$ 线性映射
+\[
+ e_s:J/J^2\longrightarrow I,\qquad [r]\longmapsto s(r).
+\]
+两种选择之差 $s'-s$ 是取值于 $I$ 的 $A$ 导子，因为差值相乘为零。反过来给 $s$ 加上任何这样的导子仍是提升。因此写 $F=\Omega^1_{P/A}\otimes_P B$，误差可改变的范围恰是
+\[
+ \Hom_B(F,I)\xrightarrow{\partial^*}\Hom_B(J/J^2,I)
+\]
+的像。于是 $[e_s]\in\coker\partial^*$ 与选择无关。类为零恰好能修正 $s$ 使之消去 $J$。若已有解，所有解构成 $\Der_A(B,I)$ 的主齐性空间。
+
+\subt{把余核认成内在的群}
+对 $A\to P\to B$ 的传递三角应用 $\RH_B(-,I)$。由于 $F$ 自由，$\Ext_B^1(F,I)=0$。又 $L_{B/P}$ 集中在不高于 $-1$ 的次数，故
+\[
+ \Ext_B^1(L_{B/P},I)=\Hom_B(J/J^2,I).
+\]
+长正合列给出 $\coker\partial^*\cong\Ext_B^1(L_{B/A},I)$，核则为 $\Ext_B^0(L_{B/A},I)$。这解释了为什么低次截断足以处理映射提升，即使 $J/J^2$ 并不投射。下页还会把同一个类写成完全不依赖多项式表示的扩张。
+
+\unitpage{10\quad 平方零扩张的分类}
+固定 $B$ 模 $I$。考虑 $A$ 代数扩张 $0\to I\to E\to B\to0$，要求核的乘积为零，诱导的 $B$ 作用是给定作用。同构要求在 $I$ 与 $B$ 上都是恒等。取上页的 $f=\id_B$，每个扩张给出一个 $\Ext_B^1(L_{B/A},I)$ 中的类。下面构造反向对应。
+
+\subt{由关系的误差造出一个环}
+给定 $B$ 线性映射 $e:J/J^2\to I$，先取分裂平方零环 $P\oplus I$，其中 $P$ 经 $B$ 作用。令
+\[
+ E_e=(P\oplus I)\big/\{(r,-e([r])):r\in J\}.
+\]
+分母是理想，因为 $(p,m)(r,-e([r]))=(pr,-e([pr]))$。它与 $0\oplus I$ 相交为零。投影到 $B$ 的核由 $(r,m)$ 的类组成，而这个类等于 $(0,m+e([r]))$ 的类。故确实得到所需扩张。
+
+若从已有扩张选提升 $s:P\to E$，则 $(p,m)\mapsto s(p)+m$ 是满射，核恰为上述理想，故 $E_{e_s}\cong E$。把 $e$ 改成 $e+\delta|_J$ 时，$(p,m)\mapsto(p,m-\delta(p))$ 诱导两个商环的同构。反过来，一个扩张同构把选定的两次提升带到同一扩张内，其差是导子。于是扩张类与上述一次群一一对应，分裂扩张对应零。
+
+\subt{上页障碍的无坐标描述}
+将 $C'\to C$ 沿 $f:B\to C$ 拉回，得到
+\[
+ 0\longrightarrow I\longrightarrow B\times_C C'\longrightarrow B\longrightarrow0.
+\]
+它的截面恰好是 $f$ 的提升，所算扩张类就是 $[e_s]$。扩张自身的相容自同构把元素 $z$ 送到 $z+\delta(\bar z)$，其中 $\delta\in\Der_A(B,I)$。这也从另一个角度解释了零次群的作用。
+
+\unitpage{11\quad 变形代数本身为何多移一次}
+现在固定 $A\to B$，让底环作平方零扩张 $A'\twoheadrightarrow A$，核为 $I$。设 $B$ 在 $A$ 上平坦。寻找在 $A'$ 上平坦的代数 $B'$，并指定 $B'\otimes_{A'}A\cong B$。此时由平坦性，$B'\to B$ 的核必须是 $N=B\otimes_A I$。
+
+\subt{底环规定了扩张在何处的取值}
+对 $A'\to A\to B$ 写出三角，记 $K=B\dtens_A L_{A/A'}$，则
+\[
+ K\longrightarrow L_{B/A'}\longrightarrow L_{B/A}\longrightarrow K[1].
+\]
+由于 $A'\to A$ 满射，$K$ 在不高于 $-1$ 的次数，且 $H^{-1}(K)=N$。应用 $\RH_B(-,N)$，得到正合段
+\[
+ 0\to\Ext_B^1(L_{B/A},N)\to\Ext_B^1(L_{B/A'},N)
+ \to\Hom_B(N,N)\xrightarrow{\delta}\Ext_B^2(L_{B/A},N).
+\]
+中间的一次群分类 $A'$ 代数的平方零扩张。它到自同态群的箭头记录 $I$ 经结构映射进入扩张核所诱导的 $B\otimes_A I\to N$。为得到指定的平坦提升，这个映射必须是 $\id_N$。
+
+反过来，若它是恒等，则 $IB'=N$，且乘法 $I\otimes_{A'} B'\to B'$ 单射。结合 $B'/IB'=B$ 在 $A$ 上平坦，由平方零理想的平坦性判据，$B'$ 在 $A'$ 上平坦。
+
+\subt{三个次数}
+因此完备障碍是 $\delta(\id_N)\in\Ext_B^2(L_{B/A},N)$。若它为零，正合性说明带指定识别的提升同构类构成 $\Ext_B^1(L_{B/A},N)$ 的主齐性空间。相容自同构由 $\Der_A(B,N)=\Ext_B^0(L_{B/A},N)$ 给出。多出的一次来自要求扩张类映到指定的恒等映射，再用连接同态检验它能否实现。
+
+\unitpage{12\quad 结点的移动与结点的光滑化}
+回到 $B=k[x,y]/(xy)$。第 8 页已经算出固定曲线上原点的切空间是 $k^2$。现在让曲线本身在 $D=k[\eps]/(\eps^2)$ 上变形，固定特殊纤维的识别。此时系数是 $B$，对余切复形取对偶得到
+\[
+ \RH_B(L_{B/k},B)\simeq
+ [B^2\xrightarrow{(y,x)}B]\quad\text{在次数 }0,1 .
+\]
+所以 $\Ext^1_B(L_{B/k},B)=B/(x,y)=k$，而 $\Ext^2_B(L_{B/k},B)=0$。带标记的一阶变形类只有一个标量参数。
+
+\subt{在方程里看见这个商}
+考虑 $xy=\eps g(x,y)$。将 $x,y$ 分别替换为 $x+\eps a,y+\eps b$，乘积增加 $\eps(ay+bx)$。因此 $g$ 中属于 $(x,y)$ 的部分可以通过换坐标消去，余下 $g(0,0)$。取 $g=c$ 得到
+\[
+ B_c=D[x,y]/(xy-c\eps).
+\]
+它在 $D$ 上自由，基为 $1,x,x^2,\ldots,y,y^2,\ldots$。反复以 $c\eps$ 代替 $xy$ 给出生成性。若这些单项式的线性组合属于关系理想，非零乘积 $(xy-c\eps)h$ 的最高总次数部分必由 $xy$ 整除，矛盾。故基也线性无关。
+
+在第 11 页的扩张分类中，用 $x,y$ 的标准提升计算，$[xy]$ 被送到 $c\eps$，恰好代表 $c\in B/(x,y)$。于是所有一阶类都由这些族实现。
+
+\subt{同一个参数的两种提升问题}
+取 $c=1$，方程 $xy=t$ 给出整个 $k[t]$ 上的平坦族，同一组基仍适用。非零参数处纤维光滑。但原点不能提升为这个族在 $D$ 上的截面，因为约化为原点的两个坐标都属于 $(\eps)$，乘积只能为零，不可能等于 $\eps$。空间可以变形，指定的点却未必能跟着移动。
+
+\unitpage{13\quad 从仿射开集到概形}
+对概形态射 $X\to S$，余切复形 $L_{X/S}$ 是 $\OO_X$ 模导出范畴中的对象。
+
+它在映到 $\Sp A\subseteq S$ 的仿射开集 $\Sp B\subseteq X$ 上由 $L_{B/A}$ 给出。这里使用余切复形对开限制的相容性和层化构造。其零次上同调层为 $\Omega^1_{X/S}$。
+
+\subt{局部计算还须处理粘合}
+设 $X$ 为域 $k$ 上的分离有限型概形。对 $X$ 本身的平坦变形，余切复形的全局变形定理给出自同构、变形和障碍所用的三个群
+\[
+ \Ext_X^i(L_{X/k},\OO_X),\quad i=0,1,2 .
+\]
+这里说的是无穷小自同构、带标记的一阶变形，以及小扩张上的障碍空间。对核为 $I$ 的小扩张相应地张量 $I$。这些是整体 Ext 群。先在各开集上计算的层 $\mathcal{E}xt^q$ 与它们之间有局部到整体谱序列
+\[
+ E_2^{p,q}=H^p(X,\mathcal{E}xt^q(L_{X/k},\OO_X))
+ \ \Longrightarrow\ \Ext_X^{p+q}(L_{X/k},\OO_X).
+\]
+
+\subt{光滑曲线也会有非平凡变形}
+若 $X$ 光滑，$L_{X/k}$ 是局部自由的微分层，故只有 $q=0$ 这一行可能非零。记 $\mathcal T_X=(\Omega^1_{X/k})^\vee$，上式化成 $\Ext^i_X=H^i(X,\mathcal T_X)$，其中左边省略了前式的两个参数。
+
+取代数闭域上的光滑射影连通曲线 $C$，亏格 $g\geq2$。因 $\deg\mathcal T_C=2-2g<0$，没有非零整体向量场。由 Riemann--Roch 定理，
+\[
+ h^1(C,\mathcal T_C)=3g-3,\qquad H^2(C,\mathcal T_C)=0 .
+\]
+第二式来自曲线的上同调维数。于是曲线的这些变形无障碍，仍有 $3g-3$ 个一阶参数。各光滑仿射片上的一阶变形都平凡，整体变化来自片与片之间的粘合。
+
+\unitpage{14\quad 导出导子与切复形}
+第 2 页用平方零环的截面表示导子。现在让系数也有次数。为统一说明，使用单纯交换代数及其导出模，$\Map$ 表示导出映射空间。其连通分支给出同伦类，选定基点后的高阶同伦群记录同伦及更高相容性。
+
+\subt{把泛性质提升到映射空间}
+对普通 $A$ 代数 $B$ 和连通的导出 $B$ 模 $N$（即上同调集中在非正次数），取分裂平方零代数 $B\oplus N$。导出 $A$ 导子的空间是
+\[
+ \operatorname{Der}^{\rm der}_A(B,N)
+ =\Map_{A\text{-}\mathbf{Alg}/B}(B,B\oplus N).
+\]
+这里在 $B$ 上方作映射，即给出截面以及复合与恒等映射之间的指定同伦。余切复形的导出泛性质为
+\[
+ \operatorname{Der}^{\rm der}_A(B,N)\simeq
+ \Map_{B\text{-}\mathbf{Mod}}(L_{B/A},N).
+\]
+可从第 6 页的构造理解这个公式。在自由分解的每一层，指定导子就是指定微分模上的线性映射。将这些映射连同相容同伦一起收集，得到右边的导出映射空间。
+
+\subt{平移如何读出不同的群}
+取普通模 $M$ 与 $n\geq0$。以零导子为基点，由映射空间与复形平移的关系，
+\[
+ \pi_i\operatorname{Der}^{\rm der}_A(B,M[n])
+ \cong\Ext_B^{n-i}(L_{B/A},M),\qquad i\geq0 .
+\]
+当 $n=0$，连通分支恢复普通导子。当 $n=1$，连通分支给出平方零扩张类，基本群给出扩张的无穷小自同构。此处 $M[1]$ 在负一次，不能把它当成普通零次模去作环的直和。
+
+因此固定代数上的导出导子由 $\RH_B(L_{B/A},M)$ 描述。研究代数本身的变形时，上一节的次数排列则对应这个复形再平移 $[1]$。
+
+\unitpage{15\quad 形式模问题和微分分次李代数}
+本页起设 $\operatorname{char}k=0$。经典变形函子只在普通局部 Artin 环上测试，并常取同构类。导出形式模问题还允许有负次数的参数，并把值取在空间中。下面给出常用的特征零表述。
+
+\subt{同伦意义下的粘合}
+测试代数取增广到 $k$ 的非正次交换微分分次 $k$ 代数，按拟同构局部化，要求 $H^0$ 局部 Artin、剩余域为 $k$，总上同调有限维。形式模问题 $F$ 将 $k$ 送到可缩空间，并在无穷小拉回上满足
+\[
+ F(A'\times^h_A A'')\ \simeq\
+ F(A')\times^h_{F(A)}F(A'').
+\]
+这里可取两支到底的映射在 $H^0$ 上都满射的检验形式。右边的一个点包括两边的对象和它们在公共底上的一条识别路径。这与第十二讲二纤维积的做法一致，还保留了更高的同伦。
+
+\subt{控制变形的代数结构}
+微分分次李代数 $\g$ 是复形，配有零次括号，满足分次反对称、分次 Jacobi 恒等式和
+\[
+ d[x,y]=[dx,y]+(-1)^{|x|}[x,dy]
+\]
+（$x,y$ 齐次）。特征零的 Lurie--Pridham 形式模问题定理给出上述形式模问题与微分分次李代数在适当局部化后的等价。本讲引用此定理，采用切复形为 $\mathbb T_F\simeq\g[1]$ 的约定。
+
+于是 $H^{-1}(\mathbb T_F)=H^0(\g)$ 描述无穷小自同构，$H^0(\mathbb T_F)=H^1(\g)$ 给出一阶变形，$H^1(\mathbb T_F)=H^2(\g)$ 是通常的提升障碍空间。只有这些向量空间还不足以重建变形问题。括号参与下一页的非线性方程。正特征下不能直接照搬这里的等价及其指数公式。
+
+\unitpage{16\quad 从 Maurer--Cartan 方程算出障碍}
+对普通局部 Artin $k$ 代数 $A$，取 $\alpha\in\g^1\bk\m_A$。控制变形的 Maurer--Cartan 方程为
+\[
+ d\alpha+\tfrac12[\alpha,\alpha]=0 .
+\]
+在 $D=k[\eps]/(\eps^2)$ 上，$\alpha=\eps u$ 只需满足 $du=0$。无穷小规范变换 $\eps v$（$v\in\g^0$）把 $u$ 改成 $u-dv$，故一阶类为 $H^1(\g)$。一般导出问题还保留规范变换之间的高阶同伦。
+
+\subt{沿小扩张提升}
+取小扩张 $B\twoheadrightarrow A$，核为 $I$。任选 $\alpha$ 的一个提升 $\beta\in\g^1\bk\m_B$，令
+\[
+ R(\beta)=d\beta+\tfrac12[\beta,\beta]\in\g^2\bk I .
+\]
+分次 Leibniz 法则与 Jacobi 恒等式给出 $dR(\beta)+[\beta,R(\beta)]=0$。后项含有 $\m_B I$，故 $dR(\beta)=0$。将 $\beta$ 替换为 $\beta+h$，$h\in\g^1\bk I$，曲率只改变 $dh$。于是 $[R(\beta)]\in H^2(\g)\bk I$ 与所选提升无关，且为零恰好能修正出一个解。
+
+\subt{重新得到结点的方程}
+取 $\g^1=ke_1\oplus ke_2$，$\g^2=kz$，其余为零，微分为零。唯一非零的基向量括号为 $[e_1,e_2]=[e_2,e_1]=z$。一次元间括号对称，且 $z$ 中心，故满足分次 Jacobi 恒等式。代入 $\alpha=xe_1+ye_2$ 得
+\[
+ \tfrac12[\alpha,\alpha]=xy\,z .
+\]
+所以普通参数上的解恰为 $xy=0$，也没有零次规范变换。若把括号改为零，所有上同调向量空间都不变，方程却允许任意 $x,y$。两者的区别正是第十四讲中阻止对角线方向延伸的二次项。
+
+{\small\color{sea}延伸阅读\quad The Stacks Project，
+\href{https://stacks.math.columbia.edu/tag/08PL}{余切复形}、
+\href{https://stacks.math.columbia.edu/tag/08QR}{传递三角}、
+\href{https://stacks.math.columbia.edu/tag/08SH}{局部完全交}、
+\href{https://stacks.math.columbia.edu/tag/08SM}{环的变形}。另见 Lurie，\href{https://www.math.ias.edu/~lurie/papers/DAG-X.pdf}{DAG X: Formal Moduli Problems}。}
+\end{document}
