@@ -1,0 +1,509 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第十八讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第十八讲　对称幺半无穷范畴、环谱与模谱}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\RH}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\dtens}{\otimes^{\mathbf L}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\hcat}{\operatorname{h}}
+\newcommand{\Hoc}{\operatorname{Ho}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Ner}{\mathrm N}
+\newcommand{\Spaces}{\mathcal S}
+\newcommand{\Specat}{\mathbf{Sp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\susp}{\Sigma^\infty}
+\newcommand{\loops}{\Omega^\infty}
+\newcommand{\MSp}{\operatorname{map}}
+\newcommand{\HZ}{H\mathbb Z}
+\newcommand{\dtensor}{\otimes^{\mathbf L}}
+\newcommand{\Fs}{\mathbf{Fin}_*}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Mods}{\mathbf{Mod}}
+\newcommand{\CAlg}{\mathbf{CAlg}}
+\newcommand{\En}[1]{\mathbb E_{#1}}
+\newcommand{\HF}{H\mathbb F_2}
+\newcommand{\Perf}{\operatorname{Perf}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第十八讲\quad 对称幺半无穷范畴、环谱与模谱}
+
+令 $K=\HF$ 为模二普通同调谱。第十七讲的最后一页出现了相对砸积。现在把两边的谱都固定为 $K$，只改变下标，得到
+\[
+ K\wedge_K K,\qquad K\wedge_{\HZ}K,\qquad K\wedge_{\Sph}K .
+\]
+三个下标都有意义，因为有保持乘法和单位的映射 $\Sph\to\HZ\to K$。第一支来自整数同调的单位，第二支来自模二约化。
+
+\subt{同一个问题的三个答案}
+第一种运算以 $K$ 为单位，结果就是 $K$。第二种运算涉及一个熟悉的自由分解，结果的同伦群分布在零次和一次。第三种运算就是谱的砸积，它在每个非负次数都有非零同伦群。甚至只看第二次同伦群，就能把后两种结果区分开。
+
+底环究竟在哪里参加了运算？普通代数中，右模与左模的张量积要识别 $(mr,n)$ 与 $(m,rn)$。在谱中，识别本身可以变化。连续搬动两个系数时，还要比较分步搬动和先相乘再搬动的结果。本讲将把这些比较写成一个单纯对象，借此解释三个答案。
+
+\subt{本讲的约定}
+沿用第十七讲的记号。$\Specat$ 是谱的稳定无穷范畴，$\Sph$ 为球谱，$\Map$ 表示映射空间，$\MSp$ 表示映射谱。$\pi_iX=[\Sigma^i\Sph,X]$，故 $\pi_i(\Sigma X)=\pi_{i-1}X$。极限、余极限、张量积均按无穷范畴的意义理解。环谱与模谱均带单位，讨论一般结合环谱时明确区分左右作用。
+
+\unitpage{1\quad 用有限带基点集记录张量运算}
+在普通对称幺半范畴中，四个对象可以先两两相乘再相乘，也可换序后逐个相乘。第九讲用结合约束、单位约束和对称约束比较这些表达式。在无穷范畴中还须记录不同比较之间的同伦。先把所有可能的分组写成一个普通范畴。
+
+记 $\Fs$ 为有限带基点集范畴的标准骨架，对象写作 $\ang n=\{*,1,\ldots,n\}$，态射保持基点。对 $\alpha:\ang m\to\ang n$ 和输入 $X_1,\ldots,X_m$，第 $j$ 个输出应为
+\[
+ Y_j=\bigotimes_{i\in\alpha^{-1}(j)} X_i,\qquad 1\leq j\leq n .
+\]
+被送到 $*$ 的输入丢弃，空纤维给出单位对象 $\one$。例如令 $1,3$ 送到 $2$，$2$ 送到 $*$，$4$ 送到 $1$，得到
+\[
+ (X_1,X_2,X_3,X_4)\longmapsto(X_4,X_1\otimes X_3,\one)
+\]
+对应的目标是 $\ang3$。再把三个输出合成一个，便给出两步分组与一步合并的比较。
+
+\subt{两类基本箭头}
+若每个非基点输出恰有一个原像，就称 $\alpha$ 为惰性映射（inert）。例如 $\rho^i:\ang n\to\ang1$ 只保留第 $i$ 项。若 $\alpha^{-1}(*)=\{*\}$，称为活性映射（active）。例如 $\mu_n:\ang n\to\ang1$ 合并全部输入，$\mu_0$ 表示空乘积。
+
+任意态射都可先筛去送到基点的输入，再把留下的按输出分组，即分解为惰性映射后接活性映射。中间集合按保留的输入编号，换一种编号只差一个置换。置换本身既惰性又活性，它记录张量因子的对称性。
+
+\unitpage{2\quad 对称幺半无穷范畴的定义}
+记 $\mathbf{Cat}_\infty$ 为无穷范畴组成的无穷范畴，大小问题按宇宙约定处理。一种等价的定义是给出函子
+\[
+ D:\Ner(\Fs)\longrightarrow\mathbf{Cat}_\infty
+\]
+并要求对每个 $n\geq0$，由各个 $\rho^i$ 诱导的比较函子
+\[
+ D(\ang n)\longrightarrow D(\ang1)^n
+ \tag{1}
+\]
+为等价。这叫作 Segal 条件。记 $\C=D(\ang1)$，则 $D(\ang0)$ 等价于终范畴。沿 $\mu_2$ 得到二元张量积，沿 $\mu_0$ 得到单位。沿置换得到各项的重新排列。
+
+\subt{相干性怎样出现}
+将 $\ang3$ 中的 $1,2$ 合并，再与 $3$ 合并，所得映射就是 $\mu_3$。先合并 $2,3$ 也得到 $\mu_3$。函子 $D$ 把这两种分解送到两支比较等价
+\[
+ (X\otimes Y)\otimes Z
+ \xrightarrow{\sim}\bigotimes_{i=1}^3 X_i
+ \xleftarrow{\sim}X\otimes(Y\otimes Z),
+\]
+其中 $(X_1,X_2,X_3)=(X,Y,Z)$。对于四个输入，不同复合路径的相容性由函子在更高单形上的取值提供。式 (1) 只确定每层的对象怎样分解，所有层之间的函子资料同样重要。
+
+\subt{与纤维化语言的关系}
+由无穷范畴的直化与反直化定理，同一结构也可写成余笛卡尔纤维化 $p:\C^\otimes\to\Ner(\Fs)$，纤维是 $D(\ang n)$，沿 $\alpha$ 作余笛卡尔运输就是应用 $D(\alpha)$。这里运输与底箭头同向，和第十二讲沿底箭头反向拉回的情形互为对偶。下面用这种语言区分运输与乘法。
+
+\unitpage{3\quad 从张量运算到代数对象}
+在 $\C^\otimes$ 中，从 $(X_i)_{i=1}^m$ 到 $(Y_j)_{j=1}^n$ 位于 $\alpha$ 上方的箭头，可先沿 $\alpha$ 运输，再在目标纤维中映射。因此这些箭头的空间等价于
+\[
+ \prod_{j=1}^n\Map_\C\left(
+ \bigotimes_{i\in\alpha^{-1}(j)}X_i,Y_j\right).
+\]
+当每个输出分量的箭头都是等价时，原箭头是余笛卡尔的。对惰性映射，这表示从一个元组抽取指定分量。
+
+\subt{交换代数是一种截面}
+交换代数对象是 $p$ 的一个截面 $s$，要求它把惰性映射送到余笛卡尔箭头。记所有这些对象及其相容态射组成的无穷范畴为 $\CAlg(\C)$。令 $A=s(\ang1)$。由惰性条件，$s(\ang n)$ 可识别为 $(A,\ldots,A)$。于是各个 $\mu_n$ 给出
+\[
+ m_n:A^{\otimes n}\longrightarrow A.
+\]
+$m_0$ 是单位 $\one\to A$，$m_2$ 是乘法。由分组的复合得到相干的结合律，由置换得到相干的交换律。这里没有要求活性合并箭头也余笛卡尔，否则乘法 $A\otimes A\to A$ 也会被迫为等价。
+
+\subt{保持结构的函子}
+强对称幺半函子是底上保持全部余笛卡尔箭头的函子。若只要求保持惰性箭头上的余笛卡尔提升，就得到松对称幺半函子，其比较箭头方向为
+\[
+ \one_\D\longrightarrow F(\one_\C),\qquad
+ F(X)\otimes F(Y)\longrightarrow F(X\otimes Y).
+\]
+与 $F(m_2)$ 复合就给出 $F(A)$ 的乘法。由截面复合可见，即使比较箭头不可逆，松对称幺半函子仍能把交换代数送到交换代数。
+
+\unitpage{4\quad 结合性与交换性有多少层}
+在单位 $n$ 维立方体的内部放入 $r$ 个标号的小立方体，允许各坐标独立平移和正向缩放，要求内部互不相交。把每个小立方体再按同样方式细分，就得到运算的代入。这组参数空间连同代入、置换和单位给出小立方体操作子 $\En n$，约定包括恒等嵌入和零元运算。
+
+一个 $\En n$ 代数为这些构型指定相容的多元运算。构型之间的路径给出运算之间的同伦，而路径之间的同伦继续给出更高的比较。
+
+\subt{从区间到平面}
+在区间中，两个小区间若不穿过彼此便不能换位。每种固定次序的构型空间可缩，所以 $\En1$ 代数有相干的结合乘法，输入次序仍然重要。也常称它为结合代数或 $A_\infty$ 代数。
+
+到平面中，两块小方形可以绕行换位。于是 $\En2$ 乘法与交换输入后的乘法同伦。顺时针与逆时针绕行产生的路径未必相对端点同伦。事实上，两个标号小方形的构型空间与圆周同伦等价。可先看两个中心，再把方形缩小到足以互不相交，中心差向量的方向给出这个圆周。
+
+\subt{无限层相容性}
+$\En\infty$ 操作子的每个正元数运算空间都可缩，且采用带自由对称群作用的模型。它的代数给出上页的交换代数对象。相容性包括对称群作用的信息，因此即使同伦范畴中已经有交换乘法，还要另外给出这些相干资料。
+
+在 $\Specat$ 的砸积结构中，$\En1$ 代数称为结合环谱，$\En\infty$ 代数称为交换环谱。下文写 $R$ 为环谱时至少假定 $\En1$。涉及任意两个左模的对称张量积时，假定 $R$ 为交换环谱。
+
+\unitpage{5\quad 环谱的同伦群怎样相乘}
+谱的砸积以 $\Sph$ 为单位，分别保持小余极限。给定环谱 $R$，单位与乘法记为 $\eta:\Sph\to R$、$\mu:R\wedge R\to R$。对 $a\in\pi_pR$ 和 $b\in\pi_qR$，用同一字母表示代表映射。定义 $ab$ 为复合
+\[
+ \Sigma^{p+q}\Sph\simeq\Sigma^p\Sph\wedge\Sigma^q\Sph
+ \xrightarrow{a\wedge b}R\wedge R\xrightarrow{\mu}R .
+\]
+这里 $p,q$ 可以是负整数。砸积分别正合，在同伦范畴中分别加性，故乘法双线性。结合与单位同伦在同伦类上给出等式，于是 $\pi_*R$ 是分次结合环，单位为 $[\eta]\in\pi_0R$。
+
+\subt{交换两个悬挂坐标}
+先取 $p=q=1$。把 $S^1$ 看成实直线的单点紧化，则 $S^1\wedge S^1$ 是实平面的单点紧化。交换两个因子对应交换平面的两个坐标，行列式为 $-1$，在 $S^2$ 上的度也为 $-1$。因此谱中交换两个一次悬挂因子给出负号。
+
+对非负的 $p,q$，交换两个坐标块要经过 $pq$ 次相邻换位。一般地，交换的符号对两变量分别把加法变成乘法，因而唯一延拓到负整数。若 $R$ 至少有 $\En2$ 结构，交换乘法的同伦给出
+\[
+ ab=(-1)^{pq}ba .
+\]
+于是奇次数元 $a$ 满足 $2a^2=0$，只有在目标次数没有二阶扭元时，才能据此断言 $a^2=0$。
+
+\subt{几个基本例子}
+球谱作为幺半单位有典范交换环谱结构。普通结合环 $A$ 给出 $HA$，若 $A$ 交换则 $HA$ 为交换环谱。任意谱 $X$ 的自映射谱 $\MSp(X,X)$ 以复合为乘法，是结合环谱。取 $X=\Sph\oplus\Sph$，它的零次环为 $M_2(\Z)$，已经不交换。
+
+\unitpage{6\quad 自由环谱与同伦轨道}
+给定谱 $X$，自由结合环谱的底层谱为
+\[
+ T(X)\simeq\bigvee_{n\geq0} X^{\wedge n},\qquad X^{\wedge0}=\Sph .
+\]
+其中 $\bigvee$ 表示谱的余积。乘法把长度为 $p,q$ 的两串依次接成长度 $p+q$ 的串。自由性说，从 $T(X)$ 到结合环谱 $R$ 的代数映射空间，等价于从 $X$ 到 $R$ 的底层谱映射空间。
+
+\subt{交换情形中的置换}
+自由交换环谱的相应公式是
+\[
+ \Sym(X)\simeq\bigvee_{n\geq0}(X^{\wedge n})_{h\Sigma_n}.
+\]
+这里 $\Sigma_n$ 表示对称群，与悬挂符号区分。对群 $G$ 作用的谱 $Y$，同伦轨道 $Y_{hG}$ 是作用图 $BG\to\Specat$ 的余极限。$BG$ 是以 $G$ 为自同构群的单对象群胚的神经。上述公式来自自由代数构造，$n$ 元运算的标号允许重排，因此要对排列作用取无穷范畴中的余极限。
+
+\subt{生成元就是球谱时}
+$X=\Sph$ 时，$\Sph^{\wedge2}\simeq\Sph$，单位对象上的置换作用相干地平凡。平凡作用的同伦轨道是与 $\susp_+BG$ 砸积，因此二次项为
+\[
+ (\Sph^{\wedge2})_{h\Sigma_2}
+ \simeq\susp_+B\Sigma_2
+ \simeq\susp_+\mathbb{RP}^{\infty}.
+\]
+最后一步用了无限维球面可缩且对径作用自由。实射影空间每一维有一个胞腔，模二胞腔边界均为零，所以这个二次项在每个非负次数的模二同调都是 $\mathbb F_2$。若只对平凡作用取普通轨道而留下一个球谱，这些正次同调将全部丢失。
+
+\unitpage{7\quad 模谱与自由模}
+给定结合环谱 $R$，左 $R$ 模谱由谱 $M$、作用 $\lambda:R\wedge M\to M$ 和相干的结合、单位资料组成。例如从 $R\wedge R\wedge M$ 出发，先乘两个系数再作用，与先后作用之间有指定同伦。对更多系数的相容性由模的操作子编码。右模则有作用 $M\wedge R\to M$，也可理解为 $R^{\mathrm{op}}$ 的左模。
+
+记左模的无穷范畴为 $\Mods_R$，遗忘函子为 $U:\Mods_R\to\Specat$。模态射保持作用和相容资料。每个模给出分次左 $\pi_*R$ 模 $\pi_*M$，其作用由第 6 页的乘法公式把第二个因子换成 $M$ 得到。
+
+\subt{自由模的伴随}
+谱 $X$ 生成的自由模是 $R\wedge X$，作用取前两个 $R$ 因子的乘法。它满足
+\[
+ \Map_{\Mods_R}(R\wedge X,M)\simeq\Map_{\Specat}(X,UM).
+\]
+从左到右，沿 $\eta\wedge\id_X$ 限制。反向给定 $f:X\to UM$，取
+\[
+ R\wedge X\xrightarrow{\id\wedge f}R\wedge UM
+ \xrightarrow{\lambda}UM .
+\]
+单位律保证限制回去得到 $f$，而模线性保证从模态射出发再延拓恢复原箭头。两者在映射空间层次互逆。
+
+\subt{用一个自由模读出所有同伦群}
+令 $X=\Sigma^q\Sph$，取连通分支可得
+\[
+ [\Sigma^q R,M]_{\Mods_R}\cong\pi_q(UM).
+\]
+所以若每个移位的 $R$ 映入 $M$ 都只有零同伦类，底层谱的所有同伦群就为零，故 $M\simeq0$。同理，模态射是否为等价可以在底层谱上检验。后面简写 $\pi_q M=\pi_q(UM)$。
+
+\unitpage{8\quad 模的稳定性和线性映射谱}
+$\Mods_R$ 的极限与余极限可以在底层谱上计算。对极限，通过投影到图中各项来指定作用。对余极限，利用
+\[
+ R\wedge\colim_i UM_i\simeq\colim_i(R\wedge UM_i)
+ \longrightarrow\colim_i UM_i .
+\]
+这些作用由原图中的作用诱导，继承其相容性。这是模范畴极限与余极限定理在谱中的情形。因此零谱是零模，拉回方块恰好也是推出方块，$\Mods_R$ 是稳定无穷范畴。
+
+\subt{线性映射谱}
+记 $F_R(M,N)=\MSp_{\Mods_R}(M,N)$。它首先是一个谱，满足
+\[
+ \pi_qF_R(M,N)=[\Sigma^qM,N]_{\Mods_R}.
+\]
+自由模伴随与悬挂相容，逐层应用便得到
+\[
+ F_R(R\wedge X,N)\simeq\MSp_{\Specat}(X,UN),
+ \qquad F_R(R,N)\simeq UN .
+\]
+第二式的映射是把左线性映射在单位上求值。若进一步考察 $F_R(R,R)$ 的复合乘法，须留意次序。
+
+\subt{正则左模的自映射环}
+先在普通环里看。左线性映射 $f:R\to R$ 满足 $f(r)=rf(1)$。令 $f_a(r)=ra$，则 $f_a\circ f_b=f_{ba}$。谱中右乘同样给出环谱映射
+\[
+ R^{\mathrm{op}}\longrightarrow F_R(R,R).
+\]
+左右乘法相容使右乘成为左模映射，结合律给出复合的相容性。由上面的单位求值公式，它在底层谱上是等价，因而是结合环谱的等价。
+
+若 $R$ 交换，两个左模之间的线性映射谱还带自然的 $R$ 模结构。它将成为相对砸积的内部 Hom。对一般结合环谱，不能直接把每个左模都当作右模使用。
+
+\unitpage{9\quad 相对砸积的双边 bar 构造}
+设 $M$ 是右 $R$ 模，$N$ 是左 $R$ 模。普通张量积用两种作用的余等化子规定平衡关系。在谱中，取单纯谱
+\[
+ B_q(M,R,N)=M\wedge R^{\wedge q}\wedge N,\qquad q\geq0 .
+\]
+首面让最左边的系数作用于 $M$，末面让最右边的系数作用于 $N$，内面将相邻系数相乘。退化映射插入单位。乘法和作用的相干性给出单纯图所需的相容资料。定义
+\[
+ M\wedge_R N=\left|B_\bullet(M,R,N)\right|
+ =\colim_{[q]\in\Delta^{\mathrm{op}}} B_q(M,R,N).
+\]
+竖线在这里表示谱中的几何实现。
+
+\subt{前两层已经说明了什么}
+一次有两张面 $M\wedge R\wedge N\rightrightarrows M\wedge N$。给出从几何实现到 $Z$ 的映射，首先要给出 $b:M\wedge N\to Z$，并指定沿两张面得到的复合之间的同伦。用普通模的元素记号作提示，就是比较
+\[
+ b(mr,n)\qquad\text{与}\qquad b(m,rn).
+\]
+二次的三张面分别处理 $(mr,s,n)$、$(m,rs,n)$、$(m,r,sn)$。它们要求上述同伦在连续处理两个系数时相容。更高层继续比较所有分组方式。
+
+\subt{精确的泛性质}
+从余极限映出得到极限，故
+\[
+ \Map(M\wedge_R N,Z)\simeq
+ \lim_{[q]\in\Delta}\Map(M\wedge R^{\wedge q}\wedge N,Z).
+\]
+右侧各项是空间，极限保留了完整的相容同伦。逐层砸积与几何实现均保持各模变量的余极限，因此 $M\wedge_R N$ 对两个变量分别正合。计算时可以先把模写成余纤维，再逐项作相对砸积。
+
+\unitpage{10\quad 单位、结合与系数变换}
+先取左模 $N=R$。增广 bar 构造 $B_\bullet(M,R,R)\to M$ 把所有系数依次作用到 $M$ 上。在最右边添加一个单位，得到额外退化
+\[
+ M\wedge R^{\wedge q}\wedge R
+ \longrightarrow M\wedge R^{\wedge(q+1)}\wedge R .
+\]
+取最后一张面会消去这个新单位，其余面与该操作相容。在增广层也有 $M\to M\wedge R$。因此这是分裂的增广单纯对象，实现后得到 $M\wedge_R R\simeq M$。从另一端插入单位同理得 $R\wedge_R N\simeq N$。
+
+\subt{为何可以改变括号}
+若 $P$ 是左 $R$ 右 $S$ 双模，$M$ 为右 $R$ 模，$N$ 为左 $S$ 模，考虑双单纯谱
+\[
+ (p,q)\longmapsto M\wedge R^{\wedge p}\wedge P
+ \wedge S^{\wedge q}\wedge N .
+\]
+两个作用相容，故可分别沿两个方向取实现。两种次序都计算同一个余极限，因而给出自然等价
+\[
+ (M\wedge_R P)\wedge_S N\simeq M\wedge_R(P\wedge_S N).
+\]
+
+\subt{扩张与限制标量}
+对环谱映射 $f:R\to S$，把 $S$ 看成左 $S$ 右 $R$ 双模。限制标量 $f^*:\Mods_S\to\Mods_R$ 有左伴随 $f_!M=S\wedge_R M$。伴随式为
+\[
+ \Map_{\Mods_S}(S\wedge_R M,N)
+ \simeq\Map_{\Mods_R}(M,f^*N).
+\]
+正向沿单位限制，反向用 $S$ 的作用延拓。结合公式说明沿 $R\to S\to T$ 连续扩张标量等价于直接扩张到 $T$。若 $R,S$ 交换，则扩张标量还保持相对张量积和单位，因而是强对称幺半函子。
+
+\unitpage{11\quad 交换环谱上的张量与内部 Hom}
+设 $R$ 为交换环谱。对称性把左作用变成相容的右作用，因而两个左模也可以作 $M\wedge_R N$。乘法的高阶交换性使这个结果自然地仍为左 $R$ 模。这里使用交换代数的模范畴定理，$\Mods_R$ 以 $R$ 为单位、以 $\wedge_R$ 为张量积，成为闭对称幺半稳定无穷范畴。
+
+\subt{张量与 Hom 的伴随}
+线性映射谱上可让系数作用到映射的目标。因为 $R$ 交换，该作用保持 $R$ 线性，所得内部 Hom 满足
+\[
+ \Map_{\Mods_R}(L\wedge_R M,N)
+ \simeq\Map_{\Mods_R}(L,F_R(M,N)).
+\]
+例如令 $L=\Sigma^qR$，即得到第 9 页的同伦群公式。另一个直接推论是 $R$ 模中的交换代数给出带指定交换环谱映射 $R\to A$ 的交换环谱。指定底环映射是这项结构的一部分。
+
+\subt{普通交换环的校验}
+若 $A$ 为普通交换环，则有对称幺半稳定无穷范畴的等价
+\[
+ \Dcat_\infty(A)\simeq\Mods_{HA}.
+\]
+用 $\mathsf H$ 表示这一比较函子。对放在零次的 $A$ 模 $M,N$，导出张量与导出 Hom 的次数约定给出
+\[
+ \begin{aligned}
+ \pi_i(HM\wedge_{HA}HN)&=\Tor_i^A(M,N),\\
+ \pi_{-i}F_{HA}(HM,HN)&=\Ext_A^i(M,N),\qquad i\geq0 .
+ \end{aligned}
+\]
+第一行的负次群和第二行的正次群均为零。这可以用同一份非负同调次数的投射分解检验。张量后保留同调次数，取 Hom 后方向反转。因此正次 Tor 与负次映射谱同伦群中的 Ext 在这里并不矛盾。
+
+\unitpage{12\quad 同一对模，三个不同的底环}
+仍令 $K=\HF$。沿 $\Sph\to\HZ\to K$ 限制标量，得到三种作用。增加平衡条件给出比较映射
+\[
+ K\wedge_{\Sph}K\longrightarrow K\wedge_{\HZ}K
+ \longrightarrow K\wedge_KK .
+\]
+它们可以直接由 bar 构造中每一层的系数映射得到。
+
+\subt{在模二系数与整数系数上}
+第一种容易计算的情形是 $K\wedge_K K\simeq K$。若取底环 $\HZ$，在 $\HZ$ 模中有余纤维序列
+\[
+ \HZ\xrightarrow{2}\HZ\longrightarrow K .
+\]
+对它施行 $K\wedge_{\HZ}(-)$。所得第一支箭头是自由秩一 $K$ 模上的乘二映射，其类属于 $\pi_0K=\mathbb F_2$，故零伦。零映射的余纤维给出 $K\wedge_{\HZ}K\simeq K\oplus\Sigma K$。这是模谱的分解，这里没有为右边指定乘法。
+
+\subt{在球谱上}
+由单位律 $K\wedge_{\Sph}K\simeq K\wedge K$，其同伦群就是 $K$ 的模二同调。引用 Milnor 对模二对偶 Steenrod 代数的计算，
+\[
+ \pi_*(K\wedge K)\cong\mathbb F_2[\xi_1,\xi_2,\ldots],
+ \qquad |\xi_i|=2^i-1 .
+\]
+零次基为 $1$，一次为 $\xi_1$，二次为 $\xi_1^2$，三次为 $\xi_1^3,\xi_2$。因此三个结果的同伦群维数如下：
+\[
+ \begin{array}{c|rrrr}
+ \text{底环}\ \backslash\ \text{次数}&0&1&2&3\\ \hline
+ K&1&0&0&0\\
+ \HZ&1&1&0&0\\
+ \Sph&1&1&1&2
+ \end{array}
+\]
+底环映射会改变要相容的作用与全部高阶平衡关系。式中的下标直接决定了计算的是哪一个同伦型。
+
+\unitpage{13\quad 用余纤维计算商模和换底}
+设 $R$ 是交换环谱，$x\in\pi_dR$。由自由模伴随，$x$ 对应一支 $R$ 线性映射 $\Sigma^d R\to R$。定义商模
+\[
+ R/x=\cofib(\Sigma^d R\xrightarrow{x}R)
+ \quad\text{在 }\Mods_R\text{ 中}.
+\]
+此定义只构造一个模谱。若要在它上面指定结合或交换的环谱结构，还须解决乘法及高阶相容性问题。
+
+\subt{正则元与扭元}
+对任意 $R$ 模 $M$，由相对砸积的正合性得到
+\[
+ \Sigma^d M\xrightarrow{x}M\longrightarrow (R/x)\wedge_R M.
+\]
+于是记 $Q=(R/x)\wedge_R M$，同伦长正合列给出
+\[
+ 0\longrightarrow
+ \frac{\pi_q M}{x\pi_{q-d}M}
+ \longrightarrow\pi_q Q\longrightarrow
+ \ker\bigl(x:\pi_{q-d-1}M\to\pi_{q-1}M\bigr)
+ \longrightarrow0 .
+\]
+若乘 $x$ 在 $\pi_*M$ 上单射，右端消失，得到通常的分次商。若存在被 $x$ 消去的元素，它们就会在移位后的次数上贡献额外的类。第 13 页的 $R=\HZ$、$M=K$、$x=2$ 正是后一种情形。
+
+\subt{一个正次数的例子}
+引用连通复拓扑 $K$ 理论谱 $ku$ 的系数计算 $\pi_*ku=\Z[\beta]$，其中 Bott 元 $\beta$ 的次数为 $2$。乘 $\beta$ 单射，故 $ku/\beta$ 只有零次群 $\Z$。因此底层谱等价于 $\HZ$。由零次 Postnikov 截断 $ku\to\HZ$，也可把 $\HZ$ 看成 $ku$ 模。
+
+具体地，$\Sigma^2ku\to ku\to\HZ$ 的类在 $\pi_2\HZ=0$ 中，故可延拓出 $ku/\beta\to\HZ$。它在零次群上是同构，其他次数两边都为零，因此给出模等价。这说明余纤维计算怎样识别出一个熟悉的系数谱。
+
+\unitpage{14\quad 对偶模与有限构造}
+设 $R$ 为交换环谱。仿照第九讲，对 $R$ 模 $M$ 令 $D_RM=F_R(M,R)$。由闭结构有求值映射 $D_RM\wedge_R M\to R$。再与 $N$ 张量并利用伴随，得到自然比较
+\[
+ \theta_{M,N}:D_RM\wedge_R N\longrightarrow F_R(M,N).
+\]
+在普通有限维向量空间里，这就是 $\varphi\otimes n$ 给出 $m\mapsto\varphi(m)n$ 的公式。
+
+\subt{如何检测可对偶性}
+若 $M$ 有对偶，则用余求值插入一对互为对偶的因子，再用 $F_R(M,N)$ 的求值，就给出 $\theta_{M,N}$ 的逆。反过来，若对所有 $N$ 此映射都是等价，取 $N=M$，把恒等映射对应的 $R\to F_R(M,M)$ 拉回，再交换因子，便得到余求值 $R\to M\wedge_R D_RM$。由伴随的三角恒等式得到对偶所需的两条恒等式。因此这一比较给出可对偶性的判据。
+
+对 $M=\Sigma^a R$，两端都等价于 $\Sigma^{-a}N$，故其对偶为 $\Sigma^{-a}R$。固定 $N$，比较式两侧都把 $M$ 的余纤维序列变为纤维序列。因此若序列中两项可对偶，第三项也可对偶。此性质还在有限直和与收缩下保持。
+
+\subt{算出商模的对偶}
+对上页的定义序列应用 $F_R(-,R)$，得到纤维序列
+\[
+ D_R(R/x)\longrightarrow R\xrightarrow{x}\Sigma^{-d}R .
+\]
+第二支是原来乘法的去悬挂，在相应的移位识别下，其余纤维为 $\Sigma^{-d}(R/x)$。纤维再去悬挂一次，故
+\[
+ D_R(R/x)\simeq\Sigma^{-d-1}(R/x).
+\]
+取 $R=\HZ$、$x=2$，得到 $F_{\HZ}(K,\HZ)\simeq\Sigma^{-1}K$，负一次群正是 $\Ext^1_\Z(\Z/2,\Z)$。
+
+\unitpage{15\quad 完美模、紧性与无限直和}
+称一个 $R$ 模为完美模，若它属于包含 $R$ 且对有限直和、移位、余纤维和收缩封闭的最小稳定满子范畴，记作 $\Perf(R)$。其中收缩是指 $M$ 有映射 $M\to P\to M$，其复合等价于恒等。上页已说明当 $R$ 交换时，所有完美模都可对偶。
+
+\subt{紧对象的刻画}
+若 $\Map_{\Mods_R}(M,-)$ 保持滤过余极限，就称 $M$ 紧。自由秩一模 $R$ 是紧的，因为其映射空间函子就是取底层谱的零空间，而谱的零空间函子保持滤过余极限。由第 8 页，所有移位的 $R$ 共同检测零对象。
+
+这里引用稳定无穷范畴的紧生成定理。由上述紧生成元 $R$ 经有限稳定构造和收缩得到的对象恰好是紧对象。因此完美等价于紧。若 $R$ 交换且 $M$ 可对偶，则
+\[
+ \Map_{\Mods_R}(M,N)\simeq
+ \Map_{\Mods_R}(R,D_RM\wedge_R N).
+\]
+右边保持滤过余极限，故 $M$ 紧。结合上页的论证，在交换环谱的模范畴中，完美、紧与可对偶三个条件等价。
+
+\subt{为什么有限性不可省去}
+取 $R=Hk$，其中 $k$ 为域，令 $M=\bigoplus_{i\geq1}R$，写成前 $n$ 项直和 $M_n$ 的滤过余极限。若 $M$ 紧，恒等映射的同伦类应来自某个 $M\to M_n$。这会迫使 $\pi_0M$ 上的恒等映射经 $k^n$ 分解，与其无限维矛盾。所以无限秩自由模也可能不可对偶。
+
+在普通交换环 $A$ 上，$\Perf(HA)$ 正对应于可用有界有限生成投射模复形表示的导出对象。这将有限维线性代数的对偶公式延伸到了环谱的模范畴。
+
+{\small\color{sea}延伸阅读\quad
+\href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{Lurie，Higher Algebra}，第 2 至 4 章及第 7 章。Milnor，The Steenrod Algebra and Its Dual，1958。}
+\end{document}
