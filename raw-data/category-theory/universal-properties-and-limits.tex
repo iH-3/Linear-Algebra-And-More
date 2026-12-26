@@ -1,0 +1,415 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第四讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}第四讲　极限与余极限}
+\fancyhead[R]{\small\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第四讲\quad 泛性质、极限与余极限}
+
+设 $U,V$ 是向量空间 $W$ 的两个子空间。交 $U\cap V$ 和和空间 $U+V$ 都由这两个子空间决定。若只允许使用线性映射，怎样把它们分别认出来？
+
+\subt{映入两个子空间}
+给定 $a:T\to U$、$b:T\to V$，要求它们与包含映射复合后得到同一支 $T\to W$。这意味着每个 $t$ 都满足 $a(t)=b(t)$，这个共同的值必在 $U\cap V$ 中。因此有唯一的 $h:T\to U\cap V$，使它在两边的分量分别是 $a,b$。
+
+\subt{从两个子空间映出}
+给定 $f:U\to T$、$g:V\to T$，要求它们在 $U\cap V$ 上相同。要把它们延拓到 $U+V$，线性性只给我们留下一种可能
+\[
+ \ell:U+V\longrightarrow T,\qquad \ell(u+v)=f(u)+g(v).
+\]
+若 $u+v=u'+v'$，则 $u-u'=v'-v\in U\cap V$，故 $f(u-u')=g(v'-v)$。这就保证了公式与分解无关。线性性由公式直接得到。
+
+\[
+\begin{tikzcd}[column sep=large]
+ U\cap V\arrow[r,hook]\arrow[d,hook]&U\arrow[d,hook]\\
+ V\arrow[r,hook]&W
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=large]
+ U\cap V\arrow[r,hook]\arrow[d,hook]&U\arrow[d,hook]\\
+ V\arrow[r,hook]&U+V
+\end{tikzcd}
+\]
+左图由右下角的 $W$ 和两支进入它的箭头求左上角。右图由左上角的交和两支从它出发的箭头求右下角。当 $W$ 比 $U+V$ 大时，延拓到 $W$ 还要决定补空间上的值，唯一性就可能丢失。
+
+本讲从这两个方块出发，讨论一般图表的泛性质。最后回到第三讲的幂零元，解释为什么同一次计算中会同时出现极限和余极限。
+
+\unitpage{1\quad 把相容条件写成锥}
+设 $J$ 是小范畴，$\C$ 局部小。一个形状为 $J$ 的图表就是函子 $D:J\to\C$。记 $D_j=D(j)$，对 $\alpha:i\to j$ 记 $D_\alpha:D_i\to D_j$。图表既指定了对象，也指定了要满足的复合关系。
+
+\subt{从一个顶点看整张图}
+以 $T$ 为顶点的锥是一族箭头 $a_j:T\to D_j$，要求对每支 $\alpha:i\to j$ 都有 $D_\alpha a_i=a_j$。记 $\Delta T$ 为所有对象取值 $T$、所有箭头取值 $\id_T$ 的常值图表。锥的条件恰好是一个自然性方块的交换条件，故
+\[
+ \Cone(T,D)=\Nat(\Delta T,D).
+\]
+例如对 $U\xrightarrow{i}W\xleftarrow{j}V$，一个锥有三支箭头 $a:T\to U$、$b:T\to V$、$c:T\to W$。因 $ia=c=jb$，只需写出 $a,b$ 和等式 $ia=jb$。
+
+\subt{在所有锥中挑出极限}
+从 $(T,a)$ 到 $(S,b)$ 的锥态射是一支 $h:T\to S$，满足每个 $b_jh=a_j$。恒等与复合沿用 $\C$ 的规定，所有锥就组成一个范畴。
+
+\key{定义}图表 $D$ 的极限是锥范畴的终对象 $(L,p)$。换言之，给定任意锥 $(T,a)$，存在唯一箭头 $h:T\to L$，使对每个 $j$ 都有 $p_jh=a_j$。
+\[
+\begin{tikzcd}[column sep=large]
+ &T\arrow[dl,swap,"a_i"]\arrow[dr,"a_j"]\arrow[d,dashed,"h"]&\\
+ D_i\arrow[rr,bend right=38,swap,"D_\alpha"]&L\arrow[l,"p_i"]\arrow[r,swap,"p_j"]&D_j
+\end{tikzcd}
+\]
+常把 $L$ 简记为 $\lim_J D$，但使用极限时必须知道各投影 $p_j$。例如要证明 $r,s:T\to L$ 相等，只要验证每个 $p_jr=p_js$。因为此时 $r,s$ 都是同一个锥到极限锥的态射，唯一性迫使它们相等。
+
+\subt{偏序中的极限}
+把偏序集看成范畴，$x\to y$ 表示 $x\le y$。锥顶点必须小于等于图表中每个对象，所有相容等式都自动满足。因此锥顶点正是下界。极限要求每个下界都指向它，所以是最大下界。反转箭头便得到最小上界。
+
+\unitpage{2\quad 余锥与泛性质}
+把锥的箭头反转，以 $T$ 为顶点的余锥是一族 $b_j:D_j\to T$，满足 $b_jD_\alpha=b_i$。从 $(S,c)$ 到 $(T,b)$ 的余锥态射是满足 $hc_j=b_j$ 的 $h:S\to T$。余锥集合记为 $\Cocone(D,T)=\Nat(D,\Delta T)$。
+
+\key{定义}余极限是余锥范畴的始对象 $(Q,\iota)$。任给余锥 $(T,b)$，存在唯一的 $h:Q\to T$ 满足 $h\iota_j=b_j$。记 $Q=\colim_J D$。因此要比较从 $Q$ 出发的两支箭头，只需比较它们在每个 $\iota_j$ 上的复合。
+
+\subt{第三讲的可表性在这里怎样使用}
+极限和余极限的定义可分别写成双射
+\[
+\begin{aligned}
+ \Hom_\C(T,L)&\cong\Cone(T,D), &h&\longmapsto(p_jh)_j,\\
+ \Hom_\C(Q,T)&\cong\Cocone(D,T), &h&\longmapsto(h\iota_j)_j.
+\end{aligned}
+\]
+第一行对 $T$ 反变，沿 $u:T'\to T$ 把 $h$ 换成 $hu$，分量变为 $(p_jh)u$。第二行对 $T$ 协变，沿 $v:T\to T'$ 把 $h$ 换成 $vh$，分量变为 $v(h\iota_j)$。两行双射都是自然的。
+
+反过来，若锥函子由 $L$ 表示，把 $\id_L$ 送入表示双射便得到极限锥。余锥函子同理。这是第三讲通用元素的直接应用。用任意测试对象的映射来刻画对象及其结构箭头，就是这里所说的泛性质。
+
+\subt{唯一性与对偶性}
+若 $(L,p),(L',p')$ 都是极限，就有唯一的 $s:L\to L'$ 和 $t:L'\to L$ 使 $p'_js=p_j$、$p_jt=p'_j$。于是 $ts$ 与 $\id_L$ 在每个投影下相同，故 $ts=\id_L$。同理 $st=\id_{L'}$。唯一的是保持所有结构箭头的同构。
+
+把 $D$ 改作 $D\op:J\op\to\C\op$，每个余锥都变成锥，余锥态射的方向也随之反转。所以 $\C$ 中的余极限正是反范畴里相应图表的极限。
+
+\unitpage{3\quad 从空图表到任意族的积与余积}
+若 $J$ 没有对象，每个顶点都恰有一个空锥和一个空余锥。因而空图表的极限是终对象，余极限是始对象。在 $\Set$ 中分别可取单点集和空集，在模范畴中两者都是零模。
+
+若 $J$ 在集合 $I$ 上只有恒等箭头，则没有额外的相容条件。图表是一族对象 $(X_i)_{i\in I}$，极限称为积，余极限称为余积。此时
+\[
+\begin{aligned}
+ \Hom_\C\Big(T,\prod_i X_i\Big)&\cong\prod_i\Hom_\C(T,X_i),\\
+ \Hom_\C\Big(\coprod_i X_i,T\Big)&\cong\prod_i\Hom_\C(X_i,T).
+\end{aligned}
+\]
+右边都是集合的积，因为两种情形都要对每个 $i$ 同时给出一支箭头。在集合范畴中，积取笛卡儿积，余积取带标签的不交并。标签让不同分支上的同名元素保持可区分。
+
+\subt{模的直和为何要求有限支撑}
+对一族 $R$ 模 $M_i$，积由全部元组组成，各坐标分别运算。余积取子模
+\[
+ \bigoplus_i M_i=\{(m_i)\in\prod_i M_i:m_i\ne0\text{ 的指标只有有限个}\}.
+\]
+给定 $f_i:M_i\to T$，任何延拓都必须把第 $i$ 个标准嵌入上的元素送到 $f_i(m_i)$。有限支撑保证公式 $f((m_i))=\sum_i f_i(m_i)$ 有意义。每个元组是各坐标嵌入之和，故这个延拓唯一。
+
+有限族时两种构造的底层模相同。无穷族时，取所有 $M_i=k$、$I$ 为正整数集，常值序列 $(1,1,\ldots)$ 就不在直和里。
+
+\subt{极限可能不存在}
+有限维向量空间范畴中，可数多个 $k$ 没有积。若 $P$ 是这样的积，取 $T=k$，由各投影给出的线性映射 $P\to k^{\mathbb N}$ 必为双射，因为向量对应于从 $k$ 出发的线性映射。右边含无穷多个线性无关的坐标向量，矛盾。
+
+\unitpage{4\quad 等化子与余等化子}
+考虑两支平行箭头 $f,g:X\to Y$。从 $T$ 到这个图表的锥由一支 $a:T\to X$ 决定，但它必须满足 $fa=ga$。这里的极限称为等化子，通常只写它到 $X$ 的箭头 $e:E\to X$。对偶地，余等化子写作 $q:Y\to Q$。
+\[
+\begin{tikzcd}[column sep=large]
+ E\arrow[r,"e"]&X\arrow[r,shift left=.65ex,"f"]\arrow[r,shift right=.65ex,swap,"g"]&Y\arrow[r,"q"]&Q
+\end{tikzcd}
+\]
+左边要求 $fe=ge$，并且每个使两者相等的 $a$ 都唯一分解为 $a=eh$。右边要求 $qf=qg$，并且每个满足 $bf=bg$ 的 $b:Y\to T$ 都唯一分解为 $b=hq$。
+
+\subt{集合中，一边取子集，一边取商集}
+等化子是 $\{x\in X:f(x)=g(x)\}$ 到 $X$ 的包含。余等化子是 $Y$ 对由 $f(x)\sim g(x)$ 生成的最小等价关系取商。若 $bf=bg$，关系 $y\sim_b y'$ 定义为 $b(y)=b(y')$，它是包含全部生成关系的等价关系。因此 $b$ 在每个商类上取同一值，唯一降到商集。
+
+例如 $X=\{1,2\}$，$Y=\{a,b,c\}$，两对像依次为 $(a,b)$ 和 $(b,c)$。虽然生成关系没有直接列出 $(a,c)$，余等化子仍须把三点全部合并。这里不能漏掉传递性。
+
+\subt{模中可以把两个映射相减}
+在 $\Mod$ 中，上述两种构造分别为
+\[
+ E=\ker(f-g),\qquad Q=Y/\im(f-g).
+\]
+因为 $fa=ga$ 等价于 $a$ 的像落在核里，而 $bf=bg$ 等价于 $b$ 在差映射的像上为零。取 $g=0$ 就得到核与余核。
+
+任意范畴中的等化子箭头都是单态射。若 $er=es$，则 $r,s$ 是同一支箭头经 $e$ 的两种分解，故相等。对偶地，余等化子箭头总是满态射。
+
+\unitpage{5\quad 拉回与推出}
+给定 $X\xrightarrow{f}Z\xleftarrow{g}Y$，其极限称为拉回或纤维积。给定 $X\xleftarrow{u}S\xrightarrow{v}Y$，其余极限称为推出或纤维余积。下面的虚线标出由泛性质确定的唯一箭头。
+\[
+\begin{tikzcd}[column sep=small,row sep=small]
+ T\arrow[rr,bend left,"b"]\arrow[dd,bend right,swap,"a"]\arrow[dr,dashed]& &Y\arrow[dd,"g"]\\
+ &X\times_ZY\arrow[ur]\arrow[dl]&\\
+ X\arrow[rr,swap,"f"]&&Z
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=small,row sep=small]
+ S\arrow[rr,"v"]\arrow[dd,swap,"u"]&&Y\arrow[dd,bend left]\\
+ &X\amalg_S Y\arrow[dr,dashed]&\\
+ X\arrow[ur]\arrow[rr,bend right]&&T
+ \arrow[from=uu,to=ul]
+\end{tikzcd}
+\]
+左图要求 $fa=gb$。集合中取所有满足 $f(x)=g(y)$ 的二元组即可，所求箭头把 $t$ 送到 $(a(t),b(t))$。固定 $z\in Z$，取 $Y$ 为单点集，令 $g$ 选出 $z$，就得到通常的纤维 $f^{-1}(z)$。
+
+右图要求 $X,Y$ 到 $T$ 的映射在 $S$ 上相容。集合中从 $X\amalg Y$ 出发，把每对 $u(s),v(s)$ 的带标签副本认作同一点，取生成的等价关系之商。相容性恰好保证两支映射可以在商集上定义一个映射。
+
+\subt{在模范畴中计算}
+直和同时给出二元积与余积，故两个结果可以分别写成核与商
+\[
+\begin{aligned}
+ X\times_ZY&=\ker\big(X\oplus Y\to Z,\ (x,y)\mapsto f(x)-g(y)\big),\\
+ X\amalg_S Y&=(X\oplus Y)/\{(u(s),-v(s)):s\in S\}.
+\end{aligned}
+\]
+第二行中，给定 $a:X\to T$、$b:Y\to T$，映射 $(x,y)\mapsto a(x)+b(y)$ 能降到商上，当且仅当 $au=bv$，这也解释了负号的来源。
+
+回到开篇，两个包含映射的拉回由 $w\mapsto(w,w)$ 识别为 $U\cap V$。而加法映射 $U\oplus V\to U+V$ 的核恰为所有 $(w,-w)$，其中 $w\in U\cap V$。因此沿交空间的推出确实是和空间。
+
+\unitpage{6\quad 几何上的拉回与代数中的张量积}
+设 $R$ 是交换幺环，$u:R\to A$、$v:R\to B$ 是交换幺环同态。于是 $A,B$ 都是 $R$ 代数。给 $R$ 模张量积 $A\otimes_R B$ 规定乘法
+\[
+ (a\otimes b)(a'\otimes b')=aa'\otimes bb'.
+\]
+右边对每一对张量变量都尊重双线性关系和 $R$ 的平衡关系，故乘法良定义。结合律、交换律可在纯张量上检验，单位元是 $1\otimes1$。
+
+\subt{为什么它是推出}
+两支同态 $i(a)=a\otimes1$、$j(b)=1\otimes b$ 满足 $iu=jv$。若 $f:A\to T$ 与 $g:B\to T$ 满足 $fu=gv$，则所求同态只能满足
+\[
+ h(a\otimes b)=h(i(a)j(b))=f(a)g(b).
+\]
+给 $T$ 赋予公共的 $R$ 代数结构。右端对 $a,b$ 双线性，因而唯一诱导 $R$ 线性映射 $h$。由 $T$ 交换，$h$ 保持乘法，也保持单位元。这证明了推出的泛性质。在所有环都带有相容的 $k$ 代数结构时，结论同样适用。
+
+\subt{相切的两条曲线留下了什么}
+取 $R=k[x,y]$，$A=R/(y)$，$B=R/(y-x^2)$。对每个 $k$ 代数 $T$，由推出的泛性质，
+\[
+ h_{A\otimes_R B}(T)\cong h_A(T)\times_{h_R(T)}h_B(T).
+\]
+右边选择两条曲线上的点，要求它们在平面中重合。一个从 $R$ 出发的同态同时经过这两个商环，当且仅当它消去两个理想的和。因此
+\[
+ A\otimes_R B\cong R/(y,y-x^2)\cong k[x]/(x^2).
+\]
+在域上只看见原点。换成 $T=k[\eps]/(\eps^2)$，点 $(\eps,0)$ 同时满足两个方程。这里的交记录了普通点集看不见的一阶方向。若把抛物线换成直线 $x=0$，所得代数为 $k$，这个方向便消失了。
+
+\unitpage{7\quad 集合中的一般构造}
+任给小图表 $D:J\to\Set$，极限可以从全部坐标的积里选出，余极限则可以从各分支的不交并中取商。两种构造都只用到图表的对象和箭头。
+
+\subt{极限取相容元组}
+令
+\[
+ L=\left\{(x_j)_j\in\prod_{j\in\operatorname{Ob}J}D_j:
+ D_\alpha(x_i)=x_j\ \text{对每支 }\alpha:i\to j\right\}.
+\]
+各坐标投影组成锥。给定另一锥 $a_j:T\to D_j$，映射 $t\mapsto(a_j(t))_j$ 的每个值都满足相容条件，故落入 $L$。坐标投影又唯一决定这个映射，所以 $L$ 是极限。
+
+\subt{余极限把同一元素的不同表示认同}
+在带标签的不交并 $\coprod_j D_j$ 上，取下列关系生成的最小等价关系
+\[
+ (i,x)\sim(j,D_\alpha(x))\qquad(\alpha:i\to j,\ x\in D_i).
+\]
+置 $Q=(\coprod_jD_j)/{\sim}$。映射 $x\mapsto[(j,x)]$ 构成余锥。若 $b_j:D_j\to T$ 是另一余锥，则 $[(j,x)]\mapsto b_j(x)$ 在每对生成关系上取值相同，因而在等价类上良定义。每个等价类都有代表元，所以这样的映射唯一。
+
+\subt{同一张图的两种答案}
+让一个群 $G$ 作用在集合 $X$ 上。第二讲把它写成图表 $BG\to\Set$，其中只有一个对象，每个群元素给出一支箭头。上面两个公式分别给出
+\[
+ \lim_{BG}X=X^G=\{x:gx=x\text{ 对每个 }g\in G\},
+ \qquad \colim_{BG}X=X/G.
+\]
+第一种相容性要求一个元素被每支箭头固定。第二种相容性允许沿箭头移动，把同一轨道中的元素认同。例如二阶群交换两点时，极限是空集，余极限是单点集。
+
+\unitpage{8\quad 怎样由积和等化子构造极限}
+称 $\C$ 完备，若每个小图表都有极限。若每个小图表都有余极限，则称它余完备。若只要求对象与箭头均有限的图表，则分别称有限完备、有限余完备。
+
+\key{定理}具有所有小积和等化子的范畴是完备的。对偶地，具有所有小余积和余等化子的范畴是余完备的。空积和空余积也包括在内。
+
+\subt{每支箭头给出一条等式}
+对图表 $D:J\to\C$，取两个积，分别按对象与箭头编号
+\[
+ P=\prod_{j\in\operatorname{Ob}J}D_j,\qquad
+ R=\prod_{(\alpha:i\to j)\in\operatorname{Mor}J}D_j.
+\]
+第二个积中，同一对象可能因为是多支箭头的终点而出现多次。记投影为 $p_j:P\to D_j$ 与 $r_\alpha:R\to D_j$。由积的泛性质，唯一确定两支箭头 $s,t:P\to R$，使
+\[
+ r_\alpha s=D_\alpha p_i,\qquad r_\alpha t=p_j.
+\]
+令 $e:L\to P$ 是 $s,t$ 的等化子。于是 $D_\alpha p_i e=p_j e$，故 $(p_j e)_j$ 是锥。任给锥 $(a_j:T\to D_j)_j$，先由积得到唯一 $a:T\to P$。锥的相容性说明 $sa=ta$，故 $a$ 唯一地经过 $e$ 分解。这两步的唯一性合起来就是极限的唯一分解性质。
+
+\subt{余极限的两个箭头从哪里出发}
+反转以上构造，得到
+\[
+ \coprod_{\alpha:i\to j}D_i\ \rightrightarrows\
+ \coprod_j D_j\longrightarrow\colim_J D.
+\]
+在左边标有 $\alpha$ 的分支上，一支箭头直接进入 $i$ 分支，另一支先沿 $D_\alpha$ 再进入 $j$ 分支。最后一支箭头取这对平行箭头的余等化子。
+
+同一证明适用于有限图表。反过来，积和等化子本身都是极限。因此有限完备等价于具有终对象、二元积和等化子，其中任意非空有限积可由二元积逐次构造。
+
+还可以只用终对象与拉回。二元积是沿终对象的拉回。对 $f,g:X\to Y$，把 $(f,g):X\to Y\times Y$ 与对角箭头 $Y\to Y\times Y$ 作拉回，得到的投影到 $X$ 就是等化子，因为 $(fa,ga)$ 经对角箭头分解当且仅当 $fa=ga$，此时分解唯一。
+
+\unitpage{9\quad 图表之间的映射与极限的保持}
+给定两个同形图表 $D,E:J\to\C$ 和自然变换 $\eta:D\Rightarrow E$。设它们的极限投影分别为 $p_j,q_j$。由于 $E_\alpha\eta_i p_i=\eta_jD_\alpha p_i=\eta_jp_j$，可以把 $\eta_jp_j$ 看作到 $E$ 的锥，得到唯一箭头
+\[
+ \lim\eta:\lim D\longrightarrow\lim E,\qquad
+ q_j(\lim\eta)=\eta_jp_j.
+\]
+若 $\eta$ 是恒等变换，恒等箭头满足所求条件。若再接一个自然变换，两次诱导的箭头复合后也满足复合变换所要求的各个投影等式。由唯一性，选定各图表的极限后便得到函子 $\lim_J:[J,\C]\to\C$。这里假设所有该形状的极限存在。余极限同样给出协变函子。
+
+\subt{函子作用在图表的每一项上}
+设 $H:\C\to\D$。将 $H$ 作用于极限锥得到一个到 $HD$ 的锥。若相关极限和余极限存在，泛性质给出两个方向相反的比较箭头
+\[
+ H(\lim D)\longrightarrow\lim(HD),\qquad
+ \colim(HD)\longrightarrow H(\colim D).
+\]
+前一支为同构时，称 $H$ 保持该极限，后一支为同构时，称 $H$ 保持该余极限。即使两边的对象碰巧同构，仍要检查由结构箭头确定的比较映射。
+
+\subt{哪些函子一定保持极限}
+固定 $T$。第 3 页的双射和第 8 页的相容元组公式直接给出
+\[
+ \Hom_\C(T,\lim D)\cong\lim_{j\in J}\Hom_\C(T,D_j).
+\]
+双射把 $u$ 送到 $(p_ju)_j$，恰好就是比较映射。因此协变可表函子保持所有已存在的小极限。对偶地，
+\[
+ \Hom_\C(\colim D,T)\cong\lim_{j\in J\op}\Hom_\C(D_j,T).
+\]
+第二行右边的箭头通过预复合得到。第 14 页将用这个公式解释第三讲中幂零元的计算。
+
+\unitpage{10\quad 函子范畴中逐对象计算}
+设 $J,\mathcal A$ 为小范畴，$D:J\to[\mathcal A,\C]$ 是函子组成的图表。固定 $A\in\mathcal A$ 后，可以先计算 $\C$ 中的极限
+\[
+ L(A)=\lim_{j\in J}D_j(A),\qquad p_{j,A}:L(A)\to D_j(A).
+\]
+假设每个 $A$ 处都选好了这样的极限。要使它们成为函子范畴中的极限，还要确定 $L$ 在箭头上的作用，并验证分解映射的自然性。
+
+\subt{从逐点对象得到函子}
+对 $u:A\to B$，各个 $D_j(u)$ 组成图表之间的映射，因为 $D_\alpha:D_i\Rightarrow D_j$ 自然。由上一页的构造，存在唯一的 $L(u)$ 使下图交换
+\[
+\begin{tikzcd}[column sep=large]
+ L(A)\arrow[r,dashed,"L(u)"]\arrow[d,swap,"p_{j,A}"]&
+ L(B)\arrow[d,"p_{j,B}"]\\
+ D_j(A)\arrow[r,swap,"D_j(u)"]&D_j(B).
+\end{tikzcd}
+\]
+诱导箭头保持恒等和复合，所以 $L$ 是函子。上图同时说明 $p_j:L\Rightarrow D_j$ 自然，各 $p_j$ 逐对象组成锥。
+
+\subt{从逐点分解得到自然变换}
+给定另一锥 $a_j:H\Rightarrow D_j$，每个 $A$ 处有唯一的 $h_A:H(A)\to L(A)$，使 $p_{j,A}h_A=a_{j,A}$。为比较 $L(u)h_A$ 与 $h_BH(u)$，在左边复合所有 $p_{j,B}$，便有
+\[
+ p_{j,B}L(u)h_A=D_j(u)a_{j,A}=a_{j,B}H(u)=p_{j,B}h_BH(u).
+\]
+由唯一性，$h$ 自然。它的每个分量都被唯一确定，所以它是所求的唯一锥态射。反转箭头可知，余极限也可以逐对象计算。
+
+因此集合值预层范畴具有所有小极限和小余极限。结合上一页，米田嵌入保持已有的小极限。它未必保持余极限。例如 $\Set$ 中的始对象 $\varnothing$ 经米田嵌入后在 $\varnothing$ 处取单点集，而始预层处处取空集。这里和第三讲一样，在必要时放大集合论范围。
+
+\unitpage{11\quad 逆极限与归纳极限}
+把正整数按通常次序看成范畴。对系统 $X_1\leftarrow X_2\leftarrow X_3\leftarrow\cdots$ 取极限，称为逆极限。对 $Y_1\to Y_2\to Y_3\to\cdots$ 取余极限，称为归纳极限，也称为直极限。方向指图表的箭头，不能只看下标的排列。
+
+\subt{截断多项式的逆极限}
+令 $B_n=k[t]/(t^n)$，用商同态 $B_{n+1}\to B_n$ 连接。由截断得到同态
+\[
+ k[[t]]\longrightarrow\varprojlim_n B_n,\qquad
+ p\longmapsto(p\bmod t^n)_{n\ge1}.
+\]
+相容元组的第 $n$ 项唯一写成次数小于 $n$ 的多项式。对每个 $j\ge0$，所有 $n>j$ 的第 $n$ 项中 $t^j$ 的系数都相同，恰好给出级数的第 $j$ 个系数。因此该映射双射。相容元组逐坐标运算构成代数，到它的映射逐坐标为代数同态时自身也是代数同态，故这确实是 $\Alg$ 中的极限。
+
+\subt{每走一步乘一次变量}
+令 $R=k[t]$，在 $R$ 模范畴里考察从第零项开始的序列
+\[
+ R\xrightarrow{\cdot t}R\xrightarrow{\cdot t}R\xrightarrow{\cdot t}\cdots.
+\]
+取 $R$ 模 $k[t,t^{-1}]$，从第 $n$ 项来的映射为 $i_n(p)=t^{-n}p$。因为 $i_{n+1}(tp)=i_n(p)$，这是一族相容的映射。
+
+任取余锥 $b_n:R\to M$，定义 $b(t^{-n}p)=b_n(p)$。若 $t^{-n}p=t^{-m}q$ 且 $m\ge n$，则 $q=t^{m-n}p$，所以 $b_m(q)=b_n(p)$。把两个分式通到同一分母便知 $b$ 线性。每个洛朗多项式都有上述表示，故 $b$ 唯一。这证明该模是所求余极限。
+
+尽管图表中的每一项都是 $R$，连接箭头却改变了答案。若把它们全换成恒等映射，余极限就成为 $R$。在前一个答案中乘 $t$ 可逆，在 $R$ 中却不满射。
+
+\unitpage{12\quad 开集上的粘合与一点处的芽}
+设 $X$ 是拓扑空间，$\mathcal F(U)$ 为开集 $U$ 上的连续实函数集，箭头取限制。面对同一个预层，可以有两种不同的局部问题。
+
+\subt{怎样把各片上的函数粘起来}
+设 $U=\bigcup_i U_i$。给定每个 $U_i$ 上的函数 $f_i$，存在唯一的 $f\in\mathcal F(U)$ 使 $f|_{U_i}=f_i$，当且仅当 $f_i,f_j$ 在每个交集上相等。这个条件恰好把 $\mathcal F(U)$ 表示成等化子
+\[
+ \mathcal F(U)\longrightarrow\prod_i\mathcal F(U_i)
+ \ \rightrightarrows\ \prod_{i,j}\mathcal F(U_i\cap U_j).
+\]
+两支平行箭头在 $(i,j)$ 分量上分别限制 $f_i$ 和 $f_j$。若限制相等，取任一包含 $x$ 的 $U_i$，令 $f(x)=f_i(x)$，就得到良定义的函数。对任意实开集 $O$，有 $f^{-1}(O)=\bigcup_i f_i^{-1}(O)$，因而 $f$ 连续。唯一性由覆盖保证。
+
+对一般集合值预层，要求每个开集的每个开覆盖都给出这样的等化子，正是层条件。若只有两个开集，这也可以写成纤维积
+\[
+ \mathcal F(U_1\cup U_2)\cong
+ \mathcal F(U_1)\times_{\mathcal F(U_1\cap U_2)}\mathcal F(U_2).
+\]
+
+\subt{把定义域缩到一点附近}
+固定 $x\in X$，以它的开邻域为对象，从 $U$ 到 $V$ 有箭头当且仅当 $V\subseteq U$。沿箭头限制函数。这个图表的余极限称为 $\mathcal F$ 在 $x$ 处的茎，其中的元素称为芽。
+
+具体地，$(U,f)$ 与 $(V,g)$ 表示同一个芽，当且仅当存在开邻域 $W\subseteq U\cap V$ 使 $f|_W=g|_W$。这个关系具有传递性，因为两个见证邻域可以取交。它包含每一次限制产生的认同，反过来相等的两个限制又把原来的代表连在一起，所以它正是第 8 页的等价关系。
+
+例如实直线上 $t\mapsto t$ 与零函数在原点取值相同，却给出不同的芽，因为它们在原点的任何开邻域内都不恒相等。
+
+\unitpage{13\quad 为什么一个余极限会给出逆极限}
+第三讲定义了 $D_n(A)=\{a\in A:a^n=0\}$ 和幂零元函子 $\Nil$。对每个 $k$ 代数 $A$，都有
+\[
+ D_1(A)\subseteq D_2(A)\subseteq\cdots,\qquad
+ \Nil(A)=\bigcup_{n\ge1}D_n(A).
+\]
+递增集合的并是余极限。确实，一族相容映射在并集上给出唯一的映射，因为同一元素在不同阶段得到的值相同。由逐对象计算，函子范畴中也有 $\Nil\cong\colim_n D_n$。
+
+\subt{从并集映出需要一族相容的限制}
+任取 $F:\Alg\to\Set$。在较大的集合论范围内使用第 10 页的公式，再用第三讲的米田引理，便得到
+\[
+\begin{aligned}
+ \Nat(\Nil,F)
+ &\cong \Nat\big(\colim_n D_n,F\big)\\
+ &\cong \varprojlim_n\Nat(D_n,F)\\
+ &\cong \varprojlim_n F(B_n),\qquad B_n=k[t]/(t^n).
+\end{aligned}
+\]
+最后一步需要确认各阶双射与连接箭头相容。令 $q:B_{n+1}\to B_n$ 为商映射。沿 $q$ 预复合把 $h_{B_n}$ 送到 $h_{B_{n+1}}$，在代入的记号下正是包含 $D_n\hookrightarrow D_{n+1}$。因此限制自然变换对应于 $F(q):F(B_{n+1})\to F(B_n)$。这正是米田双射对表示对象的自然性。
+
+\subt{为什么不能直接用形式幂级数环表示幂零元}
+第 12 页已经得到 $\varprojlim_n B_n\cong k[[t]]$。但把 $F$ 作用在这个逆极限上，再与 $\varprojlim_n F(B_n)$ 比较，未必得到同构。取 $F=\Nil$，便有
+\[
+ \Nil(k[[t]])=\{0\},\qquad
+ \varprojlim_n\Nil(B_n)\cong t\,k[[t]].
+\]
+左边只有零元，因为非零级数的最低次项在乘方后仍非零。右边由常数项为零的相容截断组成。特别地，$(t\bmod t^n)_n$ 每一项都幂零，却不来自左边。这个比较映射不满射，因而也从保持极限的角度证明了 $\Nil$ 不可表。
+\end{document}
