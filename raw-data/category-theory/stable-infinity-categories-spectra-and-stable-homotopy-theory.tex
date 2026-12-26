@@ -1,0 +1,549 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第十七讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第十七讲　稳定无穷范畴、谱与稳定同伦论}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\RH}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\dtens}{\otimes^{\mathbf L}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\hcat}{\operatorname{h}}
+\newcommand{\Hoc}{\operatorname{Ho}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Ner}{\mathrm N}
+\newcommand{\Spaces}{\mathcal S}
+\newcommand{\Specat}{\mathbf{Sp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\susp}{\Sigma^\infty}
+\newcommand{\loops}{\Omega^\infty}
+\newcommand{\MSp}{\operatorname{map}}
+\newcommand{\HZ}{H\mathbb Z}
+\newcommand{\dtensor}{\otimes^{\mathbf L}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第十七讲\quad 稳定无穷范畴、谱与稳定同伦论}
+
+第十六讲中，圆周上两次选取同一个基点的同伦拉回是环路空间 $\Omega S^1$。它的道路连通分支由绕数标记，所以 $\pi_0\Omega S^1\cong\Z$。现在从另一个方向看圆周。带基点的零维球面 $S^0$ 有两个点，把它作一次约化悬挂，就得到 $S^1$。
+
+如果悬挂可以用取环路来撤销，我们应该得到 $S^0\simeq\Omega S^1$。但左边只有两个分支，右边却有无穷多个。实际上，典范映射
+\[
+ S^0\longrightarrow\Omega\Sigma S^0\simeq\Omega S^1
+\]
+把基点送到常路，把另一个点送到绕行一周的路。取定方向后，它只选中了整数 $0,1$。
+
+\subt{换一个计算，悬挂却可以撤销}
+在上同调复形的导出范畴里，平移 $K\mapsto K[1]$ 总可以用 $[-1]$ 撤销。第十六讲末尾把这个平移解释成悬挂。为什么同样由推出定义的运算，到了复形上就成了等价？
+
+本讲先从一个方块找出答案。随后把带基点空间组织成谱，使悬挂成为可逆运算。这样得到的球谱仍保留了普通整数同调检测不到的映射。我们将用乘二映射的余纤维，比较稳定同伦群、整数同调与模二同调。
+
+\subt{记号}
+以下的极限、余极限和映射空间都在无穷范畴中理解。$\Spaces_*$ 表示带基点空间的无穷范畴，$\Specat$ 表示谱的无穷范畴。写 $[X,Y]_\C=\pi_0\Map_\C(X,Y)$。省去下标时由上下文确定范畴。复形仍用上同调次数，$K[1]^i=K^{i+1}$。
+
+\unitpage{1\quad 用零对象定义悬挂和环路}
+设 $\C$ 有有限极限和有限余极限，且有一个对象 $0$ 同时是始对象与终对象。称 $\C$ 为带零对象的无穷范畴。经 $0$ 分解的箭头给出 $\Map_\C(X,Y)$ 的基点，称为零映射。在 $\Spaces_*$ 中，单点空间就是零对象。
+
+定义悬挂和环路如下，左图是推出，右图是拉回：
+\[
+ \begin{tikzcd}
+ X\arrow[r]\arrow[d]&0\arrow[d]\\
+ 0\arrow[r]&\Sigma X
+ \end{tikzcd}
+ \qquad\qquad
+ \begin{tikzcd}
+ \Omega Y\arrow[r]\arrow[d]&0\arrow[d]\\
+ 0\arrow[r]&Y .
+ \end{tikzcd}
+\]
+即 $\Sigma X=0\amalg_X0$，$\Omega Y=0\times_Y0$。在带基点空间中，前者可用 $S^1\wedge X$ 表示，后者由基点环路空间表示。这里 $X\wedge Y$ 是把 $X\times Y$ 中两条基点坐标轴一起压成基点的同伦商。
+
+\subt{从泛性质推出伴随}
+从推出映入 $Y$，得到空间的拉回。因 $\Map_\C(0,Y)$ 可缩，
+\[
+ \begin{aligned}
+ \Map_\C(\Sigma X,Y)
+ &\simeq *\times_{\Map_\C(X,Y)}*\\
+ &\simeq\Omega\Map_\C(X,Y)
+ \simeq\Map_\C(X,\Omega Y).
+ \end{aligned}
+\]
+最后一步由右图的拉回性质得到。因此 $\Sigma\dashv\Omega$。中间的环路取在零映射处。这个计算只用到了带零对象和相应的极限、余极限。
+
+\subt{单位映射从哪里来}
+左图本身给出 $X$ 到图 $0\to\Sigma X\leftarrow0$ 的锥。相应的比较映射 $X\to\Omega\Sigma X$ 就是伴随单位。它为等价恰好表示左图同时也是拉回。对偶地，右图同时是推出恰好表示余单位 $\Sigma\Omega Y\to Y$ 为等价。
+
+\unitpage{2\quad 稳定性的方块判据}
+一个\textbf{稳定无穷范畴}是有零对象、所有有限极限和有限余极限的无穷范畴，并要求每个交换方块是拉回当且仅当它是推出。这里方块包括使两条复合相容的同伦。两种泛性质都满足的方块称为双笛卡尔方块。
+
+将判据用于上一页的两个方块，立即得到
+\[
+ \Omega\Sigma\simeq\id_\C,\qquad \Sigma\Omega\simeq\id_\C.
+\]
+反向也是一个标准定理。在有零对象和有限极限、有限余极限的条件下，悬挂为等价就足以推出稳定性。
+
+\subt{纤维和余纤维相差一次悬挂}
+给定 $f:X\to Y$，置 $F=\fib(f)=X\times_Y0$ 和 $C=\cofib(f)=Y\amalg_X0$。把两个定义方块并排放置：
+\[
+ \begin{tikzcd}[column sep=large]
+ F\arrow[r]\arrow[d]&X\arrow[r]\arrow[d,"f"]&0\arrow[d]\\
+ 0\arrow[r]&Y\arrow[r]&C .
+ \end{tikzcd}
+\]
+左方块由定义是拉回，右方块由定义是推出。稳定性使二者都是推出。拼接推出方块，外框仍为推出，故 $C\simeq\Sigma F$。同理把外框看成拉回得到 $F\simeq\Omega C$。
+
+单看右方块又知 $X\simeq\fib(Y\to C)$。于是序列 $X\to Y\to C$ 连同其复合到零的指定同伦，既是余纤维序列，也是纤维序列。这就是本讲所说的正合序列。
+
+\subt{普通阿贝尔范畴的神经为什么不够}
+若把阿贝尔范畴直接看成普通神经，推出 $0\amalg_X0$ 恒为零，因为它按普通推出计算。只要有非零对象，悬挂就不是等价。到复形中作同伦推出时，原对象的信息会出现在平移后的位置。第 5 页会直接算出这个差异。
+
+\unitpage{3\quad 直和、正合函子与三角}
+在稳定无穷范畴中，映射空间满足
+\[
+ \Map_\C(X,Y)\simeq\Omega^2\Map_\C(X,\Sigma^2Y).
+\]
+因此其连通分支有自然的阿贝尔群结构。可以把双环路看作边界取基点的方形映射，横向与纵向拼接有共同单位且满足互换律，两种运算在同伦类上重合并且交换。复合对两个变量都保持加法。
+
+\subt{有限积与有限余积}
+在 $X\amalg Y$ 上有两支投影，分别在一项上为恒等、另一项上为零。记为 $p_X,p_Y$，典范包含记为 $i_X,i_Y$。由余积的泛性质，逐项限制可验证
+\[
+ i_Xp_X+i_Yp_Y=\id_{X\amalg Y}
+ \quad\text{在 }\hcat\C\text{ 中成立}.
+\]
+令 $q_X,q_Y$ 为积的投影。于是 $i_Xq_X+i_Yq_Y$ 是比较映射 $X\amalg Y\to X\times Y$ 在同伦范畴中的逆。故比较映射是等价，二者统称 $X\oplus Y$。这给出 $\hcat\C$ 的加性结构。
+
+\subt{正合函子}
+稳定无穷范畴间的函子若保持零对象和推出，就保持拉回，因为两边的推出也是拉回。由零对象和拉回可构造所有有限极限，对偶结论同样成立。故保持有限余极限与保持有限极限等价，满足这些条件的函子称为正合函子。它自动与悬挂、环路、纤维和余纤维相容。
+
+\subt{回到三角范畴}
+在 $X\xrightarrow{f}Y\to C$ 后再取余纤维，拼接推出给出 $C\amalg_Y0\simeq\Sigma X$。由此得到
+\[
+ X\xrightarrow{f}Y\longrightarrow C\longrightarrow\Sigma X .
+\]
+稳定无穷范畴的同伦范畴具有典范的三角结构，含有这些三角及其同构像作为区别三角。这一结构定理解释了第八讲的平移和锥从何而来。
+
+\unitpage{4\quad 复形中的一次完整计算}
+记 $\Dcat_\infty(R)$ 为 $R$ 模复形按拟同构作无穷范畴局部化的结果。我们使用它是稳定无穷范畴的标准定理。给定上同调复形的链映射 $f:X\to Y$，余纤维由映射锥表示：
+\[
+ \Cone(f)^i=Y^i\oplus X^{i+1},\qquad
+ d(y,x)=(d_Yy+f(x),-d_Xx).
+\]
+再次求微分，第一分量中 $d_Yf(x)$ 与 $f(d_Xx)$ 相消，第二分量为零。锥的投影给出到 $X[1]$ 的连接映射。取 $Y=0$ 立刻得到 $\Sigma X\simeq X[1]$，进而 $\Omega X\simeq X[-1]$。
+
+\subt{次数在何处}
+把模 $M,N$ 放在零次。映射 $f:M\to N$ 的锥只有两项，$M$ 在 $-1$ 次，$N$ 在零次，微分就是 $f$。于是
+\[
+ H^{-1}\Cone(f)=\ker f,\qquad H^0\Cone(f)=\coker f .
+\]
+这解释了为什么余纤维能同时保留核与余核。纤维则由同一个锥再向右移一格，即 $\Cone(f)[-1]$ 给出。
+
+\subt{乘二映射}
+先令 $R=\Z$。乘二映射 $\Z\xrightarrow{2}\Z$ 单射，所以锥到 $\Z/2$ 的自然投影是拟同构。现在将这个锥与 $\Z/2$ 作导出张量积。它是有界自由复形，故可逐项张量，得到
+\[
+ (\Z/2)\dtensor_\Z(\Z/2)
+ \simeq[\,\Z/2\xrightarrow{0}\Z/2\,]
+ \simeq(\Z/2)[1]\oplus\Z/2 .
+\]
+负一次的一项正是 $\Tor_1^\Z(\Z/2,\Z/2)$。后面将对球谱上的乘二映射做同样的操作，比较两种计算中保留下来的信息。
+
+\unitpage{5\quad 谱是一列相容的空间}
+若要让空间 $E_0$ 成为某个空间的环路空间，就须找到 $E_1$ 和等价 $E_0\simeq\Omega E_1$。若希望这一过程可以无限继续，就要对 $E_1$ 再做相同的事。这引出谱的一种模型。
+
+\subt{从预谱到谱}
+一个顺序预谱由带基点空间 $E_0,E_1,\ldots$ 和结构映射 $\Sigma E_n\to E_{n+1}$ 组成。由伴随，亦可给出 $E_n\to\Omega E_{n+1}$。当每支伴随映射都是等价时，称为 $\Omega$ 谱。本讲用这种模型表示谱。注意原来的 $\Sigma E_n\to E_{n+1}$ 未必是空间的等价。
+
+更精确地，谱的无穷范畴是无穷范畴中的极限
+\[
+ \Specat\simeq\lim\bigl(\Spaces_*
+ \xleftarrow{\Omega}\Spaces_*
+ \xleftarrow{\Omega}\Spaces_*\xleftarrow{\Omega}\cdots\bigr).
+\]
+所以各层映射之间的相容性取同伦相干的意义。记 $\loops E=E_0$，称为谱的零空间。它具有任意多次相容的环路空间结构，称为无穷环路空间。
+
+\subt{为什么谱会稳定}
+这里引用稳定化定理中谱具有所有小极限和余极限的结论。极限逐层计算，因为环路保持极限。特别地，谱的环路逐层取空间的环路。令 $(TE)_n=E_{n+1}$，由结构等价得到
+\[
+ (\Omega_{\Specat}TE)_n=\Omega E_{n+1}\simeq E_n,
+ \qquad (T\Omega_{\Specat}E)_n\simeq E_n .
+\]
+于是谱的环路有逆 $T$。由伴随唯一性，谱的悬挂就是这个移位，故 $\Specat$ 稳定。谱的余极限通常不能在 $\Omega$ 谱模型中直接逐层取普通空间余极限，还要恢复结构等价。
+
+\unitpage{6\quad 悬挂谱与球谱}
+给定带基点空间 $X$，最直接的预谱是
+\[
+ X,\quad\Sigma X,\quad\Sigma^2X,\quad\ldots
+\]
+结构映射为恒等，但伴随映射未必是等价。将预谱变成谱的左伴随过程称为谱化。对上式作谱化得到悬挂谱 $\susp X$。它的第 $n$ 层可以用下列空间的同伦余极限计算：
+\[
+ (\susp X)_n\simeq\colim_{r\geq0}\Omega^r\Sigma^{n+r}X.
+\]
+过渡映射由空间中悬挂与环路伴随的单位诱导。因为带基点空间中的环路与滤过余极限交换，取下一层的环路等于把此序列的首项略去后再取余极限，故得到所需等价。
+
+\subt{悬挂谱的泛性质}
+将一个悬挂预谱映到 $\Omega$ 谱 $E$，零层的映射 $X\to E_0$ 经结构映射依次决定后续各层，谱化保留这个映射空间。于是有伴随
+\[
+ \Map_{\Specat}(\susp X,E)\simeq\Map_{\Spaces_*}(X,\loops E).
+\]
+左伴随保持余极限，故 $\susp(\Sigma X)\simeq\Sigma(\susp X)$。若 $X$ 原来没有基点，记 $X_+=X\amalg\{*\}$，常写 $\susp_+X=\susp(X_+)$。这与选定 $X$ 中已有的一个点再取悬挂谱是不同的操作。
+
+\subt{球谱}
+定义 $\Sph=\susp S^0$。其悬挂预谱在第 $n$ 层是 $S^n$，而谱化后的零空间是 $\colim_r\Omega^rS^r$，常记作 $QS^0$。由伴随，
+\[
+ \Map_{\Specat}(\Sph,E)\simeq\Map_{\Spaces_*}(S^0,E_0)\simeq E_0 .
+\]
+因此球谱检测谱的零空间。允许球谱作正、负移位后，就能检测谱的全部同伦群。
+
+\unitpage{7\quad 稳定同伦群与次数约定}
+对整数 $q$，定义 $\pi_q E=[\Sigma^q\Sph,E]_{\Specat}$，负次悬挂解释成反复取谱的环路。对 $\Omega$ 谱和任意满足 $n\geq0,\ q+n\geq0$ 的 $n$，有
+\[
+ \begin{aligned}
+ \pi_qE&\cong[\Sigma^{q+n}\Sph,\Sigma^nE]_{\Specat}\\
+ &\cong[S^{q+n},E_n]_{\Spaces_*}=\pi_{q+n}(E_n).
+ \end{aligned}
+\]
+所以即使 $q<0$ 也能用空间的非负次同伦群计算。取 $n$ 足够大还可直接看出这些群都是阿贝尔群。尤其要留意
+\[
+ \pi_q(\Sigma^a E)=\pi_{q-a}E .
+\]
+
+\subt{预谱的计算公式}
+若从顺序预谱 $P$ 出发，它的谱化的同伦群为
+\[
+ \colim_{n}\pi_{q+n}(P_n).
+\]
+这里从 $q+n\geq2$ 的阶段开始即可。过渡映射先把代表 $S^{q+n}\to P_n$ 悬挂，再接 $\Sigma P_n\to P_{n+1}$。这也可由上页的谱化公式和球面映入滤过余极限的紧性得到。对球谱特别有
+\[
+ \pi_q\Sph=\pi_q^s(S^0)=\colim_n\pi_{q+n}(S^n).
+\]
+
+\subt{球谱的零次与负次}
+若 $q<0$，充分大时 $0<q+n<n$，因 $S^n$ 是 $(n-1)$ 连通的，每一项都为零。若 $q=0$ 且 $n\geq1$，自映射的度给出 $\pi_n(S^n)\cong\Z$，悬挂保持度。所以 $\pi_0\Sph=\Z$，零空间 $QS^0$ 的分支由整数标记。
+
+一支谱映射是等价当且仅当它在每个整数次同伦群上都是同构。对 $\Omega$ 谱，可逐层用上面的公式检验。各层是群状环路空间，平移可将任意分支的基点问题化到单位分支，再应用空间的弱等价判据。
+
+\unitpage{8\quad 稳定范围与 Hopf 映射}
+余极限的定义并没有说在哪一步可以停下来。Freudenthal 悬挂定理给出一个有效范围。这里引用它的球面形式，对 $n\geq2$，
+\[
+ \pi_m(S^n)\longrightarrow\pi_{m+1}(S^{n+1})
+\]
+在 $m\leq2n-2$ 时为同构，在 $m=2n-1$ 时为满射。代入 $m=n+q$，得到对固定 $q\geq0$，
+\[
+ n\geq q+2\quad\Longrightarrow\quad
+ \pi_{n+q}(S^n)\xrightarrow{\sim}\pi_q\Sph .
+\]
+“稳定”在这里有一个可直接检验的意思。源和靶的维数同时增加，而维数之差保持不变，到达上述范围后，继续悬挂就不会改变群。
+
+\subt{第一个正次稳定同伦群}
+把 $S^3$ 看成 $\mathbb C^2$ 的单位球面。Hopf 映射
+\[
+ \eta_2:S^3\longrightarrow\mathbb{CP}^1\cong S^2,\qquad
+ (z_0,z_1)\longmapsto[z_0:z_1]
+\]
+是纤维为 $S^1$ 的纤维丛。由同伦长正合列，$\pi_3(S^3)\to\pi_3(S^2)$ 是同构，故 $\eta_2$ 生成 $\pi_3(S^2)\cong\Z$。
+
+这里另引用经典低维计算 $\pi_4(S^3)\cong\Z/2$。从 $n=2,m=3$ 出发，第一次悬挂满射，所以 $\Sigma\eta_2$ 生成这个二阶群。自 $n=3$ 起进入 $q=1$ 的稳定范围，得到
+\[
+ \pi_1\Sph\cong\Z/2,\qquad
+ \eta:\Sigma\Sph\longrightarrow\Sph .
+\]
+其中 $\eta$ 是将 $\susp\eta_2$ 去悬挂两次所得的非零类。原来无限阶的映射稳定后只剩二阶。由于 $S^3$ 和 $S^2$ 的约化整数同调集中在不同次数，普通同调映射在每一度都为零，却未能检测出这个稳定类。
+
+\unitpage{9\quad 映射空间怎样组成映射谱}
+设 $\C$ 是局部小的稳定无穷范畴。对任意 $X,Y$，把映射空间按目标的悬挂次数排成一列，定义
+\[
+ \MSp_\C(X,Y)_n=\Map_\C(X,\Sigma^nY),\qquad n\geq0 .
+\]
+因 $\Map_\C(X,-)$ 保持极限，且 $\Omega\Sigma Y\simeq Y$，有
+\[
+ \Omega\Map_\C(X,\Sigma^{n+1}Y)
+ \simeq\Map_\C(X,\Omega\Sigma^{n+1}Y)
+ \simeq\Map_\C(X,\Sigma^nY).
+\]
+这就给出了一个 $\Omega$ 谱，称为映射谱。以下用小写 $\MSp$ 表示谱，大写 $\Map$ 表示空间。
+
+\subt{负次数记录了什么}
+由第 8 页公式，取足够大的 $n$，得到
+\[
+ \begin{aligned}
+ \pi_q\MSp_\C(X,Y)
+ &\cong[\Sigma^{q+n}X,\Sigma^nY]_\C\\
+ &\cong[\Sigma^qX,Y]_\C\cong[X,\Sigma^{-q}Y]_\C .
+ \end{aligned}
+\]
+零空间只直接给出 $q\geq0$ 的群。负次数则记录从 $X$ 到 $Y$ 的正悬挂的同伦类。例如对放在零次的 $R$ 模 $M,N$，
+\[
+ \pi_{-j}\MSp_{\Dcat_\infty(R)}(M,N)\cong\Ext_R^j(M,N)
+ \qquad(j\geq0).
+\]
+第十六讲需要先把目标平移再取映射空间。现在这些移位都已装入同一个谱中。
+
+\subt{一个不能从零空间看出的类}
+由 $\Z\xrightarrow{2}\Z$ 的自由分解知 $\Ext_\Z^1(\Z/2,\Z)\cong\Z/2$。另一方面，$\Hom_\Z(\Z/2,\Z)=0$，负次 Ext 也为零。因此 $\Map_{\Dcat_\infty(\Z)}(\Z/2,\Z)$ 可缩，但映射谱的负一次群非零。它的生成元由扩张 $0\to\Z\xrightarrow{2}\Z\to\Z/2\to0$ 表示。
+
+\unitpage{10\quad 余纤维序列给出长正合列}
+对稳定无穷范畴中的余纤维序列 $X\to Y\to Z$，固定对象 $T$。因有限极限在谱中逐层计算，$\MSp_\C(T,-)$ 保持纤维序列。稳定性又把纤维序列识别为余纤维序列。反变函子 $\MSp_\C(-,T)$ 则把推出送到拉回，故有两列谱
+\[
+ \begin{aligned}
+ \MSp(T,X)&\longrightarrow\MSp(T,Y)\longrightarrow\MSp(T,Z),\\
+ \MSp(Z,T)&\longrightarrow\MSp(Y,T)\longrightarrow\MSp(X,T).
+ \end{aligned}
+\]
+两者都是纤维序列。沿第一列取同伦群，就得到
+\[
+ \cdots\to[\Sigma^qT,X]\to[\Sigma^qT,Y]\to[\Sigma^qT,Z]
+ \to[\Sigma^{q-1}T,X]\to\cdots .
+\]
+连接映射由 $Z\to\Sigma X$ 后复合，再把悬挂从目标移到源。正合性可在任一固定的有限段上逐层验证，只要移到足够高的一层，这段就成为带基点空间的纤维序列的同伦长正合列。
+
+\subt{应用到谱本身}
+在 $\Specat$ 中取 $T=\Sph$。对谱的余纤维序列 $E\to F\to G$ 得
+\[
+ \cdots\to\pi_qE\to\pi_qF\to\pi_qG
+ \xrightarrow{\partial}\pi_{q-1}E\to\pi_{q-1}F\to\cdots .
+\]
+特别地，$E\to F$ 为等价当且仅当 $G$ 的全部同伦群为零。由谱的等价判据，这又等价于 $G\simeq0$。
+
+\subt{为什么有时只能得到短正合列}
+记 $a_q:\pi_qE\to\pi_qF$。正合性给出
+\[
+ 0\to\coker a_q\longrightarrow\pi_qG
+ \longrightarrow\ker a_{q-1}\to0 .
+\]
+即使左右两项都已算出，仍要考虑中间群的扩张。仅凭这条正合列一般不能选出自然的直和分解。
+
+\unitpage{11\quad 谱的砸积和广义同调}
+带基点空间有砸积 $\wedge$（smash product）。引用谱的对称幺半结构定理，谱上也有砸积，单位为球谱 $\Sph$，每个变量分别保持小余极限，并有自然等价
+\[
+ (\susp X)\wedge(\susp Y)\simeq\susp(X\wedge Y),\qquad
+ (\Sigma^a\Sph)\wedge E\simeq\Sigma^a E .
+\]
+在 $\Omega$ 谱模型中，简单地把相同层数的空间逐对砸积，并不能给出这个运算。它要把两份悬挂次数相加。
+
+\subt{内部 Hom}
+谱的砸积与映射谱满足
+\[
+ \Map_{\Specat}(E\wedge F,G)\simeq
+ \Map_{\Specat}(E,\MSp_{\Specat}(F,G)).
+\]
+例如取 $E=\Sigma^q\Sph$ 再取连通分支，就恢复第 10 页的映射谱公式。砸积分别保持余极限，故固定任一因子均得正合函子。
+
+\subt{一个谱给出两种函子}
+对谱 $E$ 和带基点空间 $X$，定义约化广义同调和上同调
+\[
+ \widetilde E_q(X)=\pi_q(E\wedge\susp X),\qquad
+ \widetilde E^q(X)=[\susp X,\Sigma^q E]_{\Specat}.
+\]
+非约化版本在 $X_+$ 上计算。前者协变，后者反变。悬挂谱函子保持余纤维，故空间的同伦余纤维序列经上述构造给出同调与上同调的长正合列。悬挂使两者的次数都下降一格，例如
+\[
+ \widetilde E_q(S^m)=\pi_{q-m}E,\qquad
+ \widetilde E^q(S^m)=\pi_{m-q}E.
+\]
+取 $E=\Sph$，得到空间的稳定同伦与稳定上同伦。一般的 $E$ 在许多次数上都可能有非零系数，这就是广义同调不必满足普通同调维数公理的原因。
+
+\unitpage{12\quad Eilenberg--Mac Lane 谱}
+给定阿贝尔群 $A$。空间 $K(A,n)$ 在 $n>0$ 时连通，唯一可能非零的正次同伦群是第 $n$ 次的 $A$。令 $K(A,0)$ 为带基点的离散群 $A$。可以相容地选择等价
+\[
+ K(A,n)\simeq\Omega K(A,n+1).
+\]
+例如用 Dold--Kan 对应把集中在同调次数 $n$ 的 $A$ 变成单纯阿贝尔群，所得空间给出这些模型。由此得到 Eilenberg--Mac Lane 谱 $HA$，满足
+\[
+ \pi_q(HA)=
+ \begin{cases}A,&q=0,\\0,&q\ne0.\end{cases}
+\]
+
+\subt{普通上同调的表示}
+对带基点 CW 复形 $X$ 和 $n\geq0$，由悬挂谱伴随及普通上同调的表示定理，
+\[
+ [\susp X,\Sigma^n HA]_{\Specat}
+ \cong[X,K(A,n)]_*
+ \cong\widetilde H^n(X;A).
+\]
+相应的同调理论也就是普通约化同调。可从胞腔过滤看出这一点，每个 $m$ 胞腔贡献一个 $S^m$，砸上 $HA$ 后仅在次数 $m$ 给出 $A$。连接映射由胞腔附着映射的度决定，恢复通常的胞腔边界。无限 CW 复形再取有限子复形的滤过余极限。
+
+\subt{球谱到整数同调的比较}
+由 $1\in\pi_0\HZ$ 选出 $\Sph\to\HZ$。与任意谱 $E$ 砸积后取同伦群，得到稳定 Hurewicz 映射
+\[
+ \pi_qE\longrightarrow H_q(E;\Z):=\pi_q(\HZ\wedge E).
+\]
+对 $E=\Sph$，零次是同构，一次则为 $\Z/2\to0$。球谱和整数同调谱的零次群相同，但高次同伦群已经将它们区分开。
+
+\unitpage{13\quad 乘二映射与 Moore 谱}
+取球谱的恒等映射与自身之和，定义模二 Moore 谱 $M(2)$ 为它的余纤维：
+\[
+ \Sph\xrightarrow{2}\Sph\longrightarrow M(2)\longrightarrow\Sigma\Sph .
+\]
+它也有一个空间模型。实射影平面 $\R P^2$ 由圆周沿度二映射附加一个二胞腔得到。取悬挂谱并去悬挂一次，得到 $\Sigma^{-1}\susp(\R P^2)\simeq M(2)$，这里为射影平面选定一个基点。
+
+\subt{先算稳定同伦群}
+由第 11 页的短正合列，对每个整数 $q$ 都有
+\[
+ 0\to\pi_q\Sph/2\pi_q\Sph\to\pi_qM(2)
+ \to\{a\in\pi_{q-1}\Sph:2a=0\}\to0 .
+\]
+在 $q=0$ 时右端为零，所以 $\pi_0M(2)=\Z/2$。在 $q=1$ 时右端也为零，因为 $\Z$ 上乘二单射。左端为 $\Z/2$，故 $\pi_1M(2)=\Z/2$，生成元由 $\eta$ 沿 $\Sph\to M(2)$ 的像给出。
+
+\subt{再换两次系数}
+与 $\HZ$ 砸积，得到 $\HZ\xrightarrow{2}\HZ$ 的余纤维。长正合列说明只有零次群 $\Z/2$ 非零。因此 $H_1(M(2);\Z)=0$，刚才的稳定类在整数同调中消失。
+
+令 $\mathbb F_2=\Z/2$。与 $H\mathbb F_2$ 砸积以后，系数群上乘二为零。再用同一条正合列得到
+\[
+ H_q(M(2);\mathbb F_2)\cong
+ \begin{cases}\mathbb F_2,&q=0,1,\\0,&\text{其余次数}.\end{cases}
+\]
+这次的一次群来自低一度乘二的核。它和 $\pi_1M(2)$ 虽然同阶，来源却不同。事实上模二 Hurewicz 映射经整数同调分解，所以在一次上仍为零。
+
+\unitpage{14\quad 从同伦群逐层恢复一个谱}
+称 $E$ 为 $n$ 连通谱（本讲采用下界约定），若 $q<n$ 时 $\pi_q E=0$，记作 $E\in\Specat_{\geq n}$。若 $q>n$ 时 $\pi_q E=0$，记作 $E\in\Specat_{\leq n}$。这两族子范畴给出谱的标准 $t$ 结构。特别地，心 $\Specat_{\geq0}\cap\Specat_{\leq0}$ 等价于阿贝尔群范畴，互逆的函子由 $\pi_0$ 和 $A\mapsto HA$ 给出。
+
+\subt{Postnikov 截断}
+谱有自然的纤维序列
+\[
+ \tau_{\geq n+1}E\longrightarrow E\longrightarrow\tau_{\leq n}E .
+\]
+右边保留 $E$ 在次数 $q\leq n$ 的同伦群，杀去更高次群。左边则只保留 $q\geq n+1$ 的部分。比较相邻两次截断，长正合列说明 $\tau_{\leq n}E\to\tau_{\leq n-1}E$ 的纤维只有第 $n$ 次群可能非零。由心的描述得到三角
+\[
+ \Sigma^nH(\pi_nE)\to\tau_{\leq n}E\to\tau_{\leq n-1}E
+ \xrightarrow{k_n}\Sigma^{n+1}H(\pi_nE).
+\]
+连接映射 $k_n$ 称为这一层的 Postnikov 不变量。给出它以后，取其纤维就能重建中间的 $\tau_{\leq n}E$。若 $k_n$ 零伦，这层可分裂为前一层和新纤维的直和，分裂一般依赖选择。
+
+\subt{为什么只列同伦群还不够}
+对球谱有 $\tau_{\leq0}\Sph\simeq\HZ$，再往上一层的纤维是 $\Sigma H(\Z/2)$。令 $P=\tau_{\leq1}\Sph$。若这一层分裂，则 $P\simeq\HZ\oplus\Sigma H(\Z/2)$。在这个直和中，每支 $\Sph\to P$ 的第二分量都为零，因为第二项的零次群为零。第一分量与 $\eta:\Sigma\Sph\to\Sph$ 预复合也为零，因为 $\pi_1\HZ=0$。
+
+然而截断映射 $\Sph\to P$ 在一次同伦群上是同构，故它与 $\eta$ 的复合非零。矛盾。这证明 $k_1$ 非零，也给出了同伦群逐次同构却不等价的两个谱。
+
+在谱中，典范映射 $E\to\lim_{n\to\infty}\tau_{\leq n}E$ 是等价。这是谱的 Postnikov 收敛定理。逐层恢复时要取整座塔的同伦极限，塔里的过渡映射也是恢复资料的一部分。
+
+\unitpage{15\quad 从谱回到同调代数}
+结合环 $R$ 给出环谱 $HR$，可在谱中考虑带有相干 $HR$ 作用的左模。引用 Eilenberg--Mac Lane 模谱比较定理，有稳定无穷范畴的等价
+\[
+ \Dcat_\infty(R)\simeq\mathbf{Mod}_{HR}.
+\]
+对交换环，比较还与对称幺半结构相容。用 $\mathsf H K$ 表示复形 $K$ 所对应的模谱，则
+\[
+ \pi_q(\mathsf H K)\cong H^{-q}(K),\qquad
+ \mathsf H(K\dtensor_R L)\simeq
+ \mathsf H K\wedge_{HR}\mathsf H L
+\]
+（第二式取 $R$ 交换）。负号来自复形采用上同调次数。模谱中沿 $HR$ 的相对砸积要求两个系数作用相容，计算时须保留这个下标。
+
+\subt{把乘二映射的两次计算接起来}
+令 $R=\Z$。把第 5 页的锥送到模谱，得到 $\HZ$ 模中的余纤维序列
+\[
+ \HZ\xrightarrow{2}\HZ\longrightarrow H(\Z/2).
+\]
+另一方面，对球谱的乘二序列施行自由模函子 $\HZ\wedge(-)$，得到同一序列。因此 $\HZ\wedge M(2)\simeq H(\Z/2)$。再扩张系数得到
+\[
+ H\mathbb F_2\wedge M(2)
+ \simeq H\mathbb F_2\wedge_{\HZ}H(\Z/2)
+ \simeq H\mathbb F_2\oplus\Sigma H\mathbb F_2 .
+\]
+最后一步就是第 5 页零微分二项复形的分解。它解释了第 14 页模二同调中的两个非零次数，也明确指出一次的额外项来自 $\Tor_1$。
+
+零对象给出悬挂，双笛卡尔方块使悬挂可逆。谱让我们在这种环境里计算空间的稳定信息，指定环谱上的模结构又把计算带回熟悉的导出张量积与 Ext 群。
+
+{\small\color{sea}延伸阅读\quad
+\href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{Lurie，Higher Algebra}，第 1 章（稳定无穷范畴与谱）及第 7 章（环谱与模谱）。}
+\end{document}

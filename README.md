@@ -80,6 +80,7 @@ v2 保留五篇十七章及原题号，补充定义动机、关键证明和跨�
 | 面向代数学和几何学的范畴论常识 · 第十四讲 | 变形函子、切空间与障碍理论。从对偶数和小扩张讲到雅可比余核、模与向量丛的提升障碍、形式变形环与 Schlessinger 判据。 | [阅读 PDF](raw-data/category-theory/deformation-functors-tangent-spaces-and-obstructions.pdf) · [查看 TeX](raw-data/category-theory/deformation-functors-tangent-spaces-and-obstructions.tex) |
 | 面向代数学和几何学的范畴论常识 · 第十五讲 | Kähler 微分、余切复形与导出变形理论。从泛导子和余法正合列讲到传递三角、平方零扩张、导出自交与形式模问题。 | [阅读 PDF](raw-data/category-theory/kahler-differentials-cotangent-complex-and-derived-deformation-theory.pdf) · [查看 TeX](raw-data/category-theory/kahler-differentials-cotangent-complex-and-derived-deformation-theory.tex) |
 | 面向代数学和几何学的范畴论常识 · 第十六讲 | 单纯集、模型范畴与无穷范畴。从圆周的同伦拉回讲到填角、Quillen 伴随、拟范畴与导出映射空间。 | [阅读 PDF](raw-data/category-theory/simplicial-sets-model-categories-and-infinity-categories.pdf) · [查看 TeX](raw-data/category-theory/simplicial-sets-model-categories-and-infinity-categories.tex) |
+| 面向代数学和几何学的范畴论常识 · 第十七讲 | 稳定无穷范畴、谱与稳定同伦论。从悬挂与环路讲到球谱、映射谱、广义同调、Moore 谱和 Postnikov 塔。 | [阅读 PDF](raw-data/category-theory/stable-infinity-categories-spectra-and-stable-homotopy-theory.pdf) · [查看 TeX](raw-data/category-theory/stable-infinity-categories-spectra-and-stable-homotopy-theory.tex) |
 | 范畴论基础 | 从线性空间选基与双对偶出发，介绍范畴等价、极限、米田引理、伴随、正合性与模函子。末附三道练习及解答。 | [阅读 PDF](raw-data/category-theory/category-basics.pdf) · [查看 TeX](raw-data/category-theory/category-basics.tex) |
 | 群论基础 | 从正三角形的对称出发，介绍同构定理、群作用、Sylow 定理、半直积、有限生成阿贝尔群、可解群与线性表示。末附四道练习及解答。 | [阅读 PDF](raw-data/group-theory/group-basics.pdf) · [查看 TeX](raw-data/group-theory/group-basics.tex) |
 | 环论基础 | 从模十二的幂等元出发，介绍商环、中国剩余定理、唯一分解、多项式环、诺特环、局部化、素谱与矩阵环。末附四道练习及解答。 | [阅读 PDF](raw-data/ring-theory/ring-basics.pdf) · [查看 TeX](raw-data/ring-theory/ring-basics.tex) |
@@ -230,6 +231,8 @@ xelatex -halt-on-error kahler-differentials-cotangent-complex-and-derived-deform
 xelatex -halt-on-error kahler-differentials-cotangent-complex-and-derived-deformation-theory.tex
 xelatex -halt-on-error simplicial-sets-model-categories-and-infinity-categories.tex
 xelatex -halt-on-error simplicial-sets-model-categories-and-infinity-categories.tex
+xelatex -halt-on-error stable-infinity-categories-spectra-and-stable-homotopy-theory.tex
+xelatex -halt-on-error stable-infinity-categories-spectra-and-stable-homotopy-theory.tex
 xelatex -halt-on-error category-basics.tex
 xelatex -halt-on-error category-basics.tex
 ```
