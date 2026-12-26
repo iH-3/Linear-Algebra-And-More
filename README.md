@@ -75,6 +75,7 @@ v2 保留五篇十七章及原题号，补充定义动机、关键证明和跨�
 | 面向代数学和几何学的范畴论常识 · 第九讲 | 幺半范畴、对称幺半范畴与张量范畴。从相干性与辫结构讲到对偶、迹、群表示、复形与向量丛。 | [阅读 PDF](raw-data/category-theory/monoidal-symmetric-and-tensor-categories.pdf) · [查看 TeX](raw-data/category-theory/monoidal-symmetric-and-tensor-categories.tex) |
 | 面向代数学和几何学的范畴论常识 · 第十讲 | 预层、层与层化。从芽与粘合讲到层化的泛性质、局部同胚、逐茎正合性与仿射谱上的模层。 | [阅读 PDF](raw-data/category-theory/presheaves-sheaves-and-sheafification.pdf) · [查看 TeX](raw-data/category-theory/presheaves-sheaves-and-sheafification.tex) |
 | 面向代数学和几何学的范畴论常识 · 第十一讲 | Grothendieck 拓扑、站点与拓扑斯。从平方映射的自重叠讲到覆盖筛、站点上的层化、子对象分类子与几何态射。 | [阅读 PDF](raw-data/category-theory/grothendieck-topologies-sites-and-toposes.pdf) · [查看 TeX](raw-data/category-theory/grothendieck-topologies-sites-and-toposes.tex) |
+| 面向代数学和几何学的范畴论常识 · 第十二讲 | 纤维化范畴、下降理论与叠。从莫比乌斯线丛讲到笛卡尔提升、有效下降、分类叠与商叠、忠实平坦下降和代数叠。 | [阅读 PDF](raw-data/category-theory/fibred-categories-descent-and-stacks.pdf) · [查看 TeX](raw-data/category-theory/fibred-categories-descent-and-stacks.tex) |
 | 范畴论基础 | 从线性空间选基与双对偶出发，介绍范畴等价、极限、米田引理、伴随、正合性与模函子。末附三道练习及解答。 | [阅读 PDF](raw-data/category-theory/category-basics.pdf) · [查看 TeX](raw-data/category-theory/category-basics.tex) |
 | 群论基础 | 从正三角形的对称出发，介绍同构定理、群作用、Sylow 定理、半直积、有限生成阿贝尔群、可解群与线性表示。末附四道练习及解答。 | [阅读 PDF](raw-data/group-theory/group-basics.pdf) · [查看 TeX](raw-data/group-theory/group-basics.tex) |
 | 环论基础 | 从模十二的幂等元出发，介绍商环、中国剩余定理、唯一分解、多项式环、诺特环、局部化、素谱与矩阵环。末附四道练习及解答。 | [阅读 PDF](raw-data/ring-theory/ring-basics.pdf) · [查看 TeX](raw-data/ring-theory/ring-basics.tex) |
@@ -215,6 +216,8 @@ xelatex -halt-on-error presheaves-sheaves-and-sheafification.tex
 xelatex -halt-on-error presheaves-sheaves-and-sheafification.tex
 xelatex -halt-on-error grothendieck-topologies-sites-and-toposes.tex
 xelatex -halt-on-error grothendieck-topologies-sites-and-toposes.tex
+xelatex -halt-on-error fibred-categories-descent-and-stacks.tex
+xelatex -halt-on-error fibred-categories-descent-and-stacks.tex
 xelatex -halt-on-error category-basics.tex
 xelatex -halt-on-error category-basics.tex
 ```

@@ -1,0 +1,449 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第十二讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第十二讲　纤维化范畴、下降理论与叠}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第十二讲\quad 纤维化范畴、下降理论与叠}
+
+把圆周 $S^1$ 上两个不同的点记为 $a,b$。删去 $a$ 得到开弧 $U$，删去 $b$ 得到开弧 $V$。交集 $U\cap V$ 有两个连通分支，记为 $I,J$。现在在两条开弧上各放一条平凡实线丛。如何把它们接起来？
+
+\subt{两种接法}
+先在 $I,J$ 上都用恒等映射识别两边的纤维，得到平凡线丛。再试一次，在 $I$ 上保持原样，在 $J$ 上把纤维坐标变号。写成从 $V$ 坐标到 $U$ 坐标的变换，就是
+\[
+ t_U=g_{UV}(x)t_V,\qquad
+ g_{UV}(x)=
+ \begin{cases}1,&x\in I,\\-1,&x\in J.\end{cases}
+\]
+第二次得到莫比乌斯线丛。沿圆周走一圈，纤维方向翻转了一次。第 9 页会用连续函数的符号严格证明两条线丛不同构。
+
+如果在每个开集上只记线丛的同构类，那么这两个整体对象限制到 $U,V$ 后就完全无法区分。即使记录了两片上的具体线丛，仍须给出重叠上的识别。换一套局部坐标又会改变识别的公式。
+
+\subt{从截面到对象}
+第十一讲把层条件写成一个双射。如今局部资料包含对象和同构，资料之间还有态射。适当的粘合条件将是两个范畴之间的等价。它既要说明怎样粘出对象，也要说明怎样比较不同的粘合。
+
+以下先在范畴 $\C$ 上讨论拉回。讨论覆盖族时，默认 $\C$ 有纤维积并配有预拓扑。第 7 页给出一般 Grothendieck 拓扑下的表述。范畴的大小沿用上讲的宇宙约定。
+
+\unitpage{1\quad 在底范畴上记录对象的变化}
+给定函子 $p:\X\to\C$，称 $\C$ 为底范畴，$\X$ 为总范畴。对 $U\in\C$，纤维 $\X_U$ 的对象满足 $p(x)=U$，其中态射满足 $p(a)=\id_U$，称为垂直态射。若 $p(a)=f$，则称 $a$ 位于 $f$ 上方。
+
+\subt{笛卡尔箭头}
+设 $f:V\to U$，$x\in\X_U$，$y\in\X_V$。称位于 $f$ 上方的 $\alpha:y\to x$ 为笛卡尔箭头，若对任意 $g:W\to V$ 及位于 $fg$ 上方的 $\beta:z\to x$，存在唯一位于 $g$ 上方的 $\gamma:z\to y$ 使 $\alpha\gamma=\beta$。
+\[
+ \begin{tikzcd}[column sep=large]
+ z\arrow[r,dashed,"\gamma"]\arrow[rr,bend left=26,"\beta"]&y\arrow[r,"\alpha"]&x\\
+ W\arrow[r,"g"']\arrow[rr,bend right=26,"fg"']&V\arrow[r,"f"']&U
+ \end{tikzcd}
+\]
+若对每个 $x$ 和每支指向 $p(x)$ 的 $f$ 都存在这样的提升，就称 $p$ 为\textbf{纤维化范畴}（category fibred over $\C$）。所选提升的源记为 $f^*x$。
+
+\subt{原型是纤维积}
+取 $\X$ 为 $\C$ 的箭头范畴，态射是交换方块，$p$ 取箭头的目标。于是 $\X_U=\C/U$。给定 $X\to U$ 与 $V\to U$，拉回方块
+\[
+ \begin{tikzcd}
+ V\times_U X\arrow[r]\arrow[d]&X\arrow[d]\\
+ V\arrow[r,"f"']&U
+ \end{tikzcd}
+\]
+就是一支笛卡尔箭头。事实上，来自 $Z\to W$ 的分解要求给出 $Z\to V\times_U X$，它的两个分量已经由 $Z\to W\to V$ 和 $Z\to X$ 指定。纤维积的泛性质恰好给出存在唯一性。
+
+\unitpage{2\quad 拉回为什么只在同构意义下复合}
+给定同一个 $f$ 与 $x$ 的两支笛卡尔提升 $\alpha:y\to x$ 和 $\alpha':y'\to x$。取 $g=\id_V$，得到唯一垂直态射 $u:y\to y'$ 使 $\alpha'u=\alpha$。交换两者得到 $v$，由分解唯一性，$vu=\id_y$ 且 $uv=\id_{y'}$。唯一性在这里要求同构与给定提升相容。
+
+\subt{选定提升以后}
+对每个 $f,x$ 选一支 $\alpha_{f,x}:f^*x\to x$，并把恒等箭头的提升选为恒等。对垂直态射 $a:x\to x'$，由
+\[
+ \alpha_{f,x'}\,f^*a=a\,\alpha_{f,x}
+\]
+唯一确定垂直态射 $f^*a$。恒等与复合都满足同样的分解要求，故得到函子 $f^*:\X_U\to\X_V$。
+
+两支笛卡尔箭头的复合仍为笛卡尔箭头，因为待分解的箭头可依次唯一分解两次。于是对 $W\xrightarrow{g}V\xrightarrow{f}U$ 有典范自然同构
+\[
+ c_{g,f}:g^*f^*\xrightarrow{\sim}(fg)^* .
+\]
+它由与通向原对象的提升相容这一条件确定。对态射 $a$，自然性方块的两条路径接上提升后都给出 $a$ 与原提升的复合，故相等。
+
+\subt{相干条件}
+再给 $h:T\to W$。从 $h^*g^*f^*x$ 到 $(fgh)^*x$ 的两种比较满足
+\[
+ c_{h,fg}\circ h^*c_{g,f}
+ =c_{gh,f}\circ(c_{h,g}f^*).
+\]
+两边接上同一笛卡尔提升，都等于三支提升的复合，因而相等。恒等箭头的比较也为恒等。这些数据称为正规化的反变伪函子。以后省略这种典范比较同构，所有迭代拉回都按上式识别。
+
+\unitpage{3\quad Grothendieck 构造与群胚}
+反过来，设给定正规化伪函子 $F:\C\op\to\mathbf{Cat}$。记 $F(f)=f^*$，比较同构方向沿用上页。构造总范畴 $\int_\C F$，对象是 $(U,x)$，其中 $x\in F(U)$。一支箭头写成
+\[
+ (V,y)\longrightarrow(U,x),\qquad
+ (f:V\to U,\ a:y\to f^*x).
+\]
+对再前面的一支 $(g,b):(W,z)\to(V,y)$，复合的第二分量为
+\[
+ z\xrightarrow{b}g^*y\xrightarrow{g^*a}g^*f^*x
+ \xrightarrow{c_{g,f,x}}(fg)^*x .
+\]
+上页的相干条件与自然性给出结合律。投影到第一分量是纤维化范畴，$(f,\id)$ 为笛卡尔提升，因为经它分解只需用 $c_{g,f,x}^{-1}$ 把第二分量改写到正确的纤维中。
+
+从原来的 $p:\X\to\C$ 选提升再作此构造，把 $(f,a)$ 送到 $\alpha_{f,x}a$，就恢复了原来的箭头。每支箭头都唯一这样分解，比较同构的定义保证此对应保持复合。
+
+\subt{群胚值的情形}
+若所有纤维都是群胚，即每支垂直态射都可逆，就称 $p$ 为群胚纤维化范畴。此时每支箭头都是笛卡尔箭头，因为它分解为垂直同构和笛卡尔提升。总范畴中的箭头仍可能不可逆，它下方的底箭头未必可逆。
+
+例如对空间 $U$，取秩 $n$ 实向量丛与丛同构构成的群胚，沿连续映射拉回。若允许所有逐纤维线性映射，便得到一般的范畴值例子。再如把集合值预层看成离散群胚值函子，$(f,a)$ 存在恰好当 $y=f^*x$，此时 $a$ 唯一。这就是预层的元素范畴。
+
+\unitpage{4\quad 下降资料包含哪些相容条件}
+取覆盖 $\U=\{u_i:U_i\to U\}$。记 $U_{ij}=U_i\times_U U_j$，$U_{ijk}=U_i\times_U U_j\times_U U_k$。投影按所保留的位置编号。对 $\X$，一组下降资料由以下数据组成：
+\[
+ x_i\in\X_{U_i},\qquad
+ \varphi_{ij}:p_2^*x_j\xrightarrow{\sim}p_1^*x_i
+ \quad\text{在 }U_{ij}\text{ 上}.
+\]
+约定下标 $ij$ 表示从第 $j$ 片换到第 $i$ 片。要求在三重纤维积上满足\textbf{余循环条件}
+\[
+ p_{12}^*\varphi_{ij}\circ p_{23}^*\varphi_{jk}
+ =p_{13}^*\varphi_{ik}.
+\]
+它保证从第三片经过第二片换到第一片，与直接换到第一片有相同的效果。
+
+\subt{重复指标不能随意删去}
+沿三重对角线 $U_i\to U_{iii}$ 拉回，得到 $\Delta^*\varphi_{ii}$ 是可逆的幂等态射，因而为恒等。
+
+沿 $(p_1,p_2,p_1):U_{ij}\to U_{iji}$ 拉回，得到 $\varphi_{ij}\circ\tau^*\varphi_{ji}=\id$，其中 $\tau$ 交换两个因子。
+
+若 $u_i$ 是开嵌入，$\Delta:U_i\to U_{ii}$ 是同构。对一般覆盖，$\Delta$ 的像只占自重叠的一部分，$\varphi_{ii}$ 在其余部分仍携带重要信息。
+
+\subt{资料之间的态射}
+从 $(x_i,\varphi_{ij})$ 到 $(y_i,\psi_{ij})$ 的态射是一族 $a_i:x_i\to y_i$，满足
+\[
+ p_1^*a_i\circ\varphi_{ij}=\psi_{ij}\circ p_2^*a_j.
+\]
+逐片复合得到范畴 $\Desc_\X(\U)$。即使纤维允许不可逆态射，识别局部对象所用的 $\varphi_{ij}$ 仍须是同构。
+
+\unitpage{5\quad 预叠与叠的区别}
+整体对象 $x\in\X_U$ 给出局部对象 $u_i^*x$。在 $U_{ij}$ 上，这些对象都由同一底箭头 $u_ip_1=u_jp_2$ 拉回得到，因而有典范识别。相干条件保证余循环条件。逐片拉回态射，得到比较函子
+\[
+ D_\U:\X_U\longrightarrow\Desc_\X(\U).
+\]
+
+\key{态射下降} 若每个覆盖的 $D_\U$ 都全忠实，称 $\X$ 为预叠（prestack）。对固定的 $x,y\in\X_U$，考虑切片站点 $\C/U$ 上的预层
+\[
+ \Ho(x,y)(f:V\to U)=\Hom_{\X_V}(f^*x,f^*y).
+\]
+切片中的覆盖由底范畴中的覆盖给出。上页的态射相容式，对整体对象的限制恰好就是这个预层的匹配条件。对所有 $V\to U$ 应用全忠实性，得到它是层。反过来，取 $V=U$ 和恒等箭头便得全忠实性。群胚情形常把这个层写成 $\underline{\Isom}(x,y)$。
+
+\key{对象下降} 称一组资料有效，若它同构于某个 $D_\U(x)$。具体地，要给出同构 $\lambda_i:u_i^*x\to x_i$，使
+\[
+ p_1^*\lambda_i=\varphi_{ij}\circ p_2^*\lambda_j
+\]
+成立，这里已作典范识别。所有资料有效等价于 $D_\U$ 本质满。
+
+\key{叠} 若每个 $D_\U$ 都是等价，就称 $\X$ 为叠（stack）。本讲主要讨论群胚叠，也明确标出允许一般态射的例子。
+
+若 $(x,\lambda_i)$ 和 $(y,\mu_i)$ 实现同一组资料，则 $\mu_i^{-1}\lambda_i$ 由全忠实性唯一粘成 $x\to y$，反向同理，二者互逆。这里唯一的是保持指定识别的同构。忘掉识别，整体对象可能有许多自同构。
+
+\unitpage{6\quad 从覆盖族回到覆盖筛}
+对 $U$ 上的筛 $S$，把它看成切片 $\C/U$ 的满子范畴。一个笛卡尔截面给每支 $f:V\to U$ 属于 $S$ 指定 $x_f\in\X_V$，给每个分解 $f'=fg$ 指定笛卡尔箭头 $x_{f'}\to x_f$ 位于 $g$ 上方，且满足函子的恒等与复合律。截面之间用逐对象垂直的自然变换比较，所得范畴记为 $\operatorname{Cart}(S,\X)$。
+
+在最大筛上，取 $\id_U$ 处的值给出 $\operatorname{Cart}(\C/U,\X)\simeq\X_U$。因为每支 $f$ 都有唯一通向 $\id_U$ 的切片箭头，截面在 $f$ 的值就是整体对象的一次拉回，态射也由拉回唯一确定。
+
+\subt{一般站点上的定义}
+对每个覆盖筛 $S$，要求限制函子
+\[
+ \operatorname{Cart}(\C/U,\X)\longrightarrow
+ \operatorname{Cart}(S,\X)
+\]
+为等价，就得到不依赖纤维积的叠条件。只要求全忠实则为预叠条件。
+
+\subt{为什么生成筛给出同一组资料}
+设 $S=\langle u_i\rangle$。从截面取 $x_{u_i}$，在 $U_{ij}$ 上利用 $x_{u_ip_1}=x_{u_jp_2}$ 作中介得到识别。三重交上三种识别均经同一个对象比较，故满足余循环条件。
+
+反过来，对每个 $f\in S$ 选分解 $f=u_i h$，取 $x_f=h^*x_i$。若还有 $f=u_j k$，沿 $(h,k)$ 拉回 $\varphi_{ij}$ 就给出两种选择的比较。三种选择间的传递性正是余循环条件。对 $f'=fg$，把所选分解同 $u_i(hg)$ 比较，再接上拉回箭头，便得到截面的箭头。传递性保证复合律。相容态射逐片拉回，结果与选择相容，故两种构造互为拟逆。
+
+若覆盖筛更大，先在其中的基本覆盖上粘合。对多出的每支 $f$，在沿 $f$ 拉回的基本覆盖上比较两对象，由态射下降粘出唯一相容同构。它们的自然性同样可局部检验。
+
+\unitpage{7\quad 向量丛的有效下降}
+在空间 $X$ 的开集站点上，令 $\X_U$ 为 $U$ 上秩 $n$ 的实向量丛及所有丛线性映射。设开覆盖上给出丛 $E_i\to U_i$ 与过渡同构 $\varphi_{ij}:E_j|_{U_{ij}}\to E_i|_{U_{ij}}$，满足余循环条件。
+
+\subt{构造总空间}
+在不交并 $\coprod_i E_i$ 上，规定 $e_j\sim e_i$ 当且仅当它们位于同一个底点上，且 $e_i=\varphi_{ij}(e_j)$。对角线条件给出自反性，互逆关系给出对称性，余循环条件给出传递性。令
+\[
+ E=\left(\coprod_i E_i\right)\big/\sim
+\]
+带商拓扑。各投影诱导连续映射 $\pi:E\to X$，每个 $E_i\to\pi^{-1}(U_i)$ 都是连续双射。
+
+这里还要验证逆映射连续。若 $A\subseteq E_i$ 开，其像在 $E_j$ 中的原像为 $\varphi_{ji}(A|_{U_{ij}})$，其中 $A|_{U_{ij}}$ 表示只取底点在交集中的部分。它在 $E_j$ 中开，故由商拓扑，$A$ 的像开。这样每个 $E_i$ 都与对应的开子空间同胚。
+
+过渡映射逐纤维线性，故各片的向量空间运算降到商上，连续性可逐片检验。局部平凡化也由各片继承，所得向量丛实现了原资料。
+
+\subt{态射与同构的粘合}
+若 $a_i:E_i\to F_i$ 与两组过渡映射相容，则 $[e_i]\mapsto[a_i(e_i)]$ 良定。它在各开片上连续且线性，由开覆盖知它连续，唯一性由各片覆盖得到。故向量丛构成范畴值叠。若只保留同构，局部逆映射也相容，因而得到群胚叠。
+
+在各片取平凡丛，过渡函数就是连续映射 $g_{ij}:U_{ij}\to\GL_n(\R)$，余循环条件化为熟悉的矩阵等式 $g_{ij}g_{jk}=g_{ik}$。
+
+\unitpage{8\quad 莫比乌斯线丛与坐标变换}
+在同一覆盖上，设两组过渡矩阵分别为 $g_{ij},g'_{ij}$。局部同构由 $h_i:U_i\to\GL_n(\R)$ 给出。它们粘成整体同构的充要条件是
+\[
+ h_i g_{ij}=g'_{ij}h_j,\qquad
+ g'_{ij}=h_i g_{ij}h_j^{-1}.
+\]
+第一式比较先换片再作映射与先作映射再换片的结果。第二式说明同一个丛可以由许多组不同的矩阵描述。
+
+\subt{一个不能同时消去的符号}
+回到开篇的两条开弧。令 $g_{UV}$ 在 $I$ 上为 $1$，在 $J$ 上为 $-1$，逆向取倒数，同片取恒等。由上页得到实线丛 $L$。若 $L$ 平凡，可取 $g'_{UV}=1$，于是
+\[
+ g_{UV}=h_U^{-1}h_V,\qquad
+ h_U:U\to\R^\times,\quad h_V:V\to\R^\times .
+\]
+因 $U,V$ 分别连通，两个连续函数各自符号恒定。比值便在 $I,J$ 上同号，矛盾。故 $L$ 与平凡线丛不同构。另一方面，$L\otimes L$ 的过渡函数为 $g_{UV}^2=1$，故它确实平凡。
+
+\subt{同构类预层出了什么问题}
+记 $\pi_0\X(U)$ 为 $U$ 上实线丛的同构类集合。刚才的两条线丛在两片上的同构类相等，整体同构类却不同。因此这个预层连分离性都不满足。每条线丛又都局部平凡，所以其层化只有一个局部类型，正是终层。
+
+还有另一种信息损失。平凡线丛的自同构群是连续函数群 $C(U,\R^\times)$，它在同构类集合中也无处体现。群胚叠同时记录了对象、对象之间的识别以及识别之间的复合。
+
+\unitpage{9\quad 主齐性空间与分类叠}
+令 $G$ 为站点上的群层。记 $G_U$ 为它在切片 $\C/U$ 上的限制。一个右 $G_U$ 主齐性空间（torsor，也称挠子）是带右作用的集合层 $P$，它在某个覆盖上与右正则作用的 $G_U$ 等变同构。
+
+等价地，$P$ 局部有截面，而且下式为同构：
+\[
+ P\times G_U\longrightarrow P\times P,\qquad
+ (s,g)\longmapsto(s,sg).
+\]
+因为给定局部截面 $s$，任一同片截面都能唯一写成 $sg$。反过来，在局部平凡化下，逆映射就是 $(a,b)\mapsto(a,a^{-1}b)$。特别地，有整体截面当且仅当挠子平凡。
+
+\subt{从截面得到过渡函数}
+选取覆盖上的截面 $s_i$，省略限制符号，在交上写 $s_j=s_i g_{ij}$。由作用自由性得 $g_{ij}g_{jk}=g_{ik}$。若改选 $s'_i=s_i a_i$，直接计算得到 $g'_{ij}=a_i^{-1}g_{ij}a_j$。在坐标中，从第 $j$ 片到第 $i$ 片的识别是左乘 $g_{ij}$，它与右作用交换。
+
+\subt{为什么挠子构成叠}
+记 $BG(U)$ 为这些挠子及等变同构组成的群胚。给定挠子的下降资料 $(P_i,\varphi_{ij})$，对 $V\to U$ 令 $V_i=V\times_U U_i$，定义
+\[
+ P(V)=\{(s_i)\in\prod_i P_i(V_i)\mid
+ s_i=\varphi_{ij}(s_j)\ \text{在 }V\times_U U_{ij}\text{ 上}\}.
+\]
+逐项粘合并逐片检查等式可知这是层，右作用也逐项定义。若 $V$ 已给定到 $U_k$ 的提升，沿对应截面 $V\to V_k$ 取第 $k$ 项，便得到 $P_k(V)$ 中的元素。反向用 $\varphi_{ik}$ 把它送到各片，余循环条件保证两法互逆。因此 $P$ 局部就是 $P_i$，从而是挠子。相容同构逐项作用，唯一性可局部检验。这就证明了分类叠的下降条件。
+
+\unitpage{10\quad 商叠保留了稳定子}
+设群层 $G$ 左作用于集合层 $Y$。对每个 $U$，定义商叠 $[Y/G](U)$ 的对象为右 $G_U$ 挠子 $P$ 和映射 $b:P\to Y|_U$，满足
+\[
+ b(pg)=g^{-1}b(p).
+\]
+从 $(P,b)$ 到 $(P',b')$ 的箭头是满足 $b'\circ a=b$ 的等变同构 $a:P\to P'$。由上页先粘合挠子，再把局部映射的值在 $Y$ 中粘合，等变性可局部检验，便得到叠条件。
+
+\subt{在平凡化中计算}
+取 $s_j=s_i g_{ij}$，写 $y_i=b(s_i)$。则 $y_j=g_{ij}^{-1}y_i$，即
+\[
+ y_i=g_{ij}y_j,\qquad g_{ij}g_{jk}=g_{ik}.
+\]
+只要求各个 $y_i$ 落在同一局部轨道上，会漏掉第二个等式。若取平凡挠子并令 $b(1)=y$，任一等变自同构由 $a(1)=h$ 决定，因为 $a(g)=hg$。保持 $b$ 等价于 $hy=y$。所以此对象的自同构群恰是 $y$ 的稳定子。
+
+例如在一点空间上，让 $\{1,-1\}$ 作用于实数集，作用为乘法。非零数对应的对象只有恒等自同构，零点对应的对象有两个自同构。轨道集合可以用 $[0,\infty)$ 表示，单从这个集合中看不出零点的上述差别。
+
+\subt{两个特例}
+取 $Y=\one$，映射 $b$ 唯一，故 $[\one/G]\simeq BG$。在开集站点上取 $G$ 为连续 $\GL_n(\R)$ 值函数层，$BG$ 等价于秩 $n$ 实向量丛的群胚叠。具体地，向量丛给出各开集上线性标架组成的挠子，右作用是更换标架。反向选局部标架，用上页的 $g_{ij}$ 粘合平凡向量丛。改选标架只改变局部坐标。对同构也按这些标架取矩阵，两种构造逐片互逆，故整体互为拟逆。
+
+\unitpage{11\quad 叠化补入哪些对象}
+在每个 $U$ 上只放一个对象 $*$，令其自同构群为 $G(U)$，限制沿用群层 $G$ 的限制。记此预叠为 $\B_0G$。它把 $*$ 送到平凡右挠子，把 $g$ 送到左乘 $g$，由此得到全忠实的 $\B_0G\to BG$。
+
+这个预叠的态射已经满足层条件。然而若存在非平凡挠子，取它的局部截面，得到一组 $\B_0G$ 中的下降资料。若资料有效，它只能由 $*$ 实现，便会给出挠子的整体平凡化，矛盾。可见预叠未必是叠。
+
+\subt{叠化的泛性质}
+记 $\operatorname{Mor}(\X,\Y)$ 为底范畴上保持笛卡尔箭头的函子及其垂直自然同构组成的群胚。群胚预叠 $\X$ 的叠化是一个叠 $\X^\#$ 及态射 $j:\X\to\X^\#$，使对每个群胚叠 $\Y$，预复合给出等价
+\[
+ j^*:\operatorname{Mor}(\X^\#,\Y)\xrightarrow{\ \sim\ }
+ \operatorname{Mor}(\X,\Y).
+\]
+这里的延拓也必须记录自然同构。一般存在定理可通过取各覆盖上的下降资料、在共同细化上比较它们来证明。下面直接验证本例。
+
+\subt{验证平凡挠子的叠化是分类叠}
+给定 $F:\B_0G\to\Y$。对挠子 $P$ 取局部截面及过渡函数 $g_{ij}$，用 $F$ 把它们送成局部对象 $F(*)$ 与识别 $F(g_{ij})$。因 $\Y$ 是叠，可选一个实现。对两个挠子间的同构，在局部平凡化中取表示左乘的群元素，应用 $F$ 再由态射下降唯一粘合。
+
+若另选平凡化，在共同细化上对恒等映射应用同一规则，就得到两个实现的比较同构。复合、拉回及比较的相干性都可在共同细化上验证。故得到延拓。两个延拓间在平凡挠子上给出的自然同构也逐片唯一粘合，因而预复合全忠实。于是 $(\B_0G)^\#\simeq BG$。
+
+\unitpage{12\quad 单个环扩张上的模下降}
+设 $A\to B$ 为交换幺环同态，取仿射谱上的单箭头 $\Sp B\to\Sp A$。模的拉回是扩张标量 $M\mapsto B\otimes_A M$。本页省略张量积的下标 $A$。对 $B$ 模 $N$，自重叠上的两次拉回分别为 $N\otimes B$ 与 $B\otimes N$，各自按对应位置接受 $B\otimes B$ 的作用。
+
+为方便计算，取第 5 页识别的逆，记为
+\[
+ \theta:N\otimes B\xrightarrow{\sim}B\otimes N,\qquad
+ \rho(n)=\theta(n\otimes1).
+\]
+于是 $\rho(bn)=b\rho(n)$，其中右边的 $b$ 乘在第一个因子上。若 $\rho(n)=\sum_i b_i\otimes n_i$，则 $\theta(n\otimes c)=\sum_i b_i\otimes cn_i$。所以 $\rho$ 确定整个识别。
+
+\subt{把两条相容性写成等式}
+沿对角线拉回就是沿乘法 $B\otimes B\to B$ 扩张标量。对角线上识别为恒等，故若 $\mu(b\otimes n)=bn$，就有
+\[
+ \mu\rho(n)=n.
+\]
+在三重自重叠上，从第一位置直接移到第三位置，或先移到第二位置再移到第三位置，对 $n\otimes1\otimes1$ 给出
+\[
+ \sum_i b_i\otimes1\otimes n_i
+ =\sum_i b_i\otimes\rho(n_i).
+\]
+这就是逆向识别的余循环条件。由三重张量环的线性性，检查这些生成元已经足够。
+
+\subt{候选的底模}
+若 $N=B\otimes M$ 来自底模，典范资料满足 $\rho(b\otimes m)=b\otimes(1\otimes m)$。每个 $1\otimes m$ 都满足 $\rho(n)=1\otimes n$。由此对任意下降资料定义
+\[
+ M_N=\{n\in N\mid\rho(n)=1\otimes n\}.
+\]
+它是 $A$ 子模，通常不对 $B$ 的作用封闭。
+
+\unitpage{13\quad 忠实平坦下降定理}
+若 $B$ 在 $A$ 上忠实平坦，则扩张标量连同典范识别给出 $A$ 模范畴到上述下降资料范畴的等价，拟逆为 $N\mapsto M_N$。这里平坦保证张量保持核，忠实性保证张量后为零的模原来就为零。
+
+\subt{先恢复带资料的上层模}
+记 $\eta(n)=1\otimes n$。将 $M_N=\ker(\rho-\eta)$ 与 $B$ 张量，由平坦性可把 $B\otimes M_N$ 识别为下式中两箭头的等化子：
+\[
+ B\otimes N
+ \ \substack{\xrightarrow{\quad 1\otimes\rho\quad}\\[-2pt]
+             \xrightarrow[\quad 1\otimes\eta\quad]{}}\ 
+ B\otimes B\otimes N .
+\]
+上页的余循环条件说明 $\rho$ 落在此等化子中。故乘法映射
+\[
+ \lambda:B\otimes M_N\longrightarrow N,\qquad b\otimes m\longmapsto bm
+\]
+有右逆 $\rho$。对 $m\in M_N$，$\rho(bm)=b\rho(m)=b\otimes m$，所以也是左逆。这个等式还说明 $\lambda$ 把典范资料送到给定资料。可见本步只用了平坦性。
+
+\subt{再恢复原来的底模}
+给定 $A$ 模 $M$，取 $N=B\otimes M$ 并赋予典范资料。自然映射 $u:M\to M_N$ 把 $m$ 送到 $1\otimes m$。复合
+\[
+ B\otimes M\xrightarrow{1\otimes u}B\otimes M_N
+ \xrightarrow{\lambda}B\otimes M
+\]
+是恒等，故 $1\otimes u$ 为同构。平坦性保证 $\ker u$ 与 $\coker u$ 张量后都为零，忠实性推出两者原来就为零。
+
+相容的 $B$ 线性映射 $a:N\to N'$ 满足 $\rho'a=(1\otimes a)\rho$，故限制为 $M_N\to M_{N'}$。两步的同构都与这些映射相容，因而给出函子等价。若只假设平坦，$\Z\to\mathbb Q$ 会把 $\Z/2\Z$ 送到零模，无法恢复原模。
+
+\unitpage{14\quad 从复向量空间下降到实向量空间}
+取 $\R\to\mathbb C$。作为实向量空间，$\mathbb C$ 有基 $1,i$，所以扩张标量忠实平坦。自重叠有一个具体的环同构
+\[
+ \mathbb C\otimes_\R\mathbb C\longrightarrow
+ \mathbb C\times\mathbb C,\qquad
+ z\otimes w\longmapsto(zw,z\overline w).
+\]
+把第二个因子写作 $\R[t]/(t^2+1)$，在 $\mathbb C$ 上分解为 $t=i$ 与 $t=-i$ 两个互素因子，便由中国剩余定理得到此式。
+
+\subt{自重叠上的两支识别}
+第一分支上两个标量映射都为恒等，识别必须为恒等。第二分支上两个标量映射分别为恒等和共轭，因此识别在复向量空间 $V$ 上给出共轭线性双射 $\sigma$，即 $\sigma(zv)=\overline z\,\sigma(v)$。
+
+三重张量积按两个相邻位置间是否共轭分成四个分支。具体地，对 $g,h\in\{\id,\text{共轭}\}$，相应分量把 $a\otimes b\otimes c$ 送到 $a\,g(b)\,(gh)(c)$。只要其中一个变换为恒等，余循环条件就自动满足。两次都取共轭时，直接比较首尾为恒等，故只剩 $\sigma^2=\id$。
+
+\subt{底模就是不动向量}
+令 $W=\{v\in V\mid\sigma(v)=v\}$。任意 $v$ 都有分解
+\[
+ v=\frac{v+\sigma(v)}2+i\,\frac{v-\sigma(v)}{2i}.
+\]
+两项中的分式都在 $W$ 中。若 $w_1+iw_2=0$，其中 $w_i\in W$，施以 $\sigma$ 又得 $w_1-iw_2=0$，所以 $w_1=w_2=0$。于是 $\mathbb C\otimes_\R W\to V$ 是同构。与 $\sigma$ 相容的复线性映射也恰由不动空间上的实线性映射扩张而来。
+
+例如在 $V=\mathbb C$ 上，普通共轭给出实轴，而 $\sigma(z)=-\overline z$ 给出虚轴。相同的复空间配上不同的识别，会选出不同的实子空间。
+
+\unitpage{15\quad 从群胚叠到代数叠}
+一个模问题通常给每个测试概形 $T$ 指定一类参数化对象，并允许沿 $T'\to T$ 拉回。叠条件解决了局部资料的粘合。若还想用概形上的几何方法研究这个模问题，需要对参数空间和同构施加几何条件。
+
+\subt{为什么用二纤维积}
+给定 $\X\to\mathcal Z\leftarrow\Y$，二纤维积在 $T$ 上的对象是三元组 $(x,y,\alpha)$，其中 $x\in\X_T$，$y\in\Y_T$，而 $\alpha$ 是两者在 $\mathcal Z_T$ 中的像之间的指定同构。态射是使同构方块交换的态射对。特别地，给定 $x,y\in\X_T$，有二笛卡尔方块
+\[
+ \begin{tikzcd}
+ \underline{\Isom}_T(x,y)\arrow[r]\arrow[d]&
+ \X\arrow[d,"\Delta"]\\
+ T\arrow[r,"{(x,y)}"']&\X\times\X .
+ \end{tikzcd}
+\]
+这里把 $T$ 看作可表层，积相对于共同底概形。拉回中的资料相当于一个对象 $z$ 及 $z\cong x,z\cong y$。消去 $z$ 得到 $x\cong y$，反向可取 $z=x$。这解释了对角线怎样控制同构层。
+
+\subt{代数叠的三个条件}
+固定底概形 $S$，采用 fppf 拓扑，覆盖族由联合满射的平坦、局部有限展示态射组成。代数叠首先是该站点上的群胚叠。其次，对角线由代数空间表示，即上面的同构层对所有测试概形和对象对都由代数空间表示。最后，存在概形 $U$ 和光滑满射 $U\to\X$，称为光滑图册。这表示沿任意 $T\to\X$ 基变换后，所得代数空间到 $T$ 的映射光滑且满射。
+
+若能选取平展满射图册，就得到 Deligne--Mumford 叠。这里仅介绍定义。对一个具体模问题，证明下降、验证对角线可表以及构造图册都需要具体论证。
+
+{\small\color{sea}延伸阅读\quad The Stacks Project，
+\href{https://stacks.math.columbia.edu/tag/02ZH}{02ZH（群胚叠）}、
+\href{https://stacks.math.columbia.edu/tag/023N}{023N（模下降）}、
+\href{https://stacks.math.columbia.edu/tag/026O}{026O（代数叠）}。}
+\end{document}
