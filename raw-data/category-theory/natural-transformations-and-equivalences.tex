@@ -1,0 +1,381 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第二讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}第二讲　自然变换与等价}
+\fancyhead[R]{\small\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第二讲\quad 自然变换、函子范畴与范畴等价}
+
+第一讲给抛物线作了参数化。对每个交换含幺 $k$ 代数 $A$，记
+\[
+ L(A)=A,\qquad C(A)=\{(a,b)\in A^2:b=a^2\}.
+\]
+这里 $L(A)$ 只取底集。两种取点方式都是从 $\Alg$ 到 $\Set$ 的函子。给定同态 $\alpha:A\to B$，前者直接施用 $\alpha$，后者逐坐标施用 $\alpha$。
+
+现在比较两个操作。先在 $A$ 上描出点，再把坐标送到 $B$，与先把参数送到 $B$ 再描点，所得结果相同。
+\[
+\begin{tikzcd}[column sep=large]
+ L(A)\arrow[r,"c_A"]\arrow[d,swap,"L(\alpha)"] & C(A)\arrow[d,"C(\alpha)"]\\
+ L(B)\arrow[r,swap,"c_B"] & C(B)
+\end{tikzcd}
+\qquad
+\begin{aligned}
+ t&\longmapsto(t,t^2),\\
+ (\alpha(t),\alpha(t^2))&=(\alpha(t),\alpha(t)^2).
+\end{aligned}
+\]
+右边是一次计算。左边的方块要求这次计算对每一支代数同态都成立。正因如此，各个 $c_A$ 可以合在一起，成为从函子 $L$ 到函子 $C$ 的一支箭头。
+
+\subt{把问题反过来}
+假如暂时忘掉 $c_A$ 的公式，只知道有一族映射 $L(A)\to C(A)$ 使所有这样的方块交换，能否断言它们都来自多项式？能否只在一个代数上算一次，就知道这族映射在所有代数上的值？
+
+第 2 至 4 页说明什么是自然变换，以及逐个对象有同构为何还不够。第 5 至 7 页把函子与自然变换组成范畴。第 8 至 10 页讨论什么时候能用一个范畴代替另一个。最后两页回到上面的问题，从一个通用的参数读出全部公式。
+
+沿用第一讲的约定，$k$ 是域，$\Alg$ 中的同态保持单位元及 $k$ 代数结构。复合 $gf$ 表示先做 $f$，再做 $g$。
+
+\unitpage{1\quad 自然性方块}
+\key{定义}设 $F,G:\C\to\D$ 是两个函子。自然变换 $\eta:F\Rightarrow G$ 给每个对象 $X$ 指定一支称为分量的态射 $\eta_X:FX\to GX$，使得对 $\C$ 中每支 $f:X\to Y$ 都有
+\[
+\begin{tikzcd}[column sep=large]
+ FX\arrow[r,"\eta_X"]\arrow[d,swap,"Ff"]&GX\arrow[d,"Gf"]\\
+ FY\arrow[r,swap,"\eta_Y"]&GY
+\end{tikzcd}
+\qquad (Gf)\eta_X=\eta_Y(Ff).
+\]
+分量属于靶范畴。例如靶范畴若为向量空间，分量就必须线性。两自然变换相等，当且仅当它们在每个对象上的分量都相等。
+
+\subt{线性代数中的一次完整计算}
+把向量空间 $V$ 送到双对偶 $V^{**}$，把 $f:V\to W$ 送到 $f^{**}:V^{**}\to W^{**}$。取对偶使箭头反向，取两次又成为协变函子。定义
+\[
+ e_V:V\to V^{**},\qquad e_V(v)(\lambda)=\lambda(v).
+\]
+对固定的 $v$，右边对 $\lambda$ 线性，故确实定义了双对偶中的元素。对固定的 $\lambda$，右边对 $v$ 线性，故 $e_V$ 是线性映射。接着任取 $\mu\in W^*$，有
+\[
+ \big(f^{**}e_V(v)\big)(\mu)
+ =e_V(v)(\mu\circ f)=\mu(f(v))=e_W(f(v))(\mu).
+\]
+两边在每个 $\mu$ 上相等，因此 $f^{**}e_V=e_W f$。这就给出了 $\id_{\Vect}\Rightarrow(-)^{**}$ 的自然变换，计算没有要求有限维。
+
+\subt{反变时怎样写}
+若 $F,G:\C\op\to\D$，对原范畴中 $f:X\to Y$，把定义应用于 $f\op:Y\to X$，便得 $G(f\op)\eta_Y=\eta_X F(f\op)$。只需反转方块中的竖箭头，分量仍由 $F$ 指向 $G$。例如在开集上把光滑实函数看成连续实函数，先限制再忘掉光滑性，与先忘掉再限制相同。这里开集取在欧氏空间中。
+
+\unitpage{2\quad 自然性可以决定公式}
+一个向量空间常有许多线性自映射。若要求对所有空间同时指定自映射，并与所有线性映射相容，还有多少自由？
+
+\key{命题}恒等函子 $\id_{\Vect}$ 到自身的每个自然变换都具有形式
+\[
+ \eta_V=\lambda\,\id_V\qquad(\lambda\in k),
+\]
+其中标量对所有空间都一样。
+
+\key{证明}先看一维空间 $k$。记 $\lambda=\eta_k(1)$。任取空间 $V$ 及向量 $v$，用它构造线性映射 $i_v:k\to V$，$a\mapsto av$。自然性方块给出
+\[
+\begin{tikzcd}
+ k\arrow[r,"\eta_k"]\arrow[d,swap,"i_v"]&k\arrow[d,"i_v"]\\
+ V\arrow[r,swap,"\eta_V"]&V
+\end{tikzcd}
+\qquad \eta_V(v)=\eta_V(i_v(1))=i_v(\eta_k(1))=\lambda v.
+\]
+反过来，每个线性映射都与同一个标量的乘法相容。因此每个 $\lambda$ 确实给出一个自然变换，且取 $V=k,v=1$ 可恢复 $\lambda$。
+
+\subt{换一个靶函子}
+同样可以分类所有 $\theta:\id_{\Vect}\Rightarrow(-)^{**}$。由于 $k^{**}$ 是一维的，且 $e_k(1)$ 在 $\id_k$ 上取值为 $1$，存在唯一的 $\lambda$ 使得 $\theta_k(1)=\lambda e_k(1)$。沿同一支 $i_v$ 使用两次自然性，得到
+\[
+ \theta_V(v)=i_v^{**}(\theta_k(1))
+ =\lambda i_v^{**}(e_k(1))=\lambda e_V(v).
+\]
+所以评价映射在相差一个标量的意义下被自然性决定。若再规定 $\theta_k(1)(\id_k)=1$，就只剩评价映射本身。
+
+\subt{为什么一维就够了}
+任意向量 $v$ 都可写成 $i_v(1)$，而且 $i_v$ 唯一。正是这个事实让一个分量决定了其余分量。第 11 页会把 $k$ 中的 $1$ 换成多项式环中的 $t$，用同一个办法处理抛物线。
+
+\unitpage{3\quad 逐个同构与自然同构}
+若自然变换 $\eta:F\Rightarrow G$ 的每个分量都可逆，就称它为自然同构，记作 $F\cong G$。这些逆分量自动具有自然性。从 $(Gf)\eta_X=\eta_Y(Ff)$ 左乘 $\eta_Y^{-1}$、右乘 $\eta_X^{-1}$，便得
+\[
+ \eta_Y^{-1}(Gf)=(Ff)\eta_X^{-1}.
+\]
+例如在有限维空间上取基 $v_1,\ldots,v_n$ 及对偶基 $\lambda_1,\ldots,\lambda_n$，有 $e_V(v_i)(\lambda_j)=\delta_{ij}$。故 $e_V$ 把一组基送到一组基。第 2 页已经证明自然性，所以在有限维空间上 $e$ 是自然同构。
+
+\subt{逐对象取值同构的函子也可能无法自然同构}
+固定 $n\ge2$，只考虑 $n$ 维向量空间及其线性同构，所得范畴记为 $\mathcal G_n$。在 $\mathcal G_n$ 上考虑两个取值于 $\Vect$ 的函子
+\[
+ K(V)=k^n,\quad K(f)=\id_{k^n},\qquad U(V)=V,\quad U(f)=f.
+\]
+每个 $V$ 选基后都得到同构 $b_V:k^n\to V$。假设它们给出自然同构 $K\Rightarrow U$，则每个自同构 $s:V\to V$ 都要满足
+\[
+ sb_V=b_V K(s)=b_V.
+\]
+复合 $b_V^{-1}$ 得 $s=\id_V$，但交换两个基向量就给出非恒等自同构，矛盾。即使只在一个固定空间上要求与它的全部自同构相容，困难也已经出现。
+
+\subt{选基究竟影响了哪一步}
+在双对偶的例子里，选基用于证明一个已经写出的映射可逆。换基不改变 $e_V(v)(\lambda)=\lambda(v)$。在第二个例子里，基向量本身就是 $b_V$ 的各列。改变基会改变所比较的映射。
+
+自然性也取决于允许的箭头。若只保留恒等箭头，每个方块都自动交换。此时任给的一族逐对象同构都会成为自然同构。
+
+\unitpage{4\quad 把函子组成范畴}
+固定源范畴 $\C$ 与靶范畴 $\D$。以函子 $F:\C\to\D$ 为对象，以自然变换为态射，得到函子范畴 $[\C,\D]$，也常记作 $\D^\C$。写作
+\[
+ \Hom_{[\C,\D]}(F,G)=\Nat(F,G).
+\]
+先假定 $\C$ 小、$\D$ 局部小。这样自然变换是集合 $\prod_{X\in\operatorname{Ob}\C}\Hom_\D(FX,GX)$ 中满足自然性等式的元素。若源范畴是所有小 $k$ 代数组成的大范畴，以下在更大的集合论范围内谈论相应的函子范畴。
+
+\subt{逐分量复合}
+给定 $F\xRightarrow{\eta}G\xRightarrow{\theta}H$，定义 $(\theta\circ\eta)_X=\theta_X\eta_X$，称为竖直复合。对任意 $f:X\to Y$，把两个自然性方块拼起来就得到
+\[
+\begin{tikzcd}[column sep=large]
+ FX\arrow[r,"\eta_X"]\arrow[d,swap,"Ff"]&
+ GX\arrow[r,"\theta_X"]\arrow[d,"Gf"]&
+ HX\arrow[d,"Hf"]\\
+ FY\arrow[r,swap,"\eta_Y"]&GY\arrow[r,swap,"\theta_Y"]&HY
+\end{tikzcd}
+\]
+\[
+ (Hf)\theta_X\eta_X=\theta_Y(Gf)\eta_X=\theta_Y\eta_Y(Ff).
+\]
+恒等自然变换 $\id_F$ 的分量是 $\id_{FX}$。结合律与单位律逐分量成立，因而函子范畴满足范畴公理。上一页的逆分量计算恰好说明，这个范畴里的同构就是自然同构。
+
+\subt{在一个对象处取值}
+固定 $X\in\C$，评价函子 $\operatorname{ev}_X:[\C,\D]\to\D$ 把 $F$ 送到 $FX$，把 $\eta$ 送到 $\eta_X$。它保持复合正是竖直复合的定义。
+
+现在让 $X$ 改变。每支 $f:X\to Y$ 都给出 $\operatorname{ev}_X\Rightarrow\operatorname{ev}_Y$，在对象 $F$ 处的分量是 $Ff$。这一次要对箭头 $\eta:F\Rightarrow G$ 检查自然性，所需等式恰好又是 $(Gf)\eta_X=\eta_Y(Ff)$。
+
+\unitpage{5\quad 图表、群表示与预层}
+函子范畴中的对象长什么样，首先取决于源范畴有哪些箭头。固定一个小范畴 $J$，称函子 $J\to\D$ 为 $\D$ 中形状为 $J$ 的图表。
+
+\subt{一支箭头也能作为对象}
+令 $[1]$ 有两个对象 $0,1$，除了恒等态射外只有一支箭头 $0\to1$。于是 $[[1],\D]$ 的一个对象就是 $\D$ 中的一支箭头 $u:X\to Y$。从 $u$ 到 $u':X'\to Y'$ 的态射是一对 $(a,b)$，满足
+\[
+\begin{tikzcd}
+ X\arrow[r,"u"]\arrow[d,swap,"a"]&Y\arrow[d,"b"]\\
+ X'\arrow[r,swap,"u'"]&Y'
+\end{tikzcd}
+\qquad bu=u'a.
+\]
+取 $\D=\Mod$。若 $x\in\ker u$，则 $u'a(x)=bu(x)=0$。于是方块的左边限制为 $\ker u\to\ker u'$。限制与复合相容，恒等方块给出恒等映射，故取核是从箭头范畴到模范畴的函子。方块右边的 $b$ 虽未出现在限制公式中，却保证了限制映射的值落在所需的核里。
+
+\subt{群表示之间的映射}
+把群 $G$ 写成单对象范畴 $BG$。第一讲已经把函子 $BG\to\Vect$ 解释成表示。两个表示 $(V,\rho)$ 和 $(W,\sigma)$ 之间的自然变换只有一个分量 $T:V\to W$，但这个分量要对每个群元素满足
+\[
+ T\rho(g)=\sigma(g)T\qquad(g\in G).
+\]
+这恰好是交织映射的定义。所以 $[BG,\Vect]$ 同时记录了表示和表示之间的映射。
+
+\subt{开集上的局部数据}
+若 $\mathcal O(X)$ 为开集的包含范畴，则 $[\mathcal O(X)\op,\Set]$ 就是集合值预层范畴。两预层之间的态射给每个开集一支映射，要求它与限制相容。比如连续实函数逐点取绝对值便给出集合值预层的自态射。若改用实向量空间值预层，绝对值不线性，这族映射就不再是态射。
+\unitpage{6\quad 在复合函子中替换一个因子}
+设 $F,G:\C\to\D$，$\eta:F\Rightarrow G$。若 $H:\D\to\E$，可以把每个分量送入 $H$。若 $K:\mathcal B\to\C$，可以只看 $K$ 取到的对象和箭头。这给出两种常用的复合
+\[
+\begin{aligned}
+ H\eta &: HF\Rightarrow HG,& (H\eta)_X&=H(\eta_X),\\
+ \eta K &: FK\Rightarrow GK,& (\eta K)_B&=\eta_{KB}.
+\end{aligned}
+\]
+第一式的自然性来自对原方块施用 $H$，第二式的自然性来自对 $Ku$ 写出原方块，其中 $u$ 是 $\mathcal B$ 的箭头。固定 $H$ 或 $K$ 时，这两种操作都保持恒等与竖直复合，因而给出函子范畴之间的函子。
+
+\subt{同时替换两个因子}
+再设 $H,J:\D\to\E$，$\theta:H\Rightarrow J$。从 $HF$ 到 $JG$ 可先换内层，也可先换外层。在对象 $X$ 上，两条路是
+\[
+\begin{tikzcd}[column sep=large]
+ HFX\arrow[r,"H(\eta_X)"]\arrow[d,swap,"\theta_{FX}"]&
+ HGX\arrow[d,"\theta_{GX}"]\\
+ JFX\arrow[r,swap,"J(\eta_X)"]&JGX.
+\end{tikzcd}
+\]
+这是 $\theta$ 对 $\D$ 中箭头 $\eta_X$ 的自然性方块。两条路给出同一自然变换，称为水平复合
+\[
+ \theta*\eta=(\theta G)\circ(H\eta)=(J\eta)\circ(\theta F).
+\]
+
+\subt{水平复合与竖直复合的相容性}
+若再给出 $\eta':G\Rightarrow P$、$\theta':J\Rightarrow Q$，则有交换律
+\[
+ (\theta'*\eta')\circ(\theta*\eta)
+ =(\theta'\circ\theta)*(\eta'\circ\eta).
+\]
+在 $X$ 处，左边为 $\theta'_{PX}J(\eta'_X)\theta_{GX}H(\eta_X)$。把中间两项按自然性换成 $\theta_{PX}H(\eta'_X)$，再用 $H$ 保持复合，就得到右边。
+
+\unitpage{7\quad 等价允许往返后相差自然同构}
+若函子 $F:\C\to\D$ 有函子 $G:\D\to\C$ 使 $GF=\id_\C$ 且 $FG=\id_\D$，称 $F$ 为范畴同构。这里要求对象和态射往返后都严格相等。
+
+\key{定义}若存在函子 $G:\D\to\C$ 以及自然同构
+\[
+ \eta:\id_\C\Rightarrow GF,\qquad
+ \varepsilon:FG\Rightarrow\id_\D,
+\]
+称 $F$ 为范畴等价，$G$ 为它的拟逆，记 $\C\simeq\D$。例如对 $f:X\to Y$，可以从往返后的箭头精确读回 $f$，因为
+\[
+ GF(f)\eta_X=\eta_Y f,\qquad
+ f=\eta_Y^{-1}GF(f)\eta_X.
+\]
+这说明自然性控制着箭头在往返前后的对应关系。
+
+\subt{只有两个对象的例子}
+取范畴 $\mathcal I$，对象为 $a,b$，每一对对象之间恰有一支箭头，含对象到自身的情形。每个复合都由起点与终点唯一确定，因此所有箭头都可逆。令 $\one$ 为只有一个对象和一支箭头的范畴。
+
+唯一函子 $P:\mathcal I\to\one$ 有一个拟逆 $S$，把唯一对象送到 $a$。此时 $PS=\id_{\one}$，而 $SP$ 把 $a,b$ 都送到 $a$。取每个对象 $X$ 到 $a$ 的唯一箭头为分量，就得到 $\id_{\mathcal I}\cong SP$。所有方块交换，因为相同端点之间的箭头唯一。两个范畴等价，但对象数不同，所以不可能同构。
+
+\subt{拟逆在什么意义下唯一}
+如果 $G$ 和 $G'$ 都是 $F$ 的拟逆，取 $\eta':\id_\C\Rightarrow G'F$ 和 $\varepsilon:FG\Rightarrow\id_\D$ 为相应自然同构。第 7 页的运算给出
+\[
+ G\xRightarrow{\eta' G}G'FG\xRightarrow{G'\varepsilon}G'.
+\]
+故任意两个拟逆自然同构。这个论证给出了一种比较方式，并没有断言它们之间只能有一个自然同构。
+
+\subt{等价具有传递性}
+若 $F:\C\to\D$ 与 $H:\D\to\E$ 分别有拟逆 $G,K$，则 $HF$ 的拟逆可取 $GK$。事实上，利用第 7 页的复合运算，有
+\[
+ G(KH)F\cong GF\cong\id_\C,\qquad
+ H(FG)K\cong HK\cong\id_\E.
+\]
+恒等函子给出自反性，交换函子与拟逆的角色并取自然同构的逆，就得到对称性。
+
+\unitpage{8\quad 如何判定一个函子是等价}
+\key{等价判据}在允许为下面每个对象同时作出选择的前提下，$F:\C\to\D$ 是等价当且仅当它全忠实且本质满。以下可在一个容纳所讨论范畴的更大集合论范围内使用选择公理。
+
+\subt{从拟逆推出三个性质}
+沿用上一页的 $\eta,\varepsilon$。每个 $D$ 都有同构 $\varepsilon_D:FGD\to D$，故 $F$ 本质满。由上一页读回 $f$ 的公式，$Ff=Fg$ 蕴含 $f=g$，故 $F$ 忠实。同理，由 $\varepsilon$ 的自然性，$G$ 也忠实。
+
+给定 $u:FX\to FY$，令 $f=\eta_Y^{-1}G(u)\eta_X$。由 $\eta$ 的自然性，
+\[
+ G(Ff)=\eta_Y f\eta_X^{-1}=G(u).
+\]
+由 $G$ 忠实得 $Ff=u$，所以 $F$ 充分。这里先证明 $G$ 忠实，可以避免对所给的两族自然同构附加任何相容条件。
+
+\subt{从三个性质造出拟逆}
+反过来，为每个 $D$ 选定对象 $GD$ 和同构 $\varepsilon_D:F(GD)\to D$。给定 $u:D\to E$，由全忠实性，存在唯一的 $Gu:GD\to GE$ 满足
+\[
+ F(Gu)=\varepsilon_E^{-1}u\varepsilon_D.
+\]
+取 $u=\id_D$，忠实性给出 $G(\id_D)=\id_{GD}$。若 $v:E\to T$，则
+\[
+ F(Gv)F(Gu)=\varepsilon_T^{-1}v\varepsilon_E
+ \varepsilon_E^{-1}u\varepsilon_D=F(G(vu)).
+\]
+再次用忠实性可得复合律。于是 $G$ 是函子，定义式同时给出 $\varepsilon$ 的自然性。
+
+最后由全忠实性唯一定义 $\eta_X:X\to GFX$ 使 $F(\eta_X)=\varepsilon_{FX}^{-1}$。全忠实函子反映同构，故 $\eta_X$ 可逆。对 $f:X\to Y$，
+\[
+ F(GF(f)\eta_X)=\varepsilon_{FY}^{-1}F(f)=F(\eta_Y f).
+\]
+忠实性给出自然性，至此两个方向的自然同构都已构造出来。
+
+\unitpage{9\quad 矩阵与有限维向量空间}
+记 $\Mat$ 为第一讲的矩阵范畴，对象是非负整数，$n\to m$ 的箭头为 $m\times n$ 矩阵。函子 $F:\Mat\to\Fin$ 把 $n$ 送到 $k^n$，把矩阵送到左乘该矩阵的线性映射。标准基的像唯一确定矩阵，且每个有限维空间都有基。因此 $F$ 全忠实且本质满，是等价。
+
+\subt{用基把拟逆写出来}
+为每个 $V$ 选定同构 $b_V:k^{\dim V}\to V$，对标准空间 $k^n$ 取恒等。令 $G(V)=\dim V$，令 $G(f)$ 为下式中右侧映射的标准矩阵
+\[
+ F(Gf)=b_W^{-1}f b_V,\qquad f:V\to W.
+\]
+若再有 $g:W\to Z$，则
+\[
+ (b_Z^{-1}g b_W)(b_W^{-1}f b_V)=b_Z^{-1}(gf)b_V.
+\]
+中间空间的基与其逆相消。这解释了矩阵乘法为什么表示复合，也给出 $GF=\id_{\Mat}$ 和自然同构 $b:FG\Rightarrow\id_{\Fin}$，后者的自然性就是 $b_W F(Gf)=f b_V$。
+
+\subt{换基得到的是怎样的函子}
+另选一族基 $b'_V$ 得到 $G'$。记 $S_V$ 为 $(b'_V)^{-1}b_V$ 的标准矩阵。从旧坐标换到新坐标后，矩阵满足
+\[
+ G'(f)S_V=S_WG(f),\qquad G'(f)=S_WG(f)S_V^{-1}.
+\]
+第一式说 $S:G\Rightarrow G'$ 是自然同构。第二式在 $W=V$ 时正是矩阵相似变换公式。
+
+\subt{为什么这与第 4 页没有冲突}
+第 4 页的常值函子把每个自同构都送到恒等矩阵。这里允许它对应自己的矩阵 $G(s)$，故自然性要求的是 $s b_V=b_V F(Gs)$。左边改变向量，右边相应改变坐标。两种要求对箭头的安排完全不同。
+
+一个范畴中若同构的对象必相等，就称它为骨架型范畴。由各同构类选一个代表所成的满子范畴叫骨架，其包含是等价。标准空间 $k^n$ 就给出了这样的代表。
+
+\unitpage{10\quad 一个通用参数决定全部自然变换}
+回到开篇。设 $\tau:L\Rightarrow C$，其中 $L(A)=A$，$C(A)$ 是抛物线的 $A$ 值点集。先取 $A=k[t]$，考察 $t$ 的像。它必须落在抛物线上，所以对唯一的 $p\in k[t]$ 有
+\[
+ \tau_{k[t]}(t)=(p(t),p(t)^2).
+\]
+任给 $k$ 代数 $A$ 和 $a\in A$，都有唯一的代入同态 $\phi_a:k[t]\to A$ 使 $\phi_a(t)=a$。用这支箭头写出自然性方块
+\[
+\begin{tikzcd}[column sep=large]
+ L(k[t])\arrow[r,"\tau_{k[t]}"]\arrow[d,swap,"L(\phi_a)"]&
+ C(k[t])\arrow[d,"C(\phi_a)"]\\
+ L(A)\arrow[r,swap,"\tau_A"]&C(A).
+\end{tikzcd}
+\]
+从左上角的 $t$ 出发，沿两条路走到右下角，得到
+\[
+ \tau_A(a)=C(\phi_a)(p(t),p(t)^2)=(p(a),p(a)^2).
+\]
+反过来，每个多项式都给出这样一个自然变换，因为代数同态与代入相容。因此 $\Nat(L,C)$ 与多项式集合 $k[t]$ 一一对应。开篇的参数化对应 $p=t$。
+
+\subt{哪些参数化是自然同构}
+合成投影 $C(A)\to A$ 后，问题化为判定 $a\mapsto p(a)$ 何时给出 $L$ 的自然自同构。若有逆，其逆同样由某个 $q\in k[t]$ 给出。取通用参数可知
+\[
+ q(p(t))=t,\qquad p(q(t))=t.
+\]
+两者都非常数，次数相乘为 $1$，故 $p(t)=ut+v$，其中 $u\in k^\times$。反过来，$q(t)=u^{-1}(t-v)$ 就给出所需的逆。
+
+只检查 $k$ 值点可能误判。例如 $k=\mathbb F_2$ 时平方映射在 $k$ 上是恒等，但在 $k[\varepsilon]/(\varepsilon^2)$ 上把 $\varepsilon$ 和 $0$ 都送到 $0$。通用参数保留了形式多项式之间的区别。
+
+\unitpage{11\quad 点函子与代数的反向对应}
+对 $k$ 代数 $B$，记 $h_B(A)=\Hom_{\Alg}(B,A)$，对同态 $\alpha:A\to A'$ 令 $h_B(\alpha)(u)=\alpha u$。第一讲的方程组点函子自然同构于这类函子，其中 $B$ 是相应的坐标代数。
+
+\subt{从恒等同态读出自然变换}
+设 $\tau:h_B\Rightarrow h_D$。取 $A=B$，有
+\[
+ s=\tau_B(\id_B)\in h_D(B)=\Hom_{\Alg}(D,B).
+\]
+给定 $u:B\to A$，对这支箭头使用自然性，得到
+\[
+ \tau_A(u)=\tau_A(h_B(u)(\id_B))
+ =h_D(u)(\tau_B(\id_B))=us.
+\]
+反过来，给定 $s:D\to B$，公式 $u\mapsto us$ 确实自然，因为 $\alpha(us)=(\alpha u)s$。两种构造互逆，因而有双射
+\[
+ \Nat(h_B,h_D)\ \cong\ \Hom_{\Alg}(D,B).
+\]
+这就是米田引理在两个协变可表函子之间的情形。上一页的 $t$ 正对应于 $k[t]$ 上的恒等同态。
+
+\subt{把双射读成范畴等价}
+取 $[\Alg,\Set]$ 中所有与某个 $h_B$ 自然同构的函子，组成满子范畴 $\mathcal R$。把 $B$ 送到 $h_B$，把 $s:D\to B$ 送到 $u\mapsto us$。恒等同态给出恒等变换，再接一支 $r:E\to D$ 时有 $(us)r=u(sr)$，故得到函子
+\[
+ \Alg\op\longrightarrow\mathcal R.
+\]
+上面的双射说明它全忠实，$\mathcal R$ 的定义保证它本质满。由第 9 页的判据，这是一个等价。换言之，坐标代数的箭头与相应点函子的箭头方向相反。
+
+若 $h_B\cong h_D$，自然同构和它的逆给出互逆的代数同态，所以能恢复代数的同构类。若还想恢复特定多项式环里的定义理想，就要保留坐标映射。这也解释了为什么直线与抛物线的点函子自然同构，却可以有不同的坐标表示。
+\end{document}

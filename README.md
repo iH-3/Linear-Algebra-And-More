@@ -65,6 +65,7 @@ v2 保留五篇十七章及原题号，补充定义动机、关键证明和跨�
 | 主题 | 内容 | 文件 |
 | --- | --- | --- |
 | 面向代数学和几何学的范畴论常识 · 第一讲 | 范畴和函子。从抛物线参数化讲到多项式拉回、点函子与定义理想的恢复。 | [阅读 PDF](raw-data/category-theory/categories-and-functors.pdf) · [查看 TeX](raw-data/category-theory/categories-and-functors.tex) |
+| 面向代数学和几何学的范畴论常识 · 第二讲 | 自然变换、函子范畴与范畴等价。从双对偶、选基与矩阵换基讲到点函子之间的自然变换。 | [阅读 PDF](raw-data/category-theory/natural-transformations-and-equivalences.pdf) · [查看 TeX](raw-data/category-theory/natural-transformations-and-equivalences.tex) |
 | 范畴论基础 | 从线性空间选基与双对偶出发，介绍范畴等价、极限、米田引理、伴随、正合性与模函子。末附三道练习及解答。 | [阅读 PDF](raw-data/category-theory/category-basics.pdf) · [查看 TeX](raw-data/category-theory/category-basics.tex) |
 | 群论基础 | 从正三角形的对称出发，介绍同构定理、群作用、Sylow 定理、半直积、有限生成阿贝尔群、可解群与线性表示。末附四道练习及解答。 | [阅读 PDF](raw-data/group-theory/group-basics.pdf) · [查看 TeX](raw-data/group-theory/group-basics.tex) |
 | 环论基础 | 从模十二的幂等元出发，介绍商环、中国剩余定理、唯一分解、多项式环、诺特环、局部化、素谱与矩阵环。末附四道练习及解答。 | [阅读 PDF](raw-data/ring-theory/ring-basics.pdf) · [查看 TeX](raw-data/ring-theory/ring-basics.tex) |
@@ -185,6 +186,8 @@ xelatex -halt-on-error group-basics.tex
 cd ../category-theory
 xelatex -halt-on-error categories-and-functors.tex
 xelatex -halt-on-error categories-and-functors.tex
+xelatex -halt-on-error natural-transformations-and-equivalences.tex
+xelatex -halt-on-error natural-transformations-and-equivalences.tex
 xelatex -halt-on-error category-basics.tex
 xelatex -halt-on-error category-basics.tex
 ```
