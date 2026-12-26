@@ -1,0 +1,432 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第十三讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第十三讲　模函子、模空间与模叠}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第十三讲\quad 模函子、模空间与模叠}
+
+过原点的平面直线可以用斜率来描述。先取一个域 $k$，把斜率为 $a$ 的直线写成 $y=ax$，再补上竖直线，就得到了射影直线 $\PP^1(k)$。现在让斜率随参数变化。如果知道每个参数值处的直线，能否恢复整族直线？
+
+\subt{只有一个点的参数空间}
+取对偶数环 $D=k[\eps]/(\eps^2)$，令 $T=\Sp D$。它只有一个点，剩余域为 $k$。在 $D^2$ 中考察两个直和因子
+\[
+ L_0=D(1,0),\qquad L_1=D(1,\eps).
+\]
+它们都有同一补空间 $D(0,1)$。模去 $\eps$，两者都给出 $k^2$ 中的横轴。可是 $(1,\eps)\notin L_0$，所以作为带有指定嵌入的直线族，两者不同。若只把它们看成抽象的自由模，它们又都同构于 $D$。
+
+这个计算提出了两个必须先回答的问题。允许使用哪些参数空间？比较两个对象时，哪些附加结构必须保留？若把坐标嵌入忘掉，或把参数空间中的幂零元抹去，就会得到不同的分类问题。
+
+\subt{本讲的路线}
+先用米田引理把分类问题写成泛族的泛性质，再从仿射坐标构造射影空间和 Grassmann 概形。回到上例时，我们将算出直线族的一阶变化。随后忘掉嵌入，研究线丛的模叠和粗模空间。最后用椭圆曲线说明一个数值不变量能在多大范围内分类对象。
+
+以下以 $k$ 为基域，概形和态射默认在 $k$ 上。$\OO_T$ 表示结构层，线丛与可逆 $\OO_T$ 模按通常方式对应。这里的“模”（moduli）指对象及其随参数变化的分类问题。
+
+\unitpage{1\quad 一个模问题从族开始}
+对每个测试概形 $T$，给定一类以 $T$ 为底的族，并规定族之间的同构。对每个 $f:T'\to T$，要能把族 $\xi$ 拉回成 $f^*\xi$。例如一族概形 $X\to T$ 的拉回是 $X\times_T T'\to T'$，给定截面、子空间或标记时也要一同拉回。对族提出的条件应在所允许的基变换下保持。
+
+若把族及其同构组成群胚 $\M(T)$，拉回在典范同构意义下复合。取同构类以后，典范同构变成等式，得到集合值\textbf{模函子}
+\[
+ F:\Sch_k\op\to\Set,\qquad
+ F(T)=\pi_0\M(T),\qquad F(f)[\xi]=[f^*\xi].
+\]
+这里 $\pi_0$ 指同构类集合，默认已处理大小问题。是否满足层条件尚需另行验证。
+
+\subt{环上的方向}
+若只写仿射测试对象，令 $F(A)=F(\Sp A)$。一个交换幺 $k$ 代数同态 $A\to B$ 给出 $F(A)\to F(B)$。对模构成的族，常见的操作正是 $N\mapsto B\otimes_A N$。对方程定义的族，就是把方程的系数映到 $B$ 中。
+
+例如取 $F(A)$ 为 $A^2$ 中形如 $A(1,a)$ 的直线。两个参数给出相同子模时，比较第一坐标迫使对应的倍数为 $1$，第二坐标便给出参数相等。因此有自然双射
+\[
+ F(A)\cong A\cong\Hom_{k\text{-}\mathbf{Alg}}(k[t],A).
+\]
+环同态把 $a$ 送到它的像，恰与直线的基变换相符。
+
+\subt{几何点与族}
+几何点指来自代数闭域谱的态射。任何从 $D$ 到域的同态都把 $\eps$ 送到零，故上一页的两族在所有几何点处都相同。即使把测试域任意扩大，也无法替代对一般测试环的考察。
+
+\unitpage{2\quad 细模空间与泛族}
+给定概形 $M$，记 $h_M(T)=\Hom_k(T,M)$。若存在自然同构 $h_M\cong F$，就称 $M$ 表示 $F$。对这里指定的集合值模函子，称这样的表示为\textbf{细模空间}。若允许代数空间作代表对象，也用同样的定义。
+
+\subt{泛族在什么地方}
+设 $\Phi:h_M\to F$ 是自然变换。取 $\xi=\Phi_M(\id_M)\in F(M)$。对任意 $f:T\to M$，自然性给出
+\[
+ \begin{tikzcd}[column sep=huge]
+ h_M(M)\arrow[r,"\Phi_M"]\arrow[d,"-\circ f"']&
+ F(M)\arrow[d,"F(f)"]\\
+ h_M(T)\arrow[r,"\Phi_T"']& F(T).
+ \end{tikzcd}
+ \qquad \Phi_T(f)=f^*\xi .
+\]
+反过来，每个 $\xi$ 都由右式给出自然变换。这就是米田引理。于是表示性等价于存在一个族的类 $\xi$，使每个 $T$ 上的族都由唯一的分类态射 $T\to M$ 拉回得到，等式按同构类理解。选取 $\xi$ 的一个代表，称为泛族（universal family）。
+
+若 $(M,\xi)$ 与 $(N,\eta)$ 都有此性质，分别对对方的泛族应用分类性质，得到 $f:M\to N$ 和 $g:N\to M$。复合 $gf$ 与 $\id_M$ 拉回 $\xi$ 得到同一类，故相等。同理 $fg=\id_N$。所以保持泛族类的同构唯一。
+
+\subt{回到斜率}
+在 $\A^1=\Sp k[t]$ 上取由 $(1,t)$ 张成的子丛。对任意 $T$，第一投影为同构的直线子丛都是某个 $\OO_T\to\OO_T$ 的图像。此映射由 $1$ 的像 $a\in\Gamma(T,\OO_T)$ 决定，正对应唯一的 $T\to\A^1$。
+
+这里唯一的是分类态射。一般说来，给定族与泛族拉回之间的同构是否唯一，还取决于对象的自同构群。
+
+\unitpage{3\quad 射影空间究竟分类什么}
+采用商的约定。对每个 $T$，考虑满射
+\[
+ q:\OO_T^{\,n+1}\twoheadrightarrow\Lcal ,
+\]
+其中 $\Lcal$ 为可逆层。若存在同构 $a:\Lcal\to\Lcal'$ 使 $aq=q'$，就把两组资料视为相同。满射性保证这样的 $a$ 至多一个。把标准基的像记为 $s_0,\ldots,s_n$，给出 $q$ 就是给出一组生成 $\Lcal$ 的整体截面。
+
+\subt{从局部坐标得到分类态射}
+令 $T_i$ 为 $s_i$ 生成 $\Lcal$ 的开集。局部平凡化后，这就是一个函数可逆的开集。因为各截面共同生成，$T_i$ 覆盖 $T$。在 $T_i$ 上唯一写成
+\[
+ s_j=t_{ij}s_i,\qquad t_{ii}=1 .
+\]
+这些函数给出 $T_i\to D_+(X_i)\cong\A^n$，将坐标 $X_j/X_i$ 拉回为 $t_{ij}$。在 $T_i\cap T_\ell$ 上，$t_{i\ell}$ 可逆，且
+\[
+ t_{\ell j}=t_{ij}/t_{i\ell}.
+\]
+这正是射影坐标变换，故这些映射粘成 $f:T\to\PP^n$。换一个等价的商，所有比值都不变。
+
+\subt{从分类态射恢复商}
+射影空间上有泛商 $\OO_{\PP^n}^{n+1}\twoheadrightarrow\OO_{\PP^n}(1)$，标准基的像是 $X_0,\ldots,X_n$。沿 $f$ 拉回，在每个 $T_i$ 上令 $f^*X_i$ 对应 $s_i$。比值公式保证这些同构相容，因而恢复原商。反向从任意 $f$ 出发，所有仿射坐标都被恢复，故得到原映射。两种构造与拉回交换。
+
+对商取对偶得到 $(\OO_T^{n+1})^\vee$ 中的直线子丛。反向对局部直和的子丛取对偶也给出满射。因而若要分类向量空间 $V$ 中的直线，按本约定应对 $V^\vee$ 取一维商。
+
+\unitpage{4\quad 为什么一组齐次坐标有时不够}
+在域上，每条一维商空间都可以选基。对一般的环 $A$，先只考虑目标为 $A$ 的满射 $A^{n+1}\to A$，得到
+\[
+ \{(a_0,\ldots,a_n)\in A^{n+1}\mid (a_0,\ldots,a_n)=A\}/A^\times .
+\]
+括号中的条件指生成单位理想。这个集合自然单射到 $\PP^n(A)$，其像恰为目标可逆模平凡的那些商。事实上，两个平凡目标间的同构恰好是乘一个单位。
+
+\subt{非零并不保证处处有定义}
+取 $A=k[t]$，向量 $(t,t^2)$ 非零，却在 $t=0$ 处同时消失。它给出的行映射像为 $(t)$，不满射。约去 $t$ 得到 $(1,t)$，它在整个谱上定义了一个射影点，但这一步不能由乘 $A$ 中的单位完成。因此把所有向量直接按单位作用取轨道，会保留与射影点不同的资料。
+
+\subt{一个无法整体选坐标的族}
+考虑参数空间 $T=\PP^1$ 上的恒等映射。其对应的商是
+\[
+ \OO_T^2\twoheadrightarrow\OO_T(1).
+\]
+如果能用两个处处不同时为零的整体正则函数表示它，目标线丛就应平凡。然而 $\PP^1$ 上的整体正则函数只有常数。事实上，在两张仿射图上它们分别属于 $k[t]$ 与 $k[t^{-1}]$，在 $k[t,t^{-1}]$ 中的交正是 $k$。两个常数只能给出常值映射。
+
+具体地，两片上可取 $(1,t)$ 和 $(t^{-1},1)$，它们在交集上相差可逆因子 $t^{-1}$。这个因子记录了局部坐标怎样粘合。允许目标随参数成为线丛，就能在不选整体基的情况下保留这份资料。
+
+对局部环，有限生成投射模自由，因此上面的单位理想条件和单位轨道已足够。对任意底概形，上一页的泛商描述始终适用。
+
+\unitpage{5\quad Grassmann 概形的坐标图}
+固定 $n$ 维 $k$ 向量空间 $V$，记 $V_T=V\otimes_k\OO_T$。这次采用子空间记号，令 $\Gr(r,V)(T)$ 为所有秩 $r$ 的子丛 $L\subseteq V_T$，要求商局部自由。于是短正合列在局部可分裂，任意拉回后仍给出子丛。单有单射并不足够，例如乘 $t$ 的映射 $k[t]\to k[t]$ 在原点的纤维上变成零。
+
+\subt{子空间写成图像}
+选定分解 $V=P\oplus Q$，其中 $\dim P=r$。在 $L\to P_T$ 为同构的开集上，$L$ 唯一写成某个 $A:P_T\to Q_T$ 的图像。这个开集由行列式可逆定义。固定两边的基，$A$ 的 $r(n-r)$ 个矩阵元任意，故这一部分函子由 $\A^{r(n-r)}$ 表示。
+
+固定 $V$ 的一个基，令 $P$ 遍历由 $r$ 个基向量张成的子空间，$Q$ 取其坐标补空间。这些图覆盖每个族的底，因为在任一点的剩余域上，秩 $r$ 的矩阵总有一个非零的 $r$ 阶子式。
+
+\subt{坐标怎样粘合}
+设从旧分解到新分解的坐标变换矩阵为
+\[
+ \begin{pmatrix}a&b\\c&d\end{pmatrix}.
+\]
+图像中的 $(v,Av)$ 变成 $((a+bA)v,(c+dA)v)$。故重叠条件为 $\det(a+bA)$ 可逆，新坐标为
+\[
+ A'=(c+dA)(a+bA)^{-1}.
+\]
+它在重叠开集上正则。连续两次换坐标都描述同一个子空间，由图像表示的唯一性得到余循环条件。于是这些仿射图粘成概形 $G$，各图上的图像子丛也粘成 $\mathcal S\subseteq V_G$。任意族按上述过程给出唯一分类态射，拉回 $\mathcal S$ 恢复原族。因此 $G$ 表示 $\Gr(r,V)$。
+
+\unitpage{6\quad 用一阶族计算切空间}
+设 $x\in M(k)$。在函子语言中，$x$ 处的切向量是 $M(D)\to M(k)$ 在 $x$ 上方的元素，其中 $D=k[\eps]/(\eps^2)$。若 $M=\Sp A$，提升对应于
+\[
+ A\longrightarrow D,\qquad a\longmapsto x(a)+\eps\,\delta(a).
+\]
+它是 $k$ 代数同态恰好当 $\delta:A\to k$ 为 $k$ 线性且满足
+$\delta(ab)=x(a)\delta(b)+x(b)\delta(a)$。这就是切空间通常的导子描述。一般情形可在 $x$ 的任意开邻域内计算，因为 $\Sp D$ 只有一个点。
+
+\subt{Grassmann 概形的一阶变形}
+取 $L\subset V$，选补空间 $Q$。任何约化后为 $L$ 的子丛 $\widetilde L\subset V_D$ 都落在以 $L$ 为第一因子的图内，因为对应的行列式模 $\eps$ 后非零。因此它是 $\eps A:L_D\to Q_D$ 的图像，其中 $A:L\to Q$ 为 $k$ 线性映射。于是候选答案为
+\[
+ T_L\Gr(r,V)\cong\Hom_k(L,V/L).
+\]
+
+\subt{消去补空间的选择}
+给定 $v\in L$，在 $\widetilde L$ 中取提升 $v+\eps w$，令 $v$ 对应 $w\bmod L$。两个提升之差属于 $\eps\widetilde L=\eps L$，故结果与提升无关。由提升可相加并乘常数，得到线性映射。在上面的图中，它恰等于 $A$ 后接 $Q\cong V/L$，因而双射且与切空间的线性结构相容。这个公式本身没有使用补空间。
+
+开篇的 $L_0$ 给出零映射，而 $L_1$ 把横轴的基向量送到纵轴的基向量在商中的类。两者区别恰好是一阶方向。切空间维数 $r(n-r)$ 也与上一页仿射图的维数相同。
+
+\unitpage{7\quad 有限子概形的一个细模空间}
+在仿射直线中考虑长度 $d\geq1$ 的有限子概形。规定 $T$ 上的族是闭子概形 $Z\subseteq\A^1_T$，要求 $Z\to T$ 有限局部自由且秩为 $d$。在 $T=\Sp A$ 上，这就是说
+\[
+ B=A[t]/I\quad\text{作为 }A\text{ 模局部自由，秩为 }d .
+\]
+嵌入也是资料的一部分。下证这个模函子 $\Hilb^d(\A^1)$ 由 $\A^d$ 表示。
+
+\subt{为什么每个族都由一个首一多项式给出}
+在任一剩余域上，纤维代数是多项式环的 $d$ 维商，故由唯一首一 $d$ 次多项式定义。于是 $1,t,\ldots,t^{d-1}$ 在每个纤维上构成基。由它们给出的 $A^d\to B$ 在局部选基后行列式处处可逆，故是同构。
+
+现在将 $t^d$ 唯一写成这组基的线性组合，得到关系
+\[
+ P(t)=t^d+a_1t^{d-1}+\cdots+a_d=0 .
+\]
+首一多项式除法在任意交换环上都成立。故 $A[t]/(P)\to B$ 把一组基送到一组基，是同构。反向任意系数都给出这样的族。系数唯一，故在一般 $T$ 上各仿射开集的系数粘成整体函数，并与基变换相容。
+
+\subt{碰撞时泛族保留了什么}
+泛族由 $\A^d\times\A^1$ 中的方程 $P(t)=0$ 给出，$a_i$ 是底上的坐标。取 $d=2$，沿 $s\mapsto(-s,0)$ 拉回，得到 $t(t-s)=0$。当 $s\ne0$ 时有两个不同的点，当 $s=0$ 时得到 $k[t]/(t^2)$。支持集只剩一个点，长度仍为二。
+
+若改用理想 $(t^2,st)$，一般纤维长度为一，特殊纤维长度为二。这个族不满足所规定的局部自由条件。可见对单个对象规定长度后，还需明确怎样的变化才算允许的族。
+
+\unitpage{8\quad 忘掉生成截面以后}
+在第 4 页的射影空间问题中，保留满射 $q$ 使得保持它的自同构只能为恒等。现在忘掉 $q$，只保留线丛及其同构，得到群胚 $\M(T)$。张量积使同构类集合成为群
+\[
+ F(T)=\Pic(T)=\{\text{$T$ 上的线丛}\}/\cong .
+\]
+这里讨论所有测试概形自身的线丛。相对 Picard 函子还会固定一族空间并处理来自底的扭转，两者要区分。
+
+\subt{同构类已经无法逐片辨认}
+在 $T=\PP^1$ 上，$\OO_T$ 和 $\OO_T(1)$ 在标准两片上都平凡，整体却不同构。若 $\OO_T(1)$ 平凡，泛商的两个生成截面就成为两个整体函数，与第 5 页的计算矛盾。因而 $F$ 对 Zariski 覆盖都不分离。
+
+任意概形 $M$ 的点函子 $h_M$ 是 Zariski 层，因为相容的概形态射能沿开覆盖唯一粘合。代数空间的点函子也满足这个条件。所以没有概形或代数空间表示上述 $F$。每条线丛局部平凡，这个预层的层化又只是终层。
+
+\subt{群胚仍能下降}
+线丛之间的同构可以逐片唯一粘合，有余循环识别的局部线丛也能粘合。线丛的自同构层就是单位群层 $\gm$。取局部标架组成的右 $\gm$ 挠子，反向用过渡单位粘合秩一自由模，得到
+\[
+ \M\simeq B\gm .
+\]
+这就是线丛的模叠。此处开覆盖已足以描述对象。使用 fppf 拓扑时，线丛也满足下降，由忠实平坦模下降及有限局部自由性的下降得到。
+
+把一个模问题组织成模叠，要指定底站点、对象、同构与拉回，并验证下降。若还要称为代数叠，则须进一步验证对角线可表和光滑图册的条件。
+
+\unitpage{9\quad 模叠上的泛族}
+把测试概形 $T$ 看成离散群胚值的可表叠 $h_T$。对群胚叠 $\M$，米田引理有一个群胚版本
+\[
+ \operatorname{Mor}(h_T,\M)\simeq\M(T).
+\]
+左边的对象是保持拉回的态射，箭头是它们之间的自然同构。给定 $\xi\in\M(T)$，把 $f:U\to T$ 送到 $f^*\xi$。反过来，在 $\id_T$ 处求值。保持拉回的条件保证每个值都典范同构于这个取值的拉回，态射之间的自然同构也由 $\id_T$ 处的分量唯一决定。
+
+\subt{线丛的例子}
+在 $B\gm$ 上指定一条线丛，就是要对每个 $T\to B\gm$ 指定 $T$ 上的线丛，并给出与基变换及同构相容的识别。一个最直接的规则是
+\[
+ (T,\Lcal)\longmapsto\Lcal .
+\]
+底上的态射由 $f:T'\to T$ 和同构 $\Lcal'\cong f^*\Lcal$ 构成，所需识别正是这份同构。复合相容性来自模叠中箭头的复合。这条线丛称为重言线丛或泛线丛。沿分类态射拉回它，就得到相应的线丛，连同自同构的作用也被保留。
+
+\subt{射影空间到分类叠}
+忘掉泛商的生成截面给出 $\PP^n\to B\gm$。给定 $T$ 上的一条线丛 $\Lcal$，考虑二纤维积
+\[
+ T\times_{B\gm}\PP^n .
+\]
+在 $f:U\to T$ 上，它记录一个秩一商和从该商目标到 $f^*\Lcal$ 的指定同构。利用这个同构把目标换成 $f^*\Lcal$，便得到 $n+1$ 个有序生成截面。保持指定同构的自同构只能是恒等。
+
+因此这个二纤维积由 $\Lcal^{\oplus(n+1)}$ 的总空间去掉零截面表示。局部选基后，条件正是 $n+1$ 个坐标不同时消失。这样，忘掉附加结构的映射也有了具体的几何描述。
+
+\unitpage{10\quad 粗模空间的两项要求}
+把代数空间看成离散群胚值的叠。称 $\pi:\M\to M$ 为\textbf{粗模空间}，若 $M$ 是代数空间且满足下述条件。
+
+\key{几何点分类} 对每个代数闭扩域 $K/k$，映射
+\[
+ \pi_0\M(K)\longrightarrow M(K)
+\]
+为双射。这里取同构类，所以没有要求把对象的自同构群也送入点集。
+
+\key{泛性质} 对每个 $k$ 上的代数空间 $Z$，预复合给出双射
+\[
+ \Hom_k(M,Z)\xrightarrow{\ \sim\ }
+ \{\M\to Z\text{ 的态射的同构类}\}.
+\]
+也就是说，每个取值于代数空间的分类映射都唯一经 $\pi$ 分解。将两个候选粗模空间分别用作 $Z$，便得到它们之间的唯一相容同构。
+
+细模空间要求对每个 $T$ 表示指定的集合值函子。粗模空间的第一项要求只涉及代数闭域，第二项要求控制从叠出发的映射。两者都没有保证 $T\to M$ 唯一决定 $T$ 上的族的同构类。
+
+\subt{完整验证一个例子}
+$B\gm$ 的粗模空间是 $\Sp k$。在域上每条线丛都同构于一维自由空间，故几何点条件成立。给定 $b:B\gm\to Z$，令 $z\in Z(k)$ 为平凡线丛的像。任意 $T$ 上的平凡线丛都是它的拉回，故像为 $z_T$。一般线丛在开覆盖上平凡，其像逐片等于 $z_T$。由 $Z$ 的层条件，整体也等于 $z_T$。这给出分解，且在平凡线丛上求值保证唯一。
+
+若泛线丛来自这个粗空间，它沿任意 $T\to B\gm$ 拉回都会平凡。取 $T=\PP^1$ 上的 $\OO(1)$ 即得矛盾。也可直接看自同构的作用，从一点拉回的线丛上稳定子作用平凡，泛线丛上却按标量相乘。
+
+\unitpage{11\quad 轨道、不变量与商叠}
+设代数群 $G$ 左作用于仿射概形 $X=\Sp A$。固定一个测试概形 $T$，有三种相关的做法。可以取 $X(T)$ 对 $G(T)$ 的轨道，可以取商叠 $[X/G](T)$，也可以考察不变量环给出的映射 $X\to\Sp(A^G)$。
+
+\subt{轨道只看到平凡挠子}
+第十二讲的商叠在 $T$ 上记录右 $G$ 挠子 $P$ 和满足 $b(pg)=g^{-1}b(p)$ 的映射 $b:P\to X$。若 $P$ 有整体截面 $s$，则 $b$ 由 $b(s)$ 决定。换截面只会改变轨道。因此
+\[
+ X(T)/G(T)\longrightarrow\pi_0[X/G](T)
+\]
+是单射，像恰由底层挠子平凡的对象组成。这里使用的挠子和商叠均取 fppf 拓扑。取 $X=\Sp k$、$G=\gm$，上一页已说明这支箭头可能不满。
+
+\subt{不变量可能合并不同的轨道}
+令 $\gm$ 按标量乘法作用于 $\A^1$。在代数闭域上，零点自成一个轨道，非零点构成另一个轨道。零点的稳定子是整个 $\gm$，非零点的稳定子平凡。若 $P(x)\in k[x]$ 不变，则
+\[
+ P(ux)=P(x)\quad\text{在 }k[u,u^{-1},x]\text{ 中成立}.
+\]
+比较 $x$ 的各次系数，所有正次数项都为零。因此不变量环是 $k$。用变量 $u$ 作比较使这个论证也适用于有限域。
+
+任何到仿射概形 $\Sp B$ 的不变映射都对应一个像落在 $A^G$ 中的环同态 $B\to A$，所以 $\Sp(A^G)$ 对仿射目标有因子分解性质。但在这个例子中它只有一个几何点，无法区分两个轨道，因而不满足粗模空间的几何点条件。检查一个商是否为粗模空间时，两项要求都要证明。
+
+\unitpage{12\quad 椭圆曲线的模叠}
+本节及随后两节假设 $\operatorname{char}k\ne2,3$。椭圆曲线族是光滑固有的相对曲线 $E\to T$，几何纤维连通、亏格为一，并带一个指定截面 $e:T\to E$。同构必须保持这个截面。相应的模叠记作 $\M_{1,1}$。
+
+\subt{带坐标的参数空间}
+这里使用椭圆曲线的 Weierstrass 标准形定理。局部选坐标后，族可写成下式的射影闭包，标记点取无穷远点：
+\[
+ y^2=x^3+ax+b,\qquad d=4a^3+27b^2\ \text{可逆}.
+\]
+一般 Weierstrass 方程可先配方消去 $xy,y$ 项，再平移 $x$ 消去二次项，分别用到 $2,3$ 可逆。光滑条件来自三次式没有重根，通常的判别式为 $-16d$。令 $W=\Sp k[a,b,1/d]$。
+
+两个短方程间保持标记的同构由换元 $(x,y)\mapsto(u^2x,u^3y)$ 给出，其中 $u$ 可逆。事实上，一般 Weierstrass 换元中还可给 $x$ 加常数、给 $y$ 加 $x$ 的一次式，比较两边的 $xy,y,x^2$ 项后这些附加项都为零。代入得到
+\[
+ (a,b)\longmapsto(u^4a,u^6b).
+\]
+因此局部方程与坐标变换给出商叠描述 $\M_{1,1}\simeq[W/\gm]$。反过来，相容换元把各片的曲线连同标记截面粘合，正是这里使用下降的地方。
+
+\subt{稳定子如何变化}
+在代数闭域上，若 $ab\ne0$，稳定子满足 $u^4=u^6=1$，即 $u^2=1$。若 $a=0$，只需 $u^6=1$。若 $b=0$，只需 $u^4=1$。记 $\mu_m$ 为 $m$ 次单位根群，三种情形的稳定子分别为 $\mu_2,\mu_6,\mu_4$。标记原点排除了任意平移，仍保留了这些自同构。
+
+\unitpage{13\quad 为什么粗模空间是整条仿射直线}
+在 $W$ 上令
+\[
+ j=1728\,\frac{4a^3}{4a^3+27b^2}.
+\]
+分子分母在换元下都乘 $u^{12}$，所以这个函数定义了 $\M_{1,1}\to\A^1_j$。为了同时检查几何点与泛性质，先把坐标变化缩小到有限群。
+
+\subt{把判别式因子归一化}
+令 $C=\Sp(k[a,b]/(4a^3+27b^2-1))$。对任意 $d$ 可逆的族，添入 $u^{12}=d^{-1}$ 的根便可把 $d$ 变成 $1$。这是有限平展满覆盖，因为方程首一且根处导数可逆。两个归一化方程之间的换元满足 $u^{12}=1$。故局部可归一化，且归一化对象间的所有箭头都已保留，由下降得到
+\[
+ [W/\gm]\simeq[C/\mu_{12}].
+\]
+在代数闭域上，固定 $j$ 就固定了 $a^3=j/(4\cdot1728)$ 和 $b^2=(1-j/1728)/27$，每对值都可取根。映射 $u\mapsto(u^4,u^6)$ 从 $\mu_{12}$ 到 $\mu_3\times\mu_2$ 满射，因为核有两个元素。故所有根的选择属于同一轨道。
+
+\subt{不变量环与泛性质}
+在 $C$ 上，$a^ib^j$ 的权为 $4i+6j$ 模 $12$。权为零等价于 $3\mid i$ 且 $2\mid j$。关系式是零权的，取商后零权部分仍由 $a^3,b^2$ 生成。由 $4a^3+27b^2=1$ 得
+\[
+ k[C]^{\mu_{12}}=k[a^3]=k[j].
+\]
+这里 $a$ 无多项式关系，因为 $k[C]$ 在 $k[a]$ 上以 $1,b$ 为自由基。
+
+最后引用有限群商定理的仿射情形：有限平展群概形作用于有限型仿射概形时，不变量环的谱给出商叠的粗模空间。这一步保证对一般代数空间目标的泛性质。于是粗模空间确为 $\A^1_j$。
+
+\unitpage{14\quad 相同的模点能对应哪些不同的族}
+取 $\operatorname{char}k\ne2,3$。上页证明的几何点双射有明确的域条件。下面分别用一个非代数闭域和一个含幂零元的环，考察分类映射在更一般的测试对象上丢失的信息。
+
+\subt{例一\quad 二次扭曲}
+取 $K=k(t)$，在 $K$ 上考虑
+\[
+ E:y^2=x^3+x,\qquad E':y^2=x^3+t^2x.
+\]
+二者都有 $j=1728$。若有保持原点的 $K$ 同构，换元公式要求 $u^4=t^2$。取 $t=0$ 处的零极点阶数，得到 $4\operatorname{ord}_t(u)=2$，不可能。添入 $\sqrt t$ 后，取 $u=\sqrt t$ 就得到同构。
+
+非平凡共轭把 $u$ 变为 $-u$，换元中的 $u^2$ 保持不变，$u^3$ 变号。因此这个同构与它的共轭相差自同构 $(x,y)\mapsto(x,-y)$。两条曲线在扩域后同构，选择的同构却不能直接下降。特别地，同构类预层对这个有限平展覆盖不分离。
+
+\subt{例二\quad 粗空间上看不见的一阶变化}
+回到 $D=k[\eps]/(\eps^2)$。比较两条带原点的曲线
+\[
+ E_0:y^2=x^3+1,\qquad E_\eps:y^2=x^3+\eps x+1 .
+\]
+判别式因子都是 $27$，所以两者都是光滑族。模去 $\eps$ 后它们相同。即使在整个 $D$ 上，两个 $j$ 值也都为零，因为 $\eps^3=0$。但任意可逆换元都把系数 $a=0$ 送到 $u^4\cdot0=0$，无法送到 $\eps$。
+
+在开篇的细模问题中，对偶数点能分开两条不同的直线族。这里测试环仍是对偶数环，粗模映射却把不同的椭圆曲线族送到同一个对偶数点。几何点分类、族的分类与一阶变化由此可以逐项区分。
+
+\unitpage{15\quad 怎样读一条模空间的分类结论}
+设一篇文章写道“$M$ 参数化某类对象”。要把这句话还原成可以验证的数学命题，首先应确定测试对象 $T$ 和允许的族，再写出分类映射的方向。
+
+\subt{从测试空间出发}
+若有自然双射 $\Hom(T,M)\cong F(T)$，就能把恒等态射代进去，读出 $M$ 上的泛族。比如 Grassmann 概形的重言子丛，或有限子概形模空间上的首一多项式族。这里要对任意 $T$ 检查双射，还要检查沿 $T'\to T$ 拉回的相容性。
+
+若给出群胚等价 $\operatorname{Mor}(T,\M)\simeq\M(T)$，还可以追踪族的自同构。给两族 $x,y$ 后，沿 $(x,y):T\to\M\times\M$ 拉回对角线得到同构层。取 $x=y$ 就得到稳定子群层。例如线丛的稳定子为 $\gm$，带原点的椭圆曲线在前述特征假设下有有限稳定子。
+
+\subt{从模叠出发}
+若给出的是粗模映射 $\M\to M$，则它把每个族送到一个分类态射 $T\to M$，并控制所有从 $\M$ 到代数空间的映射。由 $T\to M$ 反求族时，首先要判断能否提升到 $\M$，随后还要比较所有提升及其同构。上一页的两个例子已经说明，即使有提升，提升的同构类也可能不唯一。
+
+\subt{回到开篇的遗忘操作}
+在 $D^2$ 中，$D(1,0)$ 和 $D(1,\eps)$ 是 Grassmann 概形的两个不同的 $D$ 值点。忘掉嵌入后，它们在 $B\gm(D)$ 中同构，每个对象仍有自同构群 $D^\times$。再沿 $B\gm\to\Sp k$ 取粗模点，便只剩唯一的 $D$ 值点。两次遗忘各自丢掉了什么，在同一个例子里就能看清。
+
+{\small\color{sea}延伸阅读\quad The Stacks Project，
+\href{https://stacks.math.columbia.edu/tag/01ND}{01ND（射影空间）}、
+\href{https://stacks.math.columbia.edu/tag/04UX}{04UX（粗模空间）}、
+\href{https://stacks.math.columbia.edu/tag/072T}{072T（Weierstrass 图册）}。}
+\end{document}
