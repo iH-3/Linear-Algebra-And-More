@@ -1,0 +1,523 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第二十四讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第二十四讲　D-模与 Riemann–Hilbert 对应}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\RH}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\dtens}{\otimes^{\mathbf L}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\hcat}{\operatorname{h}}
+\newcommand{\Hoc}{\operatorname{Ho}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Ner}{\mathrm N}
+\newcommand{\Spaces}{\mathcal S}
+\newcommand{\Specat}{\mathbf{Sp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\susp}{\Sigma^\infty}
+\newcommand{\loops}{\Omega^\infty}
+\newcommand{\MSp}{\operatorname{map}}
+\newcommand{\HZ}{H\mathbb Z}
+\newcommand{\dtensor}{\otimes^{\mathbf L}}
+\newcommand{\Fs}{\mathbf{Fin}_*}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Mods}{\mathbf{Mod}}
+\newcommand{\CAlg}{\mathbf{CAlg}}
+\newcommand{\En}[1]{\mathbb E_{#1}}
+\newcommand{\HF}{H\mathbb F_2}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\sAlg}{\mathbf{sCAlg}_k}
+\newcommand{\dSpec}{\operatorname{Spec}^{\mathrm{der}}}
+\newcommand{\sSpec}{\operatorname{Spec}^{\mathrm{sp}}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\virdim}{\operatorname{vdim}}
+\newcommand{\Aff}{\mathbf{dAff}_k}
+\newcommand{\Ps}{\mathcal P}
+
+\newcommand{\Cech}{\check{\mathrm C}}
+\newcommand{\AutG}{\operatorname{Aut}}
+\newcommand{\cosk}{\operatorname{cosk}}
+
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\RG}{\mathbf R\Gamma}
+\newcommand{\Rp}{\mathbf R}
+\newcommand{\Rint}{\mathbf R\mathcal{H}om}
+\newcommand{\Verd}{\mathbb D}
+\newcommand{\ori}{\operatorname{or}}
+\newcommand{\Dbc}{\mathbf D^b_{\mathrm c}}
+\newcommand{\Db}{\mathbf D^b}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Perv}{\operatorname{Perv}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\IH}{\operatorname{IH}}
+\newcommand{\pH}{{}^{p}\!H}
+\newcommand{\pD}{{}^{p}\!\mathbf D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\jmid}{j_{!*}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\can}{\mathrm{can}}
+\newcommand{\var}{\mathrm{var}}
+\newcommand{\speci}{\mathrm{sp}}
+\newcommand{\ps}{\psi_f}
+\newcommand{\ph}{\phi_f}
+\newcommand{\DR}{\operatorname{DR}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\Char}{\operatorname{Char}}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\rh}{\mathrm{rh}}
+\newcommand{\dz}{\partial_z}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\large\color{sea}第二十四讲\quad D-模、正则完整 D-模与 Riemann–Hilbert 对应}
+
+在穿孔圆盘上考虑方程
+\[
+ z\frac{du}{dz}=\alpha u,\qquad \alpha\in\CC .
+\]
+切开圆盘，选定对数的一个分支，解便是 $u=c\exp(\alpha\log z)$。逆时针绕行一周，解乘以 $e^{2\pi i\alpha}$。上一讲从局部系统出发研究单值，现在从微分方程得到了一个局部系统。
+
+\subt{把原点放回来}
+当 $\alpha=0$ 和 $\alpha=-1$ 时，穿孔盘上的解分别由 $1$ 和 $1/z$ 生成。两者的单值都是恒等。但前一个方程在原点有一维全纯解空间，后一个只有零解。即使在穿孔盘上知道了所有解的解析延拓，也还要说明方程在原点施加了什么条件。
+
+还有一个容易漏掉的问题。给定全纯函数芽 $g$，非齐次方程 $zu'=g$ 何时能解？左端的常数项必为零。反过来，若 $g=\sum_{m\ge1}b_mz^m$，则
+\[
+ u=\sum_{m\ge1}\frac{b_m}{m}z^m
+\]
+在同一收敛圆盘内给出一个解。于是除了齐次解，还出现了一维的可解性障碍。
+
+\subt{本讲的约定}
+在复维数为 $n$ 的复流形 $X$ 上使用全纯微分算子、左模和复系数层。先把方程及其关系写成模，再用两个复形分别计算解与水平截面。最后回到开头这两个方程，辨认它们在反常层范畴中的位置。
+
+\unitpage{1\quad 函数与微分算子怎样相乘}
+记 $\OO_X$ 为全纯函数层。有限阶线性微分算子组成环层 $\D_X$，乘法是算子的复合。在坐标 $z_1,\dots,z_n$ 中，写 $\partial_i=\partial/\partial z_i$。莱布尼茨公式给出
+\[
+ \partial_i a-a\partial_i=\partial_i(a),\qquad
+ \partial_i\partial_j=\partial_j\partial_i,\qquad a\in\OO_X .
+\]
+右端 $\partial_i(a)$ 表示乘以导函数的算子。利用这些关系可将系数移到左边。局部每个算子都唯一写成有限和
+\[
+ P=\sum_{\nu}a_\nu(z)\partial^\nu,\qquad
+ \partial^\nu=\partial_1^{\nu_1}\cdots\partial_n^{\nu_n}.
+\]
+唯一性可用测试函数 $\exp(\sum_i z_i w_i)$ 看出。作用后除以该函数便得关于 $w$ 的多项式，逐项读出系数即可。
+
+\subt{一个左模要给出哪些运算}
+左 $\D_X$-模 $M$ 首先是 $\OO_X$-模，还带有彼此交换的复线性作用 $\partial_i$，满足
+\[
+ \partial_i(am)=\partial_i(a)m+a\partial_i m .
+\]
+这些局部作用按向量场的坐标变换律接合。例如 $\OO_X$ 本身用通常的求导。允许沿 $z=0$ 有有限阶极点的亚纯函数也构成左模，因为每次求导至多将极点阶数增加一。
+
+\subt{左右的区别}
+在一维有 $\dz z=z\dz+1$。若 $ze=0$，则 $z\dz e=-e$。因此一个生成元被 $z$ 消去，并不意味着它的导数也被 $z$ 消去。这个小计算稍后会决定点支撑模的结构。
+
+\unitpage{2\quad 用生成元与关系记录方程}
+给定算子 $P$，令
+\[
+ M_P=\D_X/\D_X P,\qquad e=1\bmod\D_XP .
+\]
+此处 $\D_XP$ 是由所有 $QP$ 组成的左理想。关系 $Pe=0$ 自动蕴含 $QPe=0$，也就把对方程继续求导得到的关系都纳入了模中。
+
+\subt{解由映射给出}
+对任意左模 $N$，在每个开集上都有自然对应
+\[
+ \mathcal{H}om_{\D_X}(M_P,N)\ \cong\
+ \ker(P:N\to N),\qquad h\longmapsto h(e).
+\]
+确实，若 $Pu=0$，令 $h(Qe)=Qu$。两个代表之差属于左理想，故右边与代表无关。这里的核是复向量空间层的核，$P$ 对 $N$ 的作用一般不与所有微分算子交换。
+
+取 $N=\OO_X$ 得全纯解。若有多个未知函数，取自由模的生成元 $e_1,\ldots,e_r$，再除去各关系 $\sum_jP_{ij}e_j$ 生成的子模。一个映射就给出一组同时满足 $\sum_jP_{ij}u_j=0$ 的函数。
+
+\subt{方程之间也有关系}
+以两个变量中的 $u_x=g,\ u_y=h$ 为例。由偏导交换，必须有 $\partial_y g-\partial_x h=0$。在小多圆盘上这也充分，因为闭的全纯一形式 $g\,dx+h\,dy$ 有原函数。相应的齐次系统有一条算子关系
+\[
+ \partial_y\partial_x-\partial_x\partial_y=0 .
+\]
+把生成元、方程和方程间的关系依次排成自由分解，就能用导出 Hom 同时读出解与相容性条件。
+
+\unitpage{3\quad 解复形与非齐次方程}
+暂不平移，定义解复形
+\[
+ \Sol_X^0(M)=\Rint_{\D_X}(M,\OO_X).
+\]
+上标 $0$ 在本讲表示未平移，整个式子仍是复形。它对 $M$ 反变，因为可以把一个解与模映射作预合成。
+
+\subt{一个方程的自由分解}
+设 $P$ 在所讨论的坐标邻域内处处为非零算子芽。有正合列
+\[
+ 0\to\D_X\xrightarrow{Q\mapsto QP}\D_X\to M_P\to0.
+\]
+箭头用右乘，这样才与左作用交换。单射性来自最高阶符号相乘时非零，下页将解释这一点。取层 Hom 到 $\OO_X$，在生成元 $1$ 上求值得
+\[
+ \Sol_X^0(M_P)\simeq
+ [\,\OO_X\xrightarrow{P}\OO_X\,]\qquad\text{（次数 $0,1$）}.
+\]
+零次上同调层是齐次解层，一次上同调层的茎是全纯函数芽模去可解的右端项。全局问题还要取超上同调。
+
+\subt{回到欧拉算子}
+令 $P_\alpha=z\dz-\alpha$。对原点的收敛幂级数有
+\[
+ P_\alpha\Big(\sum_{m\ge0}a_mz^m\Big)
+   =\sum_{m\ge0}(m-\alpha)a_mz^m .
+\]
+若 $\alpha\notin\Z_{\ge0}$，各系数都可除回去，且大指标时倒数为 $O(1/m)$，故仍收敛。若 $\alpha=l\in\Z_{\ge0}$，恰有第 $l$ 项丢失，核与余核都由 $z^l$ 代表。特别地，$\alpha=-1$ 时两个群都为零，$\alpha=0$ 时两个群都为一维。
+
+\unitpage{4\quad 从微分阶数到余切丛}
+用 $F_m\D_X$ 表示阶数至多 $m$ 的算子，负指标时取零。把导数移过系数所产生的修正项低一阶，所以取伴随分次后乘法变得交换：
+\[
+ \grd_F\D_X\simeq\operatorname{Sym}_{\OO_X}\T_X
+ \simeq\OO_X[\xi_1,\dots,\xi_n]\quad\text{（局部）}.
+\]
+这里 $\T_X$ 是切层，$\xi_i$ 是余切向量在 $dz_i$ 方向的分量。一个向量场通过配对成为余切纤维上的线性函数，因而符号自然定义在 $T^*X$ 上。
+
+\subt{主符号}
+对 $m$ 阶算子 $P$，其主符号为
+\[
+ \sigma_m(P)=\sum_{|\nu|=m}a_\nu(z)\xi^\nu .
+\]
+若 $Q$ 的阶数为 $r$，则 $\sigma_{m+r}(PQ)=\sigma_m(P)\sigma_r(Q)$。全纯函数芽构成整环，多项式环也如此，故两个非零算子芽的乘积非零。
+
+\subt{模的好过滤与特征簇}
+下文只考虑凝聚 $\D_X$-模，即局部可由有限生成元和有限关系表示的模。局部取生成元 $e_j$，令 $F_mM=\sum_j(F_m\D_X)e_j$。这给出好过滤，亦即相容、穷尽、局部有下界且伴随分次模有限生成的过滤。定义
+\[
+ \Char(M)=\supp_{T^*X}(\grd_F M).
+\]
+这里将分次模看作余切丛上的层。支撑是纤维方向的锥形集合。引用好过滤的比较定理，这个集合与所选好过滤无关。计算时须考虑全部关系的主符号，只取给定几条关系的主符号可能得到过大的集合。
+
+
+\unitpage{5\quad 完整性是一条维数条件}
+\key{Bernstein 不等式（引用）}非零凝聚 $\D_X$-模的特征簇的每个不可约分支维数至少为 $n=\dim_\CC X$。若特征簇维数为 $n$，称 $M$ 为\textbf{完整模}（holonomic）。零模也约定为完整模。这里的维数是在总维数 $2n$ 的余切丛中计算的。
+
+\subt{三个支撑的计算}
+自由模 $\D_X$ 的伴随分次模是整个符号环，特征簇为 $T^*X$。当 $n>0$ 时它不完整。相比之下，$\OO_X$ 由常数 $1$ 生成，关系是 $\partial_i 1=0$。按算子的标准展开，所有消去 $1$ 的算子正好组成 $\sum_i\D_X\partial_i$，故
+\[
+ \Char(\OO_X)=\{\xi_1=\cdots=\xi_n=0\}.
+\]
+这是零截面，维数为 $n$，故 $\OO_X$ 完整。
+
+对单个非零算子生成的左理想，每个非零元素都是 $QP$，主符号相乘，故 $\Char(M_P)$ 正是主符号的零集。在曲线上，
+\[
+ \Char(M_{P_\alpha})=\{z\xi=0\}
+  =\{\xi=0\}\cup\{z=0\}.
+\]
+零截面和原点上方的整条余切纤维都只有一维，所以对所有 $\alpha$ 模都完整。特征簇没有记下 $\alpha$，因而也不能单凭它恢复单值。
+
+\subt{为何需要另一条条件}
+算子 $z^2\dz+1$ 的符号是 $z^2\xi$，零集仍是上面两支。它却有解 $e^{1/z}$，沿正实轴增长超过任何极点。这引出了对奇点行为的额外要求。
+
+\unitpage{6\quad 可积联络与局部系统}
+设 $E$ 是有限秩全纯向量丛的截面层。给定左 $\D_X$-作用，令
+\[
+ \nabla s=\sum_i dz_i\otimes\partial_i s .
+\]
+乘法关系给出 $\nabla(as)=da\otimes s+a\nabla s$。将它延伸到 $p$ 次形式时，规定
+\[
+ d_\nabla(\omega\otimes s)=d\omega\otimes s+
+ (-1)^p\omega\wedge\nabla s .
+\]
+于是 $d_\nabla^2$ 在截面上由各对偏导作用的交换子给出，故为零。这就是联络的可积性。反过来，可积联络沿坐标向量场的作用满足微分算子环的全部关系，确定一个左模结构。
+
+\subt{水平截面与解的方向}
+由平坦联络的局部存在唯一性定理，在小多圆盘上有一组水平基，故 $L=\ker\nabla$ 是局部系统，且
+\[
+ (\OO_X\otimes_\CC L,d\otimes1)\xrightarrow{\sim}(E,\nabla).
+\]
+反向从 $L$ 做同一张量构造就得到平坦丛。保持联络的映射在水平基中是常矩阵，故这一对应在态射上也是双射。
+
+一个 $\D_X$-线性映射 $E\to\OO_X$ 则是对偶丛的水平截面。为看清符号，在穿孔盘上令 $\dz e=(\alpha/z)e$。水平截面 $ue$ 满足
+\[
+ u'+\alpha u/z=0,\qquad u=c z^{-\alpha}.
+\]
+若 $h(e)=v$，则 $v'=h(\dz e)=\alpha v/z$，所以 $v=c z^\alpha$。两种单值互逆，正好对应一个局部系统及其对偶。
+
+\unitpage{7\quad de Rham 复形与次数约定}
+对一般左模 $M$，仍可用上页公式定义联络微分。令
+\[
+ \DR_X(M)=
+ [\,M\xrightarrow{\nabla}\Omega_X^1\otimes M\to\cdots
+      \to\Omega_X^n\otimes M\,][n],
+ \qquad
+ \Sol_X(M)=\Sol_X^0(M)[n] .
+\]
+张量积在 $\OO_X$ 上取，微分只要求复线性。方括号内第一项原在零次，平移后在 $-n$ 次。对有界模复形，第一式取相应的总复形。$\DR_X$ 协变，$\Sol_X$ 反变。
+
+\subt{光滑情形的校准}
+平坦丛在水平基中化为若干份全纯 de Rham 复形。由全纯 Poincaré 引理，局部只有常数留下，故
+\[
+ \DR_X(E)\simeq L[n],\qquad \Sol_X(E)\simeq L^\vee[n].
+\]
+第二式也可在水平基中验证。用各 $\partial_i$ 的右乘构成 Koszul 复形来分解 $\OO_X$，分次后是正则序列 $\xi_1,\ldots,\xi_n$ 的 Koszul 分解。取 Hom 到 $\OO_X$ 就得到全纯 de Rham 复形，换基时按对偶方式接合。
+
+\subt{曲线上的两个微分}
+在圆盘坐标下，用 $dz$ 识别一形式的系数。对 $M_P$ 有
+\[
+ \DR_D(M_P)=[M_P\xrightarrow{\dz}M_P][1],\qquad
+ \Sol_D(M_P)=[\OO_D\xrightarrow{P}\OO_D][1].
+\]
+前者在模内求导，后者把给定算子施于函数。两式使用同一平移，计算对象和箭头方向却不同。文献若将解复形留在未平移的次数，比较时须补上 $[n]$。
+
+\unitpage{8\quad 原点支撑的模为何只留下一个数}
+在圆盘 $D$ 上令 $i:\{0\}\hookrightarrow D$，取
+\[
+ \delta_0=\D_D/\D_D z,\qquad e=1\bmod\D_Dz.
+\]
+离开原点 $z$ 可逆，所以模只支撑在原点。它的特征簇是余切纤维 $\{z=0\}$，故完整。利用交换关系归纳可得
+\[
+ z\dz^m e=-m\dz^{m-1}e\qquad(m\ge1).
+\]
+将系数函数在零点展开到 $m$ 次就足够了，因为 $z^{m+1}\dz^me=0$。于是每个元素是有限个 $\dz^me$ 的常系数线性组合。若有非平凡关系，取最高指标 $m$ 并乘以 $z^m$，便只剩最高项的系数乘 $(-1)^mm!e$，矛盾。这里 $e\ne0$ 也可从特征簇非空看出。
+
+\subt{两次直接计算}
+把原点的模芽写成 $\CC[w]$，令 $\dz^me$ 对应 $w^m$，则 $\dz$ 对应乘以 $w$。在原点，
+\[
+ \DR_D(\delta_0)_0\simeq[\,\CC[w]\xrightarrow{w}\CC[w]\,][1].
+\]
+微分单射，余核由常数代表。另一边的解复形为
+\[
+ \Sol_D(\delta_0)=[\,\OO_D\xrightarrow{z}\OO_D\,][1].
+\]
+乘以 $z$ 同样单射，余核就是取原点值。两者都给出零次的 $i_*\CC$。
+
+点上的反常层集中在普通零次，圆盘上的常值反常层却是 $\CC_D[1]$。由同一个 $[1]$ 平移同时得到这两个结果，关键在于点支撑模的贡献来自余核，而平凡联络的贡献来自核。
+
+\unitpage{9\quad 正则奇点与正则完整模}
+记 $\OO_D(*0)=\OO_D[z^{-1}]$。在曲线上考虑有限秩亚纯联络 $E$。若它含有一个全纯格 $\Lambda$，即局部自由且允许极点后生成整个 $E$ 的有限秩 $\OO_D$-子模，并且
+\[
+ z\dz\Lambda\subseteq\Lambda ,
+\]
+就称它在原点具有正则奇点。等价地，在适当的亚纯基下，联络矩阵至多有对数极点。要允许换基，某一组基下出现高阶极点本身不能判定非正则。
+
+\subt{幂函数与指数函数}
+若 $\dz e=(\alpha/z)e$，取 $\Lambda=\OO_D e$ 即可。固定一个角度有界的扇形和对数分支，$|z^\alpha|=|z|^{\operatorname{Re}\alpha}e^{-\operatorname{Im}\alpha\arg z}$，至多按幂次增长。
+
+若 $\dz e=-z^{-2}e$，任意亚纯基为 $e'=ge$，其中 $g=z^m u$，$u$ 为全纯单位。此时
+\[
+ \dz e'=\left(-z^{-2}+\frac{m}{z}+\frac{u'}u\right)e' .
+\]
+二阶极点无法消去，故不正则。对应的标量解 $e^{1/z}$ 虽单值，却在某些方向剧烈增长。
+
+\subt{从曲线到高维}
+曲线上，完整模在离散奇点处局部化为亚纯联络，要求这些联络均正则。点支撑部分自动正则。高维可用曲线判据（引用）：完整模正则当且仅当沿任意全纯曲线芽作导出逆像后，各上同调模均在曲线上正则。这里取的是 $\D$-模的逆像，不能只在方程中代入一条参数曲线。满足这一条件的完整模称为正则完整模。
+
+
+\unitpage{10\quad 经典 Riemann–Hilbert 对应}
+记 $\Db_{\rh}(\D_X)$ 为上同调模均正则完整的有界导出范畴中的满子范畴。记 $\Dbc(X;\CC)$ 为复解析可构造复形的有界导出范畴，允许局部有限的复解析分层，层片上各上同调层为有限秩局部系统。
+
+\subt{解析版定理（Kashiwara、Mebkhout，引用）}
+在复流形上，有三角范畴等价
+\[
+ \boxed{\quad\DR_X:\Db_{\rh}(\D_X)
+              \xrightarrow{\ \sim\ }\Dbc(X;\CC).\quad}
+\]
+在左边取通常的 $t$-结构，右边取中间反常 $t$-结构，这个函子是 $t$-正合的。于是它限制为阿贝尔范畴的等价
+\[
+ \operatorname{Mod}_{\rh}(\D_X)\ \simeq\ \Perv(X;\CC).
+\]
+这里左端专指正则完整左模。特别地，短正合列对应于反常心中的短正合列。反常截断在左侧有了直接解释：
+\[
+ \pH^a(\DR_X M)\simeq\DR_X(\HH^a M).
+\]
+
+\subt{解函子的反变性}
+在上述平移下有 $\Sol_X(M)\simeq\Verd_X\DR_X(M)$，其中 $\Verd_X$ 是 Verdier 对偶。因此解函子给出反等价。比如对于正则完整模 $M,N$，
+\[
+ \Hom_{\D_X}(M,N)\cong
+ \Hom_{\Perv(X;\CC)}(\Sol_X(N),\Sol_X(M)).
+\]
+定理同时断言每个反常层都能这样得到。前面用水平基证明的局部系统情形只处理了光滑联络。允许支撑维数变化、奇点和非平凡延拓之后的存在性与完全忠实性，是这里引用的深层结论。
+
+\unitpage{11\quad 三种延拓在微分方程中的位置}
+令 $j:D^*\hookrightarrow D$，$A=\OO_D(*0)$。先观察
+\begin{equation}
+ 0\longrightarrow\OO_D\longrightarrow A
+ \longrightarrow\delta_0\longrightarrow0 .
+\end{equation}
+商模中 $1/z$ 的类被 $z$ 消去，连续求导得到 $(-1)^m m!z^{-m-1}$ 的类。这些元素恰好给出全部主部的一组基，故商模确为 $\delta_0$。此列不分裂，因为 $A$ 中没有被 $z$ 消去的非零元素。
+
+\subt{留数给出的余核}
+原点处计算 $A\xrightarrow{d} A\,dz$。核为常数，余核由 $dz/z$ 生成。确实，逐项积分可以处理 Laurent 展开中除了 $z^{-1}$ 之外的每一项。把亚纯形式限制到穿孔盘得到比较映射
+\[
+ \DR_D(A)\longrightarrow\Rp j_*\CC_{D^*}[1].
+\]
+原点茎的 $-1$ 次上同调上它保持常数，零次上将 $dz/z$ 送到周期为 $2\pi i$ 的类。两次都是同构，离开原点亦为同构，故这是拟同构。
+
+\subt{反常心中的正合列}
+对 (1) 用协变的 $\DR_D$，再取 Verdier 对偶，依次得到
+\[
+\begin{aligned}
+ 0&\to\CC_D[1]\to\Rp j_*\CC_{D^*}[1]\to i_*\CC\to0,\\
+ 0&\to i_*\CC\to j_!\CC_{D^*}[1]\to\CC_D[1]\to0.
+\end{aligned}
+\]
+将第二行的满射与第一行的单射复合，所得自然比较映射的反常像便是 $\CC_D[1]$。这正是中间延拓在微分方程一侧对应平凡全纯联络的原因。
+
+\unitpage{12\quad 两个单值相同的欧拉方程}
+写 $M_\alpha=\D_D/\D_D(z\dz-\alpha)$，生成元记为 $e_\alpha$。在穿孔盘上，两例 $\alpha=-1,0$ 都对应平凡联络。现在逐一确定它们在整个圆盘上的结构。
+
+\subt{第一例：允许任意有限阶极点}
+由 $(z\dz+1)z^{-1}=0$ 得到 $M_{-1}\to A$，将 $e_{-1}$ 送到 $1/z$。各阶导数生成全部极点，故满射。又由
+\[
+ z\dz^m e_\alpha=(\alpha-m+1)\dz^{m-1}e_\alpha
+ \qquad(m\ge1)
+\]
+可把每个模芽在原点写为 $a(z)e_\alpha+\sum_{m=1}^r c_m\dz^me_\alpha$，其中 $a$ 全纯，$c_m$ 为常数。对 $\alpha=-1$，若像为零，比较二阶及以上的极点得所有 $c_m=0$，再得 $a=0$。故 $M_{-1}\simeq A$。
+
+\subt{第二例：多出一个点支撑子模}
+将 $e_0$ 送到 $1$ 得满射 $M_0\to\OO_D$，上面的表达式表明核由 $\dz e_0$ 生成。因为 $z\dz e_0=0$，核是 $\delta_0$ 的商。若 $Q\dz e_0=0$，则 $Q\dz=Rz\dz$，消去右端公共因子 $\dz$ 就得 $Q=Rz$。于是核恰为 $\delta_0$。
+
+\subt{回到解复形}
+由上页对偶得 $\Sol_D(M_{-1})\simeq j_!\CC_{D^*}[1]$。对 $M_0$，由限制伴随有 $\Sol_D(M_0)\to\Rp j_*\CC_{D^*}[1]$。第三节算出的核由常数生成，余核代表 $1$ 对应穿孔盘上的形式 $dz/z$，因为 $zu'=g$ 等价于 $du=g\,dz/z$。由周期计算，此映射也是同构。
+
+\unitpage{13\quad 用邻近循环检查延拓方向}
+以 $f=\id_D$，使用上讲平移后的邻近循环 $\Psi_f$、消失循环 $\Phi_f$。记 $P=\Sol_D(M)$，$V=\Psi_f P$，$W=\Phi_f P$，两支箭头为 $c:V\to W$ 和 $v:W\to V$，满足 $vc=T-1$。
+
+\subt{从解复形读表}
+上两页的结果给出下表。表中 $1$ 表示在选定的识别下为恒等，$0$ 表示零空间或零映射。
+\[
+\begin{array}{c|c|cccc}
+ M & P & V & W & c & v\\ \hline
+ M_{-1} & j_!\CC_{D^*}[1] & \CC &\CC &1&0\\
+ \OO_D & \CC_D[1] &\CC&0&0&0\\
+ M_0 & \Rp j_*\CC_{D^*}[1] &\CC&\CC&0&1\\
+ \delta_0 & i_*\CC &0&\CC&0&0
+\end{array}
+\]
+第一行在原点的茎为零，所以 $c$ 可逆。第三行在原点的余茎为零，所以 $v$ 可逆。两行都有 $T=1$，于是另一支箭头只能为零。末行由 $\psi_f i_*\CC=0$ 与 $\phi_f i_*\CC=\CC[1]$ 得到。
+
+\subt{再看非整数指数}
+若 $\alpha\notin\Z$，穿孔盘上解局部系统 $L_\alpha$ 的单值为 $\lambda=e^{2\pi i\alpha}\ne1$。由于 $\lambda-1$ 可逆，穿孔邻域的两项复形没有上同调，故 $j_!L_\alpha[1]\to\Rp j_*L_\alpha[1]$ 是同构。第三节又给出解复形在原点的茎为零，因而
+\[
+ \Sol_D(M_\alpha)\simeq j_!L_\alpha[1]\simeq\jmid L_\alpha[1]
+ \simeq\Rp j_*L_\alpha[1].
+\]
+此时三种标准延拓重合。仍可以另加点支撑模，所以单凭穿孔盘上的信息还不能确定任意延拓。
+
+\unitpage{14\quad 代数情形为何还要看无穷远}
+设 $X$ 为光滑复代数簇，$X^{\mathrm{an}}$ 为相应的复流形。代数版对应把正则完整代数 $\D_X$-模复形先解析化，再作解析 de Rham 函子。目标是 $X^{\mathrm{an}}$ 上对代数分层可构造的复系数复形。这里的代数正则性还要控制无穷远处的奇性。
+
+\subt{仿射直线上的一次检验}
+在 $\mathbb A^1_\CC$ 上比较两个代数联络
+\[
+ \dz e=0,\qquad \dz e=e .
+\]
+第二个联络的水平截面由 $e^{-z}e$ 生成，故解析化后两者同构。但是代数换基必须乘以 $\CC[z]$ 中的单位，只能乘非零常数，不能把一个联络变成另一个。
+
+把仿射直线嵌入射影直线，在无穷远取 $w=1/z$。第二个联络变为
+\[
+ \partial_w e=-w^{-2}e.
+\]
+第九节已经证明，亚纯换基无法消去这个二阶极点。无穷远处的正则性条件恰好排除了这个例子。否则两个不同构的代数联络就会给出同一个常值局部系统。
+
+\subt{经典对应的范围}
+正则情形下，反常层能恢复整个模以及模之间的态射。若允许非正则奇点，还要记录不同方向上指数增长的差异和扇形之间的接合，这引向 Stokes 现象与增强的 Riemann–Hilbert 对应。开头的欧拉方程展示的是另一种信息：即使已经正则，仍须记住奇点处的延拓。
+
+{\small\color{sea}延伸阅读\quad
+Hotta、Takeuchi、Tanisaki，D-Modules, Perverse Sheaves, and Representation Theory，第七章。另见
+\href{https://arxiv.org/abs/1311.2374}{D’Agnolo 与 Kashiwara，Riemann–Hilbert correspondence for holonomic D-modules}。}
+\end{document}
