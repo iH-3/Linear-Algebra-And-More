@@ -1,0 +1,532 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第七讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}第七讲　复形与导出函子}
+\fancyhead[R]{\small\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第七讲\quad 链复形、链同伦、同调与导出函子}
+
+取 $M=\Z/2\Z$。第六讲从一条短正合列出发，把每一项与 $M$ 在 $\Z$ 上作张量积。结果是
+\[
+\begin{array}{ccccccccc}
+0&\to&\Z&\xrightarrow{2}&\Z&\to&M&\to&0\\[4pt]
+0&\to&M&\xrightarrow{0}&M&\xrightarrow{\id_M}&M&\to&0.
+\end{array}
+\]
+第二行左端的单射性消失了。现在试着把第一行末端的 $M$ 暂时拿开，只保留两份自由阿贝尔群，按次数排成
+\[
+ P_1=\Z\xrightarrow{\ 2\ }P_0=\Z.
+\]
+其余次数都补零。这个复形在零次的同调是 $M$，在所有正次数的同调都为零。因此可以先用它来描述 $M$，再把张量积作用在每一项上。所得复形为
+\[
+ M\xrightarrow{\ 0\ }M,\qquad
+ H_0(P_\bullet\otimes M)=M,\qquad H_1(P_\bullet\otimes M)=M.
+\]
+零次同调给回通常的 $M\otimes M$。第一次同调保留了开头那支零映射的整个核。这个额外的群就是本讲将要构造的 $\Tor_1^\Z(M,M)$。
+
+\subt{为什么这个计算值得相信}
+描述 $M$ 的自由群和关系并不唯一。若加进一个多余的生成元，再加一条关系把它消去，张量后的同调会不会改变？如果给出 $M\to N$，又该如何在两份不同的描述之间得到映射？
+
+回答这两个问题需要链同伦。它允许我们比较不同的提升，并证明导出函子与解消的选择无关。最后还将回到圆周上的指数映射，看看一个没有全局辐角的函数如何给出一个非零上同调类。
+
+本讲沿用第六讲的记号。$R$ 为交换幺环，$k$ 为域。一般构造在阿贝尔范畴中叙述，元素计算和图追证明在模范畴中进行。
+
+\unitpage{1\quad 链复形与上链复形}
+\key{链复形}阿贝尔范畴 $\catA$ 中的链复形 $C_\bullet$ 由对象 $C_n$ 与微分 $d_n:C_n\to C_{n-1}$ 组成，要求 $d_nd_{n+1}=0$。下标 $n$ 取整数，未列出的次数在有限复形的例子中都补零。记
+\[
+ Z_n(C)=\ker d_n,\qquad B_n(C)=\im d_{n+1},\qquad
+ H_n(C)=Z_n(C)/B_n(C).
+\]
+这里的商指典范单态射 $B_n(C)\to Z_n(C)$ 的余核。在模范畴中，代表同一个同调类的两个循环之差恰是一条边界。
+
+\subt{升次的约定}
+上链复形 $K^\bullet$ 的微分使次数升高，
+\[
+ \cdots\to K^{n-1}\xrightarrow{d^{n-1}}K^n
+ \xrightarrow{d^n}K^{n+1}\to\cdots,\qquad d^nd^{n-1}=0.
+\]
+由此得到上同调对象 $H^n(K)=\ker d^n/\im d^{n-1}$。把 $K^n=C_{-n}$、$d^n=d_{-n}$ 代入，就有 $H^n(K)=H_{-n}(C)$。
+
+另一种常见来源是固定模 $N$，对链复形应用反变函子 $\Hom_R(-,N)$，得到
+\[
+ K^n=\Hom_R(C_n,N),\qquad d^n(\lambda)=\lambda d_{n+1}.
+\]
+由于 $d_{n+1}d_{n+2}=0$，连续两次预复合必为零。
+
+\subt{两项复形同时记录核与余核}
+把 $f:A\to B$ 放在链次数 $1,0$，有 $H_1=\ker f$ 和 $H_0=\coker f$。若把同一支箭头放在上链次数 $0,1$，则 $H^0=\ker f$ 和 $H^1=\coker f$。标明次数才能判断哪个群是零次的答案。
+
+所有次数的同调都为零的复形称为无环复形，也称正合复形。它的每一项本身仍可能非零。例如 $A\xrightarrow{\id_A}A$ 总是无环的。
+
+\unitpage{2\quad 链映射与同调函子}
+链映射 $f:C_\bullet\to D_\bullet$ 是一族同次数的态射 $f_n:C_n\to D_n$，要求 $d_n^D f_n=f_{n-1}d_n^C$，即
+\[
+\begin{tikzcd}[column sep=large]
+ C_{n+1}\arrow[r,"d^C_{n+1}"]\arrow[d,swap,"f_{n+1}"]&
+ C_n\arrow[r,"d^C_n"]\arrow[d,"f_n"]&C_{n-1}\arrow[d,"f_{n-1}"]\\
+ D_{n+1}\arrow[r,swap,"d^D_{n+1}"]&D_n\arrow[r,swap,"d^D_n"]&D_{n-1}.
+\end{tikzcd}
+\]
+恒等与复合逐项定义，得到链复形范畴 $\Ch(\catA)$。核与余核可逐项计算，微分由上图诱导。以核为例，$d^C_n$ 将 $\ker f_n$ 映入 $\ker f_{n-1}$，诱导微分的平方为零可由核嵌入的单性验证。余核的验证对偶。因此像、余像和正合性也可逐项检验，$\Ch(\catA)$ 是阿贝尔范畴。
+
+\subt{为什么同调类的像与代表元无关}
+在模范畴中，若 $d_n^C x=0$，则 $d_n^Df_n(x)=0$。若 $x=d_{n+1}^C y$，则 $f_n(x)=d_{n+1}^D f_{n+1}(y)$。所以循环送到循环，边界送到边界，从而
+\[
+ H_n(f):H_n(C)\longrightarrow H_n(D),\qquad [x]\longmapsto[f_n(x)].
+\]
+在一般阿贝尔范畴中，右边方块由核的泛性质给出循环对象间的箭头，左边方块给出像对象间的箭头。二者与边界到循环的嵌入相容，故在余核上诱导 $H_n(f)$。由唯一性，恒等和复合都被保持，得到加性函子 $H_n:\Ch(\catA)\to\catA$。
+
+\subt{一个算得出的诱导映射}
+从 $\Z\xrightarrow{2}\Z$ 到 $\Z\xrightarrow{6}\Z$，让一次分量为恒等，零次分量为乘三。因为 $6\cdot1=3\cdot2$，这是一支链映射。它在零次同调上诱导 $\Z/2\Z\to\Z/6\Z$，把 $\bar1$ 送到 $\bar3$。链映射的交换条件恰好保证这个剩余类公式良定义。
+
+\unitpage{3\quad 链同伦为何使同调映射相等}
+\key{定义}两支链映射 $f,g:C_\bullet\to D_\bullet$ 称为链同伦，记作 $f\simeq g$，若存在一族升一次的箭头 $h_n:C_n\to D_{n+1}$，满足
+\[
+ \boxed{\quad f_n-g_n=d^D_{n+1}h_n+h_{n-1}d^C_n.\quad}
+\]
+等式右边有两条从 $C_n$ 到 $D_n$ 的路径，一条先升后降，一条先降后升。下图仅标出路径，斜箭头与水平箭头围成的三角形不要求交换。
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ &C_n\arrow[r,"d_n^C"]\arrow[dl,swap,"h_n"]\arrow[d,"f_n-g_n"]&
+ C_{n-1}\arrow[dl,"h_{n-1}"]\\
+ D_{n+1}\arrow[r,swap,"d^D_{n+1}"]&D_n&
+\end{tikzcd}
+\]
+若 $x$ 是循环，则 $(f_n-g_n)(x)=d^D_{n+1}h_n(x)$ 是边界。因此 $H_n(f)=H_n(g)$。抽象地，将等式预复合循环的嵌入，第二项消失，第一项经边界对象分解，故在同调上诱导零映射。
+
+\subt{具体找出一支同伦}
+取 $P_1=\Z\xrightarrow{2}P_0=\Z$，令 $f$ 在两项上都乘三，$g$ 在两项上都是恒等。取 $h_0:P_0\to P_1$ 为恒等，其余 $h_n=0$。在零次有 $d_1h_0=2$，在一次有 $h_0d_1=2$。这正是 $f-g$。因此两支不同的链映射在 $\Z/2\Z$ 上给出相同的映射。
+
+\subt{同伦可以与复合相容}
+零同伦、取负和相加分别证明自反性、对称性与传递性。若 $f-g=dh+hd$，而 $u,v$ 是可复合的链映射，则 $vfu-vgu=d(vhu)+(vhu)d$。因此可把同伦类作为态射，得到同伦范畴 $\Kcat(\catA)$。每个 $H_n$ 都能在这个范畴上定义。
+
+\unitpage{4\quad 同伦等价、拟同构与可缩复形}
+若 $f:C\to D$ 有链映射 $g:D\to C$ 使 $gf\simeq\id_C$ 且 $fg\simeq\id_D$，称 $f$ 为链同伦等价。若每个 $H_n(f)$ 都是同构，称 $f$ 为拟同构。上一页说明
+\[
+ \text{复形同构}\ \Longrightarrow\ \text{链同伦等价}\
+ \Longrightarrow\ \text{拟同构}.
+\]
+若 $\id_C\simeq0$，称 $C$ 可缩。此时同调上的恒等映射等于零，故 $C$ 无环。可缩也等价于 $C$ 与零复形链同伦等价。
+
+\subt{一个多余的生成元和一条多余的关系}
+设 $E$ 只有两项 $A\xrightarrow{\id_A}A$，次数为 $1,0$。取 $h_0=\id_A$，其余为零，就有 $dh+hd=\id_E$。因此 $C\oplus E$ 到 $C$ 的投影与标准嵌入互为同伦逆，因为恒等减去嵌入与投影的复合正是 $E$ 分量上的恒等。若 $C=0$ 且 $A\ne0$，这给出一个不是复形同构的链同伦等价。
+
+\subt{无环不保证可缩}
+把第六讲的非分裂短正合列放在次数 $2,1,0$，得到无环复形
+\[
+ E_2=\Z/2\Z\xrightarrow{\bar a\mapsto\overline{2a}}
+ E_1=\Z/4\Z\xrightarrow{q}E_0=\Z/2\Z.
+\]
+若它可缩，零次的同伦公式要求 $qh_0=\id_{E_0}$，这会给出 $q$ 的截面。但 $\bar1$ 的任何原像都是四阶元素，无法成为二阶元素在同态下的像。故 $E\to0$ 是拟同构，却没有同伦逆。
+
+在向量空间中情形不同。对无环复形，可为每个短正合列 $0\to Z_n\to C_n\to Z_{n-1}\to0$ 选取分裂，从而写成 $C_n=Z_n\oplus Z_{n-1}$。此时 $d_n(x,y)=(y,0)$。取 $h_n(x,y)=(0,x)$，便有 $dh+hd=\id$。差别正来自这些短正合列能否同时分裂。
+
+\unitpage{5\quad 从短正合列得到连接同态}
+设有 $R$ 模链复形的短正合列
+\[
+ 0\longrightarrow A_\bullet\xrightarrow{i}B_\bullet
+ \xrightarrow{p}C_\bullet\longrightarrow0.
+\]
+逐项正合并不保证取同调后仍逐项短正合。问题出在从 $C_n$ 提升一个循环时，提升所得的元素未必是循环。
+
+\subt{先提升，再取微分}
+给定 $z\in Z_n(C)$，取 $y\in B_n$ 使 $p(y)=z$。因 $p(dy)=dz=0$，由正合性存在唯一 $x\in A_{n-1}$ 使 $i(x)=dy$。再用 $i(dx)=d^2y=0$ 以及 $i$ 单射，得 $dx=0$。于是定义
+\[
+ \partial_n:H_n(C)\longrightarrow H_{n-1}(A),\qquad
+ [z]\longmapsto[x].
+\]
+\[
+\begin{tikzcd}[column sep=large]
+ A_n\arrow[r,"i"]\arrow[d,swap,"d"]&
+ B_n\arrow[r,"p"]\arrow[d,"d"]&C_n\arrow[d,"d"]\\
+ A_{n-1}\arrow[r,swap,"i"]&B_{n-1}\arrow[r,swap,"p"]&C_{n-1}
+\end{tikzcd}
+\qquad
+ \begin{aligned}
+ p(y)&=z,\\ i(x)&=dy.
+ \end{aligned}
+\]
+
+\subt{检查两种选择}
+若改取 $y'=y+i(a)$，则 $dy'=i(x+da)$，故 $x$ 只改变了一个边界。若把 $z$ 改成 $z+dc$，选 $b\in B_{n+1}$ 使 $p(b)=c$，则 $y+db$ 是新的提升，且其微分仍为 $dy$。所以连接同态与代表元和提升都无关。提升可以随输入作线性组合，故所得映射线性。
+
+给定两条短正合列之间的交换图，若三个竖直链映射为 $a,b,c$，则 $b(y)$ 是 $c(z)$ 的提升，微分等于 $i'(a(x))$。所以 $\partial'_n H_n(c)=H_{n-1}(a)\partial_n$。这种自然性使我们能够比较不同短正合列的同调信息。
+
+\unitpage{6\quad 同调长正合列}
+\key{定理}上一页的连接同态将各次同调接成一条长正合列
+\[
+ \cdots\to H_n(A)\xrightarrow{i_*}H_n(B)\xrightarrow{p_*}H_n(C)
+ \xrightarrow{\partial_n}H_{n-1}(A)\xrightarrow{i_*}H_{n-1}(B)\to\cdots .
+\]
+下面在模范畴逐处证明。各位置每隔三项重复一次，故只需检查三处。
+
+\subt{在中间复形的同调处}
+由 $pi=0$ 知 $p_*i_*=0$。若循环 $y\in B_n$ 满足 $p(y)=dc$，取 $p(b)=c$。则 $y-db$ 仍代表 $[y]$ 且被 $p$ 消去，所以 $y-db=i(x)$。由 $i(dx)=0$ 知 $x$ 是循环，故 $[y]=i_*[x]$。
+
+\subt{在连接同态的源处}
+若 $z=p(y)$ 且 $dy=0$，直接用 $y$ 作提升就得 $\partial_n[z]=0$。反之，设 $p(y)=z$、$dy=i(x)$，且 $[x]=0$。写 $x=da$，则
+\[
+ d(y-i(a))=0,\qquad p(y-i(a))=z.
+\]
+因此 $[z]$ 来自 $H_n(B)$。这说明连接同态恰好测量循环能否提升成循环。
+
+\subt{在连接同态的靶处}
+若 $[x]=\partial_n[z]$，则 $i(x)$ 是边界，这里可取构造给出的代表元。反之，若 $i(x)=dy$，令 $z=p(y)$，则 $dz=pi(x)=0$。用 $y$ 提升便得 $\partial_n[z]=[x]$。这完成了证明。
+
+\subt{上链复形与一般阿贝尔范畴}
+将次数反向，短正合列 $0\to K^\bullet\to L^\bullet\to M^\bullet\to0$ 给出
+\[
+ \cdots\to H^n(K)\to H^n(L)\to H^n(M)
+ \xrightarrow{\partial^n}H^{n+1}(K)\to\cdots .
+\]
+两种长正合列在一般阿贝尔范畴中也成立，可由抽象蛇引理推出。具体地，对 $T=A,B,C$，用微分诱导的三支竖箭头
+\[
+ T_n/B_n(T)\longrightarrow Z_{n-1}(T).
+\]
+上排由取余核得到，右正合。下排由取核得到，左正合。用蛇引理的一般形式，竖箭头的核为 $H_n(T)$，余核为 $H_{n-1}(T)$，正好给出上述六项。
+
+\unitpage{7\quad 移位与映射锥}
+设 $f:C_\bullet\to D_\bullet$ 是链映射。本讲采用升移一次的约定 $C[1]_n=C_{n-1}$，微分为 $-d^C_{n-1}$。于是 $H_n(C[1])\cong H_{n-1}(C)$。移位时的负号可以从下面的计算看出。
+
+\key{定义}映射锥 $\MC(f)$ 的第 $n$ 项与微分为
+\[
+ \MC(f)_n=D_n\oplus C_{n-1},\qquad
+ d_n^{\MC(f)}=
+ \begin{pmatrix}
+ d_n^D&f_{n-1}\\
+ 0&-d_{n-1}^C
+ \end{pmatrix}.
+\]
+连续两个微分相乘，对角块因 $d^2=0$ 消失，右上块是 $d_{n-1}^Df_{n-1}-f_{n-2}d_{n-1}^C$，恰由链映射条件消失。因此这确实是复形。
+
+\subt{用一个复形判定拟同构}
+包含第一分量、投影到第二分量，给出逐项分裂的短正合列
+\[
+ 0\longrightarrow D\longrightarrow\MC(f)\longrightarrow C[1]\longrightarrow0.
+\]
+在模范畴，取 $x\in Z_{n-1}(C)$，将它提升为 $(0,x)$，微分为 $(f_{n-1}(x),0)$。所以连接同态就是 $H_{n-1}(f)$。长正合列给出
+\[
+ H_n(C)\xrightarrow{H_n(f)}H_n(D)\to H_n(\MC(f))
+ \to H_{n-1}(C)\xrightarrow{H_{n-1}(f)}H_{n-1}(D).
+\]
+因此 $H_n(\MC(f))$ 位于如下短正合列中
+\[
+ 0\to\coker H_n(f)\to H_n(\MC(f))\to\ker H_{n-1}(f)\to0.
+\]
+遍历所有 $n$ 就得到判据，$f$ 是拟同构当且仅当 $\MC(f)$ 无环。
+
+例如把模同态 $f:A\to B$ 看作集中在零次的复形之间的映射，其映射锥就是两项复形 $A\to B$。此时判据退化为熟悉的结论，核与余核同时消失等价于 $f$ 可逆。
+
+\unitpage{8\quad 投射解消与内射解消}
+对象 $P$ 投射，指从 $P$ 出发的每支箭头都能沿满态射提升。若每个对象 $M$ 都有满态射 $P\to M$，其中 $P$ 投射，就说范畴有足够多的投射对象。模范畴满足这个条件，因为可以取以 $M$ 的底集为基的自由模，将基向量 $[m]$ 送到 $m$。
+
+\subt{把生成元与关系逐层写下去}
+先选满态射 $\eps:P_0\to M$，记 $K_1=\ker\eps$。再选满态射 $P_1\to K_1$，复合核嵌入得到 $d_1:P_1\to P_0$。对 $K_2=\ker d_1$ 重复这一步，每个 $P_n$ 都选为投射对象。所得正合列
+\[
+ \cdots\to P_2\xrightarrow{d_2}P_1\xrightarrow{d_1}P_0
+ \xrightarrow{\eps}M\to0
+\]
+称为 $M$ 的投射解消，$\eps$ 称为增广映射。在自由模的例子中，$P_0$ 提供生成元，$P_1$ 提供生成元之间的关系，$P_2$ 则记录这些关系之间的关系。
+
+计算同调时要区分两份复形。含 $M$ 的增广列处处正合。去掉 $M$，在 $P_0$ 后补零，所得 $P_\bullet$ 满足 $H_0(P)\cong M$、$H_n(P)=0$ 对 $n>0$ 成立。令 $M[0]$ 表示只在零次取 $M$ 的复形，则增广给出拟同构 $P_\bullet\to M[0]$。
+
+\subt{对偶的选择}
+若每个 $N$ 都能单射到一个内射对象 $I^0$，就说有足够多的内射对象。逐次把余核嵌入内射对象，得到内射解消
+\[
+ 0\to N\to I^0\xrightarrow{d^0}I^1\xrightarrow{d^1}I^2\to\cdots .
+\]
+去掉 $N$ 后，$H^0(I)\cong N$，所有正次上同调都为零。这里使用内射性的方向是把已有映射沿单态射延拓。后文只在明确有相应解消的条件下使用这两种构造。
+
+\unitpage{9\quad 比较定理与同伦唯一性}
+设 $P_\bullet\to M$ 和 $Q_\bullet\to N$ 为投射解消，增广映射分别为 $\eps_P,\eps_Q$。给定 $u:M\to N$，存在提升它的链映射 $f:P\to Q$，即 $\eps_Q f_0=u\eps_P$，且任意两个这样的提升都链同伦。
+
+\subt{第一步，逐次提升}
+因为 $P_0$ 投射且 $\eps_Q$ 满，可先选出 $f_0$。接着 $f_0d_1^P$ 被 $\eps_Q$ 消去，所以它经过 $\ker\eps_Q$ 分解。沿满态射 $Q_1\to\ker\eps_Q$ 提升就得到 $f_1$。
+\[
+\begin{tikzcd}[column sep=large]
+ P_2\arrow[r,"d_2^P"]\arrow[d,dashed,swap,"f_2"]&
+ P_1\arrow[r,"d_1^P"]\arrow[d,dashed,"f_1"]&
+ P_0\arrow[r,"\eps_P"]\arrow[d,"f_0"]&M\arrow[d,"u"]\\
+ Q_2\arrow[r,swap,"d_2^Q"]&Q_1\arrow[r,swap,"d_1^Q"]&
+ Q_0\arrow[r,swap,"\eps_Q"]&N
+\end{tikzcd}
+\]
+一般地，若 $n\ge2$ 且已构造到 $f_{n-1}$，则 $d^Q_{n-1}f_{n-1}d_n^P=f_{n-2}d^P_{n-1}d_n^P=0$。沿 $Q_n\to\ker d^Q_{n-1}$ 提升，便得到所需的 $f_n$。
+
+\subt{第二步，逐次消去差值}
+设 $g$ 是另一提升，记 $w=f-g$。因 $\eps_Qw_0=0$，存在 $h_0:P_0\to Q_1$ 使 $d_1^Qh_0=w_0$。令 $h_{-1}=0$。假设同伦公式已满足到 $n-1$ 次，置
+\[
+ r_n=w_n-h_{n-1}d_n^P,\qquad
+ d_n^Qr_n=(w_{n-1}-d_n^Qh_{n-1})d_n^P=0.
+\]
+最后一步在 $n=1$ 时用零次公式，在更高次时用连续两次微分为零。故 $r_n$ 可沿 $Q_{n+1}\to\ker d_n^Q$ 提升为 $h_n$，使 $w_n=d_{n+1}^Qh_n+h_{n-1}d_n^P$。归纳完成。
+
+特别地，若 $M=N$，将恒等映射往返提升，复合与恒等链映射提升了同一支箭头，故彼此同伦。这证明同一对象的两份投射解消链同伦等价。
+
+\unitpage{10\quad 左导出函子为何与解消无关}
+设 $\catA,\B$ 是阿贝尔范畴，$\catA$ 有足够多的投射对象，$F:\catA\to\B$ 加性且右正合。为 $M$ 选取投射解消 $P_\bullet\to M$，定义
+\[
+ \boxed{\quad (\LL_nF)(M)=H_n(F(P_\bullet)),\qquad n\ge0.\quad}
+\]
+此处 $F(P_\bullet)$ 的零次项是 $F(P_0)$，其右侧补零。若把增广映射也算进去，得到的零次同调就会不同。
+
+\subt{为什么可以对映射作定义}
+给定 $u:M\to N$，取链映射提升 $f:P\to Q$，定义 $(\LL_nF)(u)=H_n(F(f))$。若换用另一提升 $g$，由比较定理有 $f-g=dh+hd$。由于 $F$ 加性且保持复合，
+\[
+ F(f)-F(g)=F(d)F(h)+F(h)F(d).
+\]
+所以 $F(f),F(g)$ 仍然同伦，诱导同一支同调映射。恒等映射可用恒等链映射提升，复合可以用提升的复合来提升，和也可用提升的和来提升。因此 $\LL_nF$ 是加性函子。
+
+若为所有对象换一套解消，恒等箭头的提升给出两套计算间的同构。对 $u:M\to N$，先换解消再提升 $u$，或先提升 $u$ 再换解消，所得复合都提升 $u$。由同伦唯一性，取同调后方块交换。故比较同构是自然的。
+
+\subt{零次与高次}
+由右正合性，
+\[
+ F(P_1)\longrightarrow F(P_0)\longrightarrow F(M)\longrightarrow0
+\]
+正合，故 $\LL_0F\cong F$。若 $M$ 自己投射，可以直接取 $P_0=M$、$P_n=0$ 对 $n>0$，从而所有高次左导出都消失。
+
+若 $F$ 正合，则对任意 $M$，原来正次数的正合性都被保持，所以 $\LL_nF=0$ 对 $n>0$ 成立。反过来如何用第一次导出检测正合性，要等到第 13 页的长正合列。
+
+\unitpage{11\quad 右导出函子与反变函子}
+设 $\catA$ 有足够多的内射对象，$G:\catA\to\B$ 加性且左正合。给定内射解消 $0\to N\to I^\bullet$，定义
+\[
+ \boxed{\quad (\RR^nG)(N)=H^n(G(I^\bullet)),\qquad n\ge0.\quad}
+\]
+将第 10 页的比较定理应用到反范畴，并将次数改为上标，说明映射可延拓为上链映射且在上链同伦意义下唯一。这里的同伦 $h^n:I^n\to J^{n-1}$ 降一次，满足 $f^n-g^n=d_J^{n-1}h^n+h^{n+1}d_I^n$。
+
+由左正合性，$0\to G(N)\to G(I^0)\to G(I^1)$ 正合，故 $\RR^0G\cong G$。若 $N$ 内射，则只用 $I^0=N$ 就够了，所以 $\RR^nG(N)=0$ 对每个 $n>0$ 成立。
+
+\subt{为什么反变 Hom 可以用投射解消计算}
+固定 $R$ 模 $N$，考察 $G=\Hom_R(-,N)$。它是从 $(\Mod)\op$ 到 $\Ab$ 的协变左正合函子。反范畴中的内射对象正是原范畴中的投射对象。因此对 $M$ 的投射解消应用 $G$，就得到计算这个右导出函子的上链复形
+\[
+ 0\to\Hom_R(P_0,N)\xrightarrow{d_1^*}\Hom_R(P_1,N)
+ \xrightarrow{d_2^*}\Hom_R(P_2,N)\to\cdots .
+\]
+这里 $d_j^*(a)=a d_j$。其上同调定义为
+\[
+ \Ext_R^n(M,N)=H^n\big(\Hom_R(P_\bullet,N)\big).
+\]
+特别地，$\Ext_R^0(M,N)\cong\Hom_R(M,N)$。若改变第一个变量，先提升再预复合，箭头反向。若改变第二个变量，逐项后复合，箭头同向。
+
+\subt{读公式时先确定变量}
+左导出与右导出的选择取决于被导出函子的正合方向。选投射对象还是内射对象，还要看函子的定义域有没有取反范畴。这里的 $\Ext$ 是右导出，计算中却确实使用了原模范畴的投射解消。
+
+\unitpage{12\quad 导出函子的长正合列}
+给定短正合列 $0\to A\to B\to C\to0$，设 $F$ 如第 11 页。若直接为三项各选一份投射解消，一般不能立刻得到解消的短正合列。下面说明怎样让三份选择相容。
+
+\subt{马蹄引理的构造}
+先选 $A,C$ 的投射解消。记它们的零次满射为 $a:P_0\to A$、$c:Q_0\to C$，原列箭头为 $i,p$。由 $Q_0$ 投射，选 $t:Q_0\to B$ 使 $pt=c$。令 $b=(ia,t)$，得到
+\[
+\begin{tikzcd}[column sep=small]
+ 0\arrow[r]&P_0\arrow[r]\arrow[d,swap,"a"]&P_0\oplus Q_0\arrow[r]\arrow[d,"b"]&
+ Q_0\arrow[r]\arrow[d,"c"]&0\\
+ 0\arrow[r]&A\arrow[r,swap,"i"]&B\arrow[r,swap,"p"]&C\arrow[r]&0.
+\end{tikzcd}
+\]
+由蛇引理，因 $a,c$ 满，$b$ 亦满，且 $0\to\ker a\to\ker b\to\ker c\to0$ 正合。对这条核的短正合列重复同一构造，每次将到核的满射与核嵌入复合，便得到下一支微分。有限直和保持投射性，因为两支映射可以分别提升。由此得到投射解消的短正合列，且在每一次都分裂。
+
+\subt{逐次分裂让加性函子保住短正合列}
+由第六讲，逐项施用 $F$ 后仍是复形的短正合列。取同调得到
+\[
+ \cdots\to\LL_1F(B)\to\LL_1F(C)\xrightarrow{\partial}
+ F(A)\to F(B)\to F(C)\to0.
+\]
+因此若 $\LL_1F$ 恒为零，则 $F$ 还保持单态射，故正合。对偶地，用内射解消与左正合函子 $G$，得到
+\[
+ 0\to G(A)\to G(B)\to G(C)\xrightarrow{\partial}
+ \RR^1G(A)\to\RR^1G(B)\to\cdots .
+\]
+特别地，$G(C)$ 中元素能否从 $G(B)$ 提升，在模值情形恰由其连接像是否为零决定。
+
+\unitpage{13\quad 张量积的左导出与 Tor}
+固定 $R$ 模 $N$，对 $M$ 取投射解消 $P_\bullet\to M$。张量积右正合，因此可以定义
+\[
+ \Tor_n^R(M,N)=H_n(P_\bullet\otimes_R N),\qquad
+ \Tor_0^R(M,N)\cong M\otimes_R N.
+\]
+对 $M$ 的映射通过提升来定义，对 $N$ 的映射逐项张量即可。两种作用方向都不变。
+
+\subt{在整数上算出全部次数}
+取整数 $m\ge2$。由于乘 $m$ 在 $\Z$ 上单射，有自由解消
+\[
+ 0\longrightarrow\Z\xrightarrow{m}\Z\longrightarrow\Z/m\Z\longrightarrow0.
+\]
+去掉增广项，与阿贝尔群 $N$ 张量，所得复形为一次到零次的 $N\xrightarrow{m}N$。所以
+\[
+\begin{aligned}
+ \Tor_0^\Z(\Z/m\Z,N)&\cong N/mN,\\
+ \Tor_1^\Z(\Z/m\Z,N)&\cong N[m]=\{x\in N:mx=0\},\\
+ \Tor_j^\Z(\Z/m\Z,N)&=0\qquad(j\ge2).
+\end{aligned}
+\]
+若 $N=\Z/r\Z$ 且 $r\ge2$，令 $d=\gcd(m,r)$。满足 $mx=0$ 的剩余类恰由 $\overline{r/d}$ 生成，故第一次 Tor 是 $d$ 阶循环群。
+
+\subt{重新读开篇的短正合列}
+对上面的短正合列应用第 13 页的结论。因 $\Z$ 自由，$\Tor_1^\Z(\Z,N)=0$，故得到
+\[
+ 0\to\Tor_1^\Z(\Z/m\Z,N)\xrightarrow{\partial}
+ N\xrightarrow{m}N\to N/mN\to0.
+\]
+取 $m=2$、$N=\Z/2\Z$，中间的乘二变成零，连接同态便是同构。开篇丢失的单射性由长正合列左边新出现的一项精确记录。
+
+更一般地，$N$ 平坦即 $(-)\otimes_R N$ 正合。由第 11、13 页，这等价于对所有 $M$ 都有 $\Tor_1^R(M,N)=0$。
+
+\unitpage{14\quad 同一份解消怎样算出 Ext}
+仍用 $\Z/m\Z$ 的两项自由解消。这次施用 $\Hom_\Z(-,N)$。把同态 $\Z\to N$ 与它在 $1$ 上的取值相对应，预复合乘 $m$ 就是将该值乘 $m$。于是得到从零次到一次的上链复形 $N\xrightarrow{m}N$。故
+\[
+\begin{aligned}
+ \Hom_\Z(\Z/m\Z,N)&\cong N[m],\\
+ \Ext^1_\Z(\Z/m\Z,N)&\cong N/mN,\\
+ \Ext^j_\Z(\Z/m\Z,N)&=0\qquad(j\ge2).
+\end{aligned}
+\]
+两页中都出现了乘 $m$，但微分的次数方向不同。取 $N=\Z$，第一次 Tor 为零，而第一次 Ext 为 $\Z/m\Z$。
+
+\subt{商群中的元素从哪里来}
+给定阿贝尔群的短正合列
+\[
+ 0\to N\xrightarrow{i}E\xrightarrow{p}\Z/m\Z\to0.
+\]
+取 $e\in E$ 使 $p(e)=\bar1$。因 $p(me)=0$，可唯一写成 $me=i(a)$。若另选 $e+i(b)$，则 $a$ 变成 $a+mb$。所以 $[a]\in N/mN$ 只依赖于这份扩张。
+
+若 $[a]=0$，写 $a=mb$，则 $e-i(b)$ 被 $m$ 消去。将 $\bar1$ 送到这个新提升就定义了 $p$ 的截面。反过来，若有截面，取截面给出的提升即得 $a=0$。因此零类恰好对应分裂扩张。
+
+\subt{算一次非零的扩张类}
+对第六讲的短正合列
+\[
+ 0\to\Z/2\Z\xrightarrow{\bar x\mapsto\overline{2x}}
+ \Z/4\Z\longrightarrow\Z/2\Z\to0,
+\]
+取 $e=\bar1\in\Z/4\Z$，则 $2e=\bar2=i(\bar1)$。所得类是 $\Ext^1_\Z(\Z/2\Z,\Z/2\Z)$ 中的非零元。下一页把这个计算推广到任意模。
+
+\unitpage{15\quad 第一次 Ext 与短正合列的分类}
+固定 $R$ 模 $M,N$，称 $0\to N\to E\to M\to0$ 为以 $N$ 为核、以 $M$ 为商的扩张。若两个扩张之间有交换图，两端为恒等、中间为同构，就称它们等价。我们证明这些等价类与 $\Ext_R^1(M,N)$ 的元素一一对应。
+
+\subt{从解消取出第一层关系}
+选择投射表示 $0\to K\xrightarrow{j}P\xrightarrow{q}M\to0$，其中 $P$ 投射。向左继续解消，设 $d_1:P_1\to P$ 分解为 $P_1\twoheadrightarrow K\xrightarrow{j}P$。映射 $P_1\to N$ 消去 $\im d_2$ 当且仅当它唯一经过 $K$ 分解。余边界则来自 $P\to N$，故
+\[
+ \Ext_R^1(M,N)\cong
+ \Hom_R(K,N)\big/\{bj:b:P\to N\}.
+\]
+给定扩张 $0\to N\xrightarrow{i}E\xrightarrow{p}M\to0$，由投射性选 $s:P\to E$ 使 $ps=q$。于是 $sj=ia$ 唯一确定 $a:K\to N$。若换用 $s+ib$，则 $a$ 变为 $a+bj$。等价扩张可沿中间的同构搬运 $s$，故给出同一类。
+
+\subt{反过来，由一支箭头造出扩张}
+给定 $a:K\to N$，按第四讲的推出公式取
+\[
+ E_a=(N\oplus P)/\{(a(k),-j(k)):k\in K\}.
+\]
+令 $i_a(n)=[n,0]$、$p_a[n,x]=q(x)$。由 $j$ 单知 $i_a$ 单，由 $q$ 满知 $p_a$ 满。若 $x=j(k)$，则 $[n,x]=[n+a(k),0]$，故中间正合。提升 $x\mapsto[0,x]$ 给回原来的 $a$。
+
+若 $a'=a+bj$，映射 $[n,x]\mapsto[n-b(x),x]$ 从 $E_a$ 到 $E_{a'}$ 良定义，改用加号便得逆。对原来的扩张，$[n,x]\mapsto i(n)+s(x)$ 给出 $E_a\to E$。它满，因为可先沿 $q$ 提升商中的像。若像为零，则 $q(x)=0$，可把代表改写为 $[n',0]$，再由 $i$ 单知 $n'=0$。故两种构造互逆。取 $a=0$ 得到分裂扩张 $N\oplus M$。
+
+\unitpage{16\quad 全局截面的右导出与圆周}
+回到第六讲的圆周 $X=S^1$。在阿贝尔群值层的范畴中，令 $\Gamma(X,\mathcal F)=\mathcal F(X)$。层的核逐开集计算，故 $\Gamma(X,-)$ 是左正合函子。
+
+这里使用层论的一个标准存在定理，拓扑空间上的阿贝尔群值层范畴有足够多的内射对象。本讲不证明该存在定理。取内射解消 $0\to\mathcal F\to I^\bullet$，定义层上同调
+\[
+ H^n(X,\mathcal F)=(\RR^n\Gamma(X,-))(\mathcal F)
+ =H^n\big(\Gamma(X,I^\bullet)\big).
+\]
+特别地 $H^0(X,\mathcal F)\cong\mathcal F(X)$。高次群由先取解消、再取全局截面所得到的上链复形计算。
+
+\subt{一个没有全局辐角的函数}
+令 $\mathcal R$ 为连续实函数的加法群层，$\mathcal T$ 为连续圆周值函数的乘法群层，$\underline{\Z}$ 为局部常值整数函数层。局部可以取辐角，因而有层的短正合列
+\[
+ 0\to\underline{\Z}\to\mathcal R\xrightarrow{E}\mathcal T\to0,
+ \qquad E(f)=e^{2\pi i f}.
+\]
+由右导出函子的长正合列得到
+\[
+ \mathcal R(X)\xrightarrow{E_X}\mathcal T(X)
+ \xrightarrow{\partial}H^1(X,\underline{\Z})\to H^1(X,\mathcal R).
+\]
+令 $g(z)=z$。若 $E_X(f)=g$，则 $f(e^{2\pi it})-t$ 是 $[0,1]$ 上连续的整数值函数，必为常数，然而它在两个端点的值相差 $1$，矛盾。因此
+\[
+ \partial(g)\ne0\quad\text{于 }H^1(S^1,\underline{\Z}).
+\]
+同理 $g^m$ 在 $m\ne0$ 时没有这样的提升，故 $m\partial(g)=\partial(g^m)\ne0$。这甚至给出一个无穷循环子群。要确定整个上同调群，还须证明是否存在其他类，不能仅由这个非零元素断言它生成全群。
+
+\unitpage{17\quad 从同伦范畴看导出函子}
+本讲出现了三种比较复形的方式。把它们放在同一行，可以看清在哪一步改变了态射
+\[
+ \Ch(\catA)\longrightarrow\Kcat(\catA)
+ \longrightarrow\Dcat(\catA).
+\]
+第一步把链同伦的映射视为同一支箭头。第二步将所有拟同构形式地变成可逆箭头，称为对拟同构作局部化。所得范畴称为导出范畴。这里仅说明其泛性质，涉及大小时可放大集合论范围。
+
+\subt{为什么还需要第二步}
+记第二支函子为 $Q$。若一个从 $\Kcat(\catA)$ 出发的函子把每支拟同构都送到同构，它就可经 $Q$ 分解，分解在相容的自然同构意义下唯一。每个同调函子都有这个性质。第 5 页的无环而不可缩的复形在同伦范畴中仍不与零复形同构，在导出范畴中却与零同构。
+
+加性函子 $F$ 逐项作用总能保持链同伦，但未必保持拟同构。开篇的增广 $P_\bullet\to M[0]$ 是拟同构。逐项与 $M$ 张量后，左边第一次同调为 $M$，右边第一次同调为零，所以新的箭头已不是拟同构。
+
+\subt{对象的导出函子与复形的导出函子}
+对有足够投射对象的阿贝尔范畴，计算一个对象 $M$ 的左导出时，可以把 $M[0]$ 换成投射解消 $P_\bullet$，再施用 $F$。第 10 页保证对这样的选择，$F(P_\bullet)$ 在同伦意义下确定。其各次同调就是本讲的 $\LL_nF(M)$。
+
+若改用上链编号，将 $P_n$ 放在 $-n$ 次，则同一结果写作
+\[
+ \LL_nF(M)=H^{-n}(F(P^\bullet)),\qquad
+ \RR^nG(N)=H^n(G(I^\bullet)).
+\]
+进一步对一般复形构造全导出函子，还需说明哪些替代复形能保证拟同构经过函子后仍给出同构。这里证明的是对象的经典导出函子构造，不能直接把无界复形的每一项换成投射对象就结束。
+\end{document}

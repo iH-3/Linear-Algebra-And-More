@@ -70,6 +70,7 @@ v2 保留五篇十七章及原题号，补充定义动机、关键证明和跨�
 | 面向代数学和几何学的范畴论常识 · 第四讲 | 泛性质、极限与余极限。从子空间的交与和讲到仿射曲线的交、截断、层与茎。 | [阅读 PDF](raw-data/category-theory/universal-properties-and-limits.pdf) · [查看 TeX](raw-data/category-theory/universal-properties-and-limits.tex) |
 | 面向代数学和几何学的范畴论常识 · 第五讲 | 伴随函子、单位与余单位。从积与余积引出三角恒等式，讨论自由构造、标量扩张、极限的保持与拉回。 | [阅读 PDF](raw-data/category-theory/adjunctions-unit-and-counit.pdf) · [查看 TeX](raw-data/category-theory/adjunctions-unit-and-counit.tex) |
 | 面向代数学和几何学的范畴论常识 · 第六讲 | 加性范畴、阿贝尔范畴与正合列。从双积和第一同构定理讲到分裂引理、同调、蛇引理及层的正合性。 | [阅读 PDF](raw-data/category-theory/additive-abelian-and-exact-sequences.pdf) · [查看 TeX](raw-data/category-theory/additive-abelian-and-exact-sequences.tex) |
+| 面向代数学和几何学的范畴论常识 · 第七讲 | 链复形、链同伦、同调与导出函子。从同调长正合列和解消讲到 Tor、Ext、短正合列的分类与层上同调。 | [阅读 PDF](raw-data/category-theory/chain-complexes-homotopy-and-derived-functors.pdf) · [查看 TeX](raw-data/category-theory/chain-complexes-homotopy-and-derived-functors.tex) |
 | 范畴论基础 | 从线性空间选基与双对偶出发，介绍范畴等价、极限、米田引理、伴随、正合性与模函子。末附三道练习及解答。 | [阅读 PDF](raw-data/category-theory/category-basics.pdf) · [查看 TeX](raw-data/category-theory/category-basics.tex) |
 | 群论基础 | 从正三角形的对称出发，介绍同构定理、群作用、Sylow 定理、半直积、有限生成阿贝尔群、可解群与线性表示。末附四道练习及解答。 | [阅读 PDF](raw-data/group-theory/group-basics.pdf) · [查看 TeX](raw-data/group-theory/group-basics.tex) |
 | 环论基础 | 从模十二的幂等元出发，介绍商环、中国剩余定理、唯一分解、多项式环、诺特环、局部化、素谱与矩阵环。末附四道练习及解答。 | [阅读 PDF](raw-data/ring-theory/ring-basics.pdf) · [查看 TeX](raw-data/ring-theory/ring-basics.tex) |
@@ -200,6 +201,8 @@ xelatex -halt-on-error adjunctions-unit-and-counit.tex
 xelatex -halt-on-error adjunctions-unit-and-counit.tex
 xelatex -halt-on-error additive-abelian-and-exact-sequences.tex
 xelatex -halt-on-error additive-abelian-and-exact-sequences.tex
+xelatex -halt-on-error chain-complexes-homotopy-and-derived-functors.tex
+xelatex -halt-on-error chain-complexes-homotopy-and-derived-functors.tex
 xelatex -halt-on-error category-basics.tex
 xelatex -halt-on-error category-basics.tex
 ```
