@@ -1,0 +1,501 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第五讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}第五讲　伴随函子}
+\fancyhead[R]{\small\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第五讲\quad 伴随函子、单位与余单位}
+
+给定两支连续映射 $a:T\to X$、$b:T\to Y$，把它们放在一起就得到一支连续映射
+\[
+ \langle a,b\rangle:T\longrightarrow X\times Y,\qquad
+ t\longmapsto(a(t),b(t)).
+\]
+反过来，给定一支到积空间的映射，分别复合两个投影就取回 $a,b$。第四讲把这称为积的泛性质。这一次让 $T,X,Y$ 同时变化。
+
+\subt{两支箭头也可以看作一支}
+在积范畴 $\C\times\C$ 中，一支箭头就是一对箭头。令对角函子 $\Delta$ 把 $T$ 送到 $(T,T)$，把 $u$ 送到 $(u,u)$。用 $P$ 表示取二元积的函子，就能把刚才的对应写成
+\[
+ \Hom_{\C\times\C}(\Delta T,(X,Y))
+ \ \cong\ \Hom_\C(T,P(X,Y)).
+\]
+若 $\C$ 也有二元余积，记 $S(X,Y)=X\amalg Y$。这时从两个对象分别出发、到达同一对象的映射也能合成一支，得到
+\[
+ \Hom_\C(S(X,Y),T)
+ \ \cong\ \Hom_{\C\times\C}((X,Y),\Delta T).
+\]
+两式中 $\Delta$ 的位置不同。第一式把它放在左边 Hom 的源，第二式把它放在右边 Hom 的靶。我们将这两个关系简记为
+\[
+ \boxed{\quad S\dashv\Delta\dashv P.\quad}
+\]
+读作余积函子左伴随于对角函子，积函子右伴随于对角函子。
+
+\subt{从两个恒等映射开始}
+在第一式左边令 $(X,Y)=(T,T)$，取恒等箭头，右边得到对角映射 $t\mapsto(t,t)$。若在右边令 $T=X\times Y$ 并取恒等箭头，左边得到一对投影。看似平常的这两步，已经给出了这个伴随的单位与余单位。
+
+\unitpage{1\quad 伴随是两族映射之间的自然对应}
+设 $\C,\D$ 局部小，给定函子 $F:\C\to\D$ 与 $G:\D\to\C$。若有一族对 $X\in\C$ 和 $Y\in\D$ 都自然的双射
+\[
+ \Phi_{X,Y}:\Hom_\D(FX,Y)\xrightarrow{\ \sim\ }\Hom_\C(X,GY),
+\]
+便称 $F$ 是 $G$ 的左伴随，$G$ 是 $F$ 的右伴随，记作 $F\dashv G$。记逆双射为 $\Psi_{X,Y}$。称对应的 $f:FX\to Y$ 和 $g:X\to GY$ 互为伴随转置。这里的转置由所选的 $\Phi$ 决定。
+
+\subt{自然性要检查哪两个变量}
+左右两边都是从 $\C\op\times\D$ 到 $\Set$ 的函子。取 $u:X'\to X$、$v:Y\to Y'$，自然性要求下图交换
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+ \Hom_\D(FX,Y)\arrow[r,"\Phi_{X,Y}"]\arrow[d,swap,"f\mapsto v f F(u)"]&
+ \Hom_\C(X,GY)\arrow[d,"g\mapsto G(v)g u"]\\
+ \Hom_\D(FX',Y')\arrow[r,swap,"\Phi_{X',Y'}"]&
+ \Hom_\C(X',GY').
+\end{tikzcd}
+\]
+也可以固定一个变量分别检查两条等式，省略由箭头确定的下标后写成
+\[
+ \Phi(fF(u))=\Phi(f)u,\qquad \Phi(vf)=G(v)\Phi(f).
+\]
+先用第一条，再用第二条，就得到整个方块。由于逆双射也自然，相应地有
+\[
+ \Psi(gu)=\Psi(g)F(u),\qquad \Psi(G(v)g)=v\Psi(g).
+\]
+
+\subt{回到积的例子}
+取 $F=\Delta$、$G=P$。给定 $u:T'\to T$ 和 $(r,s):(X,Y)\to(X',Y')$，两条路的结果相同，因为
+\[
+ \langle rau,sbu\rangle=(r\times s)\langle a,b\rangle u.
+\]
+只要分别复合两个投影就能验证这个等式。因此开篇的配对对全部变量都自然。对余积则分别预复合两支典范映射即可。
+
+\unitpage{2\quad 把恒等箭头转置}
+设 $F\dashv G$。在 $\Phi$ 的左边选取 $\id_{FX}$，在 $\Psi$ 的源中选取 $\id_{GY}$。由此得到两族箭头
+\[
+ \eta_X=\Phi_{X,FX}(\id_{FX}):X\to GFX,\qquad
+ \eps_Y=\Psi_{GY,Y}(\id_{GY}):FGY\to Y.
+\]
+称 $\eta$ 为单位，称 $\eps$ 为余单位。要记住它们的方向，可以先写出恒等箭头，再根据 Hom 双射读出源和靶。
+
+\subt{任意箭头的转置}
+给定 $f:FX\to Y$，把 $f$ 写成 $f\id_{FX}$，用第二个变量的自然性。给定 $g:X\to GY$，把 $g$ 写成 $\id_{GY}g$，用第一个变量的自然性。由此得到
+\[
+ \boxed{\quad \Phi(f)=G(f)\eta_X,\qquad
+ \Psi(g)=\eps_Y F(g).\quad}
+\]
+这两个公式说明，一旦知道单位或余单位中的任一个，就可以恢复相应方向的双射，进而确定整个伴随对应。
+
+\subt{验证两族箭头的自然性}
+对 $u:X\to X'$，从两种角度计算 $F(u):FX\to FX'$ 的转置。一方面用上面的公式，另一方面把 $F(u)$ 写成 $\id_{FX'}F(u)$，得到
+\[
+ GF(u)\eta_X=\Phi(F(u))=\eta_{X'}u.
+\]
+同理对 $v:Y\to Y'$，计算 $G(v):GY\to GY'$ 的逆转置，得到
+\[
+ \eps_{Y'}FG(v)=\Psi(G(v))=v\eps_Y.
+\]
+所以它们确实给出自然变换
+\[
+ \eta:\id_\C\Rightarrow GF,\qquad \eps:FG\Rightarrow\id_\D.
+\]
+
+第二讲的范畴等价也出现过这两个方向的自然变换。一般伴随中，这些分量可能不可逆。例如在集合中，$\Delta\dashv P$ 的单位是 $T\to T\times T$ 的对角映射。只要 $T$ 有两个不同的元素，它就不是满射。
+
+\unitpage{3\quad 三角恒等式与伴随的重建}
+先转置 $\id_{FX}$ 再转回来，必得到 $\id_{FX}$。从 $\id_{GY}$ 出发也一样。把上一页的公式代入，就得到两条三角恒等式
+\[
+ \eps_{FX}F(\eta_X)=\id_{FX},\qquad
+ G(\eps_Y)\eta_{GY}=\id_{GY}.
+\]
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ FX\arrow[r,"F(\eta_X)"]\arrow[dr,swap,"\id_{FX}"]&
+ FGFX\arrow[d,"\eps_{FX}"]\\
+ &FX
+\end{tikzcd}
+\qquad\quad
+\begin{tikzcd}[column sep=large,row sep=large]
+ GY\arrow[r,"\eta_{GY}"]\arrow[dr,swap,"\id_{GY}"]&
+ GFGY\arrow[d,"G(\eps_Y)"]\\
+ &GY
+\end{tikzcd}
+\]
+第一条把 $F(\eta_X)$ 与 $\eps_{FX}$ 配对，第二条把 $\eta_{GY}$ 与 $G(\eps_Y)$ 配对。一般不能直接把 $\eta_X$ 和 $\eps_Y$ 复合，它们分属两个范畴。
+
+\subt{反过来，两条恒等式够不够}
+\key{定理}给定 $F,G$ 和自然变换 $\eta:\id_\C\Rightarrow GF$、$\eps:FG\Rightarrow\id_\D$。若满足两条三角恒等式，则它们确定一个伴随 $F\dashv G$。
+
+\key{证明}定义 $\Phi(f)=G(f)\eta_X$ 和 $\Psi(g)=\eps_YF(g)$。对 $u:X'\to X$ 和 $v:Y\to Y'$，由 $\eta$ 自然，
+\[
+ \Phi(vfF(u))=G(v)G(f)GF(u)\eta_{X'}
+ =G(v)\Phi(f)u.
+\]
+再分别用 $\eps$ 对 $f$ 的自然性、$\eta$ 对 $g$ 的自然性，把两个复合化简
+\[
+\begin{aligned}
+ \Psi\Phi(f)&=\eps_Y FG(f)F(\eta_X)
+ =f\eps_{FX}F(\eta_X)=f,\\
+ \Phi\Psi(g)&=G(\eps_Y)GF(g)\eta_X
+ =G(\eps_Y)\eta_{GY}g=g.
+\end{aligned}
+\]
+最后的等号分别来自第一、第二条三角恒等式。因此 $\Phi$ 是自然双射，逆为 $\Psi$。代入恒等箭头后取回给定的 $\eta,\eps$，重建完成。
+
+\unitpage{4\quad 自由向量空间与忘却函子}
+令 $k$ 为域，$U:\Vect\to\Set$ 取底集。对集合 $X$，记 $F(X)=k^{(X)}$ 为以 $X$ 为基的自由向量空间。其元素是有限形式和 $\sum_x a_x[x]$。映射 $u:X\to X'$ 唯一线性延拓为 $F(u)$，规定 $[x]\mapsto[u(x)]$。在基上验证便知 $F$ 保持恒等与复合。
+
+\subt{从基向量的像恢复线性映射}
+任给 $V$，线性映射 $f:F(X)\to V$ 由函数 $x\mapsto f([x])$ 唯一确定。反过来，任意函数 $g:X\to U(V)$ 都可以延拓为
+\[
+ \bar g\Big(\sum_x a_x[x]\Big)=\sum_x a_xg(x).
+\]
+预复合集合映射相当于替换基的标签，后复合线性映射相当于把它作用到各个 $g(x)$ 上。因此对应对两边都自然，得到 $F\dashv U$。
+
+\subt{形式和与实际求和}
+单位把元素变成基向量。余单位把以向量为标签的形式和送回原空间，执行实际的线性运算
+\[
+ \eta_X(x)=[x],\qquad
+ \eps_V\Big(\sum_v a_v[v]\Big)=\sum_v a_vv.
+\]
+例如 $[0_V]$ 是 $F(UV)$ 的一个非零基向量，$\eps_V$ 却把它送到零。相应地，$[v+w]-[v]-[w]$ 也在余单位的核中。
+
+\subt{在元素上检验三角恒等式}
+第一条从 $F(X)$ 出发，只需检查基向量。第二条从 $U(V)$ 出发，要检查每个向量。分别得到
+\[
+\begin{aligned}
+ {[x]}&\xrightarrow{F(\eta_X)}[[x]]
+          \xrightarrow{\eps_{FX}}[x],\\
+ v&\xrightarrow{\eta_{UV}}[v]
+          \xrightarrow{U(\eps_V)}v.
+\end{aligned}
+\]
+这里 $[[x]]$ 是把向量 $[x]$ 当作新标签得到的基向量。两行分别说明，延拓基向量的包含会得到恒等线性映射，而先把向量当作标签再求值会得到原向量。
+\unitpage{5\quad 从逐对象的泛性质构造伴随}
+有时只给出一个函子 $G:\D\to\C$。要找它的左伴随，可以先固定 $X\in\C$，研究协变集合值函子
+\[
+ H_X:\D\to\Set,\qquad Y\longmapsto\Hom_\C(X,GY).
+\]
+第三讲告诉我们，表示 $H_X$ 等于找一个对象 $FX$ 和通用元素 $\eta_X:X\to GFX$。通用性要求每个 $g:X\to GY$ 都唯一写成 $G(f)\eta_X$，其中 $f:FX\to Y$。
+\[
+\begin{tikzcd}[column sep=large]
+ X\arrow[r,"\eta_X"]\arrow[dr,swap,"g"]&GFX\arrow[d,"G(f)"]\\
+ &GY
+\end{tikzcd}
+\qquad
+\begin{tikzcd}
+ FX\arrow[r,dashed,"f"]&Y
+\end{tikzcd}
+\]
+右边要唯一确定的是 $\D$ 中的 $f$。即便 $G$ 不忠实，这个要求也有明确的意义。
+
+\subt{对象上的选择怎样决定箭头}
+假设对每个 $X$ 都已选定这样的表示。给定 $u:X\to X'$，把通用性用于 $\eta_{X'}u:X\to GFX'$，得到唯一的 $F(u):FX\to FX'$ 满足
+\[
+ G(F(u))\eta_X=\eta_{X'}u.
+\]
+取 $u=\id_X$，恒等箭头满足条件，故 $F(\id_X)=\id_{FX}$。再给定 $v:X'\to X''$，则
+\[
+ G(F(v)F(u))\eta_X=G(F(v))\eta_{X'}u=\eta_{X''}vu.
+\]
+由唯一性，$F(v)F(u)=F(vu)$。这就得到了函子 $F$，同时上面的定义式恰好证明 $\eta$ 自然。
+
+双射 $f\mapsto G(f)\eta_X$ 对 $Y$ 自然，因 $G$ 保持复合。它对 $X$ 的自然性来自刚才的定义式，因此 $F\dashv G$。对偶地，给定 $F$ 时，寻找右伴随等价于为每个预层 $X\mapsto\Hom_\D(FX,Y)$ 选定表示，通用元素正是 $\eps_Y:FGY\to Y$。
+
+\unitpage{6\quad 伴随的唯一性与复合}
+\subt{固定右伴随，比较两个左伴随}
+设 $F\dashv G$、$F'\dashv G$ 的单位分别为 $\eta,\eta'$。对每个 $X$，由上一页的通用性，存在唯一的 $s_X:FX\to F'X$ 使得
+\[
+ G(s_X)\eta_X=\eta'_X.
+\]
+交换两个表示的角色得到反向箭头。两个复合都保持指定的通用元素，所以由唯一性它们是恒等箭头。于是各个 $s_X$ 都可逆。
+
+还要验证这些同构能组成自然变换。若 $u:X\to X'$，两个候选箭头 $s_{X'}F(u)$ 与 $F'(u)s_X$ 都从 $FX$ 到 $F'X'$，并且
+\[
+\begin{aligned}
+ G(s_{X'}F(u))\eta_X&=G(s_{X'})\eta_{X'}u=\eta'_{X'}u,\\
+ G(F'(u)s_X)\eta_X&=G(F'(u))\eta'_X=\eta'_{X'}u.
+\end{aligned}
+\]
+因此两箭头相同。结论是存在唯一一个与两组单位相容的自然同构 $F\cong F'$。对偶地，同一个左伴随的两个右伴随之间存在唯一一个与余单位相容的自然同构。
+
+\subt{连续做两次转置}
+再给出 $H:\D\to\E$ 与 $K:\E\to\D$，且 $H\dashv K$。对 $X\in\C$ 和 $Z\in\E$，连续使用两个自然双射
+\[
+ \Hom_\E(HFX,Z)\cong\Hom_\D(FX,KZ)\cong\Hom_\C(X,GKZ).
+\]
+故 $HF\dashv GK$。左边先做 $F$ 再做 $H$，右边先做 $K$ 再做 $G$。若第二组伴随的单位、余单位记为 $\alpha,\beta$，将恒等箭头连续转置两次，得到复合伴随的单位与余单位
+\[
+ X\xrightarrow{\eta_X}GFX\xrightarrow{G(\alpha_{FX})}GKHFX,
+\]
+\[
+ HFGKZ\xrightarrow{H(\eps_{KZ})}HKZ\xrightarrow{\beta_Z}Z.
+\]
+例如先造自由向量空间，再造其对称代数，就要按相反次序先忘掉乘法、再忘掉线性结构。第 9 页将用多项式代数验证这一例子。
+
+\unitpage{7\quad 单位能否看出左伴随全忠实}
+\key{定理}设 $F\dashv G$。左伴随 $F$ 全忠实当且仅当单位 $\eta$ 是自然同构。右伴随 $G$ 全忠实当且仅当余单位 $\eps$ 是自然同构。
+
+\subt{把全忠实性改写成与单位复合}
+固定 $X\in\C$，再任取 $T\in\C$，考察两步映射
+\[
+ \Hom_\C(T,X)\xrightarrow{F}\Hom_\D(FT,FX)
+ \xrightarrow{\Phi_{T,FX}}\Hom_\C(T,GFX).
+\]
+复合把 $a:T\to X$ 送到 $GF(a)\eta_T=\eta_Xa$。第二步总是双射，因此第一步对所有 $T,X$ 是双射，恰好等价于与每个 $\eta_X$ 后复合对所有 $T$ 给出双射。
+
+若 $\eta_X$ 可逆，结论显然。反过来，取 $T=GFX$，由满射性存在 $b:GFX\to X$ 使 $\eta_X b=\id_{GFX}$。再取 $T=X$，由
+\[
+ \eta_X(b\eta_X)=\eta_X=\eta_X\id_X
+\]
+及单射性得 $b\eta_X=\id_X$。这就证明了第一条，也可直接引用米田嵌入反映同构的结论。
+
+对第二条，给定 $Y,Z\in\D$，相应的复合为
+\[
+ \Hom_\D(Y,Z)\xrightarrow{G}\Hom_\C(GY,GZ)
+ \xrightarrow{\Psi_{GY,Z}}\Hom_\D(FGY,Z).
+\]
+它把 $c$ 送到 $c\eps_Y$。对偶地，这对一切 $Y,Z$ 是双射当且仅当各个 $\eps_Y$ 可逆。
+
+\subt{伴随和等价之间还差什么}
+若单位、余单位都可逆，$F,G$ 就是彼此的拟逆。反之，若一个伴随中的 $F$ 是等价，它全忠实，故 $\eta$ 可逆。三角恒等式给出 $\eps_{FX}=F(\eta_X)^{-1}$。每个 $Y$ 都同构于某个 $FX$，再用 $\eps$ 的自然性就知 $\eps_Y$ 也可逆。
+
+因此一般伴随只要求特定的往返复合是恒等。要使给定伴随成为伴随等价，还要两个方向的比较映射本身都是同构。
+
+\unitpage{8\quad 从集合到多项式代数}
+令 $U:\Vect\to\Set$ 忘掉线性结构，$V:\Alg\to\Vect$ 忘掉乘法与单位元，保留底层向量空间。第 5 页已经构造了 $F\dashv U$。现在寻找 $V$ 的左伴随。
+
+\subt{把线性关系写进多项式环}
+给定向量空间 $W$，对每个 $w\in W$ 取一个变量 $t_w$。定义对称代数
+\[
+ \operatorname{Sym}(W)=
+ k[t_w:w\in W]\big/\big(t_{au+bv}-a t_u-b t_v:
+ u,v\in W,\ a,b\in k\big).
+\]
+因此 $j_W:w\mapsto\bar t_w$ 是线性映射。对任意 $k$ 代数 $A$，若给定线性映射 $d:W\to V(A)$，则将 $t_w$ 送到 $d(w)$ 的代入同态消去所有上述关系，唯一降到商上。反过来，每个代数同态与 $j_W$ 复合都给出线性映射。因此
+\[
+ \Hom_{\Alg}(\operatorname{Sym}(W),A)\cong\Hom_{\Vect}(W,V(A)).
+\]
+由第 6 页，$\operatorname{Sym}\dashv V$。它在 $r:W\to W'$ 上的作用把 $\bar t_w$ 送到 $\bar t_{r(w)}$。
+
+\subt{复合伴随给出的自由代数}
+由第 7 页，$\operatorname{Sym}F\dashv UV$。从 $\operatorname{Sym}(F(X))$ 映到 $A$，只需为每个 $x\in X$ 指定一个 $A$ 中的元素。这也是多项式代数 $k[z_x:x\in X]$ 的泛性质。因此它们之间有唯一的保持生成元的同构
+\[
+ \operatorname{Sym}(F(X))\xrightarrow{\ \sim\ }k[z_x:x\in X],
+ \qquad \bar t_{[x]}\longmapsto z_x.
+\]
+单位把 $x$ 送到 $z_x$。余单位 $k[z_a:a\in A]\to A$ 把每个 $z_a$ 送到 $a$，即执行代入。
+
+例如 $A=k[s]/(s^2)$ 中记 $\bar s$ 为 $s$ 的像。形式变量 $z_{\bar s}$ 的平方在多项式环中非零，代入后却变成零。余单位在这里把自由生成元之间原先没有规定的关系落实到给定代数中。
+
+\unitpage{9\quad 张量积与内部 Hom}
+设 $R$ 是交换幺环，固定 $R$ 模 $M$。对 $R$ 模 $Y$，$\Hom_R(M,Y)$ 以逐点加法与数乘成为 $R$ 模。它可以继续作为另一个线性映射的靶，故称为模范畴的内部 Hom。令
+\[
+ F(X)=X\otimes_R M,\qquad G(Y)=\Hom_R(M,Y).
+\]
+在箭头上分别取 $u\otimes\id_M$ 与后复合 $v\circ(-)$。
+
+\subt{把一个变量留待以后代入}
+从线性映射 $f:X\otimes_R M\to Y$ 出发，固定 $x$，便得到 $m\mapsto f(x\otimes m)$。再让 $x$ 变化，得到线性映射
+\[
+ \Phi(f):X\to\Hom_R(M,Y),\qquad \Phi(f)(x)(m)=f(x\otimes m).
+\]
+反之，若 $g:X\to\Hom_R(M,Y)$ 线性，则 $(x,m)\mapsto g(x)(m)$ 双线性，由张量积的泛性质唯一诱导 $\Psi(g):X\otimes_R M\to Y$。两次转换在纯张量上互逆，而纯张量张成整个张量积。对 $u:X'\to X$、$v:Y\to Y'$，两条自然性路径在 $x',m$ 上都给出 $v(f(u(x')\otimes m))$，所以
+\[
+ (-)\otimes_R M\dashv\Hom_R(M,-).
+\]
+
+\subt{单位是造出映射，余单位是评价}
+把恒等映射转置，得到
+\[
+\begin{aligned}
+ \eta_X &: X\to\Hom_R(M,X\otimes_R M),
+ &x&\longmapsto(m\mapsto x\otimes m),\\
+ \eps_Y &: \Hom_R(M,Y)\otimes_R M\to Y,
+ &h\otimes m&\longmapsto h(m).
+\end{aligned}
+\]
+第一条三角恒等式先把 $x\otimes m$ 送到 $\eta_X(x)\otimes m$，再评价得 $x\otimes m$。第二条从 $h$ 得到映射 $m\mapsto h\otimes m$，再逐点评价，便得到原来的 $h$。
+
+整个构造没有用到基，也没有要求 $M$ 有限生成或自由。这里的内部 Hom 取值于模范畴，伴随双射两端的外层 Hom 则只需看作集合。
+
+\unitpage{10\quad 扩张标量与限制标量}
+给定交换幺环同态 $\varphi:R\to S$。每个 $S$ 模 $N$ 都可通过 $rn=\varphi(r)n$ 看成 $R$ 模，记作 $U(N)$。限制标量函子 $U:\SMod\to\Mod$ 在箭头上保留原来的映射。它的左伴随为
+\[
+ E:\Mod\to\SMod,\qquad E(M)=S\otimes_R M,
+\]
+其中 $S$ 作用在第一个因子上，$E(u)=\id_S\otimes u$。
+
+\subt{从一侧的线性恢复另一侧的线性}
+若 $f:S\otimes_R M\to N$ 是 $S$ 线性的，则 $f(s\otimes m)=s f(1\otimes m)$。因此 $f$ 由 $g(m)=f(1\otimes m)$ 确定。利用平衡关系，
+\[
+ g(rm)=f(\varphi(r)\otimes m)=\varphi(r)g(m),
+\]
+所以 $g:M\to U(N)$ 是 $R$ 线性的。反过来，给定这样的 $g$，公式 $(s,m)\mapsto s g(m)$ 是 $R$ 平衡的，诱导的映射又是 $S$ 线性的。这两个公式与前后复合相容，给出自然双射
+\[
+ \Hom_S(S\otimes_R M,N)\cong\Hom_R(M,U(N)).
+\]
+单位为 $m\mapsto1\otimes m$，余单位为 $s\otimes n\mapsto sn$。
+
+\subt{取商环时，哪一个方向可逆}
+取 $S=R/I$。此时有自然同构
+\[
+ (R/I)\otimes_R M\cong M/IM,\qquad
+ \bar r\otimes m\longmapsto rm+IM.
+\]
+逆映射 $m+IM\mapsto\bar1\otimes m$ 良定义，因为每个 $i\in I$ 都满足 $\bar1\otimes im=\bar i\otimes m=0$。在此同构下，单位就是商映射 $M\to M/IM$，未必单射。
+
+对 $S$ 模 $N$，有 $I\,U(N)=0$，故余单位可逆。由第 8 页，$U$ 全忠实。也可直接看出，两个被 $I$ 消去的模之间，每个 $R$ 线性映射都自动尊重 $R/I$ 的作用。
+
+\unitpage{11\quad 对角函子的两个伴随}
+固定小范畴 $J$。对角函子 $\Delta:\C\to[J,\C]$ 把 $X$ 送到常值图表，把 $u$ 送到每个分量都是 $u$ 的自然变换。若所有形状为 $J$ 的极限、余极限都已选定，第四讲的泛性质给出
+\[
+\begin{aligned}
+ \Hom_\C(\colim_J D,X)&\cong\Nat(D,\Delta X),\\
+ \Nat(\Delta X,D)&\cong\Hom_\C(X,\lim_J D).
+\end{aligned}
+\]
+对 $X$ 的自然性来自在锥或余锥的顶点处复合。对 $D$ 的自然性来自极限与余极限在图表态射上的定义。因此
+\[
+ \colim_J\dashv\Delta\dashv\lim_J.
+\]
+
+\subt{四个自然变换分别是什么}
+对 $\Delta\dashv\lim_J$，单位 $X\to\lim_J\Delta X$ 由各分量均为 $\id_X$ 的锥给出。余单位 $\Delta(\lim_J D)\Rightarrow D$ 在 $j$ 处是投影 $p_j:\lim_J D\to D_j$。
+
+对 $\colim_J\dashv\Delta$，单位 $D\Rightarrow\Delta(\colim_J D)$ 在 $j$ 处就是结构箭头 $\iota_j:D_j\to\colim_J D$。余单位 $\colim_J\Delta X\to X$ 由各分量均为 $\id_X$ 的余锥给出。
+
+若 $J$ 是只有两个对象和恒等箭头的范畴，在集合中，前一组给出对角映射和两个投影，后一组给出两个包含映射和折叠映射 $X\amalg X\to X$。折叠映射把两个副本中的 $x$ 都送回 $x$。
+
+\subt{图表的形状会影响全忠实性}
+若 $J$ 非空且任意两个对象都能由忽略方向的有限箭头链连接，则 $\Delta$ 全忠实。事实上，$\Delta X\Rightarrow\Delta Y$ 的分量沿每一支箭头都相等，故所有分量都是同一支 $X\to Y$。反过来每支这样的箭头都可作常值分量。
+
+由第 8 页，在上述伴随存在时便有 $X\cong\lim_J\Delta X$ 和 $\colim_J\Delta X\cong X$。两个互不相连的对象已足以说明为何不能随意去掉连通条件。
+
+\unitpage{12\quad 左伴随保持余极限，右伴随保持极限}
+设 $F\dashv G$。若 $D:J\to\D$ 有极限 $(L,p)$，则 $(GL,Gp)$ 是 $GD$ 的极限。这里无需事先假定 $\C$ 中存在这一形状的全部极限。
+
+\subt{把一个锥逐支转置}
+给定 $a_j:X\to GD_j$，记 $b_j=\Psi(a_j):FX\to D_j$。对每支 $\alpha:i\to j$，由伴随双射的自然性，
+\[
+ G(D_\alpha)a_i=a_j\quad\Longleftrightarrow\quad D_\alpha b_i=b_j.
+\]
+因此到 $GD$ 的锥与到 $D$ 的锥一一对应。由极限的泛性质，存在唯一 $b:FX\to L$ 满足 $p_jb=b_j$。令 $a=\Phi(b)$，则
+\[
+ G(p_j)a=\Phi(p_jb)=\Phi(b_j)=a_j.
+\]
+其他满足条件的 $a$ 也将转置到同一个 $b$，故 $a$ 唯一。这证明了右伴随保持极限。
+
+对偶地，若 $Q$ 是 $\C$ 中图表 $E$ 的余极限，则从 $FQ$ 到 $Y$ 的映射依次对应于 $Q\to GY$、从 $E$ 到 $GY$ 的余锥、从 $FE$ 到 $Y$ 的余锥。对应把 $f$ 送到 $(fF(\iota_j))_j$，所以 $FQ$ 连同这些结构箭头 $F(\iota_j)$ 是 $FE$ 的余极限。
+
+\subt{张量积保持余核，却可能破坏核}
+取 $R=\Z$、$M=\Z/2\Z$。第 10 页说明 $(-)\otimes_\Z M$ 是左伴随，因此保持余核。考察
+\[
+ \Z\xrightarrow{\times 2}\Z\xrightarrow{q}\Z/2\Z .
+\]
+原来的第一支箭头是 $q$ 的核箭头，第二支是乘二映射的余核箭头。张量后，在自然同构下得到
+\[
+ M\xrightarrow{0}M\xrightarrow{\id_M}M.
+\]
+后一支仍是前一支的余核。但恒等映射的核是零模，$M\to M$ 的零映射不是它的核箭头。这也说明左伴随本身并不足以保证保持极限。
+
+\unitpage{13\quad 改变底空间与拉回}
+固定拓扑空间 $B$。在 $B$ 上的空间是一支连续映射 $p:E\to B$。从 $p:E\to B$ 到 $q:Y\to B$ 的态射是满足 $qh=p$ 的连续映射 $h:E\to Y$。这些对象和态射组成切片范畴 $\mathbf{Top}/B$。把底空间写进对象，就可以精确表达映射应当把哪个纤维送到哪个纤维。
+
+\subt{沿一支映射改变底空间}
+给定连续映射 $f:A\to B$。若 $p:E\to A$，直接复合得到 $\Sigma_f(p)=fp:E\to B$。若 $q:Y\to B$，沿 $f$ 拉回得到
+\[
+ f^*(q):A\times_B Y\longrightarrow A,\qquad (a,y)\longmapsto a,
+\]
+其中 $A\times_B Y=\{(a,y):f(a)=q(y)\}$ 取积空间的子空间拓扑。$\Sigma_f$ 在态射上保留原映射，$f^*$ 把 $h$ 送到 $(a,y)\mapsto(a,h(y))$。这两个构造都保持恒等和复合。
+
+\subt{拉回方块给出的伴随}
+从 $\Sigma_f(p)$ 到 $q$ 的态射是满足 $qh=fp$ 的 $h:E\to Y$。第四讲的拉回泛性质把它唯一提升为一支在 $A$ 上的映射
+\[
+ \widetilde h:E\longrightarrow A\times_B Y,\qquad
+ e\longmapsto(p(e),h(e)).
+\]
+反过来，复合第二投影即可取回 $h$。这两个操作与在 $A$ 上预复合、在 $B$ 上后复合相容，故
+\[
+ \Hom_{\mathbf{Top}/B}(\Sigma_f p,q)
+ \cong\Hom_{\mathbf{Top}/A}(p,f^*q),\qquad \Sigma_f\dashv f^*.
+\]
+单位在 $p$ 处为 $e\mapsto(p(e),e)$，余单位在 $q$ 处为 $(a,y)\mapsto y$。两次取回原映射所用的正是这两支箭头。
+
+特别地，取 $A$ 为单点空间，令 $f$ 选定 $b\in B$，则 $f^*q$ 可识别为纤维 $q^{-1}(b)$。于是从一个恒映到 $b$ 的空间到 $Y$ 的底空间相容映射，正好是到该纤维的连续映射。
+
+\unitpage{14\quad 原像函子的两侧}
+把幂集 $\mathcal P(A)$ 按包含关系看成偏序范畴。每两个对象之间的态射集或空或只有一个元素。因此单调映射 $L:P\to Q$ 与 $R:Q\to P$ 满足 $L\dashv R$，恰好意味着
+\[
+ L(x)\le y\quad\Longleftrightarrow\quad x\le R(y).
+\]
+对应一旦存在就自动自然。把 $y=L(x)$ 或 $x=R(y)$ 代入，便得到单位 $x\le RL(x)$ 与余单位 $LR(y)\le y$。
+
+\subt{一条纤维上，有一个还是每一个}
+给定集合映射 $f:A\to B$。对 $S\subseteq A$ 定义
+\[
+ \exists_f(S)=\{b:f^{-1}(\{b\})\cap S\ne\varnothing\},\qquad
+ \forall_f(S)=\{b:f^{-1}(\{b\})\subseteq S\}.
+\]
+前者就是直接像 $f(S)$。对任意 $T\subseteq B$，把包含关系逐个元素展开，得到
+\[
+\begin{aligned}
+ \exists_f(S)\subseteq T&\iff S\subseteq f^{-1}(T),\\
+ f^{-1}(T)\subseteq S&\iff T\subseteq\forall_f(S).
+\end{aligned}
+\]
+因此 $\exists_f\dashv f^{-1}\dashv\forall_f$。第一组的单位是 $S\subseteq f^{-1}(f(S))$，第二组的余单位是 $f^{-1}(\forall_f(S))\subseteq S$。前者把与 $S$ 相交的纤维全部补齐，后者只保留完全包含在 $S$ 里的纤维。
+
+\subt{空纤维也要计算}
+取 $A=\{1,2,3\}$、$B=\{a,b,c\}$，令 $1,2$ 映到 $a$，$3$ 映到 $b$。取 $S=\{1,3\}$，则
+\[
+ \exists_f(S)=\{a,b\},\qquad \forall_f(S)=\{b,c\}.
+\]
+点 $c$ 的纤维为空，因此它满足全称条件，却不满足存在条件。再分别取原像得到 $\{1,2,3\}$ 与 $\{3\}$，正好从两侧夹住 $S$。
+
+在幂集范畴中，积是交，余积是并。原像既是左伴随又是右伴随，故保持任意并与任意交，包括空并和空交。这样，熟悉的集合恒等式也成为第 13 页保持定理的直接推论。
+\end{document}
