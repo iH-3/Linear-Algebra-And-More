@@ -1,0 +1,550 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第十讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}第十讲　预层、层与层化}
+\fancyhead[R]{\small\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第十讲\quad 预层、层与层化}
+
+在实直线上取开区间 $U_n=(-n,n)$，其中 $n=1,2,\ldots$。给每个区间一个有界连续函数 $f_n(x)=x$。任意两个函数在重叠部分取值相同。能否找到一个有界连续函数 $f:\mathbb R\to\mathbb R$，使 $f|_{U_n}=f_n$ 对每个 $n$ 都成立？
+
+每个点都落在某个 $U_n$ 中，所以这些等式迫使 $f(x)=x$。它连续，却不有界。若只看两个开集，情况却完全不同。两个有界函数能粘合时，取两个上界中较大的一个，便得到粘合后函数的上界。
+
+\subt{把问题放在所有开集上}
+对每个开集 $U\subseteq\mathbb R$，分别记
+\[
+ \B(U)=\{\text{$U$ 上的有界连续实函数}\},\qquad
+ \C(U)=\{\text{$U$ 上的连续实函数}\}.
+\]
+两者都有自然的限制映射。对 $\B$，只检查有限覆盖会漏掉开篇的反例。对 $\C$，任意开覆盖上的相容函数都能唯一粘合。
+
+然而在每个点附近，$\B$ 与 $\C$ 能提供的函数完全一样。若 $g$ 在 $x$ 连续，只要把定义域缩到 $|g(y)-g(x)|<1$ 的开邻域，它就有界。于是我们有了一个具体目标，能否只用 $\B$ 和它的限制映射，恢复 $\C$？
+
+\subt{本讲的两条线索}
+第 2 至 8 页从限制和粘合出发，用芽构造层化，证明它的泛性质并回答上面的问题。第 9 至 11 页给出几何模型和开覆盖构造。后半讲讨论如何检验层态射、计算正合列、沿连续映射搬运层，最后在仿射谱上构造模所对应的层。
+
+以下 $X$ 是任意拓扑空间，开覆盖允许无限多片，也允许用空族覆盖空集。前半讲先处理集合值预层，随后再加上群、环和模结构。
+
+\unitpage{1\quad 预层把限制写成函子}
+记 $\OO(X)$ 为开集按包含关系构成的范畴。若 $V\subseteq U$，就有唯一一支箭头 $V\to U$。一个集合值预层是反变函子
+\[
+ \F:\OO(X)\op\longrightarrow\Set .
+\]
+元素 $s\in\F(U)$ 称为 $U$ 上的截面，也写 $\Gamma(U,\F)=\F(U)$。包含关系诱导限制 $\rho^U_V:\F(U)\to\F(V)$，其值简记为 $s|_V$。函子公理恰好是
+\[
+ s|_U=s,\qquad (s|_V)|_W=s|_W\quad(W\subseteq V\subseteq U).
+\]
+不要求截面是某种函数。即使截面确实是函数，预层公理也没有要求小开集上的函数能够延拓到大开集。
+
+\subt{预层之间的映射}
+预层态射 $\phi:\F\to\G$ 是自然变换。下面的方块对每个 $V\subseteq U$ 交换
+\[
+\begin{tikzcd}[column sep=large]
+ \F(U)\arrow[r,"\phi_U"]\arrow[d,swap,"\rho^U_V"]&
+ \G(U)\arrow[d,"\rho^U_V"]\\
+ \F(V)\arrow[r,swap,"\phi_V"]&\G(V).
+\end{tikzcd}
+\qquad
+ \phi_U(s)|_V=\phi_V(s|_V).
+\]
+例如在实直线上，光滑函数取导数给出光滑函数预层的自态射，因为在开子集上求导只用到该开子集中的值。相反，把有界区间上的有界连续函数减去它在该区间上的平均值，通常不与限制相容。例如 $f(t)=t$ 在 $(0,2)$ 与 $(0,1)$ 上的平均值分别为 $1$ 与 $1/2$。
+
+\subt{开集本身给出的预层}
+给定开集 $U$，令 $h_U(V)=\Hom_{\OO(X)}(V,U)$。当 $V\subseteq U$ 时这是单点集，否则是空集。第三讲的米田引理给出
+\[
+ \Hom_{\PSh(X)}(h_U,\F)\cong\F(U),
+\]
+其中 $\PSh(X)=[\OO(X)\op,\Set]$。具体地，$s\in\F(U)$ 决定在每个 $V\subseteq U$ 上选取 $s|_V$。以后可用这个预层把对截面的判断改写成对箭头的判断。
+
+\unitpage{2\quad 层条件中的存在性与唯一性}
+给定开覆盖 $U=\bigcup_{i\in I}U_i$。若 $s_i\in\F(U_i)$ 满足
+\[
+ s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j}\qquad(i,j\in I),
+\]
+就称 $(s_i)_i$ 为相容族。若 $s\in\F(U)$ 满足 $s|_{U_i}=s_i$，称它为这族截面的粘合。
+
+\key{定义}对每个开集的每个开覆盖，若相容族至多有一个粘合，称 $\F$ 为分离预层。若每个相容族恰有一个粘合，称 $\F$ 为层。层之间的态射就是预层态射，故层范畴 $\Sh(X)$ 是 $\PSh(X)$ 的满子范畴。
+
+\subt{等化子形式}
+记 $U_{ij}=U_i\cap U_j$。第四讲给出的图表为
+\[
+ \F(U)\xrightarrow{r}\prod_i\F(U_i)
+ \ \rightrightarrows\ \prod_{i,j}\F(U_{ij}).
+\]
+两支平行箭头在 $(i,j)$ 处分别取 $s_i|_{U_{ij}}$ 和 $s_j|_{U_{ij}}$。分离性只要求 $r$ 单射，层条件还要求它的像恰是两支箭头取值相等的部分。这就是等化子的泛性质。
+
+取空族覆盖空集，空族只有一种相容数据，故层必须满足 $\F(\varnothing)$ 恰有一个元素。阿贝尔群值层在空集上的取值就是零群。这一约定使不相交开集上的截面自动相容。
+
+\subt{两个基本验证}
+连续映射 $U\to Y$ 组成层。相容性使逐点定义的粘合良定义，而任意开集 $W\subseteq Y$ 的原像是各片上原像之并，所以粘合连续。唯一性来自各片覆盖了 $U$。
+
+上一页的 $h_V$ 也是层。开覆盖 $(U_i)$ 上有一族局部截面恰好表示所有 $U_i\subseteq V$，这等价于 $U\subseteq V$，而此时全局截面唯一。因此对任意层 $\F$，仍有 $\Hom_{\Sh(X)}(h_V,\F)\cong\F(V)$。
+
+\unitpage{3\quad 两种不同的粘合障碍}
+开篇的有界连续函数预层分离，因为两个函数在覆盖的每一片上相同就处处相同。它缺少某些相容族的粘合。这里再看一个即使只有两片也会出现的例子。
+
+\subt{常值与局部常值}
+固定集合 $S$，令 $P_S(U)=S$ 对每个非空开集成立，令 $P_S(\varnothing)=\{*\}$。非空开集之间的限制为恒等，限制到空集的映射唯一。这是把空集取值调整过的常值预层。
+
+令 $U=U_1\amalg U_2$，其中两片都是非空开集。取 $a\ne b$ 属于 $S$，分别作为两片的截面。它们在空交集上自动相容，却不能用一个常值粘合。把取值条件改为局部常值就可以。记
+\[
+ \underline S(U)=\{f:U\to S:\text{每个点附近 }f\text{ 都恒定}\}.
+\]
+这就是到离散空间 $S$ 的连续映射层。局部常值函数在每个连通分支上恒定。若分支不是开集，给每个分支任意指定一个值却未必局部常值。
+
+\subt{局部相同，整体却被记录了两次}
+取两点离散空间 $X=\{a,b\}$。令 $Q(X)=\{0,1\}$，每个真开子集上的取值都为单点集，所有限制由此确定。两个不同的全局截面限制到 $\{a\}$ 和 $\{b\}$ 后完全一样。所以 $Q$ 不分离。
+
+若 $\phi:Q\to\G$ 且 $\G$ 是层，那么 $\phi_X(0)$ 与 $\phi_X(1)$ 在上述两片上的限制相同，分离性迫使它们相等。任何映到层的态射都必须作出这个识别。
+
+\subt{层化需要同时做两件事}
+第一类例子中，要让局部可表示的截面能够粘合。第二类例子中，要把局部无法区别的截面认作同一个。要把两件事放在一个构造中，先把每个点附近能够保留的数据写清楚。
+
+\unitpage{4\quad 芽、茎与局部相等}
+固定 $x\in X$，考虑所有二元组 $(U,s)$，其中 $U$ 是 $x$ 的开邻域，$s\in\F(U)$。规定
+\[
+ (U,s)\sim(V,t)
+ \iff \exists\,W\text{ 开},\quad x\in W\subseteq U\cap V,\quad s|_W=t|_W.
+\]
+取两个见证邻域的交即可验证传递性。等价类 $s_x$ 称为 $s$ 在 $x$ 处的芽，所有芽组成的集合 $\F_x$ 称为 $\F$ 在 $x$ 处的茎。按邻域从大到小取限制，这就是第四讲的有向余极限
+\[
+ \F_x=\varinjlim_{U\ni x}\F(U).
+\]
+若 $\phi:\F\to\G$ 是态射，定义 $\phi_x(s_x)=(\phi_U(s))_x$。限制方块的交换性保证它与代表无关。固定 $x$ 取茎因而是函子。
+
+\subt{芽保留了比点值更多的信息}
+在实直线上，$f(t)=t$ 与零函数在原点的值都为零，却不在原点的任何邻域上一致。因此两者的芽不同。甚至光滑函数的全部导数值也可能不能决定芽。令 $g(t)=e^{-1/t^2}$ 对 $t\ne0$ 成立，令 $g(0)=0$。每次求导只引入 $1/t$ 的多项式因子，指数衰减快于每个幂次，故各阶导数在零点都为零，但 $g_0$ 仍非零芽。
+
+\subt{用所有芽检测分离性}
+对开集 $U$，有映射
+\[
+ \theta_U:\F(U)\longrightarrow\prod_{x\in U}\F_x,\qquad
+ s\longmapsto(s_x)_{x\in U}.
+\]
+两个截面处处同芽，当且仅当它们在某个开覆盖上逐片相等。正向只需为每个点选一个见证邻域，反向由芽的定义。因此 $\F$ 分离当且仅当所有 $\theta_U$ 都单射。
+
+即使 $\F$ 已经是层，$\theta_U$ 通常也不满。例如在连续实函数层中，给有理点指定常值 $1$ 的芽，给无理点指定常值 $0$ 的芽，这族芽不能来自任何连续函数。
+
+\unitpage{5\quad 从局部可表示的芽族构造层化}
+给定任意预层 $\F$。对每个开集 $U$，从 $\prod_{x\in U}\F_x$ 中选取满足下列条件的族 $\sigma=(\sigma_x)_{x\in U}$。对每个 $x\in U$，存在开邻域 $x\in V\subseteq U$ 和一支截面 $s\in\F(V)$，使
+\[
+ \sigma_y=s_y\qquad\text{对所有 }y\in V.
+\]
+记这些族组成的集合为 $(\shf\F)(U)$。关键是同一个 $s$ 要在整片 $V$ 上同时表示指定的芽。只要求在中心点 $x$ 处表示，就不会增加任何条件。
+
+\subt{第一步，验证它是层}
+限制只要丢掉开子集以外的分量，局部可表示性自动保留。设 $U=\bigcup_i U_i$ 且给定相容的 $\sigma^{(i)}\in(\shf\F)(U_i)$。令 $\sigma_x=\sigma_x^{(i)}$，其中任选含 $x$ 的 $U_i$。相容性保证定义与选择无关。在 $U_i$ 中找出的局部代表仍是 $U$ 中的局部代表，故 $\sigma\in(\shf\F)(U)$。各分量已经确定，粘合唯一。
+
+原预层有典范态射 $\eta_\F:\F\to\shf\F$，在 $U$ 上将 $s$ 送到 $(s_x)_{x\in U}$。它与限制相容。由定义，层化后的每个截面都局部来自这个态射。
+
+\subt{第二步，验证它不改变茎}
+在 $x$ 处，定义 $\lambda_x:(\shf\F)_x\to\F_x$，把由芽族 $\sigma$ 表示的芽送到该族在 $x$ 处的分量 $\sigma_x$。两个代表在某邻域相等，则它们在 $x$ 的分量相等，所以映射良定义。
+
+显然 $\lambda_x(\eta_\F)_x=\id_{\F_x}$。反过来，若 $\sigma$ 在 $x$ 附近由 $s$ 表示，则 $\sigma$ 和 $\eta_\F(s)$ 在那里相等，因而在层化预层的茎中给出同一个芽。故
+\[
+ (\eta_\F)_x:\F_x\xrightarrow{\ \sim\ }(\shf\F)_x.
+\]
+这里特意区分了芽族的一个分量和整个芽族在某点的芽。上面的双射正是它们之间的联系。
+
+\unitpage{6\quad 层化的泛性质与伴随}
+设 $\G$ 是层，$\phi:\F\to\G$ 是预层态射。我们要证明下图中的虚线存在且唯一，其中把层也看成预层
+\[
+\begin{tikzcd}[column sep=huge]
+ \F\arrow[r,"\eta_\F"]\arrow[dr,swap,"\phi"]&
+ \shf\F\arrow[d,dashed,"\bar\phi"]\\
+ &\G.
+\end{tikzcd}
+\]
+
+\subt{从局部代表造出像}
+任取 $\sigma\in(\shf\F)(U)$。由定义存在开覆盖 $(U_i)$ 与 $s_i\in\F(U_i)$，使 $\sigma|_{U_i}=\eta_\F(s_i)$。准备把 $\phi(s_i)$ 粘合起来。这里有一个必须检查的细节，$s_i,s_j$ 在交集上只保证处处同芽，原预层未必分离。
+
+对于交集中的每一点，缩小邻域后 $s_i,s_j$ 的限制相等，故 $\phi(s_i),\phi(s_j)$ 在同一邻域上相等。因为 $\G$ 分离，它们在整个交集上相等。现在用 $\G$ 的粘合性得到唯一的 $\bar\phi_U(\sigma)$。
+
+换一组代表，在两组覆盖的两两交集上重复上述论证，便知两次所得的截面相等。将构造限制到任意开子集，相当于先限制覆盖和代表再粘合，故 $\bar\phi$ 是态射。对 $\sigma=\eta_\F(s)$ 可直接用单片覆盖，因而 $\bar\phi\eta_\F=\phi$。任何满足此式的态射在各个 $U_i$ 上都必须取值 $\phi(s_i)$，所以唯一。
+
+\subt{把构造整理成函子}
+对预层态射 $u:\F\to\HH$，将 $\eta_\HH u$ 唯一延拓，得到 $\shf u:\shf\F\to\shf\HH$。唯一性保证保持恒等与复合，也保证下列双射对两个变量自然
+\[
+ \Hom_{\Sh(X)}(\shf\F,\G)\cong\Hom_{\PSh(X)}(\F,\iota\G),
+\]
+其中 $\iota$ 是包含函子。因此 $\shf\dashv\iota$。包含全忠实，故由第五讲知余单位 $\shf\iota\G\to\G$ 是同构。已经是层的对象再作层化不会改变。
+
+\unitpage{7\quad 层化的三个计算实例}
+\subt{有界连续函数}
+开篇的包含 $\B\to\C$ 诱导 $\shf\B\to\C$。若 $f\in\C(U)$，在每个 $x\in U$ 附近取一个使 $f$ 有界的开邻域 $V_x$。各 $f|_{V_x}$ 产生的芽族在交集上一致，故决定 $\shf\B$ 的一个截面。换邻域不影响任何芽。这个构造与原来的延拓互逆，所以
+\[
+ \shf\B\cong\C.
+\]
+特别地，$\eta_\B$ 在实直线的全局截面上是单射，但不是满射。层化增加了 $x\mapsto x$ 这样的截面，所有茎却都保持不变。
+
+\subt{常值预层}
+第 4 页的 $P_S$ 在每个点的茎都是 $S$。一族芽就是函数 $U\to S$。能够局部由同一支 $P_S$ 的截面表示，恰好说这个函数局部常值。故
+\[
+ \shf P_S\cong\underline S.
+\]
+取 $X=\{0\}\cup\{1/n:n\ge1\}$，带实直线的子空间拓扑。各连通分支都是单点。一个 $S$ 值函数在此空间上局部常值，恰好要求从某项起 $f(1/n)=f(0)$。因此若 $S$ 至少有两个元素，就不能把常值层的全局截面简单写成每个连通分支任取一个值。
+
+\subt{两个无法局部区分的截面}
+第 4 页两点离散空间上的 $Q$ 在每个点的茎都是单点集，故 $\shf Q$ 在每个开集上也只有一个截面。$\eta_Q$ 在全局截面上将两个元素合成一个。与第一个例子相比，这次变化发生在单射性上。
+
+综合起来，$\eta_\F$ 逐开集单射等价于 $\F$ 分离。若它还逐开集满射，则 $\F$ 同构于一个层，因而本身就是层。一个态射在所有茎上双射，并不足以保证它在预层范畴中可逆。
+
+\unitpage{8\quad 把所有茎放进一个拓扑空间}
+将各点的茎作不交并，保留每个芽的基点，得到
+\[
+ E(\F)=\coprod_{x\in X}\F_x,\qquad
+ \pi:E(\F)\to X,\quad (x,\xi)\mapsto x.
+\]
+为简便将 $(x,s_x)$ 写成 $s_x$。每个 $s\in\F(U)$ 都给出集合映射 $\widehat s:U\to E(\F)$，$x\mapsto s_x$。我们想让这些映射成为投影的局部逆。
+
+\subt{用截面的像作拓扑基}
+对所有开集 $U$ 和截面 $s\in\F(U)$，取
+\[
+ [s,U]=\{s_x:x\in U\}.
+\]
+每个芽都有代表，故这些集合覆盖全空间。若一个芽同时属于 $[s,U]$ 与 $[t,V]$，在它的基点 $x$ 附近有开集 $W\subseteq U\cap V$ 使 $s|_W=t|_W$，于是该芽属于包含在两者交集内的 $[s|_W,W]$。因此上述集合确实构成拓扑基。
+
+投影 $\pi$ 连续，因为 $\pi^{-1}(V)$ 与 $[s,U]$ 的交是 $[s|_{U\cap V},U\cap V]$。它也开，因为每个基本开集的像都是开集。限制 $\pi:[s,U]\to U$ 还是双射，故为同胚，其逆就是 $\widehat s$。这种每个源点附近都成为同胚的映射称为局部同胚。$E(\F)$ 称为预层的平展空间。
+
+\subt{连续截面就是局部可表示的芽族}
+若 $\sigma:U\to E(\F)$ 满足 $\pi\sigma=\id_U$，它在集合意义下选定了每个点上方的一个芽。若 $\sigma$ 连续，任取含 $\sigma(x)$ 的基本开集 $[s,V]$，则 $\sigma^{-1}([s,V])$ 是 $x$ 的邻域，其上 $\sigma$ 必等于 $\widehat s$ 的限制。
+
+反过来，局部等于某个 $\widehat s$ 的截面连续。因此第 6 页构造的层化可写成
+\[
+ (\shf\F)(U)\cong\{\sigma:U\to E(\F)\text{ 连续}:\pi\sigma=\id_U\}.
+\]
+
+\unitpage{9\quad 层与局部同胚之间的等价}
+固定底空间 $X$，记 $\mathbf{Et}(X)$ 为局部同胚 $p:E\to X$ 构成的范畴。态射是底空间上的连续映射，即 $h:E\to E'$ 满足 $p'h=p$。不要求总空间豪斯多夫，也不要求每个纤维非空。
+
+\subt{从局部同胚得到层}
+令 $\mathcal S_p(U)$ 是 $p$ 在 $U$ 上的连续截面集。相容的连续映射可以粘合，且等式 $p\sigma=\id$ 可局部验证，故 $\mathcal S_p$ 是层。态射 $h$ 通过后复合将 $\sigma$ 送到 $h\sigma$。
+
+对于层态射 $\phi:\F\to\G$，逐茎作用得到 $E(\phi):E(\F)\to E(\G)$。在基本开集 $[s,U]$ 上，它是 $\widehat{\phi_U(s)}\circ\pi$，所以连续。由此有两个方向的函子
+\[
+ \Sh(X)\ \underset{\mathcal S}{\overset{E}{\rightleftarrows}}\
+ \mathbf{Et}(X).
+\]
+上一页说明 $\mathcal S_{E(\F)}\cong\shf\F\cong\F$，这里把平展空间和它的投影用同一记号表示。
+
+\subt{为什么能找回原来的总空间}
+定义 $e:E(\mathcal S_p)\to E$，$\sigma_x\mapsto\sigma(x)$。每个 $y\in E$ 附近可取开集 $W$ 使 $p|_W$ 同胚到开集 $V$，它的逆截面在 $p(y)$ 处取值 $y$，所以 $e$ 满射。
+
+若两个截面在 $x$ 处有同一取值 $y$，由连续性可同时缩小定义域，使两者都落在 $W$ 内。此时它们都等于 $(p|_W)^{-1}$ 的限制，故同芽。这证明 $e$ 单射。上述逆截面给出的基本开集经 $e$ 同胚到 $W$，且这些基本开集覆盖全部芽，所以 $e$ 是同胚。
+
+两种识别都与态射相容，因为后复合与在某点取值可交换。因此 $\Sh(X)\simeq\mathbf{Et}(X)$。对常值层 $\underline S$，相应的总空间就是 $X\times S$，其中 $S$ 带离散拓扑。
+
+\unitpage{10\quad 用开覆盖直接构造层化}
+不先取茎，也可以将相容族本身当作新截面。对开集 $U$，考虑它的所有开覆盖及其上的 $\F$ 相容族。若两族拉到某个共同加细后逐片相同，就视为等价。记等价类集合为 $\F^+(U)$。
+
+\subt{等价关系和限制}
+开覆盖 $(V_j)$ 加细 $(U_i)$ 是指每个 $V_j$ 都包含在某一 $U_i$ 内。从大块限制到小块时，所选 $i$ 不影响结果，因为同族截面在交上相等。两覆盖总有由两两交集组成的共同加细。再把两次见证等价的覆盖取交，就能验证传递性。与开子集取交给出限制，单片覆盖给出 $\F\to\F^+$。
+
+\subt{第一次操作保证分离}
+将代表族 $(s_i)$ 送到逐点定义的芽族 $x\mapsto(s_i)_x$，其中 $x\in U_i$。相容性与加细保证这给出自然映射
+\[
+ \F^+(U)\longrightarrow(\shf\F)(U).
+\]
+若两族给出相同芽族，每个点都能选到两个代表同时有定义且限制相等的小邻域。这些邻域构成共同加细，故映射单射。于是 $\F^+$ 作为层的子预层必分离。
+
+若 $\F$ 本身分离，则上式也满射。任一局部可表示的芽族都有一组局部代表。它们在交集上处处同芽，故由分离性在交集上相等，已经是一组相容族。因此分离预层只需一次操作便得到层化。
+
+\subt{第二次操作补足粘合}
+每个 $\F^+$ 截面在其代表覆盖上都来自 $\F$，而两个 $\F$ 截面的像在某邻域相等，意味着它们在该邻域的一个覆盖上逐片相等。由此 $\F_x\to(\F^+)_x$ 满且单，且在这个识别下两者给出的局部可表示芽族完全一样。于是
+\[
+ (\F^+)^+\cong\shf(\F^+)\cong\shf\F.
+\]
+这说明了经典的两次加号构造。第一次并不要求原预层分离，第二次使用的正是第一次已经取得的分离性。
+
+\unitpage{11\quad 如何在茎上判断一支层态射}
+设 $\phi:\F\to\G$ 是集合值层的态射。先区分两种条件。逐开集满射要求每支截面都有定义在同一开集上的原像。局部满射只要求每个 $t\in\G(U)$ 在 $U$ 的某个开覆盖上逐片有原像。
+
+\subt{单态射与局部满射}
+$\phi$ 是单态射当且仅当 $\phi_U$ 对所有 $U$ 单射。正向可用第 3 页的 $h_U$ 测试，反向逐分量消去即可。这又等价于所有 $\phi_x$ 单射。若逐开集单射，两个像芽相等时缩小邻域即可得到原芽相等。若逐茎单射，两个截面像相同则处处同芽，再用分离性。
+
+局部满射等价于所有 $\phi_x$ 满射。由局部原像立即得到芽的原像。反过来，对 $t_x$ 先取原像芽和代表 $s$，再缩小邻域使 $\phi(s)$ 与 $t$ 的限制真正相等。各点的邻域就给出了所需覆盖。
+
+\subt{为什么层的满态射恰好局部满射}
+若 $\phi$ 局部满，两个从 $\G$ 出发的态射在与 $\phi$ 复合后相同，则对每个 $t$，在有局部原像的各片上它们的值相同，由分离性可得整体相同。故 $\phi$ 满。
+
+为证反向，固定点 $x$ 和集合 $S$，定义摩天楼层
+\[
+ (i_{x*}S)(U)=
+ \begin{cases}S,&x\in U,\\\{*\},&x\notin U.\end{cases}
+\]
+含 $x$ 的开集之间限制为恒等。覆盖中含 $x$ 的各片必须选择相同的值，故这是层。自然有
+\[
+ \Hom_{\Sh(X)}(\G,i_{x*}S)\cong\Hom_{\Set}(\G_x,S),
+\]
+因为在含 $x$ 的开集上给出与限制相容的映射，恰好就是给芽赋值。因此 $\phi$ 满时，$\phi_x$ 也可在集合范畴中右消去，故为满射。
+
+若各 $\phi_x$ 都双射，局部原像由单射性在交集上相等，因而唯一粘合。于是 $\phi$ 是同构。反向显然。这是层的逐茎同构判据。
+
+\unitpage{12\quad 层化保持什么运算}
+\subt{从茎上识别层化}
+若 $\psi:\F\to\G$ 是从预层到层的态射，且每个 $\psi_x$ 都双射，则由泛性质得到 $\bar\psi:\shf\F\to\G$。因 $\eta_\F$ 也在每个茎上双射，$\bar\psi$ 逐茎双射，故为同构。这给出验证一份具体构造是层化的简便办法。
+
+\subt{层的极限与余极限}
+一族层的积可以逐开集计算，因为每个坐标都能唯一粘合。两支层态射的等化子也逐开集计算，因为两个像相等可局部检验。由第四讲的构造，层的所有小极限都可在预层中逐开集取出。
+
+给定小图表 $(\F_j)$，先在预层中取余极限 $P$，再作层化。对每个层 $\G$，由伴随与余极限的泛性质，
+\[
+ \Hom_{\Sh(X)}(\shf P,\G)
+ \cong\Hom_{\PSh(X)}(P,\iota\G)
+ \cong\varprojlim_j\Hom_{\Sh(X)}(\F_j,\G).
+\]
+最后的极限沿图表的反方向取。因此 $\shf P$ 才是层范畴中的余极限。
+
+\subt{层化还保持有限极限}
+取茎与有限积相容。给定有限多个芽，可以把它们的代表限制到一个共同邻域。同样，有限多个芽相等的条件也能在一个共同邻域上同时见证。对等化子，若一支截面的两个像同芽，缩小一次邻域即可使它成为等化子中的截面。因此取茎保持有限极限。
+
+若 $D$ 是预层的有限图表，比较箭头
+\[
+ \shf(\lim D)\longrightarrow\lim(\shf D)
+\]
+在每个茎上都是双射，因为层化不改茎，而两边的极限都可逐开集计算。由第 12 页的判据，该箭头是同构。这个性质叫层化的左正合性。
+
+取共同邻域时有限性很重要。例如在实直线上令 $f_n(t)=\max(0,|t|-1/n)$。每个 $f_n$ 在原点的芽都是零，但作为可数个连续函数层之积的一支截面，$(f_n)_n$ 在原点的芽非零，因为任何原点邻域里都有某个 $f_n$ 不恒为零。这说明取茎一般不保持无穷积。
+
+\unitpage{13\quad 阿贝尔群值层的核、余核与正合性}
+若每个 $\F(U)$ 是阿贝尔群且限制都是同态，称 $\F$ 为阿贝尔群值预层。加法可在共同邻域上定义到芽，再逐点定义到局部可表示的芽族。两个局部代表的和仍是局部代表，故层化保留群结构。环与固定环上的模也同理。
+
+\subt{核直接取，余核需要层化}
+设 $\phi:\F\to\G$ 为阿贝尔群值层态射。其核在 $U$ 上是 $\ker\phi_U$。对余核，先令 $Q(U)=\G(U)/\phi_U(\F(U))$。任何消去 $\phi$ 的层态射都唯一经过预层 $Q$ 分解，再由层化泛性质唯一经过 $\shf Q$ 分解。故
+\[
+ \coker_{\Sh}(\phi)=\shf Q,\qquad
+ (\ker\phi)_x\cong\ker\phi_x,\qquad
+ (\coker\phi)_x\cong\coker\phi_x.
+\]
+最后一式也可直接看出。每个商截面的芽都有局部代表，而代表在商中给出零芽，恰好是它在某邻域上属于原映射的像。
+
+\subt{逐茎检验正合性}
+层态射逐项相加，有限双积逐开集计算。上述公式保证余像到像的典范箭头在每个茎上都是阿贝尔群的第一同构定理映射，因而为同构。由第六讲的定义，阿贝尔群值层组成阿贝尔范畴。对相邻两支箭头，有
+\[
+ \F\longrightarrow\G\longrightarrow\HH
+ \text{ 在 }\G\text{ 处正合}
+ \iff
+ \F_x\longrightarrow\G_x\longrightarrow\HH_x
+ \text{ 对所有 }x\text{ 在中间正合}.
+\]
+事实上，复合是否为零可逐茎检验，像到核的比较箭头是否可逆也可逐茎检验。相同论证还说明阿贝尔群值预层的层化是正合函子。
+
+因此层的像在 $U$ 上由那些局部落在 $\phi$ 的像中的截面组成。它们在各片上选出的原像不必能粘合，这正是下一页的例子。
+
+\unitpage{14\quad 层的余核为零，预层的商却非零}
+在圆周 $X=S^1$ 上，令 $\mathcal R(U)$ 为连续实函数的加法群，$\T(U)$ 为连续圆周值函数的乘法群。考虑第六讲的指数映射
+\[
+ E_U:\mathcal R(U)\to\T(U),\qquad f\longmapsto e^{2\pi i f}.
+\]
+其核为局部常值整数函数层 $\underline{\Z}$。对每个 $g\in\T(U)$ 与 $x\in U$，取含 $g(x)$ 的一段小开弧，在其上连续选取辐角。拉回这支辐角并除以 $2\pi$，就在 $x$ 的某邻域上给出 $g$ 的原像。因此每个 $E_x$ 都满射。
+
+\subt{一个被层化消去的截面}
+先在预层中取商 $Q(U)=\T(U)/E_U(\mathcal R(U))$。在 $X$ 上取 $g(z)=z$。若存在 $f$ 使 $E_X(f)=g$，则连续函数
+\[
+ t\longmapsto f(e^{2\pi it})-t,\qquad 0\le t\le1
+\]
+只取整数值，故为常数。但两个端点的值相差一，矛盾。所以 $[g]\ne0$ 于 $Q(X)$。另一方面，它在每段小开弧上的限制都是零。事实上每个 $Q_x$ 都为零，故 $\shf Q=0$。
+
+\subt{同一个障碍在上同调中出现}
+以上计算证明了层的短正合列
+\[
+ 0\to\underline{\Z}\to\mathcal R\xrightarrow{E}\T\to0.
+\]
+由第七讲的长正合列，$\T(X)\to H^1(X,\underline{\Z})$ 的核恰为 $E_X(\mathcal R(X))$。因此得到单射
+\[
+ Q(X)\lhook\joinrel\longrightarrow H^1(X,\underline{\Z}).
+\]
+层化把局部为零的商截面识别为零。全局截面的商群则保留了能否统一选择辐角的信息。这两种运算的先后顺序解释了为什么 $\Gamma(X,\coker E)=0$，而 $\coker(\Gamma(X,E))$ 却非零。
+
+\unitpage{15\quad 连续映射的正像与逆像}
+给定连续映射 $f:X\to Y$。要把 $X$ 上的层送到 $Y$ 上，每个开集 $V\subseteq Y$ 都给出开集 $f^{-1}(V)$。因此可令
+\[
+ (f_*\F)(V)=\F(f^{-1}(V)).
+\]
+限制沿开集原像定义。因原像保持并与交，$V$ 的开覆盖拉回后仍是覆盖，且重叠部分相应拉回，故 $f_*\F$ 是层，称为正像层，也称直像层。
+
+\subt{反方向为何多出一次层化}
+给定 $Y$ 上的层 $\G$ 与开集 $U\subseteq X$，$f(U)$ 一般不是开集。先考虑所有包含 $f(U)$ 的开集 $V\subseteq Y$，按从大到小的方向限制，令
+\[
+ P_f\G(U)=\varinjlim_{V\supseteq f(U)}\G(V).
+\]
+元素可用 $(V,t)$ 表示。两个代表相等，恰好是它们在某个仍含 $f(U)$ 的共同开邻域上相等。若 $U'\subseteq U$，原来的代表也能用于 $U'$，这便给出限制。定义逆像层为
+\[
+ f^{-1}\G=\shf(P_f\G).
+\]
+同一记号 $f^{-1}$ 对开集表示集合原像，对层表示这里的函子，可从输入区分。
+
+\subt{从一个点拉回常值数据}
+设 $Y=\{*\}$，$\G$ 在单点上取值为集合 $S$。若 $U\ne\varnothing$，唯一包含 $f(U)$ 的开集是 $Y$，故 $P_f\G(U)=S$。在空集上则取单点集。于是 $P_f\G$ 正是第 4 页的常值预层，而
+\[
+ f^{-1}\G\cong\underline S.
+\]
+当 $X$ 有两个不相交的非空开集且 $S$ 至少含两个元素时，直接取上述余极限得到的预层不能粘合这两片上不同的常值。这个例子说明定义中的层化有实际作用。
+
+\unitpage{16\quad 逆像与正像的伴随}
+给定 $Y$ 上的层 $\G$ 和 $X$ 上的层 $\F$，有自然双射
+\[
+ \Hom_{\Sh(X)}(f^{-1}\G,\F)
+ \cong\Hom_{\Sh(Y)}(\G,f_*\F).
+\]
+所以 $f^{-1}\dashv f_*$。由层化泛性质，左边等于从 $P_f\G$ 到 $\F$ 的预层态射集。只需在这个层化前的表达式上构造双射。
+
+\subt{在代表上写出两次转置}
+给定 $\alpha:\G\to f_*\F$，对 $f(U)\subseteq V$ 及 $t\in\G(V)$，定义
+\[
+ \beta_U([V,t])=\alpha_V(t)|_U,\qquad
+ \alpha_V(t)\in\F(f^{-1}(V)).
+\]
+若两个代表在较小邻域上相同，限制到 $U$ 后便给出同一个值。反过来由 $\beta:P_f\G\to\F$ 定义
+\[
+ \alpha_V(t)=\beta_{f^{-1}(V)}([V,t]).
+\]
+这两个公式都与限制相容。先从 $\alpha$ 出发再返回时，最后一次限制是恒等。先从 $\beta$ 出发再返回时，使用 $\beta$ 对 $U\subseteq f^{-1}(V)$ 的自然性就取回原来的值。公式还与两侧的层态射相容，故双射自然。
+
+\subt{逆像的茎}
+第 6 页说明层化不改变茎，因此可用 $P_f\G$ 计算。对 $x\in X$，将由 $(V,t)$ 代表的芽送到 $t_{f(x)}$，得到
+\[
+ (f^{-1}\G)_x\cong\G_{f(x)}.
+\]
+每个 $f(x)$ 处的芽都能用 $V$ 上的截面表示，取 $U=f^{-1}(V)$ 便得原像。若两芽在 $f(x)$ 附近相等，把见证邻域拉回再与两者原来的定义域取交，它们在 $x$ 处也同芽。由逐茎判据，阿贝尔群值层的逆像函子正合。
+
+特别地，点的包含 $i_x:\{x\}\to X$ 给出 $i_x^{-1}\F=\F_x$，而 $i_{x*}$ 给出第 12 页的摩天楼层。若 $j:U\hookrightarrow X$ 是开子集的包含，$j^{-1}\F$ 就是通常的限制层。
+
+\unitpage{17\quad 只在拓扑基上给出数据}
+设 $\mathfrak B$ 为 $X$ 的拓扑基。为简化记号，假定它包含空集且对二元交封闭。若仅对 $B\in\mathfrak B$ 给定截面集 $P(B)$ 和满足函子公理的限制，并且对每个基开集及它的每个基开覆盖都满足唯一粘合，则这些数据也能确定整个层。
+
+\subt{从基开集走向任意开集}
+对任意开集 $U$，令 $\F(U)$ 为下面所有相容族的集合
+\[
+ (s_B)_{B\in\mathfrak B,\,B\subseteq U},\qquad
+ s_B\in P(B),\qquad s_B|_{B'}=s_{B'}\quad(B'\subseteq B).
+\]
+限制就是忘掉不再需要的分量。若 $U$ 本身为基开集，全族由 $s_U$ 唯一确定，故 $\F(U)\cong P(U)$。
+
+给定覆盖 $U=\bigcup_i U_i$ 上的相容族。为求其中一个分量 $s_B$，用所有落在某个 $B\cap U_i$ 内的基开集覆盖 $B$。每片都已给出截面，若它同时落在两片 $U_i$ 中，相容性保证取值一样。在两小片的交上也相同，故能唯一粘合成 $s_B$。对 $B'\subseteq B$，把小片再与 $B'$ 取交，由唯一性可知 $s_B|_{B'}=s_{B'}$。
+
+这样构造出整个 $U$ 上的族，且每个分量都被唯一决定，故 $\F$ 是层。任意延拓层都能从它在所有基开集上的限制唯一粘合回原截面，所以这个延拓在保持原数据的唯一同构意义下确定。
+
+\subt{茎也只需用基开集计算}
+每个点的开邻域都包含一个仍含该点的基开集。任意芽都可在这样的开集上表示，两个代表相等也可在基开集上见证，故
+\[
+ \F_x\cong\varinjlim_{x\in B\in\mathfrak B}P(B).
+\]
+下面取环的素谱为 $X$。在这个例子里，基开集上的限制映射有具体的代数公式，可以用分母运算证明粘合。
+
+\unitpage{18\quad 仿射谱上的基本开集与局部化}
+设 $R$ 为交换幺环，$M$ 为 $R$ 模。令 $X=\Sp R$ 为素理想的集合，Zariski 拓扑的基本开集为
+\[
+ D(f)=\{\mathfrak p:f\notin\mathfrak p\},\qquad f\in R.
+\]
+有 $D(1)=X$、$D(0)=\varnothing$、$D(f)\cap D(g)=D(fg)$。设 $R_f$、$M_f$ 表示将 $f$ 的幂作为分母的局部化。目标是在 $D(f)$ 上指定模 $M_f$。
+
+\subt{如何沿包含关系限制}
+这里用到交换代数的基本事实，理想的根等于包含它的全部素理想的交。因此 $D(g)\subseteq D(f)$ 意味着 $g\in\sqrt{(f)}$，即 $g^n=af$ 对某个 $n\ge1$ 和 $a\in R$ 成立。于是 $f$ 在 $R_g$ 中可逆，逆为 $a/g^n$，所以有典范限制
+\[
+ M_f\longrightarrow M_g,\qquad
+ \frac{m}{f^r}\longmapsto\frac{a^r m}{g^{nr}}.
+\]
+由局部化的泛性质，该映射与 $a,n$ 的选择无关，并且限制的复合满足函子律。若 $D(f)=D(g)$，两个方向的限制互逆，故可用这些典范同构识别不同的表示。
+
+\subt{把覆盖问题化到整个谱}
+利用 $\Sp R_f\cong D(f)$，对 $D(f)$ 的基本开覆盖可在环 $A=R_f$ 与模 $N=M_f$ 上处理。这个同胚由素理想的延拓与收缩给出，$R_f$ 的素理想恰对应于不含 $f$ 的素理想。$D(f)\cap D(g)$ 对应于 $A$ 中 $g/1$ 的基本开集，限制后的模为 $(M_f)_{g/1}\cong M_{fg}$。
+
+若 $\Sp A=\bigcup_iD(a_i)$，则 $(a_i:i\in I)=A$。否则该理想包含于某个极大理想，而这个点不在覆盖中。因此 $1$ 是有限多个 $a_i$ 的线性组合，覆盖有有限子覆盖。对任意正整数 $r$，$D(a_i^r)=D(a_i)$，故同一结论对这些幂也成立。这将提供粘合所需的系数。
+
+\unitpage{19\quad 用分母计算完成粘合}
+设 $\Sp A=\bigcup_{i=1}^sD(a_i)$，$N$ 为 $A$ 模。给定 $u_i\in N_{a_i}$，假设任意两支在 $N_{a_i a_j}$ 中相同。证明存在唯一的 $u\in N$ 限制为这些 $u_i$。若 $A$ 是零环，则 $N=0$，空覆盖也满足结论。
+
+\subt{唯一性}
+若 $v\in N$ 在所有 $N_{a_i}$ 中为零，按局部化的零元判据，对每个 $i$ 有某个幂消去 $v$。取公共正整数 $r$ 使 $a_i^rv=0$。上一页给出 $\sum_i b_i a_i^r=1$，故 $v=\sum_i b_i a_i^rv=0$。这个论证也说明，无限覆盖时只需先在有限子覆盖上粘合，再用唯一性在其余各片上验证所得截面。
+
+\subt{存在性}
+取公共分母次数 $n$，写 $u_i=m_i/a_i^n$。固定 $i,j$。在 $N_{a_j}$ 中，$m_i-a_i^nu_j$ 进一步局部化到 $a_i$ 后为零，故有 $a_i$ 的某个幂消去它。因指标对有限，可取同一正整数 $r$，使
+\[
+ a_i^rm_i=a_i^{n+r}u_j\quad\text{在 }N_{a_j}\text{ 中，对所有 }i,j\text{ 成立}.
+\]
+取 $\sum_i c_i a_i^{n+r}=1$，令 $u=\sum_i c_i a_i^rm_i\in N$。在 $N_{a_j}$ 中代入上式便得 $u=u_j$。这里没有直接消去分母，因而也适用于含零因子的环。
+
+\subt{局部化模组成的层}
+由第 18 页的延拓，得到层 $\widetilde M$，满足
+\[
+ \widetilde M(D(f))\cong M_f,\qquad
+ \Gamma(X,\widetilde M)\cong M,\qquad
+ \widetilde M_{\mathfrak p}\cong M_{\mathfrak p}.
+\]
+最后一式因为分母 $s\notin\mathfrak p$ 的分式可在 $D(s)$ 上表示，两分式在 $M_{\mathfrak p}$ 中相等也可通过再乘一个不在 $\mathfrak p$ 中的因子见证。取 $M=R$ 得结构层 $\OO_X$。局部化的模作用与限制相容，故一般的 $\widetilde M$ 自然是 $\OO_X$ 模层。
+\end{document}
