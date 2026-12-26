@@ -1,0 +1,583 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第二十一讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第二十一讲　层上同调、六函子形式与 Verdier 对偶}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\RH}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\dtens}{\otimes^{\mathbf L}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\hcat}{\operatorname{h}}
+\newcommand{\Hoc}{\operatorname{Ho}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Ner}{\mathrm N}
+\newcommand{\Spaces}{\mathcal S}
+\newcommand{\Specat}{\mathbf{Sp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\susp}{\Sigma^\infty}
+\newcommand{\loops}{\Omega^\infty}
+\newcommand{\MSp}{\operatorname{map}}
+\newcommand{\HZ}{H\mathbb Z}
+\newcommand{\dtensor}{\otimes^{\mathbf L}}
+\newcommand{\Fs}{\mathbf{Fin}_*}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Mods}{\mathbf{Mod}}
+\newcommand{\CAlg}{\mathbf{CAlg}}
+\newcommand{\En}[1]{\mathbb E_{#1}}
+\newcommand{\HF}{H\mathbb F_2}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\sAlg}{\mathbf{sCAlg}_k}
+\newcommand{\dSpec}{\operatorname{Spec}^{\mathrm{der}}}
+\newcommand{\sSpec}{\operatorname{Spec}^{\mathrm{sp}}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\virdim}{\operatorname{vdim}}
+\newcommand{\Aff}{\mathbf{dAff}_k}
+\newcommand{\Ps}{\mathcal P}
+
+\newcommand{\Cech}{\check{\mathrm C}}
+\newcommand{\AutG}{\operatorname{Aut}}
+\newcommand{\cosk}{\operatorname{cosk}}
+
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\RG}{\mathbf R\Gamma}
+\newcommand{\Rp}{\mathbf R}
+\newcommand{\Rint}{\mathbf R\mathcal{H}om}
+\newcommand{\Verd}{\mathbb D}
+\newcommand{\ori}{\operatorname{or}}
+\newcommand{\Dbc}{\mathbf D^b_{\mathrm c}}
+\newcommand{\Db}{\mathbf D^b}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第二十一讲\quad 层上同调、六函子形式与 Verdier 对偶}
+
+在实直线上，一个局部常值函数只要在一点非零，就处处非零。它的支撑是整条直线，因而不紧。若 $k$ 是域，$k_{\R}$ 是常值层，便有
+\[
+ \Gamma(\R,k_{\R})=k,\qquad \Gamma_c(\R,k_{\R})=0 .
+\]
+这条直线是可缩的，但紧支撑条件已经让零次计算发生了变化。那个消失的 $k$ 还能在哪里找到？
+
+\subt{把两个端点补回来}
+将 $\R$ 认作开区间 $(0,1)$，把它放进 $[0,1]$。在闭区间上给出一个常数，就在两个端点得到同一个值。反过来，两个指定的端点值能否延拓为常数，恰好由它们的差决定。于是出现一个两项复形
+\[
+ k\xrightarrow{\ \Delta\ } k\oplus k,\qquad c\longmapsto(c,c).
+\]
+它的核为零，余核为 $k$。我们将证明，若左项放在零次，这个复形计算的正是 $\R$ 上常值层的紧支撑上同调。最后还会看到，一次的这个 $k$ 与普通零次上同调之间有自然的对偶配对。
+
+\subt{本讲的工作范围}
+采用经典拓扑上的域系数层。为在同一范围内使用有限性、换底和双对偶定理，六函子部分取欧氏空间中局部闭的半代数集及连续半代数映射，使用通常拓扑。可构造层指沿某个有限半代数分层局部常值且茎有限维的层。记 $\Dbc(X;k)$ 为上同调层可构造的有界导出范畴。
+
+复形采用上同调次数，$H^i(K[m])=H^{i+m}(K)$。因此 $k[-1]$ 的非零上同调在一次。先在全部 $k$ 向量空间层中取导出函子，再讨论可构造对象。层上张量均在常值系数层 $k_X$ 上进行。
+
+\unitpage{1\quad 局部能解，整体为何未必能解}
+层的短正合列 $0\to\F'\to\F\to\F''\to0$ 给出左正合列
+\[
+ 0\to\Gamma(X,\F')\to\Gamma(X,\F)\to\Gamma(X,\F'').
+\]
+最后一支映射未必满射。对 $s\in\Gamma(X,\F'')$，可在覆盖 $U_i$ 上选提升 $t_i$。交集上 $t_j-t_i$ 唯一来自 $\F'$ 的截面 $c_{ij}$。三重交上有
+\[
+ c_{ij}+c_{jk}=c_{ik}.
+\]
+若把 $t_i$ 改为 $t_i+b_i$，其中 $b_i$ 来自 $\F'$，则 $c_{ij}$ 改变 $b_j-b_i$。可以消去全部差值，恰好意味着局部提升能修正为一个整体提升。
+
+\subt{从整体截面到导出整体截面}
+$k$ 向量空间层范畴有足够多的内射对象。取内射分解 $\F\to I^\bullet$，定义
+\[
+ \RG(X,\F)=\Gamma(X,I^\bullet),\qquad
+ H^q(X,\F)=H^q\RG(X,\F).
+\]
+比较分解的定理保证结果在导出范畴中与选择无关。对有界复形 $K$ 同样可取有下界的内射复形来计算，所得群也称超上同调。不要把单个上同调层 $\HH^q(K)$ 与整体的 $H^q(X,K)$ 混同。
+
+由短正合列诱导的长正合列含有
+\[
+ \Gamma(X,\F)\to\Gamma(X,\F'')
+ \xrightarrow{\delta}H^1(X,\F')\to H^1(X,\F).
+\]
+正合性说明 $\delta(s)=0$ 当且仅当 $s$ 有整体提升。上面的差值族给出这个类的覆盖表示，符号按 $t_j-t_i$ 的约定。
+
+\subt{和上一讲的联系}
+$\Gamma(X,\F)\cong\Hom(k_X,\F)$，对应把层态射作用到常截面 $1$。导出后得到 $H^q(X,\F)\cong\Ext^q_X(k_X,\F)$。第二十讲用分类空间描述的上同调，在这里可以用内射分解和长正合列计算。
+
+\unitpage{2\quad 什么时候可以直接用开覆盖计算}
+对有限开覆盖 $\mathfrak U=\{U_i\}$，给指标排序，记 $U_{i_0\ldots i_p}$ 为相应交集。取交错 $\check{\mathrm C}$ech 复形
+\[
+ \check C^p(\mathfrak U,\F)=
+ \prod_{i_0<\cdots<i_p}\Gamma(U_{i_0\ldots i_p},\F),
+ \qquad
+ (dc)_{i_0\ldots i_{p+1}}
+ =\sum_{a=0}^{p+1}(-1)^a c_{i_0\ldots\widehat i_a\ldots i_{p+1}}|.
+\]
+末尾竖线表示限制到共同交集。每一对删去的指标按相反次序出现两遍，符号相反，故 $d^2=0$。
+
+\subt{无环覆盖判据}
+若所有非空有限交都满足 $H^q(U_{i_0\ldots i_p},\F)=0$ 对 $q>0$ 成立，就称这个覆盖对 $\F$ 无环。此时上述复形的上同调与 $H^*(X,\F)$ 自然同构。
+
+证明时取内射分解并作双复形 $\check C^p(\mathfrak U,I^q)$。按横向先算，每个内射层都是松弛层，其增广 $\check{\mathrm C}$ech 复形正合，于是总复形计算 $\Gamma(X,I^\bullet)$ 的上同调。按纵向先算，内射层限制到开集仍为内射层，因为开嵌入的零延拓是正合的左伴随。纵向上同调便是各个交集上的层上同调。无环条件使它们只剩 $q=0$ 行，得到结论。横向有界，故这里的两种过滤都收敛。
+
+\subt{两个开集的情况}
+即使没有无环条件，若 $X=U\cup V$，仍有区别三角
+\[
+ \RG(X,K)\to\RG(U,K)\oplus\RG(V,K)
+ \xrightarrow{r_V-r_U}\RG(U\cap V,K)\to\RG(X,K)[1].
+\]
+对内射分解逐次使用松弛性，差映射满射，核由层条件给出，故得到此三角。若只把开集上的零次截面代进去，就可能漏掉开集自身的高次上同调。
+
+\unitpage{3\quad 圆周上的局部系统}
+取有限维 $k$ 向量空间 $V$ 及可逆线性映射 $T:V\to V$。沿圆周绕行一周的平行移动为 $T$ 的局部系统记为 $\Lcal_T$。可以在第二十讲的两条开弧 $U,V'$ 上分别取常值层，重叠的两个分支上用恒等和 $T$ 识别局部坐标。这里用 $V'$ 记第二条开弧以免与纤维混淆。
+
+开弧和重叠的各个分支都可缩，局部系统在其上平凡。由局部可缩仿紧空间上常值层上同调与奇异上同调的比较定理，这个覆盖无环。选定坐标后得到
+\[
+ V\oplus V\xrightarrow{d}V\oplus V,\qquad
+ d(a,b)=(b-a,b-Ta).
+\]
+
+\subt{消去一对变量}
+在源中改用 $(a,c)$，其中 $c=b-a$。在目标中把第二分量减去第一分量。此时微分变成 $(a,c)\mapsto(c,(1-T)a)$。恒等映射 $c\mapsto c$ 对应可缩直和项，故
+\[
+ \RG(S^1,\Lcal_T)\simeq[\,V\xrightarrow{1-T}V\,]
+ \quad\text{在次数 }0,1 .
+\]
+因此零次上同调为不动向量 $\ker(1-T)$，一次上同调为余不变量 $V/(1-T)V$，其余各次消失。
+
+\subt{相同的局部维数，不同的整体结果}
+若 $T=1$，两次上同调都是 $V$。若 $T=-1$ 且 $k$ 的特征不为二，则 $1-T$ 可逆，两次上同调都为零。若 $V=k^2$ 且
+\[
+ T=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+\]
+则不动向量由第一个基向量张成，余不变量由第二个基向量的类张成。两者维数相同，却有不同的自然描述。后面将看到，正确的对偶配对还要把系数局部系统换成它的对偶。
+
+\unitpage{4\quad 紧支撑把端点条件放进复形}
+对局部紧 Hausdorff 空间 $X$ 上的层 $\F$，截面 $s$ 的支撑是芽 $s_x$ 非零的点组成的闭集。取支撑紧的整体截面得到左正合函子 $\Gamma_c$。记其右导出函子为 $\RG_c$，并置 $H_c^q(X,K)=H^q\RG_c(X,K)$。
+
+\subt{零延拓}
+若 $j:U\hookrightarrow X$ 是开嵌入，$j_!\F$ 在开集 $W$ 上由 $W\cap U$ 中的截面组成，要求其支撑在 $W$ 中仍闭。这等价于每个 $W\setminus U$ 中的点都有邻域使截面在其中消失。于是 $j_!\F$ 在 $U$ 内的茎不变，在补集上为零，由逐茎判据可知 $j_!$ 正合。
+
+若 $X$ 紧，便有 $\Gamma_c(U,\F)=\Gamma(X,j_!\F)$。导出后仍有
+\[
+ \RG_c(U,K)\simeq\RG(X,j_!K).
+\]
+这是带固有支撑推前的复合公式在紧化上的特例，也可用紧支撑无环的软层分解证明。
+
+\subt{开区间的计算}
+取 $X=[0,1]$，$U=(0,1)$，补集 $Z=\{0,1\}$ 的嵌入为 $i$。逐茎检查给出短正合列
+\[
+ 0\to j_!k_U\to k_X\to i_*k_Z\to0 .
+\]
+闭区间和两个端点的常值层都没有正次上同调。应用导出整体截面，得到
+\[
+ \RG_c(U,k_U)\simeq[\,k\xrightarrow{\Delta}k^2\,]\simeq k[-1].\tag{1}
+\]
+这里最后一个同构用端点差 $(a,b)\mapsto b-a$ 给出。交换两端点，这个同构就改变符号。因而选定方向以后才有这样一个指定的生成元。相反，$\RG(U,k_U)\simeq k[0]$。两者的次数差在高维流形上将变为空间的维数。
+
+\unitpage{5\quad 六个运算与三对伴随}
+给定 $f:X\to Y$，记 $K,L\in\Dbc(X;k)$，$G\in\Dbc(Y;k)$。以下采用开篇的空间与系数约定。六函子定理保证这些运算在此范围内有定义并保持有界可构造性。我们将用它们的泛性质推导具体公式。
+
+\subt{第一对\quad 逆像与推前}
+$f^*=f^{-1}$ 是向量空间层的逆像，由 $(f^*\G)_x=\G_{f(x)}$ 知它正合。普通推前在开集 $V\subseteq Y$ 上取 $(f_*\F)(V)=\F(f^{-1}V)$。导出伴随为
+\[
+ \Hom_X(f^*G,K)\cong\Hom_Y(G,\Rp f_*K).
+\]
+这里 $\Hom_X$ 表示导出范畴中的态射集合。沿 $p_X:X\to *$ 推前，便得到 $\Rp p_{X*}K=\RG(X,K)$。
+
+\subt{第二对\quad 带固有支撑的推前与例外逆像}
+$\Rp f_!$ 从 $X$ 到 $Y$，要求截面的支撑相对于目标固有。它有右伴随 $f^!$，称为例外逆像。伴随写成
+\[
+ \Hom_Y(\Rp f_!K,G)\cong\Hom_X(K,f^!G).
+\]
+特别地，$\Rp p_{X!}K=\RG_c(X,K)$。此时 $p_X^!k$ 将给出 $X$ 的对偶化复形。$f^!$ 的存在是一个定理，不能靠把普通逆像限制到某类截面来定义。
+
+\subt{第三对\quad 张量积与内部 Hom}
+这两个运算都在同一个空间上。固定 $L$ 后有
+\[
+ \Hom_X(K\dtens L,F)\cong\Hom_X(K,\Rint_X(L,F)).
+\]
+这里 $F$ 也是 $X$ 上的复形。内部 Hom 的结果仍是 $X$ 上的复形。对它取导出整体截面才得到向量空间复形。六个运算中，前两对沿空间映射移动对象，第三对则在每个空间上提供系数运算。
+
+\unitpage{6\quad 固有支撑与纤维上的上同调}
+在本讲的空间范围内，连续映射为固有，指每个紧集的逆像都紧。定义
+\[
+ (f_!\F)(V)=\{s\in\F(f^{-1}V)\mid
+ f|_{\supp s}:\supp s\to V\text{ 固有}\}.
+\]
+这里支撑在 $f^{-1}V$ 内取。若 $f$ 固有，闭子集上的限制仍固有，于是 $f_!=f_*$，导出后也相同。若 $f$ 是开嵌入，支撑在 $V$ 中闭就给出第 5 页的零延拓。
+
+例如对投影 $Y\times\R\to Y$，闭子集 $Y\times[-1,1]$ 在底上固有，即使 $Y$ 本身不紧。仅要求每根纤维上的支撑紧还不够。双曲线 $ty=1$ 到 $t$ 轴的投影每根纤维至多一个点，但 $[0,1]$ 的逆像不紧。
+
+\subt{带固有支撑的换底}
+设下图为笛卡尔方块：
+\[
+ \begin{tikzcd}
+ X'\arrow[r,"g'"]\arrow[d,"f'"']&X\arrow[d,"f"]\\
+ Y'\arrow[r,"g"']&Y .
+ \end{tikzcd}
+\]
+引用换底定理，有 $g^*\Rp f_!K\simeq\Rp f'_!{g'}^*K$。令 $Y'$ 为点 $y$，便得到计算公式
+\[
+ (\Rp f_!K)_y\simeq\RG_c(f^{-1}(y),K|_{f^{-1}(y)}).
+\]
+若 $f$ 固有，可把两边的紧支撑限制去掉，这就是固有换底定理。
+
+\subt{普通推前的边界现象}
+取 $j:(0,\infty)\hookrightarrow\R$。原点纤维为空，故 $(j_!k)_0=0$。然而任意充分小的开区间 $(-a,a)$ 与正半轴相交为 $(0,a)$，其常值层的截面为 $k$，故 $(j_*k)_0=k$。这说明普通推前在边界处仍会读到邻近开集的资料，纤维为空并不足以推出其茎为零。
+
+\unitpage{7\quad 投影公式怎样搬运系数}
+域上向量空间的张量积正合，而层的张量积可逐茎计算。故本讲中有界复形的导出张量积可以用普通总张量复形计算，保留 $\mathbf L$ 记号是为了标明运算所处的层次。
+
+\subt{投影公式}
+对 $K\in\Dbc(X;k)$ 和 $G\in\Dbc(Y;k)$，有自然同构
+\[
+ (\Rp f_!K)\dtens G\simeq\Rp f_!(K\dtens f^*G).
+ \tag{2}
+\]
+为看清它的内容，固定 $y\in Y$，记 $X_y=f^{-1}(y)$。由换底定理，比较映射在该点的茎为
+\[
+ \RG_c(X_y,K|_{X_y})\dtens_k G_y
+ \longrightarrow
+ \RG_c(X_y,K|_{X_y}\dtens_k G_y).
+\]
+右边把 $G_y$ 看作纤维上的常复形。因 $G_y$ 是有界有限维复形，在导出范畴中可由有限个 $k$ 的平移和直和表示。对 $k$ 本身比较是恒等，且两边都保持有限直和与平移，所以每个茎上都是同构。
+
+\subt{应用到投影}
+取 $p:Y\times\R\to Y$，先在点上计算 $\RG_c(\R,k)=k[-1]$，再沿 $Y\to *$ 换底，得到 $\Rp p_!k_{Y\times\R}\simeq k_Y[-1]$。代入式 (2)，即有
+\[
+ \Rp p_!p^*G\simeq G[-1].
+\]
+若改用普通推前，常值层在可缩纤维上给出零次的 $k$。例如对 $G=k_Y$，在可缩开邻域基上计算得到 $\Rp p_*k_{Y\times\R}\simeq k_Y$。
+
+\subt{复合的约定}
+对 $X\xrightarrow fY\xrightarrow g Z$，有 $\Rp(gf)_!\simeq\Rp g_!\Rp f_!$。取右伴随即得 $(gf)^!\simeq f^!g^!$。同理普通逆像的复合与普通导出推前的复合也分别按逆向、顺向排列。
+
+\unitpage{8\quad 开闭分解给出的两条正合三角}
+设 $j:U\hookrightarrow X$ 为开嵌入，$i:Z=X\setminus U\hookrightarrow X$ 为闭嵌入。闭嵌入固有且推前正合，所以 $\Rp i_!=\Rp i_*=i_*$。开嵌入满足 $j^!=j^*$，因为 $j_!$ 的右伴随就是限制。
+
+\subt{先取开集上的部分}
+对普通层 $\F$，逐茎可见
+\[
+ 0\longrightarrow j_!j^*\F\longrightarrow\F
+ \longrightarrow i_*i^*\F\longrightarrow0
+\]
+正合。在 $U$ 上第一支非零映射为恒等，在 $Z$ 上第二支为恒等。对复形逐项应用，得到第一条三角
+\[
+ j_!j^*K\longrightarrow K\longrightarrow i_*i^*K
+ \longrightarrow(j_!j^*K)[1].
+ \tag{3}
+\]
+取紧支撑整体截面，便得到 $U,X,Z$ 的紧支撑上同调长正合列。第 5 页的区间计算正是这个做法。
+
+\subt{先取支撑在闭集中的部分}
+对普通层取子层 $\underline{\Gamma}_Z\F$，其在 $W$ 上的截面是限制到 $W\setminus Z$ 为零的截面。它等于 $\F\to j_*j^*\F$ 的核。若 $\F$ 为内射层，则松弛性保证该箭头满射。对内射分解逐项应用，得到第二条三角
+\[
+ i_*i^!K\longrightarrow K\longrightarrow\Rp j_*j^*K
+ \longrightarrow(i_*i^!K)[1].
+ \tag{4}
+\]
+其中 $\Rp\underline{\Gamma}_Z K\simeq i_*i^!K$，因为从任何 $i_*L$ 到 $K$ 的映射都经支撑在 $Z$ 的部分分解，导出后由伴随刻画。
+
+两条三角把闭集上的两个不同问题分开了。$i^*K$ 读取限制，$i^!K$ 读取支撑条件。下一页在一个点上计算这个差别。
+
+\unitpage{9\quad 茎与余茎的局部计算}
+令 $i_x:\{x\}\hookrightarrow X$。记 $K_x=i_x^*K$ 为茎，$i_x^!K$ 为余茎（costalk）。取任意开邻域 $W$，由例外逆像的复合律与开限制公式，余茎可以在 $W$ 内计算。把式 (4) 用于 $W$ 中的闭点 $x$ 并取整体截面，得到
+\[
+ i_x^!K\longrightarrow\RG(W,K)
+ \longrightarrow\RG(W\setminus\{x\},K)
+ \longrightarrow(i_x^!K)[1].
+\]
+所以余茎计算带支撑于 $x$ 的局部上同调。对常值层，它对应相对上同调 $H^*(W,W\setminus\{x\};k)$。
+
+\subt{直线内部的点}
+令 $W=(-1,1)$，$x=0$，取 $K=k_W$。限制映射是 $k\to k^2$ 的对角映射。故 $i_0^!k_W\simeq k[-1]$，而 $i_0^*k_W=k[0]$。余茎的一次类表示穿孔邻域左右两侧可以分别指定的常数之差。
+
+\subt{半直线的端点}
+令 $X=[0,\infty)$，$W=[0,1)$。这时 $W$ 与 $W\setminus\{0\}$ 都非空且可缩，限制为 $k\to k$ 的恒等。因此 $i_0^!k_X=0$，尽管 $i_0^*k_X=k$。带边界流形的端点与内点可以由余茎区分。
+
+\subt{三条边相接的顶点}
+将三条半直线的原点粘成一点 $v$，取一个小星形邻域。删去 $v$ 后有三个可缩分支，所以
+\[
+ H^1(i_v^!k_X)=k^3/k(1,1,1),\qquad
+ H^q(i_v^!k_X)=0\quad(q\ne1).
+\]
+在边的内点，一次局部上同调只有一维。顶点处多出的一维将直接反映在对偶化复形的茎上。
+
+\unitpage{10\quad 对偶化复形从伴随产生}
+令 $p_X:X\to *$。由第二对伴随，取
+\[
+ \omega_X=p_X^!k,\qquad
+ \Verd_X K=\Rint_X(K,\omega_X).
+\]
+前者称为对偶化复形，后者称为 $K$ 的 Verdier 对偶。内部导出 Hom 是层复形。整体导出 Hom 则是向量空间复形，由下式给出：
+\[
+ \RH_X(K,L)=\RG(X,\Rint_X(K,L)).
+\]
+对向量空间复形记 $V^\vee=\RH_k(V,k)$。
+
+\subt{整体对偶公式}
+带固有支撑推前与例外逆像的导出伴随给出
+\[
+ \begin{aligned}
+ \RG(X,\Verd_X K)
+ &\simeq\RH_X(K,p_X^!k)\\
+ &\simeq\RH_k(\Rp p_{X!}K,k)
+ =\RG_c(X,K)^\vee .
+ \end{aligned}
+ \tag{5}
+\]
+由于域上线性对偶正合，复形对偶使次数变号。因此
+\[
+ H^q(X,\Verd_XK)\cong H_c^{-q}(X,K)^\vee .
+\]
+这是带系数复形的 Verdier 对偶公式。要将右边写成普通上同调的对偶，需要另行处理支撑条件。
+
+\subt{同一个公式也决定局部行为}
+对开嵌入 $j:U\to X$，$j^*\omega_X=j^!\omega_X\simeq p_U^!k=\omega_U$。内部 Hom 可限制到开集，所以
+\[
+ \RG(U,(\Verd_X K)|_U)\simeq\RG_c(U,K|_U)^\vee .
+\]
+当 $K=k_X$ 时，左边就是 $\RG(U,\omega_X)$。因此 $\omega_X$ 记录各开集上的紧支撑上同调的对偶。若 $V\subset U$，紧支撑截面从 $V$ 零延拓到 $U$，对偶后恰好给出从 $U$ 到 $V$ 的限制，这也解释了映射方向。
+
+\unitpage{11\quad 为什么对偶会交换两种推前}
+给定 $f:X\to Y$ 与 $K\in\Dbc(X;k)$。我们先证明
+\[
+ \Verd_Y\Rp f_!K\simeq\Rp f_*\Verd_X K.
+ \tag{6}
+\]
+对任意测试复形 $G\in\Dbc(Y;k)$，依次用张量与内部 Hom 的伴随、投影公式和另外两对伴随，有
+\[
+ \begin{aligned}
+ \Hom_Y(G,\Verd_Y\Rp f_!K)
+ &\cong\Hom_Y(G\dtens\Rp f_!K,\omega_Y)\\
+ &\cong\Hom_Y(\Rp f_!(f^*G\dtens K),\omega_Y)\\
+ &\cong\Hom_X(f^*G\dtens K,f^!\omega_Y)\\
+ &\cong\Hom_X(f^*G,\Verd_X K)\\
+ &\cong\Hom_Y(G,\Rp f_*\Verd_X K).
+ \end{aligned}
+\]
+第四步用到 $p_X=p_Yf$ 带来的 $f^!\omega_Y\simeq\omega_X$。这些同构关于 $G$ 自然，故米田引理给出式 (6)。
+
+\subt{双对偶定理}
+这里引用有界可构造复形的 Verdier 双对偶定理。在开篇的空间和系数范围内，$\Verd_X K$ 仍有界可构造，求值给出的 $K\to\Verd_X\Verd_XK$ 为同构。有限性不能任意删去。即使 $X$ 只有一点，无限维向量空间到代数双对偶的典范映射也可能不满。
+
+将式 (6) 中 $K$ 换成 $\Verd_XK$ 再取对偶，得到另一条交换公式。再对这些同构取伴随，就得到
+\[
+ \begin{aligned}
+ \Verd_Y\Rp f_*&\simeq\Rp f_!\Verd_X,&
+ \Verd_X f^*&\simeq f^!\Verd_Y,\\
+ \Verd_Y\Rp f_!&\simeq\Rp f_*\Verd_X,&
+ \Verd_X f^!&\simeq f^*\Verd_Y .
+ \end{aligned}
+\]
+例如对开嵌入，第一列交换零延拓与导出普通推前。对闭嵌入，第二列交换限制与带支撑的限制。
+
+\unitpage{12\quad 在一个点上检验 Verdier 对偶}
+将上页公式应用于 $i_x:\{x\}\hookrightarrow X$。一点空间上的对偶化复形就是 $k$，故
+\[
+ i_x^*\Verd_XK\simeq(i_x^!K)^\vee,\qquad
+ i_x^!\Verd_XK\simeq(i_x^*K)^\vee .
+ \tag{7}
+\]
+对偶层的茎由原复形的余茎决定。直接把每个茎取线性对偶，一般得不到 Verdier 对偶。
+
+\subt{三叉图上的对偶化复形}
+第 10 页的三叉图在顶点 $v$ 处有 $i_v^!k_X\simeq(k^3/k(1,1,1))[-1]$。由 $\Verd_Xk_X=\omega_X$ 得到
+\[
+ H^{-1}((\omega_X)_v)\cong
+ \{(a_1,a_2,a_3)\in k^3\mid a_1+a_2+a_3=0\}.
+\]
+这是对角子空间的零化子，维数为二。在每条边的内点，相同次数的茎只有一维。即使整个三叉图可缩，$\omega_X$ 也不可能是一条局部常值秩一层的平移。
+
+\subt{一点支撑的层}
+令 $i:\{0\}\to\R$，$\delta_0=i_*k$。因 $i$ 固有，式 (6) 给出
+\[
+ \Verd_{\R}\delta_0\simeq i_*\Verd_{\{0\}}k=\delta_0 .
+\]
+也可直接计算。原点处 $i^!\delta_0=k$，因为删去原点后层为零，其他点的余茎都为零。用式 (7) 得到相同结果。
+
+这说明即使底空间是一维流形，对偶结果的次数仍取决于系数层。常值层的对偶将落在负一次，而一点支撑的层仍在零次。用底空间维数作统一平移时，需要额外的局部常值条件。
+
+\unitpage{13\quad 流形上的对偶化复形与定向层}
+设 $M$ 为本讲范围内的无边界 $n$ 维流形。在 $x$ 附近取一个开球 $B$，由第 10 页的相对上同调描述，
+\[
+ H^q(i_x^!k_M)\cong H^q(B,B\setminus\{x\};k)
+ \cong\begin{cases}k,&q=n,\\0,&q\ne n.\end{cases}
+\]
+对 $n>0$，这由穿孔球缩到 $S^{n-1}$ 及相对长正合列得到，零维时可直接计算。式 (7) 表明 $\omega_M$ 只有 $-n$ 次上同调层可能非零。
+
+\subt{为什么还要保留定向}
+在开球图上，紧支撑最高次上同调由局部定向指定生成元。由第 11 页的局部公式，$\HH^{-n}(\omega_M)$ 在球内可用对偶生成元平凡化。换坐标时，保向变换给出 $+1$，反向变换给出 $-1$。所以这条秩一局部系统正是定向层 $\ori_M$，它的茎也可写为 $H_n(M,M\setminus\{x\};k)$。于是
+\[
+ \omega_M\simeq\ori_M[n].
+\]
+选定 $k$ 定向就是指定 $\ori_M\cong k_M$。特征二时符号差别自然消失。一般非定向流形上不能省略这条局部系统。
+
+\subt{Poincaré 对偶}
+对有限秩局部系统 $\Lcal$，记其对偶局部系统为 $\Lcal^\vee$。局部有限自由性给出 $\Verd_M\Lcal\simeq(\Lcal^\vee\otimes\ori_M)[n]$。把它代入式 (5)，得到
+\[
+ H_c^q(M,\Lcal)^\vee\cong
+ H^{n-q}(M,\Lcal^\vee\otimes\ori_M).
+\]
+在有限性假设下这是完美配对。若 $M$ 紧，则紧支撑限制自动满足。若 $M$ 还定向且系数为常值层，就恢复熟悉的互补次数对偶。对 $\R$ 取 $q=1$，所得正是 $H_c^1(\R;k)^\vee\cong H^0(\R;k)$。
+
+\subt{投影的例外逆像}
+设 $Y$ 为无边界流形，$G$ 为其上的有限秩局部系统。取投影 $p:Y\times\R^n\to Y$。由 $p^!G\simeq\Verd_{Y\times\R^n}p^*\Verd_Y G$，选定 $\R^n$ 的标准定向后得 $p^!G\simeq p^*G[n]$。两次对偶使 $Y$ 的定向因子抵消，只剩纤维方向的平移。
+
+\unitpage{14\quad 迹映射与圆周上的配对}
+伴随 $\Rp p_{M!}\dashv p_M^!$ 的余单位在 $k$ 处给出
+\[
+ \operatorname{tr}_M:\RG_c(M,\omega_M)\longrightarrow k .
+\]
+对无边界 $n$ 维流形取零次上同调，得到 $H_c^n(M,\ori_M)\to k$。选定定向后，这就是最高次紧支撑上同调上的积分。一般的对偶配对由杯积、系数求值和迹映射依次给出：
+\[
+ \begin{aligned}
+ H_c^q(M,\Lcal)\otimes H^{n-q}(M,\Lcal^\vee\otimes\ori_M)
+ &\longrightarrow H_c^n(M,\ori_M)\\
+ &\xrightarrow{\operatorname{tr}_M} k .
+ \end{aligned}
+\]
+第一项具有紧支撑，故乘积仍有紧支撑。导出伴随把这个求值配对转成式 (5) 的同构。
+
+\subt{圆周上的不变量与余不变量}
+固定圆周方向，让 $\Lcal_T$ 的单值变换为 $T$。为使求值 $\lambda(v)$ 在绕行一周后保持不变，对偶局部系统的单值变换必须为 $T^\vee_{\rm mon}(\lambda)=\lambda\circ T^{-1}$。因此第 4 页的计算给出
+\[
+ H^0(S^1,\Lcal_T^\vee)
+ =\{\lambda\in V^\vee\mid \lambda\circ T=\lambda\}.
+\]
+这样的 $\lambda$ 恰好消去 $(1-T)V$，于是有完美配对
+\[
+ V/(1-T)V\ \times\ H^0(S^1,\Lcal_T^\vee)
+ \longrightarrow k,\qquad ([v],\lambda)\longmapsto\lambda(v).
+\]
+在选取与方向一致的重叠次序后，这正是 $H^1$ 与对偶系数 $H^0$ 的配对。交换方向，迹改变符号。
+
+对第 4 页的二阶上三角矩阵，$(1-T)V$ 由 $e_1$ 张成，余不变量的基为 $[e_2]$，对偶系数的不变截面由 $e_2^\vee$ 张成。两者求值得 $1$，这比单独比较两个上同调群的维数多给出了配对本身。
+
+\unitpage{15\quad 边界怎样改变对偶}
+设 $X=[0,1]$，$U=(0,1)$，$j:U\hookrightarrow X$，取从左向右的方向。内点处 $\omega_X$ 的茎为 $k[1]$。两个端点处，第 10 页的半直线计算给出 $i_x^!k_X=0$，因此 $(\omega_X)_x=0$。将式 (3) 用于 $\omega_X$，得到
+\[
+ \omega_X\simeq j_!k_U[1].
+\]
+这说明闭区间的对偶化复形已经包含端点处必须消失的条件。
+
+\subt{两个延拓怎样互换}
+由开嵌入的对偶公式，
+\[
+ \Verd_X(j_!k_U)\simeq\Rp j_*(k_U[1])\simeq k_X[1].
+\]
+最后一个同构可逐茎验证。内点显然，端点的充分小邻域与 $U$ 的交是非空可缩开弧，故 $k_X\to\Rp j_*k_U$ 也在端点诱导同构。取双对偶又得到 $\Verd_X k_X\simeq j_!k_U[1]$。同一条常值层在边界处的两种延拓由此互换。
+
+\subt{从闭区间读出相对上同调}
+记 $Z=\{0,1\}$。由式 (3)，$\RG(X,j_!k_U)$ 是 $\RG(X,k)\to\RG(Z,k)$ 的同伦纤维，因此计算相对上同调。因为 $X$ 紧，式 (5) 给出
+\[
+ H^q(X;k)^\vee\cong H^{1-q}(X,Z;k).
+\]
+在 $q=0$ 时，右边就是开篇对角映射的余核。用端点差识别这个余核与 $k$，正好对应已选的区间方向。
+
+回到最初的问题，普通截面记录直线上的常数，紧支撑一次上同调记录两个端点值之差。零延拓把支撑条件变成边界条件，例外逆像把这个条件放进对偶化复形，迹映射最终将两个空间配对。
+
+{\small\color{sea}延伸阅读\quad
+\href{https://webusers.imj-prg.fr/~pierre.schapira/LectNotes/SHV.pdf}{Schapira，An Introduction to Sheaves on Grothendieck Topologies}，参看局部紧空间上的层与对偶部分。另见 Kashiwara 与 Schapira，Sheaves on Manifolds，第 2、3 章。}
+\end{document}
