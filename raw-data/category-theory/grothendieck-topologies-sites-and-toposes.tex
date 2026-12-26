@@ -1,0 +1,443 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第十一讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第十一讲　Grothendieck 拓扑、站点与拓扑斯}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第十一讲\quad Grothendieck 拓扑、站点与拓扑斯}
+
+在穿孔复平面 $X=\mathbb C^\times$ 上，函数 $z$ 局部有连续平方根。沿一条从原点出发的射线割开平面，选定连续辐角，再把辐角除以二即可。现在换一种办法，取一个映射
+\[
+ p:Y=\mathbb C^\times\longrightarrow X,\qquad w\longmapsto w^2 .
+\]
+把 $z$ 沿 $p$ 拉回便得到 $w^2$，它在整个 $Y$ 上都有平方根 $w$。既然 $p$ 满射，一张这样的图能否代替许多开集？要把 $w$ 送回 $X$，还缺什么条件？
+
+\subt{一张图也会与自己重叠}
+同一个 $z$ 有两个原像。把一切需要比较的原像排在一起，得到
+\[
+ Y\times_X Y=\{(u,v):u^2=v^2\}
+ =\{(u,u)\}\,\sqcup\,\{(u,-u)\},
+\]
+右边两项中 $u$ 均遍历 $\mathbb C^\times$。一个连续函数 $h:Y\to\mathbb C$ 来自底空间，当且仅当 $h(u)=h(-u)$。必要性显然。反过来，在每个小开集上选一个 $p$ 的局部截面 $\sigma$，用 $h\circ\sigma$ 定义所求函数。上述条件保证定义与选择无关，因而能粘合。
+
+于是 $w$ 本身不能下降。换一个平方根也无济于事，因为任一连续平方根与 $w$ 的比值落在 $\{1,-1\}$ 中，而 $Y$ 连通，这个比值必为常数。
+
+\subt{从覆盖到层范畴}
+本讲先说明哪些箭头族可以充当覆盖，再把上面的比较写成层条件。随后用筛构造层化，研究层范畴中的函数对象、子对象与几何态射。最后回到第十讲的开集基，说明不同站点如何给出同一个拓扑斯。
+
+以下取小范畴 $\C$，预层均取集合值。涉及较大的几何范畴时约定在适当的宇宙中工作，或选取合适的小骨架。
+
+\unitpage{1\quad 筛记录一族箭头的所有细化}
+固定 $U\in\C$。米田嵌入给出预层 $\yo U=\Hom_\C(-,U)$。$U$ 上的一个\key{筛（sieve）}是子预层 $S\subseteq\yo U$。展开来说，它选出一些指向 $U$ 的箭头，并满足
+\[
+ f:V\to U\ \text{属于 }S,\quad g:W\to V
+ \quad\Longrightarrow\quad fg\in S .
+\]
+这里 $fg=f\circ g$。以下用 $f\in S$ 简写 $f\in S(V)$。最大筛 $\yo U$ 包含一切箭头，一旦 $\id_U\in S$，就有 $S=\yo U$。
+
+\subt{由箭头族生成}
+给定 $u_i:U_i\to U$，包含它们的最小筛为
+\[
+ \langle u_i\rangle(V)=
+ \{f:V\to U\mid \text{存在 }i\text{ 和 }h:V\to U_i,\ f=u_i h\}.
+\]
+若一族中的每支箭头都能经另一族中的某支分解，就称前者细化后者。这恰好说前者生成的筛包含于后者生成的筛。两族互相细化时，筛忘掉了重复的指标与具体的分解方式。
+
+在 $\OO(X)$ 中，开集 $U_1,U_2\subseteq U$ 生成的筛由所有包含于某个 $U_i$ 的开集组成。即使 $U_1\cup U_2=U$，若两者都是真开子集，这个筛也不含 $U$ 本身。覆盖筛可以严格小于最大筛。
+
+\subt{沿箭头拉回}
+对 $f:V\to U$，定义 $f^*S=\{g:W\to V\mid fg\in S\}$。直接代入得
+\[
+ (fg)^*S=g^*(f^*S),\qquad
+ f\in S\ \Longleftrightarrow\ f^*S=\yo V .
+\]
+这在预层范畴中就是把 $S\hookrightarrow\yo U$ 沿 $\yo f$ 拉回。定义只用了复合，即使 $\C$ 中没有纤维积，仍能谈筛的拉回。
+
+\unitpage{2\quad Grothendieck 拓扑的三条公理}
+一个 Grothendieck 拓扑 $J$ 给每个 $U$ 指定一批筛 $J(U)$，称为覆盖筛。配对 $(\C,J)$ 称为\textbf{站点}（site）。约定如下。
+
+\key{最大筛覆盖} $\yo U\in J(U)$。
+
+\key{拉回稳定} 若 $S\in J(U)$，则对每个 $f:V\to U$，有 $f^*S\in J(V)$。
+
+\key{局部性} 设 $S\in J(U)$，$R$ 是 $U$ 上的筛。若对每个 $f:V\to U$ 属于 $S$ 都有 $f^*R\in J(V)$，则 $R\in J(U)$。
+
+第三条允许逐片检验一个筛是否覆盖。它也解释了为什么总能把两次局部选择放到同一覆盖上比较。
+
+\subt{三个常用推论}
+若 $S\subseteq R$ 且 $S$ 覆盖，则 $R$ 覆盖。事实上对 $f\in S$，$f^*R$ 是最大筛，应用局部性即可。
+
+若 $S,T$ 都覆盖，则 $S\cap T$ 覆盖。对 $f\in S$ 有 $f^*(S\cap T)=f^*T$，由拉回稳定和局部性得证。归纳可得有限个覆盖筛的交仍覆盖。
+
+若 $S$ 覆盖，对每支 $f\in S$ 取覆盖筛 $T_f$，则所有 $fg$（$g\in T_f$）构成覆盖筛 $R$。它对预复合封闭，且 $f^*R\supseteq T_f$，因而可用局部性。
+
+\subt{在开集范畴上检验}
+令 $S$ 覆盖 $U$ 当且仅当其中所有开集之并为 $U$。拉回到 $V$ 相当于把这些开集与 $V$ 相交并取其所有开子集。局部性则说，每个 $x\in U$ 先落入 $S$ 中的某片，再落入该片内属于 $R$ 的小片。因此 $R$ 也覆盖 $U$。这里空筛覆盖空集，这一点会决定层在空集上的取值。
+
+\unitpage{3\quad 用覆盖族指定拓扑}
+设 $\C$ 有纤维积。实践中常先指定一些族 $\{U_i\to U\}$ 作为基本覆盖。以下三条给出一种常用的\textbf{预拓扑}约定。
+
+每个同构单独构成覆盖。覆盖沿 $V\to U$ 作基变换，得到的 $\{V\times_U U_i\to V\}$ 仍是覆盖。若 $\{U_{ij}\to U_i\}_j$ 分别覆盖每个 $U_i$，则所有复合 $U_{ij}\to U$ 一起覆盖 $U$。
+
+\subt{从族到筛的证明}
+规定 $S\in J(U)$ 当且仅当 $S$ 包含某个基本覆盖族的全部箭头。恒等箭头处理最大筛。对 $f:V\to U$ 有
+\[
+ f^*\langle U_i\to U\rangle
+ =\langle V\times_U U_i\to V\rangle .
+\]
+因为 $g:W\to V$ 能提升到某个 $V\times_U U_i$，恰好当 $fg$ 能经对应的 $U_i$ 分解。这就给出拉回稳定性。
+
+若 $S$ 覆盖且沿其每支箭头拉回 $R$ 都覆盖，先在 $S$ 中取基本覆盖 $u_i$，再在 $u_i^*R$ 中取基本覆盖 $v_{ij}$。复合族 $\{u_iv_{ij}\}$ 属于 $R$，而且是基本覆盖，局部性得证。
+
+\subt{同一拓扑可以有多种描述}
+在开集范畴上，任意开覆盖给出上一页的拓扑。固定开集基后，只需用基开集覆盖任意开集，再允许同构和基变换等操作。每个开覆盖都可用基开集细化，所以所得覆盖筛完全一样。
+
+在拓扑空间范畴上也可指定所有联合满射的局部同胚族。局部同胚在基变换与复合下保持，联合满射性也满足这两条要求。开篇的 $p$ 正是这里的单箭头覆盖。它在小开集上有截面，因而它生成的筛包含一个普通开覆盖。
+
+\unitpage{4\quad 用自然变换表达相容性}
+设 $\F:\C\op\to\Set$，写 $x|_f=\F(f)(x)$。给出自然变换 $s:S\to\F$ 等价于给每支 $f:V\to U$ 属于 $S$ 指定 $s_f\in\F(V)$，并要求
+\[
+ s_{fg}=s_f|_g\qquad(g:W\to V).
+\]
+这称为筛上的相容族。两个不同分解若给出同一支箭头，相应限制就必须相等。一个截面 $x\in\F(U)$ 总能给出相容族 $(x|_f)_{f\in S}$。
+
+\subt{层条件}
+称 $\F$ 为 $J$ 层，若对每个 $U$ 与每个 $S\in J(U)$，限制映射
+\[
+ \F(U)\ \cong\ \Nat(\yo U,\F)
+ \longrightarrow \Nat(S,\F)
+\]
+是双射。第一个同构来自米田引理，第二个箭头沿包含预复合。若只要求单射，就称 $\F$ 为分离预层。层组成 $\Pre=\Set^{\C\op}$ 的满子范畴 $\Sh(\C,J)$。
+
+空筛上只有一个相容族。所以只要空筛覆盖 $U$，每个层在 $U$ 上就恰有一个截面。反过来，若整个站点只规定最大筛覆盖，则由米田引理，每个预层自动是层。
+
+\subt{可表预层什么时候是层}
+若每个 $\yo T$ 都是层，就称 $J$ 为次典范拓扑（subcanonical topology）。这意味着指向任意固定目标 $T$ 的局部箭头能唯一粘合。
+
+对开集范畴，$\yo T(V)$ 在 $V\subseteq T$ 时是单点集，其余情况为空。覆盖筛 $S$ 上有相容族，等价于其中每个开集都包含于 $T$，又等价于 $U\subseteq T$，故通常的开覆盖拓扑次典范。若在同一范畴上规定所有筛都覆盖，取 $U\not\subseteq T$，空筛便说明 $\yo T$ 失去层性质。
+
+\unitpage{5\quad 把筛条件化成等化子}
+对预拓扑中的基本覆盖 $u_i:U_i\to U$，记 $U_{ij}=U_i\times_U U_j$，两投影记为 $p_1,p_2$。层条件等价于下图对每个基本覆盖都是等化子图。
+\[
+ \begin{tikzcd}[column sep=large]
+ \F(U)\arrow[r] & \prod_i\F(U_i)
+ \arrow[r,shift left=.6ex,"d_0"]\arrow[r,shift right=.6ex,"d_1"']
+ &\prod_{i,j}\F(U_{ij})
+ \end{tikzcd}
+\]
+其中 $d_0(x)_{ij}=x_i|_{p_1}$，$d_1(x)_{ij}=x_j|_{p_2}$。等化子要求首箭头把 $\F(U)$ 双射到两种限制相同的那些族上。
+
+\subt{先看生成筛}
+给定 $\langle u_i\rangle$ 上的相容族，取 $x_i=s_{u_i}$。因 $u_ip_1=u_jp_2$，两种限制相等。反过来，若 $d_0(x)=d_1(x)$，对 $f=u_i h$ 定义 $s_f=x_i|_h$。若还有 $f=u_j k$，纤维积给出 $(h,k):\dom f\to U_{ij}$。将重叠处的等式沿它限制，即得 $x_i|_h=x_j|_k$。这一定义与分解无关，且显然与继续限制相容。两个构造互逆。
+
+\subt{再看更大的覆盖筛}
+设基本覆盖均满足等化子条件，$S\supseteq\langle u_i\rangle$。把 $S$ 上的族先沿 $u_i$ 粘成唯一的 $x$。对任意 $f:V\to U$ 属于 $S$，比较 $x|_f$ 和 $s_f$。在覆盖 $V\times_U U_i\to V$ 上两者都限制为 $s_{u_i}$ 沿另一投影的限制。由分离性，两者相等，故 $x$ 确实粘合整个族。
+
+当 $u_i$ 是单态时，$U_{ii}$ 的两投影相同。一般情形必须保留 $i=j$ 的项。开篇的平方映射只有这一项，它就足以检出平方根的障碍。
+
+\unitpage{6\quad 仿射站点上的两种覆盖}
+在仿射概形范畴中，箭头 $\Sp B\to\Sp A$ 对应交换幺环同态 $A\to B$。纤维积对应环的推出，故重叠部分的坐标环是 $B_i\otimes_A B_j$。把几何对象上的预层写成环上的协变函子 $F$，等化子条件便成为
+\[
+ F(A)\longrightarrow\prod_i F(B_i)
+ \ \rightrightarrows\ \prod_{i,j} F(B_i\otimes_A B_j).
+\]
+两箭头分别由 $b\mapsto b\otimes1$ 与 $c\mapsto1\otimes c$ 给出。
+
+\subt{Zariski 覆盖}
+取有限族 $A\to A_{f_i}$，其中 $(f_1,\ldots,f_n)=A$。它们对应覆盖整个谱的主开集。基变换到 $B$ 后，$f_i$ 的像仍生成单位理想。主开集内的主开集仍是原谱的主开集，因为 $D_{A_f}(g/f^m)$ 对应 $D_A(fg)$。由此得到预拓扑，覆盖族允许用同构替换。
+
+取 $F(A)=A$ 的底集合。此时 $A_{f_i}\otimes_A A_{f_j}\cong A_{f_if_j}$，第十讲的清分母证明恰好给出上述等化子。对任意环 $R$，函子 $\Hom(R,-)$ 保持极限，故环的同一等化子又说明 $\yo(\Sp R)$ 是层。
+
+\subt{平展覆盖中的一次计算}
+平展（étale）拓扑允许联合满射的平展态射族。仿射情形中，平展环同态指有限展示、平坦且相对微分模为零的环同态。以 $A=\mathbb C[t,t^{-1}]$ 和 $B=A[w]/(w^2-t)$ 为例。$B$ 有自由基 $1,w$，故忠实平坦，谱映射满射。关系给出 $2w\,dw=0$，而 $2w$ 可逆，故相对微分模为零。这就得到有限平展覆盖。以 $v$ 记第二个 $w$，则
+\[
+ B\otimes_A B\cong B[v]/((v-w)(v+w))\cong B\times B .
+\]
+两因子互素，因为 $2w$ 可逆。两箭头把 $b(w)$ 送到 $(b(w),b(w))$ 与 $(b(w),b(-w))$。相等恰好要求 $b=a+cw$ 中 $c=0$。这样便从一次自重叠的计算恢复了 $A$。
+
+\unitpage{7\quad 没有邻域和点时怎样层化}
+在一般站点上，可以直接把相容族视为待粘合的截面。若两个族在更细的覆盖上一致，就把它们当作同一个新截面。定义
+\[
+ \F^+(U)=\colim_{S\in J(U)}\Nat(S,\F).
+\]
+这里指标按反包含排序，从 $S$ 到 $T\subseteq S$ 的映射是限制。最大筛保证指标非空，有限交提供共同细化。于是元素可写成 $[S,s]$，且
+\[
+ [S,s]=[T,t]\quad\Longleftrightarrow\quad
+ \text{存在覆盖筛 }R\subseteq S\cap T,\quad s|_R=t|_R .
+\]
+有限交也直接保证右边的关系有传递性。
+
+\subt{限制与原截面的像}
+沿 $f:V\to U$ 限制，取 $[f^*S,(s_{fg})_g]$。共同细化拉回后仍是共同细化，故此式良定。取最大筛给出自然映射
+\[
+ \eta_\F:\F\to\F^+,\qquad x\longmapsto[\yo U,(x|_f)_f].
+\]
+两个截面的像相等，当且仅当它们在某个覆盖筛上相等。故 $\eta_\F$ 逐对象单射当且仅当 $\F$ 分离。又若 $f\in S$，则
+\[
+ [S,s]|_f=\eta_\F(s_f),
+\]
+因为此时 $f^*S$ 已是最大筛。这说明每个新截面局部都有旧截面作代表。
+
+\subt{第一次操作总得到分离预层}
+若 $[S,s]$ 与 $[T,t]$ 在覆盖筛 $R$ 上相等，对每个 $f\in R$，可在 $f^*S\cap f^*T$ 内找到覆盖筛 $Q_f$，使 $s_{fg}=t_{fg}$ 对 $g\in Q_f$ 成立。第 3 页的复合覆盖推论说明所有这些 $fg$ 构成一个覆盖筛，且包含于 $S\cap T$。所以原来的两个类相等。
+
+\unitpage{8\quad 再做一次便得到层}
+设 $\F$ 分离，$S$ 为覆盖筛，$(a_f)_{f\in S}$ 是 $\F^+$ 中的相容族。对每个 $f$ 选代表 $a_f=[T_f,t^f]$。由上一页，对 $g\in T_f$ 有
+\[
+ \eta_\F(t^f_g)=a_f|_g=a_{fg}.
+\]
+所有 $fg$ 构成覆盖筛 $R$。定义 $b_{fg}=t^f_g$。即使 $fg=f'g'$，两种取值在 $\eta_\F$ 下的像都是 $a_{fg}$，由单射性知取值相同。继续限制也保持此等式，故 $b$ 是 $\F$ 中的相容族。
+
+令 $a=[R,b]$。对每个 $f\in S$，$a|_f$ 与 $a_f$ 在 $T_f$ 上相同，故由 $\F^+$ 的分离性相等。粘合唯一也来自分离性。因此任意预层都有层化 $\shf\F=(\F^+)^+$。
+
+\subt{泛性质与有限极限}
+给定层 $\G$ 及态射 $u:\F\to\G$，把 $[S,s]$ 送到 $(u(s_f))_{f\in S}$ 的唯一粘合。共同细化保证这与代表无关，粘合的唯一性保证它与限制相容。因每个类局部来自原截面，延拓也只有一种。连续应用两次，得到
+\[
+ \Hom_{\Sh}(\shf\F,\G)\cong\Hom_{\Pre}(\F,i\G),
+ \qquad \shf\dashv i ,
+\]
+其中 $i$ 是满嵌入。若 $\F$ 已是层，每个相容族都可唯一粘回，因而 $\eta_\F$ 是同构。
+
+对固定的 $S$，$\Nat(S,-)$ 保持极限。集合中的滤过余极限保持有限极限，原因是有限个代表可移到同一阶段，有限个等式也可在再往后的同一阶段同时成立。这分别给出有限积与等化子的比较双射，空积由指标非空且滤过保证。故 $(-)^+$ 和层化都保持有限极限。
+
+\unitpage{9\quad 站点给出的 Grothendieck 拓扑斯}
+一个范畴若等价于某个小站点的集合值层范畴，就称为一个 \textbf{Grothendieck 拓扑斯}。站点给出了描述对象和检验粘合的办法。换用另一批测试对象，有时仍会得到等价的层范畴。
+
+\subt{极限与余极限的算法}
+记 $\E=\Sh(\C,J)$。层的任意小极限都可逐对象计算。事实上，层条件两端的 $\Nat(\yo U,-)$ 与 $\Nat(S,-)$ 都保持极限，所以一族双射取极限仍给出双射。特别地，终对象 $\one$ 在每处都取单点集。
+
+对小图 $D:I\to\E$，有
+\[
+ \colim_{\E}D\cong\shf\bigl(\colim_{\Pre}iD\bigr).
+\]
+向任意层 $\G$ 作映射，先用层化伴随，再用预层余极限的泛性质，就得到从 $D$ 到 $\G$ 的余锥，证明了公式。
+
+例如在空间 $X$ 上，两个终层的余积是局部常值的 $\{0,1\}$ 值函数层。逐对象作余积只给出常预层，层化允许在不同开片上分别选值。在两点离散空间上，余积层有四个整体截面。
+
+\subt{哪些对象能区分态射}
+写 $\ell U=\shf(\yo U)$。由伴随与米田引理，
+\[
+ \Hom_\E(\ell U,\F)\cong\F(U).
+\]
+若两支层态射不同，总有某个 $U$ 上的一个截面能区分它们。这说明 $\{\ell U\}$ 是一族生成元，也说明层态射是单态当且仅当逐对象单射。即使拓扑不次典范，这族生成元也仍可使用。
+
+只有最大筛覆盖时得到预层拓扑斯。特别地，单对象且只有恒等箭头的范畴给出 $\Set$。把群 $G$ 看作单对象范畴，则反变函子给出右 $G$ 集，整体截面恰为不动点。
+
+\unitpage{10\quad 函数对象要容许参数变化}
+给定层 $\F,\G$，希望找到层 $\G^\F$，使每个层 $\HH$ 都有自然双射
+\[
+ \Hom(\HH,\G^\F)\cong\Hom(\HH\times\F,\G).
+\]
+这样的对象称为指数对象。先在预层范畴中令
+\[
+ E(U)=\Nat(\yo U\times\F,\G).
+\]
+沿 $f:V\to U$ 限制就是沿 $\yo f\times\id$ 预复合。$e\in E(U)$ 接受一支 $g:W\to U$ 和一个 $x\in\F(W)$，给出 $e_W(g,x)\in\G(W)$。
+
+\subt{验证伴随}
+给定 $b:\HH\times\F\to\G$，把 $h\in\HH(U)$ 送到规则
+\[
+ (g,x)\longmapsto b_W(h|_g,x).
+\]
+反过来，给定 $c:\HH\to E$，把 $(h,x)$ 送到 $c_U(h)_U(\id_U,x)$。第一种构造后代入恒等箭头便还原 $b$。另一方向利用 $c_W(h|_g)=c_U(h)|_g$，也还原原规则。这就证明预层中的伴随。
+
+\subt{为什么它已经是层}
+设覆盖筛 $S$ 上给出相容的 $e_f\in E(\dom f)$。给定 $g:W\to U$ 和 $x\in\F(W)$，在 $g^*S$ 的每支 $k:V\to W$ 上取
+\[
+ (e_{gk})_V(\id_V,x|_k)\in\G(V).
+\]
+沿 $l:Z\to V$ 限制，由自然性得到 $(e_{gk})_Z(l,x|_{kl})$，它又等于 $(e_{gkl})_Z(\id_Z,x|_{kl})$。故可在 $\G$ 中唯一粘成 $e_W(g,x)$。
+
+进一步限制时，粘合族随之拉回，唯一性给出自然性。若 $g\in S$，可直接取 $k=\id_W$，故此规则确实延拓了原族。任何延拓都必须有上述局部值，故延拓唯一。于是 $E$ 就是所求的 $\G^\F$。
+
+\unitpage{11\quad 一个命题在哪些地方成立}
+在集合中，子集 $A\subseteq B$ 由特征函数 $B\to\{0,1\}$ 决定。在层范畴中，给定子层 $\catA\subseteq\B$ 与 $x\in\B(U)$，一条更有用的记录是
+\[
+ \chi_U(x)=\{f:V\to U\mid x|_f\in\catA(V)\}.
+\]
+它是筛，并且 $\chi_V(x|_f)=f^*\chi_U(x)$。若一个截面局部属于子层，它就整体属于子层，因为局部截面在子层中粘合，在大层中又有唯一性。
+
+\subt{闭筛}
+对任意筛 $R$，定义
+\[
+ \overline R=\{f:V\to U\mid f^*R\in J(V)\}.
+\]
+拉回稳定性保证这是筛，且 $g^*\overline R=\overline{g^*R}$。它包含 $R$，随 $R$ 增大而增大。若 $f^*\overline R$ 覆盖，则对其中每个 $g$，$g^*f^*R$ 覆盖，局部性推出 $f^*R$ 覆盖。所以 $\overline{\overline R}=\overline R$。
+
+称 $\overline R=R$ 的筛为 $J$ 闭筛。前述局部归属的论证正说明 $\chi_U(x)$ 是闭筛。另一个常用判据是 $R$ 覆盖当且仅当 $\overline R=\yo U$，只须检验恒等箭头是否属于闭包。
+
+\subt{开集上的闭筛是什么}
+在开集站点上，令 $W$ 是 $R$ 中所有开集之并。对 $V\subseteq U$，$V$ 能被 $R$ 中所含的开集覆盖恰好当 $V\subseteq W$，故 $\overline R$ 是 $W$ 的全部开子集组成的筛。因此 $U$ 上的闭筛与 $U$ 的开子集一一对应。
+
+在连续实函数层中取零子层。此时对应的开集是函数零点集的内部。
+
+例如在实直线上取 $x(t)=\max(t,0)$，对应的开集就是 $(-\infty,0)$。虽然 $x(0)=0$，它在原点附近却没有恒等于零。
+
+\unitpage{12\quad 子对象分类子与初等拓扑斯}
+令 $\Omega(U)$ 为 $U$ 上所有 $J$ 闭筛的集合，限制取筛的拉回。令 $\topS:\one\to\Omega$ 处处选取最大筛。
+
+\subt{先证明闭筛能粘合}
+设 $S$ 覆盖 $U$，其上有相容闭筛族 $R_f$，即 $R_{fg}=g^*R_f$。取筛 $T=\{fg\mid f\in S,\ g\in R_f\}$。对 $f\in S$，有 $f^*T=R_f$。一个包含显然。反过来，若 $fh=f'g$ 且 $g\in R_{f'}$，则
+\[
+ h^*R_f=R_{fh}=R_{f'g}=g^*R_{f'}=\yo(\dom h),
+\]
+所以 $h\in R_f$。因此 $\overline T$ 拉回到各片恰为 $R_f$。
+
+若闭筛 $P$ 也有这些拉回，则 $T\subseteq P$。对 $u\in P$，任取 $k\in u^*S$，有 $uk\in P\cap S$，故 $\id\in R_{uk}$，从而 $uk\in T$。于是 $u^*T$ 包含覆盖筛 $u^*S$，所以 $u\in\overline T$。这证明 $P=\overline T$。
+
+\subt{分类的泛性质}
+上一页构造的 $\chi:\B\to\Omega$ 使下图成为拉回方块，因为 $\chi_U(x)$ 为最大筛恰好当 $x\in\catA(U)$。
+\[
+ \begin{tikzcd}
+ \catA\arrow[r]\arrow[d,hook] & \one\arrow[d,"\topS"]\\
+ \B\arrow[r,"\chi"'] & \Omega
+ \end{tikzcd}
+\]
+若另一态射 $\psi$ 也给出此拉回，则 $f\in\psi_U(x)$ 等价于 $\psi_V(x|_f)$ 为最大筛，即 $x|_f\in\catA(V)$，故 $\psi=\chi$。这给出 $\Sub(\B)\cong\Hom(\B,\Omega)$。
+
+有有限极限、所有指数对象和子对象分类子的范畴称为\textbf{初等拓扑斯}。以上证明每个 Grothendieck 拓扑斯都是初等拓扑斯。逆命题不成立。有限集合范畴满足这三条，却没有可数个单点集的余积，因为从该余积到二元集应有无穷多个映射。
+
+\unitpage{13\quad 满态意味着局部可提升}
+对层态射 $q:\F\to\G$，给定 $y\in\G(U)$，取筛
+\[
+ L_y=\{f:V\to U\mid y|_f=q_V(x)\ \text{对某个 }x\in\F(V)\}.
+\]
+若对每个 $U,y$，$L_y$ 都覆盖，就称 $q$ 局部满射。这里各片上的提升无须相容。
+
+\subt{满态判据的证明}
+若 $q$ 局部满射且 $rq=sq$，则 $r(y)$ 与 $s(y)$ 在 $L_y$ 上相同。目标层分离，故 $r=s$。
+
+反过来，取 $\mathcal I(U)=\{y\in\G(U)\mid L_y\in J(U)\}$。因为 $L_{y|_f}=f^*L_y$，它给出子预层。对覆盖筛上的相容族，先在 $\G$ 中粘成 $y$。若每片属于 $\mathcal I$，局部性便推出 $L_y$ 覆盖。所以 $\mathcal I$ 是子层，称为局部像。它包含所有实际像，且任何包含实际像的子层由粘合也包含它。
+
+局部像的特征态射 $\chi:\G\to\Omega$ 与恒取最大筛的态射在 $q$ 上复合后相等。若 $q$ 为满态，二者就相等，故 $\mathcal I=\G$。至此证明了判据。特别地，单态又是满态时，各片提升由单射性自动相容，粘合就给出逆映射。
+
+\subt{群作用给出的反例}
+取非平凡群 $G$ 的右作用拓扑斯。右正则作用集 $G$ 到单点集的唯一映射是满态，因为底集合映射满射。但它没有等变截面，任何截面都要选出一个被所有右乘固定的元素。
+
+这与第十讲圆周上的连续对数现象相似。整体截面函子 $\Gamma=\Hom(\one,-)$ 可以把满态送到非满射。群作用的例子还说明，即使站点只有最大筛覆盖，整体截面也可能与在某一测试对象上的取值不同。
+
+\unitpage{14\quad 几何态射和点}
+拓扑斯间的一个\textbf{几何态射} $f:\E\to\D$ 由一对伴随函子组成，
+\[
+ \begin{tikzcd}[column sep=huge]
+ \E\arrow[r,shift left=.8ex,"f_*"]&
+ \D\arrow[l,shift left=.8ex,"f^*"]
+ \end{tikzcd}
+ \qquad f^*\dashv f_* ,
+\]
+并要求逆像 $f^*$ 保持有限极限。作为左伴随，它还保持所有存在的小余极限。若再有 $g:\D\to\T$，则 $(gf)^*\cong f^*g^*$，$(gf)_*\cong g_*f_*$，由两次伴随即得。
+
+\subt{连续映射给出的模型}
+对连续映射 $f:X\to Y$，第十讲给出了 $f^{-1}\dashv f_*$，其中 $(f_*\F)(V)=\F(f^{-1}V)$。逆像先在开集 $U\subseteq X$ 上取
+\[
+ \colim_{V\supseteq f(U)}\G(V)
+\]
+再层化，$V$ 遍历 $Y$ 的开集。有限个这样的开集可取交，因此这是滤过余极限。由第 9 页的论证，两步都保持有限极限，从而得到 $\Sh(X)\to\Sh(Y)$ 的几何态射。
+
+\subt{点和整体截面的方向}
+拓扑斯 $\E$ 的点是几何态射 $p:\Set\to\E$。空间中的 $x$ 给出这样一个点，其逆像正是取茎 $\F\mapsto\F_x$，直像把集合 $A$ 送到在含 $x$ 的开集上取 $A$、其余开集上取单点集的层。
+
+另一方向上，$\E=\Sh(\C,J)$ 有几何态射 $\E\to\Set$。其直像取整体截面，逆像把集合 $A$ 送到常预层的层化。因为常预层是 $A$ 份终预层的余积，层化伴随给出所需双射，且常预层构造与层化都保持有限极限。
+
+一族点称为足够多的点，若所有这些点的逆像共同检测同构。空间上的层有此性质。前面关于层化与满态的证明没有假定站点有足够多的点。
+
+\unitpage{15\quad 同一个拓扑斯的两种站点}
+取拓扑空间 $X$ 的开集基 $\B$，以包含关系为箭头。在 $\B$ 上规定筛覆盖当且仅当其成员之并为目标开集。即使基中两个开集的交不在基中，拉回稳定性也成立，因为交内的每一点仍有更小的基邻域。局部性由逐点检查得到。
+
+\subt{限制与延拓互逆}
+限制给出 $\rho:\Sh(X)\to\Sh(\B)$。确实，覆盖筛上的相容族在任意两片的交上相同，因为可在所有更小的基开集上检验相等，随后在 $X$ 上粘合。
+
+反向给定基上的层 $H$，令
+\[
+ (EH)(U)=
+ \left\{(s_B)_{B\subseteq U,\ B\in\B}\ \middle|\
+ \begin{array}{l}
+ s_B\in H(B),\\
+ s_B|_C=s_C\quad(C\subseteq B,\ C\in\B)
+ \end{array}\right\}.
+\]
+限制只须删去多余分量。设 $U$ 被 $U_i$ 覆盖，给定相容的局部族。对每个 $B\subseteq U$，那些落在某个 $U_i$ 内的基开集 $C\subseteq B$ 构成覆盖筛。取相应局部族的 $C$ 分量，重叠相容保证与 $i$ 的选择无关。在 $H(B)$ 中唯一粘合得到 $s_B$。这些粘合由唯一性与限制相容，且逐分量唯一，所以 $EH$ 是层。
+
+在基开集 $B$ 上，取 $B$ 分量给出 $\rho EH\cong H$。对空间上的层 $\F$，由限制到所有基开集得到的映射 $\F\to E\rho\F$ 由开覆盖粘合给出双射。两个同构都与态射相容，因此
+\[
+ \Sh(X)\simeq\Sh(\B).
+\]
+
+取 $X=\Sp A$，以主开集为基，就能只用局部化模 $M_f$ 及限制映射恢复整个模层。这里站点只描述一个固定谱的开集。第 7 页的仿射站点则允许换掉测试环。二者都用主开覆盖，却回答不同范围的粘合问题。
+\end{document}
