@@ -1,0 +1,585 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第八讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}第八讲　三角范畴与导出范畴}
+\fancyhead[R]{\small\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第八讲\quad 同伦范畴、三角范畴与导出范畴}
+
+令 $M=\Z/2\Z$。第六讲和第七讲从不同角度讨论过短正合列
+\[
+ 0\longrightarrow M\xrightarrow{i}\Z/4\Z
+ \xrightarrow{q}M\longrightarrow0,\qquad i(\bar a)=\overline{2a}.
+\]
+它不分裂，因为 $q$ 的任何截面都得把 $\bar1$ 送到一个被 $2$ 消去的奇数剩余类。这份扩张代表 $\Ext^1_\Z(M,M)$ 中的非零元。现在换一个问题，能不能把这个类本身看作一支箭头？
+
+把 $M$ 视为只在零次非零的复形，把它向左移动一格，得到 $M[1]$。两份复形的非零项错开，任何保持次数的复形映射 $M\to M[1]$ 都只能是零。可是在导出范畴中，我们将得到
+\[
+ \Hom_{\Dcat(\Ab)}(M,M[1])\cong\Z/2\Z.
+\]
+多出的那支箭头可以借助一个两项复形来写。先画出它的两个方向
+\[
+ M\xleftarrow{\ s\ }
+ \big(\Z\xrightarrow{\ 2\ }\Z\big)
+ \xrightarrow{\ a\ }M[1].
+\]
+中间两项放在 $-1,0$ 次。$s$ 在零次取模二映射，$a$ 在 $-1$ 次取模二映射。左箭头在上同调上可逆。在允许把它倒过来的范畴中，就有复合 $as^{-1}$。第 15 页将验证它非零，且正好记录上面的扩张。
+
+\subt{本讲的记号}
+为便于书写 $\Ext^n$，本讲统一使用上链复形。与第七讲的换算是 $X^j=C_{-j}$、$d_X^j=d^C_{-j}$，所以 $H^j(X)=H_{-j}(C)$。同一个对象也表示集中在零次的复形。$\catA$ 表示阿贝尔范畴，$R$ 为交换幺环。涉及大范畴的局部化时，必要时扩大集合论范围。
+
+\unitpage{1\quad 从复形范畴到同伦范畴}
+一个上链复形 $X$ 满足 $d_X^{j+1}d_X^j=0$。复形映射 $f:X\to Y$ 保持次数，满足 $d_Yf=fd_X$。若存在一族 $h^j:X^j\to Y^{j-1}$ 使
+\[
+ f^j-g^j=d_Y^{j-1}h^j+h^{j+1}d_X^j,
+\]
+就记 $f\simeq g$。换成上标后，同伦的次数是 $-1$。
+
+\subt{固定对象，改变态射}
+零伦映射是与零映射同伦的复形映射。它们对加法封闭，而且对任意可复合的复形映射 $u,v$ 都有
+\[
+ v(dh+hd)u=d(vhu)+(vhu)d.
+\]
+因此在复形范畴 $\Ch(\catA)$ 里，零伦映射组成一个双边理想。取商得到同伦范畴 $\Kcat(\catA)$，对象仍是复形，态射群为
+\[
+ \Hom_{\Kcat(\catA)}(X,Y)=
+ \Hom_{\Ch(\catA)}(X,Y)/\{\text{零伦映射}\}.
+\]
+上式保证复合不依赖代表元。零对象和有限双积沿用逐项构造，故同伦范畴仍是加性范畴。两复形在其中同构，恰好意味着它们链同伦等价。
+
+\subt{哪些对象变成零}
+$X$ 在同伦范畴中同构于零，当且仅当 $\id_X=dh+hd$，即 $X$ 可缩。无环只要求所有上同调为零。把开篇短正合列的三个非零项放在 $-2,-1,0$ 次，得到无环复形 $E$。若 $E$ 可缩，则零次要求 $qh^0=\id_M$，与不分裂矛盾。
+
+因此每个 $H^j$ 都能在同伦范畴上定义，但即使把它们全部放在一起，也未必能识别零对象。导出范畴会使所有无环复形都同构于零。
+
+\unitpage{2\quad 移位与态射复形}
+定义 $X[r]^j=X^{j+r}$，微分为 $d_{X[r]}^j=(-1)^r d_X^{j+r}$。例如 $X[1]$ 把原来的零次项移到 $-1$ 次，且将微分变号。对复形映射取 $f[r]^j=f^{j+r}$。同伦也要乘 $(-1)^r$，所以移位在同伦范畴上良定义，$[-r]$ 是 $[r]$ 的逆。特别地，
+\[
+ H^j(X[r])=H^{j+r}(X).
+\]
+
+\subt{把所有次数的映射排成一个复形}
+对两复形 $X,Y$，定义阿贝尔群的上链复形
+\[
+ \Ho^r(X,Y)=\prod_{j\in\Z}\Hom_\catA(X^j,Y^{j+r}),
+ \qquad D(a)=d_Ya-(-1)^r a d_X.
+\]
+乘积允许在无穷多个次数上同时给出分量。这里 $a$ 暂时只是一族次数为 $r$ 的箭头。再作用一次 $D$，含 $d_Y^2,d_X^2$ 的项为零，两项 $d_Y a d_X$ 的系数分别为 $-(-1)^r$ 与 $-(-1)^{r+1}$，恰好抵消。
+
+在零次，$D(a)=0$ 就是复形映射条件。对 $-1$ 次的 $h$，有 $D(h)=d_Yh+hd_X$，故零次边界正是零伦映射。因此
+\[
+ H^0\Ho(X,Y)\cong\Hom_{\Kcat(\catA)}(X,Y).
+\]
+一般地，$D(a)=0$ 等价于 $(-1)^rd_Ya=ad_X$，即 $a:X\to Y[r]$ 是复形映射。若 $a=D(b)$，取 $h=(-1)^r b$ 就有 $a=d_{Y[r]}h+hd_X$，反过来亦然。故
+\[
+ \boxed{\ H^r\Ho(X,Y)\cong\Hom_{\Kcat(\catA)}(X,Y[r]).\ }
+\]
+第七讲把 $\Hom_R(P_\bullet,N)$ 的上同调定义为 Ext。上式解释了这个群为什么会与移位后的态射有关。还要回答的是，何时能用 $P$ 代替它所解消的模。
+
+\unitpage{3\quad 映射锥与标准三角}
+给定复形映射 $f:X\to Y$，记 $C_f=\MC(f)$。沿用第七讲的分块顺序，写成上链形式便是
+\[
+ C_f^j=Y^j\oplus X^{j+1},\qquad
+ d_{C_f}=\begin{pmatrix}d_Y&f\\0&-d_X\end{pmatrix}.
+\]
+右上块在第 $j$ 次是 $f^{j+1}$。微分平方的右上块为 $d_Y f-fd_X=0$。第一分量的嵌入 $i_f$ 与第二分量的投影 $p_f$ 都是复形映射。称
+\[
+ X\xrightarrow{f}Y\xrightarrow{i_f}C_f\xrightarrow{p_f}X[1]
+\]
+为标准锥三角。下文的分量写法 $(y,x)$ 表示双积的矩阵计算，在抽象加性范畴中也可逐块理解。
+
+\subt{相邻两支箭头的复合}
+$p_fi_f$ 严格为零。另一个复合 $i_ff$ 在复形范畴中未必为零，但取 $h^j:X^j\to C_f^{j-1}$ 为 $x\mapsto(0,x)$，便有
+\[
+ (dh+hd)(x)=(fx,-d_Xx)+(0,d_Xx)=(fx,0).
+\]
+所以 $i_ff$ 在同伦范畴中为零。再取 $k^j:C_f^j\to Y[1]^{j-1}$，$(y,x)\mapsto y$，则 $dk+kd$ 把 $(y,x)$ 送到 $fx$，故 $f[1]p_f$ 也零伦。
+
+\subt{两种极端情况}
+若 $f=0$，锥就是 $Y\oplus X[1]$，没有交叉项。若 $f=\id_X$，取 $h(y,x)=(0,y)$，则
+\[
+ (dh+hd)(y,x)=(y,-dy)+(0,dy+x)=(y,x).
+\]
+故 $C_{\id_X}$ 可缩。这样，恒等箭头在同伦范畴中给出 $X\to X\to0\to X[1]$。更一般地，第七讲的长正合列说明 $C_f$ 无环当且仅当 $f$ 是拟同构。
+
+\unitpage{4\quad 三角范畴的前三条公理}
+设 $\T$ 为加性范畴，$[1]$ 为给定的加性自等价。三角是形如
+\[
+ X\xrightarrow{u}Y\xrightarrow{v}Z\xrightarrow{w}X[1]
+\]
+的图表。三角之间的态射由三支箭头 $a,b,c$ 组成，要求下列三个方块交换。最右端的箭头由 $a$ 决定。
+\[
+\begin{tikzcd}[column sep=large]
+ X\arrow[r,"u"]\arrow[d,swap,"a"]&Y\arrow[r,"v"]\arrow[d,"b"]&
+ Z\arrow[r,"w"]\arrow[d,"c"]&X[1]\arrow[d,"{a[1]}"]\\
+ X'\arrow[r,swap,"u'"]&Y'\arrow[r,swap,"v'"]&
+ Z'\arrow[r,swap,"w'"]&X'[1]
+\end{tikzcd}
+\]
+三角范畴还指定一类称为区别三角（distinguished triangle）的图表。以下采用四组公理，记作 TR1 至 TR4。
+
+\subt{TR1\quad 恒等箭头与任意箭头}
+区别三角在三角同构下封闭。每个 $X$ 的 $X\xrightarrow{\id}X\to0\to X[1]$ 是区别三角。每支 $u:X\to Y$ 都可以补成一个区别三角。
+
+\subt{TR2\quad 旋转}
+上面的三角是区别三角当且仅当下列三角是区别三角
+\[
+ Y\xrightarrow{v}Z\xrightarrow{w}X[1]\xrightarrow{-u[1]}Y[1].
+\]
+负号属于旋转的约定。反向旋转得到 $Z[-1]\xrightarrow{-w[-1]}X\xrightarrow{u}Y\xrightarrow{v}Z$。在后面写长正合列时，给某支箭头乘 $-1$ 不改变其像和核。
+
+\subt{TR3\quad 补全三角态射}
+若图中两行都是区别三角，且已给定 $a,b$ 满足 $bu=u'a$，则存在 $c$ 使整个图交换。公理没有要求 $c$ 唯一。第 7 页会给出两个不同的补法。
+
+在 $\Kcat(\catA)$ 中，规定与标准锥三角同构的三角为区别三角。TR1 来自上一页。下面先看旋转和补全，再写出描述复合的第四条公理。
+
+\unitpage{5\quad 旋转中的负号从哪里来}
+要把 $X\xrightarrow{f}Y\to C_f\to X[1]$ 向左旋转，先对第二支箭头 $i_f:Y\to C_f$ 取锥。所得第三项按次序写为
+\[
+ C_{i_f}^j=Y^j\oplus X^{j+1}\oplus Y^{j+1},\qquad
+ d(y,x,z)=(d_Yy+fx+z,-d_Xx,-d_Yz).
+\]
+有两支复形映射
+\[
+ r:C_{i_f}\to X[1],\ (y,x,z)\mapsto x,\qquad
+ s:X[1]\to C_{i_f},\ x\mapsto(0,x,-fx).
+\]
+检查 $s$ 时，第一分量中的 $fx$ 与 $-fx$ 抵消，最后一分量利用 $d_Y f=fd_X$。这就是负号出现的地方。
+
+\subt{多出的两个分量是可缩的}
+显然 $rs=\id$。取降一次的 $h(y,x,z)=(0,0,y)$，有
+\[
+ (dh+hd)(y,x,z)=(y,0,z+fx)=(\id-sr)(y,x,z).
+\]
+所以 $r$ 在同伦范畴中可逆。沿 $r$ 比较标准锥三角与旋转后的三角
+\[
+\begin{tikzcd}[column sep=large]
+ Y\arrow[r,"i_f"]\arrow[d,equal]&C_f\arrow[r,"i_{i_f}"]\arrow[d,equal]&
+ C_{i_f}\arrow[r,"p_{i_f}"]\arrow[d,"r"]&Y[1]\arrow[d,equal]\\
+ Y\arrow[r,swap,"i_f"]&C_f\arrow[r,swap,"p_f"]&
+ X[1]\arrow[r,swap,"{-f[1]}"]&Y[1].
+\end{tikzcd}
+\]
+中间方块严格交换。右边方块在同伦范畴中交换，因为 $p_{i_f}s=-f[1]$ 且 $sr\simeq\id$。这证明了向左旋转仍为区别三角。
+
+反向也可从这个计算得到。连续旋转三次使三支箭头都移位并变号。这个操作及其逆都把区别三角送到区别三角，因为 $C_{-f[1]}=C_f[1]$，在锥上取负恒等可同时调整后两支箭头的符号。故若旋转一次后为区别三角，再旋转两次并撤去三次旋转的效果即可。
+
+\unitpage{6\quad 交换到同伦的方块怎样补全}
+设 $f:X\to Y$、$f':X'\to Y'$，有复形映射 $a:X\to X'$ 和 $b:Y\to Y'$，满足 $bf=f'a$ 在同伦范畴中成立。选择一个同伦 $h$，使
+\[
+ bf-f'a=d_{Y'}h+hd_X.
+\]
+要从 $C_f$ 映到 $C_{f'}$，既要在第一分量上给出 $b$，又要在投影到第二分量后给出 $a[1]$。取
+\[
+ c=\begin{pmatrix}b&h\\0&a[1]\end{pmatrix},\qquad
+ c^j(y,x)=(b^jy+h^{j+1}x,a^{j+1}x).
+\]
+检查 $d_{C_{f'}}c=cd_{C_f}$。两个对角块的等式来自 $a,b$ 是复形映射。右上块要求
+\[
+ d_{Y'}h+f'a=bf-hd_X,
+\]
+恰好是所选的同伦公式。因此 $c$ 是复形映射，并且 $ci_f=i_{f'}b$、$p_{f'}c=a[1]p_f$。这证明了标准锥三角的 TR3。一般的区别三角可先借助同构换成标准锥三角。
+
+\subt{为什么补法可能不唯一}
+在向量空间中取 $X=k[0]$、$Y=k[1]$、$f=0$，上下两行都用这个零映射的锥三角。令 $a,b$ 都是恒等映射。因为微分全为零，任意标量 $\lambda:k\to k$ 都可作为 $h^0$。在 $C_f=k[1]\oplus k[1]$ 上得到
+\[
+ c_\lambda=\begin{pmatrix}1&\lambda\\0&1\end{pmatrix}.
+\]
+这些都是三角自同构，前两个分量相同。微分全为零时，同伦的映射必须严格相等，故 $c_0$ 与 $c_1$ 在同伦范畴中仍不同。
+
+这解释了为什么在复形层面给出严格交换的方块时可以选取分块对角映射，而只知道同伦类之间的方块交换时，还要处理同伦的选择。
+
+\unitpage{7\quad TR4：八面体公理与复合}
+给定 $X\xrightarrow{f}Y\xrightarrow{g}Z$，分别把 $f,g,gf$ 补成区别三角。对其中每个 $u:A\to B$，用 $A\xrightarrow{u}B\xrightarrow{i_u}C_u\xrightarrow{p_u}A[1]$ 表示所选三角。第四条公理要求存在区别三角
+\[
+ C_f\xrightarrow{\alpha}C_{gf}\xrightarrow{\beta}C_g
+ \xrightarrow{i_f[1]p_g}C_f[1],
+\]
+使 $(\id_X,g,\alpha)$ 与 $(f,\id_Z,\beta)$ 是相应的三角态射。也就是
+\[
+ \alpha i_f=i_{gf}g,\quad p_{gf}\alpha=p_f,\quad
+ \beta i_{gf}=i_g,\quad p_g\beta=f[1]p_{gf}.
+\]
+六个对象 $X,Y,Z,C_f,C_g,C_{gf}$ 组成通常的八面体图。把第四个三角和四个等式单独写出，便于在计算中逐一核对。
+
+\subt{在复形中直接计算第四个三角}
+对标准映射锥，取 $\alpha(y,x)=(gy,x)$ 和 $\beta(z,x)=(z,fx)$。四个等式立即成立。要验证新三角是区别三角，考察 $\alpha$ 的锥。按 $Z,X[1],Y[1],X[2]$ 排列其四个分量，微分为
+\[
+ d(z,x,y,t)=(dz+gfx+gy,-dx+t,-dy-ft,dt).
+\]
+定义 $r:C_\alpha\to C_g$ 与 $s:C_g\to C_\alpha$ 为
+\[
+ r(z,x,y,t)=(z,y+fx),\qquad s(z,y)=(z,0,y,0).
+\]
+代入微分可知二者是复形映射，且 $rs=\id$。取 $h(z,x,y,t)=(0,0,0,x)$，直接计算得
+\[
+ (dh+hd)(z,x,y,t)=(0,x,-fx,t)=(\id-sr)(z,x,y,t).
+\]
+所以 $r$ 在同伦范畴中可逆。又有 $ri_\alpha=\beta$，而 $p_\alpha s(z,y)=(y,0)$ 正是 $i_f[1]p_g$。故新三角与 $\alpha$ 的标准锥三角同构。下一页说明为什么可以把这个验证搬到任意选定的三个区别三角上。
+
+\unitpage{8\quad 对区别三角取 Hom}
+给定区别三角 $X\xrightarrow{u}Y\xrightarrow{v}Z\xrightarrow{w}X[1]$。仅用 TR1 至 TR3 就能证明对任意 $T$，下列阿贝尔群列正合
+\[
+ \cdots\to\Hom(T,X)\xrightarrow{u_*}\Hom(T,Y)
+ \xrightarrow{v_*}\Hom(T,Z)\xrightarrow{w_*}\Hom(T,X[1])\to\cdots .
+\]
+继续向两侧延伸时使用旋转后的箭头。反变的 $\Hom(-,T)$ 同样给出长正合列，箭头反向。
+
+\subt{在一个位置作证明}
+先从恒等三角 $X\xrightarrow{\id}X\to0\to X[1]$ 向给定三角作态射。前两个分量取 $\id_X,u$，由 TR3，第二个方块给出 $vu=0$。若 $a:T\to Y$ 满足 $va=0$，把两个三角都旋转一次，再用 TR3 补出虚线
+\[
+\begin{tikzcd}[column sep=large]
+ T\arrow[r]\arrow[d,swap,"a"]&0\arrow[r]\arrow[d]&T[1]\arrow[r,"{-\id}"]\arrow[d,dashed,"{b[1]}"]&T[1]\arrow[d,"{a[1]}"]\\
+ Y\arrow[r,swap,"v"]&Z\arrow[r,swap,"w"]&X[1]\arrow[r,swap,"{-u[1]}"]&Y[1].
+\end{tikzcd}
+\]
+因移位是自等价，第三个分量可写成 $b[1]$。最后一个方块给出 $a=ub$。这就证明了在 $\Hom(T,Y)$ 处正合，旋转得到其余位置。对偶论证给出反变版本。
+
+\subt{锥的同构类唯一，比较箭头未必唯一}
+若三角态射的前两支箭头为同构，对上下两行施用 $\Hom(T,-)$，截取以 $\Hom(T,Z)$ 为中心的五项。其余四个竖箭头都是同构，由阿贝尔群的五引理，中间一个也是同构。对一切 $T$ 都成立，故由米田引理第三支箭头可逆。
+
+因此同一支箭头的两种补全可用 TR3 从两个恒等映射补出同构。第 8 页可分别这样识别三个锥，沿同构搬运 $\alpha,\beta$。结合第 6、7 页，便验证了同伦范畴的三角结构。
+
+\unitpage{9\quad 从同伦范畴局部化}
+设 $S$ 为 $\Kcat(\catA)$ 中所有拟同构组成的类。导出范畴及其典范函子写作
+\[
+ Q:\Kcat(\catA)\longrightarrow\Dcat(\catA)=\Kcat(\catA)[S^{-1}].
+\]
+$Q$ 将每支拟同构送到同构。若 $F:\Kcat(\catA)\to\E$ 也有这个性质，就有 $\bar F:\Dcat(\catA)\to\E$ 使 $\bar FQ\cong F$，且这个分解连同指定的比较同构在唯一同构意义下确定。等价地，与 $Q$ 预复合把相应的函子范畴等价到所有反演 $S$ 的函子组成的满子范畴。
+
+\subt{哪些复形和箭头被识别}
+每个 $H^j$ 都反演拟同构，因此都能在导出范畴上定义，仍记作 $H^j$。立刻可得
+\[
+ QX\simeq0\iff H^j(X)=0\ \text{对所有 }j,\qquad
+ Qf\text{ 可逆}\iff f\text{ 是拟同构}.
+\]
+第一式从右向左用 $X\to0$ 是拟同构。从左向右只要取上同调。第二式的逆向来自定义，正向同样由上同调函子保持同构得到。
+
+\subt{为什么局部化后仍能使用三角}
+全体无环复形组成 $\Kcat(\catA)$ 的满子范畴 $\Ac(\catA)$。它对移位和直和因子封闭。由映射锥长正合列，两个无环复形之间的箭头的锥仍无环。这样的满三角子范畴称为厚子范畴。
+
+这里引用 Verdier 局部化定理。对厚子范畴取商，可通过反演所有锥落在其中的箭头来实现。商范畴具有三角结构，区别三角正是与原区别三角的像同构的三角。因 $C_f$ 无环恰好表示 $f$ 是拟同构，这里便有
+\[
+ \Dcat(\catA)\simeq\Kcat(\catA)/\Ac(\catA).
+\]
+因此 $Q$ 保持移位和区别三角。一般把配有移位相容自然同构且保持区别三角的加性函子称为三角函子。此处使用定理的结论，不展开一般商范畴的构造证明。
+
+\unitpage{10\quad 怎样读写导出范畴中的态射}
+在上述局部化中，可用分式演算。具体地，一支 $X\to Y$ 的态射可以表示成屋顶图
+\[
+ X\xleftarrow[\sim]{s}P\xrightarrow{a}Y,\qquad
+ Q(a)Q(s)^{-1},
+\]
+其中 $s$ 是拟同构，箭头在同伦范畴中理解。若 $t:P'\to P$ 也是拟同构，就能把两边同时替换为 $st,at$。分式演算还保证，两个屋顶相等当且仅当它们有共同细化，即能从同一个复形映到两个顶点，使两侧复合分别相等，且到 $X$ 的公共复合是拟同构。这里使用 Verdier 局部化的分式描述。
+
+\subt{两个屋顶怎样复合}
+再给 $Y\xleftarrow[\sim]{t}B\xrightarrow{b}Z$。为拼接两个屋顶，要使 $a$ 与 $t$ 在同一个复形上取到相同的复合。可取
+\[
+ W=\MC\big((a,-t):P\oplus B\to Y\big)[-1].
+\]
+旋转锥三角得 $W\to P\oplus B\xrightarrow{(a,-t)}Y\to W[1]$。将第一支箭头的分量记作 $u,v$，则 $au=tv$ 在同伦范畴中成立。
+\[
+\begin{tikzcd}[column sep=large,row sep=small]
+ && W\arrow[dl,swap,"u"]\arrow[dr,"v"]&&\\
+ &P\arrow[dl,swap,"s"]\arrow[dr,"a"]&&B\arrow[dl,swap,"t"]\arrow[dr,"b"]&\\
+ X&&Y&&Z
+\end{tikzcd}
+\]
+因为 $H^j(t)$ 可逆，$(H^j(a),-H^j(t))$ 对每个 $j$ 都是分裂满态射。由长正合列，$H^j(W)$ 可识别为它的核。这个核是 $H^j(t)^{-1}H^j(a)$ 的图像，投影到 $H^j(P)$ 为同构。故 $u$ 是拟同构。
+
+现在 $Q(t)^{-1}Q(a)=Q(v)Q(u)^{-1}$，所以复合由 $X\xleftarrow{su}W\xrightarrow{bv}Z$ 表示。这个构造只要求中间方块在同伦范畴中交换。
+
+\unitpage{11\quad 短正合列如何给出区别三角}
+设 $0\to A\xrightarrow{i}B\xrightarrow{q}C\to0$ 是复形的短正合列。定义
+\[
+ s:C_i\to C,\qquad s(b,a)=q(b).
+\]
+因为 $qi=0$，这是复形映射。它逐项满，核的第 $j$ 项可由 $(x,a)\mapsto(i(x),a)$ 识别为 $A^j\oplus A^{j+1}$。在这个识别下，核的微分为 $(x,a)\mapsto(dx+a,-da)$，故 $\ker s\cong C_{\id_A}$ 可缩。由长正合列，$s$ 是拟同构。
+
+因此在导出范畴中，$Q(s)$ 可逆。下文省略 $Q$，将 $i$ 的标准锥三角写成
+\[
+ A\xrightarrow{i}B\xrightarrow{q}C\xrightarrow{\delta}A[1],
+ \qquad \delta=p_i s^{-1}.
+\]
+不需要这条短正合列逐项分裂。若只在同伦范畴中做同样的替换，就必须另行证明 $s$ 有同伦逆。
+
+\subt{与第七讲连接同态的符号核对}
+在模复形中，取 $C^j$ 的循环 $z$，选 $q(b)=z$，写 $db=i(x)$。第七讲的提升法将 $[z]$ 送到 $[x]$。按本讲的锥微分，$C_i^j$ 中对应的循环却是
+\[
+ (b,-x),\qquad d(b,-x)=(db-i(x),dx)=0.
+\]
+所以用 $p_i$ 作第三支箭头时，$H^j(\delta)[z]=-[x]$。这个负号来自选定的锥与投影约定，不影响长正合列的正合性。
+
+\subt{何时最后一支箭头为零}
+对三角应用 $\Hom(C,-)$，得到正合列
+\[
+ \Hom(C,B)\longrightarrow\Hom(C,C)\xrightarrow{\delta_*}\Hom(C,A[1]).
+\]
+于是 $\delta=0$ 当且仅当 $\id_C$ 能提升到 $C\to B$，即 $q$ 在导出范畴中有截面。若三项都集中在零次，对截面取 $H^0$ 就得到原范畴中的截面，反向也成立。
+
+\unitpage{12\quad 用投射复形消去屋顶的分母}
+称上链复形 $P$ 上有界，若存在 $m$ 使 $P^j=0$ 对所有 $j>m$ 成立。设 $P$ 上有界且每项投射。我们证明对任意复形 $Y$ 都有自然双射
+\[
+ \Hom_{\Kcat(\catA)}(P,Y)\xrightarrow{\ \sim\ }
+ \Hom_{\Dcat(\catA)}(P,Y).
+\]
+
+\subt{从这样的复形映到无环复形必零伦}
+设 $A$ 无环，$f:P\to A$ 为复形映射。从最高次开始，取 $h^{m+1}=0$，逐次向下构造 $h^j:P^j\to A^{j-1}$。若更高次的同伦公式均已成立，则
+\[
+ r^j=f^j-h^{j+1}d_P^j,\qquad
+ d_A^jr^j=(f^{j+1}-d_A^jh^{j+1})d_P^j=0.
+\]
+所以 $r^j$ 经过 $Z^j(A)$ 分解。由无环性，$A^{j-1}\to Z^j(A)$ 是满态射，利用 $P^j$ 投射就能提升为 $h^j$，使 $r^j=d_A^{j-1}h^j$。归纳给出 $f\simeq0$。同样的结论适用于 $A$ 的任意移位。
+
+\subt{把屋顶改写成一支箭头}
+给定拟同构 $s:U\to V$，它的锥无环。将 $\Hom_{\Kcat}(P,-)$ 作用于锥三角，因锥及其移位对应的群均为零，得到双射
+\[
+ s_*:\Hom_{\Kcat}(P,U)\xrightarrow{\sim}\Hom_{\Kcat}(P,V).
+\]
+对屋顶 $P\xleftarrow[\sim]{s}U\xrightarrow{a}Y$，取 $V=P$，得到同伦范畴中唯一的 $t:P\to U$ 使 $st=\id_P$。局部化后 $t$ 就是 $s$ 的逆，故屋顶由 $at$ 表示。若两支 $P\to Y$ 在局部化后相同，由共同细化可知它们预复合某个这样的 $s$ 后相等。再预复合 $t$ 就得到原箭头在同伦范畴中相等。
+
+对偶地，若 $I$ 下有界且逐项内射，则 $\Hom_{\Kcat}(X,I)\to\Hom_{\Dcat}(X,I)$ 是双射。两个方向的有界条件保证了归纳有起点。
+
+\unitpage{13\quad Ext 就是指向移位的态射群}
+设 $\catA$ 有足够多的投射对象。对 $M$ 选取投射解消，改用上链记号，令 $P^{-j}=P_j$ 对 $j\ge0$，而正次项为零。增广给出拟同构 $P\to M$。对另一个对象 $N$，有
+\[
+\begin{aligned}
+ \Hom_{\Dcat(\catA)}(M,N[r])
+ &\cong\Hom_{\Dcat(\catA)}(P,N[r])\\
+ &\cong\Hom_{\Kcat(\catA)}(P,N[r])\\
+ &\cong H^r\Ho(P,N).
+\end{aligned}
+\]
+第一步反演增广，第二步用上一页的投射性，第三步用第 3 页的态射复形。这三步所用的双射都自然，比较定理保证结果不依赖解消的选择。
+
+\subt{把符号和第七讲对齐}
+因 $N$ 集中在零次，$\Ho^r(P,N)=\Hom_\catA(P^{-r},N)$。微分是 $a\mapsto(-1)^{r+1}a d_P$。第七讲使用的微分是 $a\mapsto a d_P$。逐次乘以 $1$ 或 $-1$ 不改变各次的核和像，所以两者有相同的上同调。由此得到
+\[
+ \boxed{\quad
+ \Hom_{\Dcat(\catA)}(M,N[r])\cong
+ \begin{cases}
+ \Ext^r_\catA(M,N),& r\ge0,\\
+ 0,& r<0.
+ \end{cases}\quad}
+\]
+特别地，$r=0$ 给回 $\Hom_\catA(M,N)$，把对象放在零次得到全忠实函子。若改用 $N$ 的下有界内射解消，也可从靶端作同样的计算。
+
+\subt{分清两种零}
+当 $r>0$，从 $M$ 直接到 $N[r]$ 的复形映射只有零，因为两个非零项的次数不同。但导出范畴允许先沿拟同构退到 $P$，此时 $P^{-r}$ 与 $N[r]^{-r}$ 恰在同一次数。商掉同伦以后，留下来的就是高次 Ext。下一页将具体写出这支映射。
+
+\unitpage{14\quad 开篇的非零箭头}
+令 $M=\Z/2\Z$，令 $P$ 为 $-1,0$ 次上的 $\Z\xrightarrow{2}\Z$，增广 $s:P\to M$ 是零次取模二。每支 $a:P\to M[1]$ 由同态 $a^{-1}:\Z\to M$ 决定。若 $a$ 零伦，则存在 $h^0:\Z\to M$ 使 $a^{-1}=h^0\circ(\times2)$。但 $2M=0$，故只有零映射零伦。
+
+因此取 $a^{-1}$ 为模二映射，屋顶 $M\xleftarrow{s}P\xrightarrow{a}M[1]$ 代表唯一的非零态射。它在每次上同调上都诱导零映射，因为源、靶没有共同的非零次数。可见全部上同调函子能共同检测同构，却不能共同检测态射是否为零。
+
+\subt{它与短正合列的第三支箭头相同}
+回到 $i:M\to\Z/4\Z$、$q:\Z/4\Z\to M$。锥 $C_i$ 是两项复形 $M\xrightarrow{i}\Z/4\Z$。从 $P$ 到 $C_i$ 有严格交换的方块
+\[
+\begin{tikzcd}[column sep=huge]
+ \Z\arrow[r,"2"]\arrow[d,swap,"\bmod\,2"]&\Z\arrow[d,"\bmod\,4"]\\
+ M\arrow[r,swap,"i"]&\Z/4\Z.
+\end{tikzcd}
+\]
+记这支复形映射为 $t$。第 12 页的拟同构 $s_i:C_i\to M$ 在零次为 $q$，故 $s_it=s$，而 $p_it=a$。于是导出范畴中
+\[
+ \delta=p_i s_i^{-1}=p_i t s^{-1}=a s^{-1}.
+\]
+两种构造确实给出了同一支箭头。这里还能直接看出第七讲的扩张类算法。将生成元 $\bar1$ 提升到 $\Z/4\Z$ 中的 $\bar1$，乘二得 $\bar2=i(\bar1)$。关系对应的值 $\bar1\in M$ 正是左侧竖箭头在 $1$ 上的取值。
+
+若原扩张分裂，第三支箭头必为零。这个例子说明，导出范畴把扩张不分裂的信息保留在了一个跨次数的态射中。
+
+\unitpage{15\quad 截断与有界导出范畴}
+记 $\Dcat^-(\catA)$、$\Dcat^+(\catA)$、$\Dcat^b(\catA)$ 分别为上同调上有界、下有界和两端有界的对象所成的满子范畴。上同调上有界只要求充分大的 $j$ 有 $H^j(X)=0$。要换成复形本身上有界的代表，需要在截断处保留正确的循环。
+
+\subt{把复形截在第 $n$ 次}
+定义两个截断，未特别写出的微分由原微分诱导
+\[
+ (\tau_{\le n}X)^j=
+ \begin{cases}X^j&j<n,\\\ker d^n&j=n,\\0&j>n,\end{cases}
+ \qquad
+ (\tau_{\ge n}X)^j=
+ \begin{cases}0&j<n,\\\coker d^{n-1}&j=n,\\X^j&j>n.\end{cases}
+\]
+有典范映射 $\tau_{\le n}X\to X$ 与 $X\to\tau_{\ge n}X$。前者在 $j\le n$、后者在 $j\ge n$ 上诱导上同调同构。若直接删除 $n$ 次之后的项而保留整个 $X^n$，就会把所有 $n$ 次元素都当成循环，通常改变 $H^n$。
+
+例如若 $H^j(X)=0$ 对 $j>n$ 成立，则 $\tau_{\le n}X\to X$ 是拟同构。这说明上述有界条件在导出范畴中确实允许选取相应的有界代表。
+
+\subt{每加一层会添进什么}
+包含 $\tau_{\le n-1}X\to\tau_{\le n}X$ 的商复形只有两项
+\[
+ X^{n-1}/\ker d^{n-1}\longrightarrow\ker d^n.
+\]
+第一项自然同构于 $\im d^{n-1}$，所以投影到 $H^n(X)[-n]$ 是拟同构。由短正合列对应的三角，得到
+\[
+ \tau_{\le n-1}X\longrightarrow\tau_{\le n}X\longrightarrow
+ H^n(X)[-n]\longrightarrow(\tau_{\le n-1}X)[1].
+\]
+有界复形可以这样逐层构造。每一步除了新的上同调对象，还有最后一支连接箭头。只列出上同调群，通常不能直接把复形写成各层的直和。
+
+\unitpage{16\quad 上同调相同的两个不同对象}
+取对偶数环 $R=k[\eps]/(\eps^2)$，将 $k=R/(\eps)$ 看成 $R$ 模。比较两个只在 $-1,0$ 次非零的复形
+\[
+ X=\big(R\xrightarrow{\cdot\eps}R\big),\qquad
+ Y=\big(k\xrightarrow{0}k\big)=k[1]\oplus k.
+\]
+乘 $\eps$ 的核与像都是 $(\eps)$，而 $(\eps)\cong k$。所以
+\[
+ H^{-1}(X)\cong H^{-1}(Y)\cong k,\qquad
+ H^0(X)\cong H^0(Y)\cong k.
+\]
+下面找一个共同的靶，比较从两者出发的态射群。记 $\Dcat=\Dcat(\Mod)$。
+
+\subt{从两项自由复形出发}
+$X$ 是上有界投射复形。由第 13 页，到 $k[2]$ 的态射可直接用复形映射计算。因为 $k[2]$ 只在 $-2$ 次非零，故
+\[
+ \Hom_{\Dcat}(X,k[2])=\Hom_{\Kcat(\Mod)}(X,k[2])=0.
+\]
+
+\subt{从两个上同调对象的直和出发}
+$Y$ 有直和因子 $k$，故 $\Hom_{\Dcat}(Y,k[2])$ 有直和因子 $\Ext^2_R(k,k)$。为计算它，取自由解消
+\[
+ \cdots\xrightarrow{\eps} R\xrightarrow{\eps}R\xrightarrow{\eps}R
+ \longrightarrow k\longrightarrow0.
+\]
+正合性正是乘 $\eps$ 的核等于像。施用 $\Hom_R(-,k)$ 后，所有由乘 $\eps$ 诱导的微分都变成零，因为 $\eps$ 在 $k$ 上作用为零。于是 $\Ext_R^2(k,k)\cong k$，从而 $\Hom_{\Dcat}(Y,k[2])\ne0$。
+
+若 $X,Y$ 同构，预复合这个同构应给出上述两个群的同构，矛盾。第 15 页说明上同调可能看不见一支非零态射，这里则说明上同调对象的清单也不足以决定原对象的同构类。
+
+\unitpage{17\quad 给上有界复形构造投射替代}
+设 $\catA$ 有足够多的投射对象，$X^j=0$ 对 $j>m$ 成立。目标是构造逐项投射的上有界复形 $P$ 和拟同构 $u:P\to X$。第 4 页给出一个可直接使用的条件，只需使 $\MC(u)$ 在每个次数上正合。
+
+\subt{从最高次向下构造}
+令 $P^j=0$ 对 $j>m$ 成立。假设高于 $n$ 次的部分已经构造好。此时锥的第 $n$ 次微分只用到已知数据，故可取
+\[
+ Z=\ker\left(
+ X^n\oplus P^{n+1}
+ \xrightarrow{\left(\begin{smallmatrix}d_X^n&u^{n+1}\\0&-d_P^{n+1}\end{smallmatrix}\right)}
+ X^{n+1}\oplus P^{n+2}\right).
+\]
+选投射对象 $P^n$ 及满态射 $P^n\to Z$，将它与核嵌入的复合写作 $(a,b)$。定义 $u^n=a$ 和 $d_P^n=-b$。因 $(a,b)$ 落入上述核，
+\[
+ d_X^na+u^{n+1}b=0,\qquad d_P^{n+1}b=0.
+\]
+这两式恰好保证 $u$ 与微分交换且 $d_P^{n+1}d_P^n=0$。
+
+现在锥在 $n-1$ 次的微分已确定，它在第二分量 $P^n$ 上的限制正是 $(u^n,-d_P^n)=(a,b)$。因此它到 $Z$ 的分解是满态射，锥在 $n$ 次正合。逐次下降便得到无环的锥，故 $u$ 是拟同构。
+
+\subt{得到一个可以计算的等价}
+记 $\Kcat^-(\operatorname{Proj}\catA)$ 为逐项投射且上有界的复形所成的同伦范畴。由第 13 页，局部化在其上全忠实。第 16 页的截断与刚才的构造给出本质满性，故
+\[
+ \Kcat^-(\operatorname{Proj}\catA)\simeq\Dcat^-(\catA).
+\]
+对偶地，有足够多内射对象时，逐项内射且下有界的复形的同伦范畴等价于 $\Dcat^+(\catA)$。两种构造都需要从某一端开始归纳。
+
+\unitpage{18\quad 全导出函子与各次导出函子}
+设 $\catA$ 有足够多的投射对象，$F:\catA\to\B$ 为阿贝尔范畴之间的加性函子。第七讲说明，逐项施用 $F$ 保持同伦，却未必保持拟同构。上一页的等价允许我们把逐项作用限制在一类合适的代表上。
+
+\subt{先取替代，再作用函子}
+取上一页等价的一个拟逆，将 $X$ 送到投射替代 $P_X$。定义左全导出函子为复合
+\[
+ \Dcat^-(\catA)\xrightarrow{\ \sim\ }
+ \Kcat^-(\operatorname{Proj}\catA)
+ \xrightarrow{F}\Kcat^-(\B)\xrightarrow{Q}\Dcat^-(\B).
+\]
+记作 $\mathbf L F$。在这些投射代表之间，拟同构已经是同伦等价，因为局部化在其上全忠实并反映同构。因此施用 $F$ 后它们仍是同伦等价。拟逆的自然同构唯一性保证上述构造在自然同构意义下与所作选择无关。
+
+加性函子保持有限双积，故逐项施用 $F$ 与移位相容，也把锥的分块微分送到相应的锥微分。投射代表对移位和锥封闭，因而上述等价是三角等价，$\mathbf L F$ 是三角函子。若 $F$ 右正合且 $M$ 集中在零次，就得到
+\[
+ H^{-n}(\mathbf L F(M))\cong\LL_nF(M),\qquad n\ge0.
+\]
+对偶地，在有足够多内射对象的条件下，左正合函子 $G$ 有右全导出函子 $\mathbf R G$，在下有界情形满足 $H^n(\mathbf R G(N))\cong\RR^nG(N)$。
+
+\subt{正合时的简化}
+若 $F$ 正合，则它保持核、像和余核，故 $H^j(FX)\cong F(H^jX)$。这时逐项作用本身就保持拟同构，$F(P_X)\to F(X)$ 是拟同构，无需再用投射替代计算。
+
+对没有上下界的复形，不能直接套用第 13 页或第 18 页的归纳。通常还要使用能控制到无环复形的映射或来自无环复形的映射的替代，如 K-投射或 K-内射复形。本讲的等价与全导出构造限于上述有界方向。
+
+\unitpage{19\quad 普通交与导出张量积}
+回到第四讲中用坐标代数计算平面曲线的交。设 $R=k[x,y]$，$A=R/(y)$ 是直线 $y=0$ 的坐标代数。固定另一 $R$ 模 $B$，将函子 $(-)\otimes_R B$ 左导出，记其在 $A$ 处的值为 $A\otimes_R^{\mathbf L} B$。由于 $y$ 在 $R$ 中不是零因子，$A$ 有两项自由解消，故在 $\Dcat(\Mod)$ 中有
+\[
+ A\otimes_R^{\mathbf L} B\simeq
+ \big(B\xrightarrow{\cdot y}B\big)\qquad\text{（次数 $-1,0$）}.
+\]
+零次上同调是 $B/yB=A\otimes_R B$，负一次上同调是 $y$ 在 $B$ 上的零化子，即 $\Tor_1^R(A,B)$。
+
+\subt{先沿另一条曲线相交}
+取 $B=R/(x)\cong k[y]$，此时乘 $y$ 单射。两条坐标轴的交给出 $H^0=k$，$H^{-1}=0$。若改取 $B=R/(y-x^2)\cong k[x]$，乘 $y$ 就是乘 $x^2$，仍为单射。这次得到
+\[
+ H^0=k[x]/(x^2),\qquad H^{-1}=0.
+\]
+相切的信息已经留在普通交的幂零元中。因此有相切现象并不必然产生高次 Tor。
+
+\subt{再让直线与自身相交}
+取 $B=A$。在 $A$ 中 $y$ 已经为零，所以微分为零，直接得到
+\[
+ A\otimes_R^{\mathbf L}A\simeq A[1]\oplus A,\qquad
+ A\otimes_R A\cong A.
+\]
+普通张量积只给出原来的直线，导出张量积还保留了负一次的 $A$。此处直和分解来自所写复形的微分确实为零，不能仅从两个上同调对象推断分解。
+
+这些等式都在模的导出范畴中理解。若还要描述导出交的乘法结构，需要在复形之外保留相应的代数结构。作为本讲的结尾，这个计算已说明保留整个导出对象比只取零次结果多看到了什么。
+\end{document}
