@@ -1,0 +1,553 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第二十二讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第二十二讲　可构造层、反常层与交叉上同调}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\RH}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\dtens}{\otimes^{\mathbf L}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\hcat}{\operatorname{h}}
+\newcommand{\Hoc}{\operatorname{Ho}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Ner}{\mathrm N}
+\newcommand{\Spaces}{\mathcal S}
+\newcommand{\Specat}{\mathbf{Sp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\susp}{\Sigma^\infty}
+\newcommand{\loops}{\Omega^\infty}
+\newcommand{\MSp}{\operatorname{map}}
+\newcommand{\HZ}{H\mathbb Z}
+\newcommand{\dtensor}{\otimes^{\mathbf L}}
+\newcommand{\Fs}{\mathbf{Fin}_*}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Mods}{\mathbf{Mod}}
+\newcommand{\CAlg}{\mathbf{CAlg}}
+\newcommand{\En}[1]{\mathbb E_{#1}}
+\newcommand{\HF}{H\mathbb F_2}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\sAlg}{\mathbf{sCAlg}_k}
+\newcommand{\dSpec}{\operatorname{Spec}^{\mathrm{der}}}
+\newcommand{\sSpec}{\operatorname{Spec}^{\mathrm{sp}}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\virdim}{\operatorname{vdim}}
+\newcommand{\Aff}{\mathbf{dAff}_k}
+\newcommand{\Ps}{\mathcal P}
+
+\newcommand{\Cech}{\check{\mathrm C}}
+\newcommand{\AutG}{\operatorname{Aut}}
+\newcommand{\cosk}{\operatorname{cosk}}
+
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\RG}{\mathbf R\Gamma}
+\newcommand{\Rp}{\mathbf R}
+\newcommand{\Rint}{\mathbf R\mathcal{H}om}
+\newcommand{\Verd}{\mathbb D}
+\newcommand{\ori}{\operatorname{or}}
+\newcommand{\Dbc}{\mathbf D^b_{\mathrm c}}
+\newcommand{\Db}{\mathbf D^b}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Perv}{\operatorname{Perv}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\IH}{\operatorname{IH}}
+\newcommand{\pH}{{}^{p}\!H}
+\newcommand{\pD}{{}^{p}\!\mathbf D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\jmid}{j_{!*}}
+\newcommand{\pt}{\mathrm{pt}}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第二十二讲\quad 可构造层、反常层与交叉上同调}
+
+在球面上选两个不同的点，把它们粘成一个点 $p$。从第一个点出发沿一条弧走到第二个点，粘合后这条弧就变成了一条闭路。所得空间 $X$ 同伦等价于 $S^2\vee S^1$。例如，给两点之间添一条边再把这条边压缩，得到同样的商空间的同伦型。
+
+\subt{一个多出来的一次类}
+这个空间可以实现为一条带普通结点的复射影三次曲线。取域 $k$ 为系数，普通上同调为
+\[
+ H^0(X;k)=k,\qquad H^1(X;k)=k,\qquad H^2(X;k)=k .
+\]
+一维空间 $H^1$ 上的杯积配对却恒为零。因为它的生成元来自圆周，而圆周没有二次上同调。这与闭定向实曲面上的非退化配对形成鲜明区别。
+
+在结点附近取一个小邻域，删去结点后剩下两个分支。一个常值函数到达结点时必须在两个分支上取同一个值。如果允许分别记录两支上的值，这个改变会怎样影响整体上同调？怎样把这种做法推广到没有明确分支图像的高维奇点？
+
+\subt{本讲的约定}
+以下 $X$ 为复代数簇，使用复点的经典拓扑。$k$ 为系数域，涉及分解定理时再专取 $\mathbb Q$。维数除非注明均为复维数。沿用第二十一讲的上同调次数，
+\[
+ \HH^i(K[m])=\HH^{i+m}(K).
+\]
+从一个局部系统出发，我们将在反常层范畴中构造中间延拓，得到交叉复形。回到这条曲线时，会算出 $\IH^1(X;k)=0$，并指出普通一次类在比较映射中的确切位置。
+
+\unitpage{1\quad 可构造性允许怎样的局部变化}
+取有限分层 $X=\coprod_{\alpha}S_\alpha$，各层片是光滑、连通、局部闭的复代数子簇，每个层片的闭包是若干层片之并。讨论局部拓扑时选用相容的 Whitney 分层。这里用“层片”指 stratum，以区别于作为系数的层（sheaf）。
+
+\subt{可构造层与可构造复形}
+若 $k$ 向量空间层 $\F$ 在每个 $S_\alpha$ 上的限制都是有限秩局部系统，称它对该分层可构造。允许选择某个这样的分层，就得到代数可构造层。记 $\Dbc(X;k)$ 为有界导出范畴中所有普通上同调层都可构造的对象组成的满子范畴。有界性允许同时选用一个相容的有限分层。
+
+局部常值要求每一点附近都有平凡化。沿闭路走一周仍可能产生非平凡的单值变换。即使各片上的局部系统都已确定，它们在层片边界怎样接合也需要另行说明。
+
+\subt{一个只有两个层片的例子}
+令 $X=\CC$，$U=\CC^\times$，$j:U\hookrightarrow X$，$i:\{0\}\hookrightarrow X$。先比较普通层
+\[
+ j_!k_U,\qquad k_X,\qquad i_*k\oplus j_!k_U .
+\]
+第一项在原点的茎为零，后两项在原点的茎都是 $k$。三者在 $U$ 上的限制都为 $k_U$。特别地，后两项的各点茎完全相同。
+
+取以原点为中心的小圆盘 $D$。常值层在 $D$ 上的截面限制到穿孔盘 $D^*$ 时给出同构 $k\to k$。第三项的截面仅来自 $i_*k$，因为 $D^*$ 上的非零常数不能在原点附近消失。故第三项的限制映射是零映射。于是后两层不同构。
+
+这也解释了为什么必须同时研究沿开集的限制和在闭集上的支撑条件。只为每个层片列出一个向量空间会漏掉上面的限制映射。
+
+\unitpage{2\quad 用茎与余茎读出边界资料}
+设 $i_x:\{x\}\hookrightarrow X$。对 $K\in\Dbc(X;k)$，茎 $i_x^*K$ 读取点附近的限制，余茎 $i_x^!K$ 计算支撑于该点的局部上同调。对开邻域 $B$ 有三角
+\[
+ i_x^!K\to\RG(B,K)\to\RG(B\setminus\{x\},K)
+ \to(i_x^!K)[1].
+\]
+第二十一讲还给出 $i_x^*\Verd_X K\simeq(i_x^!K)^\vee$，其中复形对偶把次数变号。
+
+\subt{光滑层片上的两倍维数}
+若 $S$ 是复维数 $s$ 的光滑层片，$x\in S$，$a_x:\{x\}\to S$，则对 $S$ 上的局部系统 $L$ 有
+\[
+ a_x^!L\simeq L_x[-2s].
+\]
+取小球即可证明。穿孔球缩到 $S^{2s-1}$，相对上同调集中在实维数 $2s$。复结构给出典范定向。对上同调层局部常值的有界复形 $C$，同样有 $a_x^!C\simeq a_x^*C[-2s]$，可在可缩小球上计算。
+
+令 $i_S:S\to X$，使 $i_S^*K$ 和 $i_S^!K$ 的上同调层都沿 $S$ 局部常值。因 $i_x=i_Sa_x$，
+\[
+ i_x^*K\simeq a_x^*i_S^*K,\qquad
+ i_x^!K\simeq a_x^*i_S^!K[-2s].
+ \tag{1}
+\]
+第二式中的平移是将层片条件改写成点条件时最容易遗漏的一项。
+
+\subt{取哪一个平移才会对称}
+在光滑复 $s$ 维簇上取 $L[m]$，其茎只可能在 $-m$ 次非零，余茎只可能在 $2s-m$ 次非零。若希望这两个次数关于零对称，就应取 $m=s$。因此接下来出现的平移量是复维数，尽管局部定向所用的是实维数。
+
+\unitpage{3\quad 在导出范畴中选择一个阿贝尔范畴}
+普通层可看成只在零次有上同调的复形。为了让不同维数层片上的局部系统按各自的维数平移后仍能放进同一个阿贝尔范畴，需要改变截断方法。完成这件事的结构叫作 $t$ 结构。
+
+\subt{截断与正交}
+在三角范畴 $\D$ 中取两个满子范畴 $\D^{\leq0},\D^{\geq0}$，令 $\D^{\leq n}=\D^{\leq0}[-n]$，另一侧同理。要求
+\[
+ \D^{\leq0}\subseteq\D^{\leq1},\quad
+ \D^{\geq1}\subseteq\D^{\geq0},\quad
+ \Hom(\D^{\leq0},\D^{\geq1})=0,
+\]
+并要求每个 $K$ 有三角 $A\to K\to B\to A[1]$，其中 $A\in\D^{\leq0}$，$B\in\D^{\geq1}$。正交性给出截断的泛性质。例如对 $T\in\D^{\leq0}$，$\Hom(T,B[-1])$ 和 $\Hom(T,B)$ 均为零，故 $\Hom(T,A)\cong\Hom(T,K)$。记 $A=\tau_{\leq0}K$，$B=\tau_{\geq1}K$。
+
+\subt{心与上同调对象}
+$t$ 结构的基本定理断言，心 $\D^{\leq0}\cap\D^{\geq0}$ 是阿贝尔范畴。记 $H_t^q(K)=\tau_{\geq0}\tau_{\leq0}(K[q])$。它把区别三角送到心中的长正合列。若 $f:A\to B$ 是心中的箭头，则
+\[
+ \ker f=H_t^{-1}(\Cone f),\qquad
+ \coker f=H_t^0(\Cone f).
+\]
+这是把长正合列用于 $A\to B\to\Cone f$ 的直接结果。
+
+标准 $t$ 结构由普通上同调层在正次或负次消失定义，其心是可构造层。下一页将使用同一导出范畴中的另一个心。此后 $\HH^q$ 表示普通上同调层，$\pH^q$ 表示反常上同调对象，$H^q(X,K)$ 表示整体超上同调群。
+
+\unitpage{4\quad 反常层的支撑与余支撑条件}
+取适合 $K$ 的分层。对每个复维数为 $s$ 的层片 $i_S:S\to X$，规定
+\[
+ \begin{aligned}
+ K\in\pD^{\leq0}&\ \Longleftrightarrow\
+ \HH^q(i_S^*K)=0\quad(q>-s),\\
+ K\in\pD^{\geq0}&\ \Longleftrightarrow\
+ \HH^q(i_S^!K)=0\quad(q<-s).
+ \end{aligned}
+ \tag{2}
+\]
+两行分别要求对所有层片成立。这里引用 Beilinson、Bernstein 与 Deligne 的反常 $t$ 结构定理。上述条件给出有界 $t$ 结构，称为中间反常度的 $t$ 结构。其心
+\[
+ \Perv(X;k)=\pD^{\leq0}\cap\pD^{\geq0}
+\]
+中的对象称为反常层（perverse sheaf）。
+
+\subt{换成点条件}
+由式 (1)，在 $x\in S$ 处，两行消失条件分别变成
+\[
+ H^q(i_x^*K)=0\quad(q>-s),\qquad
+ H^q(i_x^!K)=0\quad(q<s).
+ \tag{3}
+\]
+例如曲线的光滑开片上，茎只允许在不高于 $-1$ 的次数出现，余茎只允许在不低于 $1$ 的次数出现。在零维层片，两个界限都变为零。层片版本的两处 $-s$ 在点版本中变为一负一正。
+
+\subt{不依赖具体分层的判据}
+第一行等价于对所有 $q$ 有 $\dim\supp\HH^q(K)\leq -q$，这里取非零茎所在集合的闭包，空集维数约定为 $-\infty$。事实上，若 $\HH^q$ 在某个层片上非零，该片的维数就不能超过 $-q$。反过来也一样。
+
+由茎与余茎的对偶，第二行就是对 $\Verd_XK$ 施加同样的支撑条件。故条件与适合的分层选择无关，而且 $\Verd_X$ 交换 $t$ 结构的两半，在反常层范畴上给出反变正合等价。
+
+\unitpage{5\quad 三类基本例子与函子的正合性}
+\subt{光滑簇与闭点}
+若 $X$ 光滑且纯 $d$ 维，有限秩局部系统 $L$ 给出反常层 $L[d]$。茎在 $-d$ 次，余茎在 $d$ 次，恰好满足式 (3)。又因 $\omega_X=k_X[2d]$，
+\[
+ \Verd_X(L[d])\simeq L^\vee[d].
+\]
+这里 $L^\vee$ 是对偶局部系统。若 $d>0$ 且 $L$ 非零，未经平移的 $L$ 不满足支撑条件。
+
+对闭点 $i_x:\{x\}\hookrightarrow X$，摩天楼层 $\delta_x=i_{x*}k$ 的茎和余茎在 $x$ 处均为 $k[0]$，其余点均为零，故 $\delta_x$ 是反常层。在光滑曲线上，$k_X[1]\oplus\delta_x$ 是一个反常层，它有两层非零的普通上同调层。
+
+\subt{开限制与闭推前}
+对开嵌入 $j:U\hookrightarrow X$，$j^*=j^!$ 同时保持式 (2) 的两行条件，所以是 $t$ 正合函子。对闭嵌入 $i:Z\hookrightarrow X$，$i_*$ 也 $t$ 正合。可选 $Z$ 为若干层片之并，$Z$ 内的茎、余茎都不变，外面全为零。其在心中的本质像正是支撑于 $Z$ 的反常层，由开闭分解三角可知。
+
+若 $P$ 在心中而 $i:Z\hookrightarrow X$ 为闭嵌入，则一般只能直接断言
+\[
+ i^*P\in\pD^{\leq0}(Z),\qquad i^!P\in\pD^{\geq0}(Z).
+\]
+例如在光滑曲线上，取 $P=k_X[1]$ 和一个闭点。此时 $i^*P=k[1]$，$i^!P=k[-1]$，都不在点上的心中。这个简单计算说明，直接限制到闭层片后不能随意省略反常截断。
+
+\unitpage{6\quad 中间延拓怎样由像构造}
+令 $j:U\hookrightarrow X$ 为开嵌入，补集为 $Z$。对 $P\in\Perv(U;k)$，由 $j^*$ 的 $t$ 正合性及两侧伴随，$j_!P\in\pD^{\leq0}$，$\Rp j_*P\in\pD^{\geq0}$。例如对 $B\in\pD^{\geq1}$，有 $\Hom(j_!P,B)=\Hom(P,j^*B)=0$。
+
+在心中写
+\[
+ {}^pj_!P=\pH^0(j_!P),\qquad
+ {}^pj_*P=\pH^0(\Rp j_*P).
+\]
+由截断的泛性质，它们分别是 $j^*$ 在心中的左、右伴随。恒等映射 $\id_P$ 经伴随产生自然箭头，定义
+\[
+ \jmid P=\im_{\Perv(X;k)}
+ \left({}^pj_!P\longrightarrow{}^pj_*P\right).
+\]
+像在反常心中计算。开限制正合且将该箭头送到恒等，故 $j^*\jmid P\cong P$。
+
+\subt{边界上既无子对象也无商对象}
+若 $Q$ 支撑在 $Z$ 上，则由伴随
+\[
+ \Hom({}^pj_!P,Q)=0,\qquad \Hom(Q,{}^pj_*P)=0.
+\]
+中间延拓是前者的商、后者的子对象，所以它没有支撑在 $Z$ 上的非零商对象或非零子对象。
+
+反过来，若 $E$ 是带指定识别 $j^*E\cong P$ 的延拓，就有
+\[
+ {}^pj_!P\longrightarrow E\longrightarrow{}^pj_*P .
+\]
+第一支的余核和第二支的核都支撑在 $Z$ 上。若 $E$ 满足上述两个消失条件，则第一支满、第二支单，故 $E$ 典范同构于复合的像。保持指定识别的同构唯一，因为两个延拓映射之差的像只能支撑在边界上。
+
+Verdier 对偶交换子对象与商对象，故 $\Verd_X\jmid P\simeq\jmid\Verd_U P$。这个刻画也说明中间延拓为什么适合保留对偶性。
+
+\unitpage{7\quad 在孤立点上检验中间延拓}
+设 $X\setminus U=\{p\}$，$i:\{p\}\hookrightarrow X$。点上的反常心就是有限维向量空间范畴。
+
+对 $E\in\Perv(X;k)$，$i^*E$ 在非正次数，$i^!E$ 在非负次数。由伴随和普通截断，对有限维 $W$ 有
+\[
+ \begin{aligned}
+ \Hom_X(E,i_*W)&\cong\Hom_k(H^0i^*E,W),\\
+ \Hom_X(i_*W,E)&\cong\Hom_k(W,H^0i^!E).
+ \end{aligned}
+\]
+若第一行存在非零映射，其像就是支撑在点上的非零商对象。第二行同理检验子对象。故一个反常延拓为中间延拓的充要条件是
+\[
+ H^0i^*E=H^0i^!E=0 .
+ \tag{4}
+\]
+这比反常层在点上的定义多要求两个临界次数消失。
+
+\subt{穿孔圆盘上的计算}
+在光滑复曲线上的 $p$ 附近取小圆盘 $D$，设 $L$ 在 $D^*=D\setminus\{p\}$ 上为局部系统，纤维为 $V$，逆时针单值变换为 $T$。以下限制到此圆盘，仍记开嵌入为 $j$。由第二十一讲圆周的两片计算，
+\[
+ i^*\Rp j_*L[1]\simeq
+ [\,V\xrightarrow{1-T}V\,]\quad\text{在次数 }-1,0 .
+\]
+因为充分小的穿孔圆盘都缩到圆周，逐次缩小不会改变这里的上同调。令 $A=\ker(1-T)$，$B=\coker(1-T)$，则茎的 $-1$ 次为 $A$，零次为 $B$。
+
+而 $i^!\Rp j_*L[1]=0$，由开闭分解三角可见，也可由 $j^*i_*=0$ 和伴随得到。因此 $\Rp j_*L[1]$ 是反常层，但若 $B\ne0$，它在点上有非零商对象。下一页将算出应当去掉的部分。
+
+\unitpage{8\quad 穿孔曲线上的三种延拓}
+沿用上一页符号。取普通截断 $E=\tau_{\leq-1}\Rp j_*L[1]$。由于 $D^*$ 的上同调只在零次和一次出现，
+\[
+ E=(j_*L)[1],\qquad
+ E\longrightarrow\Rp j_*L[1]\longrightarrow i_*B\longrightarrow E[1].
+ \tag{5}
+\]
+这里 $j_*L$ 是普通层推前。对三角取 $i^!$，中间项为零，故 $i^!E\simeq B[-1]$。而 $i^*E=A[1]$，故 $E$ 既满足反常条件又满足式 (4)。因此 $\jmid(L[1])=(j_*L)[1]$。
+
+\subt{写出核与余核}
+由对偶，$j_!L[1]$ 也是反常层。把开闭分解三角用于 $E$，再结合式 (5)，得到心中的两条短正合列
+\[
+ \begin{aligned}
+ 0&\to i_*A\to j_!L[1]\to\jmid(L[1])\to0,\\
+ 0&\to\jmid(L[1])\to\Rp j_*L[1]\to i_*B\to0 .
+ \end{aligned}
+\]
+第一行中的 $i_*A$ 来自 $i_*i^*E=i_*A[1]$ 的反常负一次上同调。因而即使 $j_!L$ 的普通茎在 $p$ 处为零，$j_!L[1]$ 在反常心中仍可能有支撑在 $p$ 的子对象。
+
+\subt{两种极端情形}
+若 $T=1$，则 $A=B=V$。中间延拓正是圆盘上的常值局部系统平移一次。若 $1-T$ 可逆，$A=B=0$，三种延拓自然同构。举例说，特征不为二时，秩一局部系统的单值变换 $-1$ 就有这个性质。
+
+这份计算使用了边界是孤立点、光滑开片是一维的条件。对更高维奇点，不能把普通推前再平移当作中间延拓的通用公式。
+
+\unitpage{9\quad 交叉复形与两套次数约定}
+设 $X$ 纯复维数为 $d$，$j:U\hookrightarrow X$ 为光滑稠密开集的包含，$L$ 是 $U$ 上的有限秩局部系统。定义反常归一化的交叉复形与交叉上同调为
+\[
+ \IC_X(L)=\jmid(L[d]),\qquad
+ \IH^m(X;L)=H^{m-d}(X,\IC_X(L)).
+ \tag{6}
+\]
+紧支撑版本 $\IH_c^m$ 用 $H_c^{m-d}$ 定义。常值系数时简写 $\IC_X$ 和 $\IH^m(X;k)$。若文献采用在光滑部分从零次开始的交叉复形，它等于这里的 $\IC_X(L)[-d]$，此时可直接取第 $m$ 次超上同调。
+
+\subt{光滑情形的校验}
+当 $X=U$ 时，$\IC_X(L)=L[d]$，所以
+\[
+ H^{m-d}(X,L[d])=H^m(X,L).
+\]
+若在光滑 $X$ 中再删去一个较低维的闭子集，已定义在整个 $X$ 上的局部系统 $L[d]$ 仍是其开限制的中间延拓。事实上，对补集中复维数 $s<d$ 的光滑层片，茎非零次数 $-d<-s$，余茎非零次数 $d>s$。这些严格不等式排除了边界上的商与子对象。
+
+\subt{多层片时的严格条件}
+一般地，取适合延拓的分层。对反常延拓 $P$，在所有边界层片的点 $x\in S$ 上要求
+\[
+ H^q(i_x^*P)=0\ (q\geq-s),\qquad
+ H^q(i_x^!P)=0\ (q\leq s).
+\]
+由式 (1)，这正是对闭补集 $i:Z\to X$ 要求 $i^*P\in\pD^{\leq-1}(Z)$ 和 $i^!P\in\pD^{\geq1}(Z)$。对 $Z$ 上的反常层应用伴随与截断，如第 8 页即得中间延拓判据。这也解释了常值系数的交叉复形为何不依赖选取哪一个光滑稠密开集，可将两个开集同时缩到其交集比较。
+
+\unitpage{10\quad 曲线的交叉复形来自正规化}
+令 $X$ 为约化纯一维复代数簇，$\nu:\widetilde X\to X$ 为正规化。这里使用曲线正规化的基本定理，$\nu$ 有限，$\widetilde X$ 光滑，且在光滑部分 $U$ 上是同构。对 $x\in X$，记 $r_x=|\nu^{-1}(x)|$，它是 $x$ 处的局部解析分支数。
+
+\subt{从有限纤维计算茎}
+令 $P=\Rp\nu_* k_{\widetilde X}[1]$。由于 $\nu$ 固有，固有换底给出
+\[
+ i_x^*P\simeq\RG(\nu^{-1}(x),k)[1]\simeq k^{r_x}[1].
+\]
+有限离散空间没有正次上同调，故 $\Rp\nu_* k_{\widetilde X}=\nu_* k_{\widetilde X}$。另一方面，光滑复曲线的常值层平移一次自对偶。由固有推前与 Verdier 对偶交换，$\Verd_XP\simeq P$。所以
+\[
+ i_x^!P\simeq(i_x^*P)^\vee\simeq(k^{r_x})^\vee[-1].
+\]
+特别地，在所有奇点，茎只在负一次、余茎只在正一次出现。由式 (3)、(4) 和在 $U$ 上的限制可知
+\[
+ \IC_X\simeq\Rp\nu_* k_{\widetilde X}[1],\qquad
+ \IH^m(X;k)\cong H^m(\widetilde X;k).
+ \tag{7}
+\]
+第二式用到了推前与导出整体截面的复合。相同论证对紧支撑版本成立，因为 $\nu$ 固有。
+
+\subt{结点与尖点}
+普通结点的两支各贡献一个常数，交叉复形的负一次茎是 $k^2$。尖点 $y^2=x^3$ 的正规化由 $t\mapsto(t^2,t^3)$ 给出，原点只有一个原像。因此这里的负一次茎是 $k$。交叉复形能看见分支数，但仅凭这个茎无法把所有代数奇点逐一分辨。
+
+\unitpage{11\quad 算完开篇的结点三次曲线}
+取射影曲线
+\[
+ X=\{[x:y:z]\in\PP^2_\CC\mid y^2z=x^2(x+z)\}.
+\]
+在仿射图 $z=1$ 上，原点 $p$ 的最低次方程是 $y^2-x^2=0$，有两条不同的切线。由三个偏导数可检验 $p$ 是唯一奇点，无穷远点 $[0:1:0]$ 光滑。
+
+\subt{把两支分开}
+沿过原点的直线 $y=tx$ 求另一个交点，得到 $x=t^2-1$、$y=t(t^2-1)$。齐次化给出
+\[
+ \nu:\PP^1\to X,\quad
+ [u:v]\longmapsto[v(u^2-v^2):u(u^2-v^2):v^3].
+\]
+三个坐标不同时为零。$[1:0]$ 映到无穷远点，$[1:1]$ 与 $[-1:1]$ 同时映到 $p$。其余仿射点由 $t=y/x$ 唯一恢复。这个态射固有且纤维有限，因而有限。它又是双有理态射，源正规，所以正是正规化。紧空间到 Hausdorff 空间的连续满射为商映射，故开篇的球面粘合模型成立。
+
+\subt{整体一次类从哪里来}
+记 $i:\{p\}\hookrightarrow X$。在 $p$ 处把两支上的值相减，得到普通层的短正合列
+\[
+ 0\to k_X\to\nu_*k_{\PP^1}\xrightarrow{\mathrm{diff}}i_*k\to0 .
+ \tag{8}
+\]
+在结点处第一支是对角嵌入，其他点是同构。取整体截面，常数 $c$ 在两支的差为零。故连接映射 $k\to H^1(X;k)$ 是同构，因为 $H^1(\PP^1;k)=0$。又 $H^2(X;k)\cong H^2(\PP^1;k)=k$。
+
+由式 (7)，交叉上同调在零次和二次各为 $k$，一次为零。普通一次类全部来自两支上的值之差，它在拉回到正规化时消失。
+
+\unitpage{12\quad 同一条正合列在两个心中的读法}
+第 12 页的式 (8) 是普通层的短正合列。在导出范畴中取对应的区别三角，旋转并平移，利用 $\IC_X=\nu_*k_{\PP^1}[1]$ 得
+\[
+ i_*k\longrightarrow k_X[1]\longrightarrow\IC_X
+ \longrightarrow i_*k[1].
+\]
+首项与第三项都在反常心中。反常上同调长正合列说明中间项也在心中，且有反常层的短正合列
+\[
+ 0\to i_*k\longrightarrow k_X[1]\longrightarrow\IC_X\to0 .
+ \tag{9}
+\]
+因此在这条奇异曲线上，常值层平移一次确实是反常层，但它有一个支撑在结点上的非零子对象，故它并非光滑部分的中间延拓。
+
+\subt{为何这个子对象在普通茎中看不出来}
+取 $i^*$ 后，$H^0(i^*k_X[1])=0$，所以普通零次茎无法看见这个单态。实际上，取茎只给出导出范畴中的三角，并不保证给出反常心中的短正合列。改取余茎，利用 $i^!\IC_X=(k^2)^\vee[-1]$，得到
+\[
+ H^0(i^!k_X[1])\cong k,\qquad H^1(i^!k_X[1])\cong(k^2)^\vee .
+\]
+由第 8 页的伴随公式，第一项正记录了从摩天楼层到 $k_X[1]$ 的非零箭头。
+
+\subt{这个扩张不分裂}
+若式 (9) 分裂，则会有非零投影 $k_X[1]\to i_*k$。然而
+\[
+ \Hom_X(k_X[1],i_*k)\cong\Hom_{\Db(k)}(k[1],k)=0.
+\]
+因而这给出了一个不分裂的反常层短正合列。即使取有理数系数，整个反常层范畴也不必半单。分解定理中的半单性来自特定的几何来源和系数条件。
+
+\unitpage{13\quad 奇异空间上的对偶配对}
+设 $X$ 纯复 $d$ 维，$U$ 为光滑稠密开集。由第二十一讲，复定向给出 $\Verd_U(L[d])\simeq L^\vee[d]$。又因 Verdier 对偶保持中间延拓的边界刻画，得到
+\[
+ \Verd_X\IC_X(L)\simeq\IC_X(L^\vee).
+\]
+特别地，常值系数交叉复形是自对偶的。这里的自对偶属于整个复形，通常不能从各个普通上同调层分别取对偶得到。
+
+\subt{从平移核对次数}
+用整体 Verdier 对偶和式 (6) 逐步计算
+\[
+ \begin{aligned}
+ \IH_c^m(X;L)^\vee
+ &= H_c^{m-d}(X,\IC_X(L))^\vee\\
+ &\cong H^{d-m}(X,\Verd_X\IC_X(L))\\
+ &\cong H^{d-m}(X,\IC_X(L^\vee))\\
+ &=\IH^{2d-m}(X;L^\vee).
+ \end{aligned}
+\]
+于是有自然的完美配对
+\[
+ \IH_c^m(X;L)\otimes\IH^{2d-m}(X;L^\vee)\longrightarrow k .
+\]
+若 $X$ 固有，可去掉紧支撑下标。配对由复形的求值和迹给出。这个结论本身没有为固定中间反常度的交叉上同调提供一个普通杯积环结构。
+
+\subt{结点曲线上的检验}
+开篇的结点三次曲线是固有曲线。在普通上同调中，$H^1$ 的生成元与所有一次类配对都为零。式 (7) 将交叉上同调识别为球面的上同调，零次的常数与二次的定向类配对，而一次群为零。也可以从式 (9) 看出，普通复形 $k_X[1]$ 有点支撑子对象却没有相应的点支撑商对象，因而不可能自对偶。
+
+对非紧的光滑复直线，交叉上同调就是普通上同调，$\IH^0=k$ 配对的是 $\IH_c^2=k$。这个例子提醒我们，对偶公式中的紧支撑下标仍然不可随意删去。
+
+\unitpage{14\quad 简单反常层与分解定理}
+设 $S$ 是光滑连通的局部闭子簇，在其闭包 $Z$ 中稠密，$L$ 是 $S$ 上不可约的有限秩局部系统。将 $L[\dim S]$ 中间延拓到 $Z$，再沿 $i_Z:Z\hookrightarrow X$ 推前，得到 $i_{Z*}\IC_Z(L)$。这是一个简单反常层。
+
+\subt{简单性来自哪里}
+若有非零子对象，可在 $S$ 中再取光滑稠密开集 $S'$，使子对象与商对象在其上都成为平移后的局部系统。因为光滑连通复簇中稠密 Zariski 开集的基本群满射到底空间的基本群，$L|_{S'}$ 仍不可约。该满射性也可由把环路移开实余维至少二的补集理解。
+
+于是子对象在 $S'$ 上或为零，或为全体。前者由中间延拓没有边界子对象而排除，后者使商对象支撑于边界，故商为零。这里可以将 $S$ 换成 $S'$，因为光滑层片上的局部系统平移后对更小稠密开集仍满足严格边界条件。
+
+反常层的结构定理进一步断言，在本讲的代数可构造范围内，每个反常层长度有限，简单对象均由上述方式得到。这不表示它们之间的扩张都分裂。
+
+\subt{分解定理的常用形式}
+以下取 $\mathbb Q$ 系数。若 $f:Y\to X$ 是复代数簇间的固有态射，$Y$ 光滑纯 $n$ 维，令 $K=\Rp f_*\mathbb Q_Y[n]$。Beilinson、Bernstein、Deligne 与 Gabber 的分解定理给出
+\[
+ K\simeq\bigoplus_a\pH^a(K)[-a],
+\]
+并且每个 $\pH^a(K)$ 都是半单反常层。因此可进一步分解为有限个带不可约局部系统系数的交叉复形的直和。直和分解一般不典范。这里引用定理，不将结论无条件推广到正特征系数，也不将它用于任意可构造复形的推前。
+
+\unitpage{15\quad 吹起一点会增加什么}
+取光滑连通复射影曲面 $X$，固定 $p\in X$，令 $f:Y=\operatorname{Bl}_p X\to X$ 为在 $p$ 处的吹起。它在 $U=X\setminus\{p\}$ 上是同构，例外纤维 $E=f^{-1}(p)$ 是参数化切方向的 $\PP^1$。仍取有理系数，记 $K=\Rp f_*\mathbb Q_Y[2]$。
+
+\subt{先用茎限制可能的次数}
+在 $U$ 上 $K$ 限制为 $\mathbb Q_U[2]$。由固有换底，
+\[
+ H^a(i_p^*K)=H^{a+2}(\PP^1;\mathbb Q)=
+ \begin{cases}\mathbb Q,&a=-2,0,\\0,&\text{其余次数}.\end{cases}
+\]
+又因 $Y$ 光滑且 $f$ 固有，$K$ 自对偶，故余茎只有零次和二次非零。用式 (3) 检验，$K$ 本身就是反常层。在点处它有零次茎，因而不能直接等于开片的中间延拓。
+
+\subt{再用分解定理确定直和项}
+由上页定理，$K$ 半单。其在 $U$ 上的限制是简单反常层，故恰有一个简单直和项限制到 $U$ 非零。这个直和项没有支撑在点上的非零子对象或商对象，因而是 $\jmid(\mathbb Q_U[2])=\mathbb Q_X[2]$。余下各项只能支撑在 $p$，比较零次茎便知恰有一个摩天楼层。因此
+\[
+ \Rp f_*\mathbb Q_Y[2]\simeq\mathbb Q_X[2]\oplus i_{p*}\mathbb Q .
+\]
+取整体上同调并移回通常次数，得到
+\[
+ H^m(Y;\mathbb Q)\cong H^m(X;\mathbb Q)\oplus H^{m-2}(\{p\};\mathbb Q).
+\]
+吹起只在二次增加一维。与结点曲线正规化的有限纤维相比，这里例外纤维的二次类恰好落在反常心允许的临界次数，因而留下一个额外的点支撑直和项。
+
+{\small\color{sea}延伸阅读\quad
+\href{https://arxiv.org/abs/0712.0349}{de Cataldo 与 Migliorini，The Decomposition Theorem and the topology of algebraic maps}。}
+\end{document}
