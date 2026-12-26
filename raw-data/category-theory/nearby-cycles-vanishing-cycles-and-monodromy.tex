@@ -1,0 +1,468 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,tikz-cd,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[unicode,colorlinks,linkcolor=teal,pdftitle={面向代数学和几何学的范畴论常识 · 第二十三讲}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{sea}{HTML}{006960}
+\definecolor{ink}{HTML}{193655}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}第二十三讲　邻近循环、消失循环与单值作用}
+\fancyhead[R]{\footnotesize\color{sea}面向代数学和几何学的范畴论常识\quad / \quad 原始资料}
+\fancyfoot[C]{\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.32}\raggedbottom
+\newcommand{\unitpage}[1]{\clearpage\phantomsection\pdfbookmark[1]{#1}{p\thepage}%
+{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{R\text{-}\mathbf{Mod}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\colim}{colim}
+
+\newcommand{\Alg}{\mathbf{Alg}_k}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mat}{\mathbf{Mat}_k}
+\newcommand{\Fin}{\mathbf{Vect}^{\mathrm{fd}}_k}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xRightarrow}[1]{\overset{#1}{\Longrightarrow}}
+\newcommand{\yo}{\mathsf y}
+\newcommand{\Nil}{\mathcal N}
+\newcommand{\Pre}{\widehat{\C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Cocone}{Cocone}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Coeq}{Coeq}
+\newcommand{\adjto}{\dashv}
+\newcommand{\SMod}{S\text{-}\mathbf{Mod}}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\catA}{\mathcal A}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\MC}{Cone}
+\newcommand{\Ch}{\mathbf{Ch}}
+\newcommand{\Kcat}{\mathbf K}
+\newcommand{\Dcat}{\mathbf D}
+\newcommand{\LL}{\mathrm L}
+\newcommand{\RR}{\mathrm R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ac}{\mathbf{Ac}}
+\newcommand{\Ho}{\underline{\Hom}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sh}{\mathbf{Sh}}
+\newcommand{\PSh}{\mathbf{PSh}}
+\newcommand{\shf}{\mathrm a}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\topS}{\mathsf{t}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\U}{\mathfrak U}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Desc}{Desc}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ob}{Ob}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\gm}{\mathbb G_m}
+\newcommand{\Sch}{\mathbf{Sch}}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Art}{\mathbf{Art}_k}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\bk}{\otimes_k}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\RH}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\dtens}{\otimes^{\mathbf L}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sSet}{\mathbf{sSet}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\hcat}{\operatorname{h}}
+\newcommand{\Hoc}{\operatorname{Ho}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Ner}{\mathrm N}
+\newcommand{\Spaces}{\mathcal S}
+\newcommand{\Specat}{\mathbf{Sp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\susp}{\Sigma^\infty}
+\newcommand{\loops}{\Omega^\infty}
+\newcommand{\MSp}{\operatorname{map}}
+\newcommand{\HZ}{H\mathbb Z}
+\newcommand{\dtensor}{\otimes^{\mathbf L}}
+\newcommand{\Fs}{\mathbf{Fin}_*}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Mods}{\mathbf{Mod}}
+\newcommand{\CAlg}{\mathbf{CAlg}}
+\newcommand{\En}[1]{\mathbb E_{#1}}
+\newcommand{\HF}{H\mathbb F_2}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\sAlg}{\mathbf{sCAlg}_k}
+\newcommand{\dSpec}{\operatorname{Spec}^{\mathrm{der}}}
+\newcommand{\sSpec}{\operatorname{Spec}^{\mathrm{sp}}}
+\newcommand{\QC}{\operatorname{QCoh}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\virdim}{\operatorname{vdim}}
+\newcommand{\Aff}{\mathbf{dAff}_k}
+\newcommand{\Ps}{\mathcal P}
+
+\newcommand{\Cech}{\check{\mathrm C}}
+\newcommand{\AutG}{\operatorname{Aut}}
+\newcommand{\cosk}{\operatorname{cosk}}
+
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\RG}{\mathbf R\Gamma}
+\newcommand{\Rp}{\mathbf R}
+\newcommand{\Rint}{\mathbf R\mathcal{H}om}
+\newcommand{\Verd}{\mathbb D}
+\newcommand{\ori}{\operatorname{or}}
+\newcommand{\Dbc}{\mathbf D^b_{\mathrm c}}
+\newcommand{\Db}{\mathbf D^b}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Perv}{\operatorname{Perv}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\IH}{\operatorname{IH}}
+\newcommand{\pH}{{}^{p}\!H}
+\newcommand{\pD}{{}^{p}\!\mathbf D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\jmid}{j_{!*}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\can}{\mathrm{can}}
+\newcommand{\var}{\mathrm{var}}
+\newcommand{\speci}{\mathrm{sp}}
+\newcommand{\ps}{\psi_f}
+\newcommand{\ph}{\phi_f}
+\begin{document}
+\unitpage{面向代数学和几何学的范畴论常识}
+{\Large\color{sea}第二十三讲\quad 邻近循环、消失循环与单值作用}
+
+给定一个很小的正实数 $r$，方程 $z^2=r$ 有两个解。让右端沿圆周 $t=r e^{2\pi i s}$ 运动，两个解沿着
+\[
+ z_+(s)=\sqrt r\,e^{\pi i s},\qquad z_-(s)=-\sqrt r\,e^{\pi i s}
+ \qquad (0\le s\le 1)
+\]
+运动。一周之后，方程回到原处，两个解却交换了位置。若直接令 $t=0$，就只看到一个点。
+
+\subt{在两个点上取函数}
+以有理数为系数，附近纤维上的函数组成 $\mathbb Q^2$。中心点上的常数 $a$ 给出函数 $(a,a)$。交换两个点保持常数不变，却将函数 $(1,-1)$ 变为 $(-1,1)$。于是有一条带着单值作用的正合列
+\[
+ 0\longrightarrow\mathbb Q\xrightarrow{\Delta}\mathbb Q^2
+ \xrightarrow{(a,b)\mapsto a-b}\mathbb Q\longrightarrow 0 .
+\]
+中间一项记录附近纤维，末项记录两点合并时丢失的差值。单值作用在末项上是乘以 $-1$。若只列出三个空间的维数，就看不出两条分支怎样绕行。
+
+\subt{从一个点到整个中心纤维}
+当中心纤维本身有正维数时，可以在每一点附近做类似比较。各点的数据要能沿中心纤维接合，还要保留不同次数之间的联系。邻近循环与消失循环正是中心纤维上的两个层复形。稍后将看到，即使一周作用在局部上同调上恒等，也可能有循环消失。
+
+\unitpage{1\quad 在穿孔圆盘上展开参数}
+仍用经典拓扑。设 $f:X\to\CC$ 是复代数簇上的正则函数，$K\in\Dbc(X;k)$，$k$ 为域。在原点附近限制到小圆盘 $D$，仍用 $X$ 表示其逆像。记
+\[
+ D^*=D\setminus\{0\},\quad X_0=f^{-1}(0),\quad X^*=f^{-1}(D^*),
+ \qquad X_0\xrightarrow{i}X\xleftarrow{j}X^* .
+\]
+我们关心 $t$ 趋于零时 $X_t=f^{-1}(t)$ 在各点附近的形状。沿不同路径接近零，得到的比较可能相差若干次绕行。
+
+\subt{把辐角作为实数保存}
+设 $D$ 的半径为 $\delta$。用
+\[
+ p:\widetilde D^*=(0,\delta)\times\R\longrightarrow D^*,
+ \qquad (r,s)\longmapsto re^{2\pi i s}
+\]
+作万有覆盖。拉回这个覆盖得到笛卡儿方块
+\[
+\begin{tikzcd}
+ \widetilde X^*=X^*\times_{D^*}\widetilde D^* \arrow[r,"q"]\arrow[d]
+ &X^*\arrow[d,"f"]\\
+ \widetilde D^*\arrow[r,"p"]&D^* .
+\end{tikzcd}
+\]
+变换 $s\mapsto s+1$ 保持底点不变。它把一条逆时针绕行路径的起点提升送到终点提升。
+
+\subt{作用方向}
+本文记 $T$ 为沿正向闭路延拓上同调类得到的自同构。若几何运输把纤维送到自身的映射为 $h$，常系数类的运输便是 $(h^{-1})^*$。采用 $h^*$ 的文献会得到逆算子。比较公式时要连同路径方向和拉回方向一起核对。
+
+\unitpage{2\quad 邻近循环保留了什么}
+令 $a=j\circ q$。未平移的\textbf{邻近循环}定义为
+\[
+ \boxed{\quad \ps K=i^*\Rp a_*q^*j^*K .\quad}
+\]
+拉回到展开的参数空间，再取导出直像，最后限制到中心纤维。由覆盖变换在截面上的拉回得到单值作用 $T_\psi$，取与上页正向延拓一致的生成元。公式中只使用 $j^*K$，所以改变仅支撑在 $X_0$ 上的直和项不会改变邻近循环。
+
+\subt{在恒等映射上检验定义}
+取 $f=\id_D$。设 $j^*K=L$ 是穿孔圆盘上的局部系统，在正实基点的纤维为 $V$，单值为 $T$。小穿孔盘的万有覆盖可缩，$p^*L$ 在其上平凡。指定基点的一个提升并在该处取值，得到
+\[
+ (\ps K)_0\simeq V[0].
+\]
+平坦截面在下一层覆盖上的值正是 $Tv$。因此展开参数保留了整个 $V$ 以及它的自同构。
+
+\subt{直接取穿孔邻域的上同调}
+若略去万有覆盖，圆周的一个顶点和一条边给出复形
+\[
+ (i^*\Rp j_*L)_0\simeq[\,V\xrightarrow{T-1}V\,]
+ \qquad\text{（次数 $0,1$）}.
+\]
+沿边运输顶点的值再减去原值，便得到这个微分。零次只剩下不变向量，一次得到余不变量。比如 $T=-1$ 且域的特征不为二时，两群都为零，而邻近循环仍是 $V$。
+
+\unitpage{3\quad 从特化映射到消失循环}
+由拉回与直像的伴随单位 $K\to\Rp a_*a^*K$，限制到 $X_0$ 得到特化映射 $\speci:i^*K\to\ps K$。从中心附近的截面出发，拉到展开空间的截面不随覆盖变换而改变，所以 $T_\psi\speci=\speci$。
+
+\subt{比较的映射锥}
+固定上同调平移 $\HH^m(K[b])=\HH^{m+b}(K)$。用复形层次的自然映射取锥，定义未平移的\textbf{消失循环} $\ph K$，得到自然三角
+\begin{equation}
+ i^*K\xrightarrow{\speci}\ps K\xrightarrow{\can}\ph K
+ \longrightarrow i^*K[1].
+\end{equation}
+中心项 $i^*K$ 上取恒等作用，邻近循环上取 $T_\psi$，锥上就有相容的 $T_\phi$。这里 $\can$ 是到锥的典范映射。逐点取上同调得到
+\[
+ H^m(K_x)\xrightarrow{\speci_m} H^m((\ps K)_x)
+ \longrightarrow H^m((\ph K)_x)
+ \longrightarrow H^{m+1}(K_x).
+\]
+特别地，消失循环群同时记录相邻两次特化的余核与核，具体有
+\[
+ 0\to\coker\speci_m\to H^m((\ph K)_x)\to\ker\speci_{m+1}\to0 .
+\]
+
+\subt{完全支撑在中心的系数}
+若 $K=i_*A$，则 $\ps K=0$，三角给出 $\ph K\simeq A[1]$。这个例子解释了为什么只取特化的余核会漏掉信息。反过来，若 $i^*K=0$，则 $\can$ 是同构。
+
+\unitpage{4\quad 在一点附近看 Milnor 纤维}
+在局部嵌入的复欧氏空间中，以 $x\in X_0$ 为中心取小球。先选充分小的半径 $\eps$，再取充分小的非零 $t$，记
+\[
+ F_{x,t}=B_\eps(x)\cap X_t,\qquad 0<|t|\ll\eps\ll1 .
+\]
+这是局部 Milnor 纤维。半径固定后才决定参数的范围。先固定非零参数再把球任意缩小，最终会把纤维整个排除在球外。
+
+\subt{茎公式（引用局部纤维化定理）}
+对与 $K$ 相容的分层，使用分层 Milnor 纤维化，并选定 $t$ 的提升，有
+\[
+ (\ps K)_x\simeq\RG(F_{x,t},K|_{F_{x,t}}).
+\]
+其几何理由如下。计算直像的茎要在越来越小的邻域内取展开空间的上同调。局部纤维化拉到可缩的参数覆盖后，可用一根纤维计算。换一条绕行路径所引起的比较正由单值作用给出。
+
+\subt{常系数的解释}
+若 $K=k_X$ 且纤维非空，特化将标量送到各连通分支上相同的常数。由三角 (1) 得
+\[
+ H^m((\ps k_X)_x)=H^m(F_{x,t};k),\qquad
+ H^m((\ph k_X)_x)=\widetilde H^m(F_{x,t};k).
+\]
+若 $X$ 光滑且 $df_x\ne0$，局部可将 $f$ 取作一个坐标，纤维可缩，常系数消失循环为零。一般系数还要考察层的变化。例如恒等映射配上原点的摩天楼层就有非零消失循环。
+
+\unitpage{5\quad 幂映射的全部特征值}
+取 $f(z)=z^d$，$d\ge2$。对 $t=r>0$，按逆时针顺序编号
+\[
+ z_a=r^{1/d}\exp(2\pi i a/d),\qquad a\in\Z/d\Z .
+\]
+令 $e_a$ 是第 $a$ 个点的示性函数。绕行一周将 $e_a$ 送到 $e_{a+1}$。所有上同调都集中在零次，记 $V=k^d$，则
+\[
+ H^0((\ps k_{\CC})_0)=V,\qquad
+ H^0((\ph k_{\CC})_0)=V/k(e_0+\cdots+e_{d-1}).
+\]
+
+\subt{复系数下逐项对角化}
+取 $k=\CC$，$\zeta=e^{2\pi i/d}$。令
+\[
+ v_b=\sum_{a=0}^{d-1}\zeta^{-ab}e_a .
+\]
+换指标 $a+1=c$ 就有 $Tv_b=\zeta^b v_b$。这 $d$ 个向量对应互异的特征值，构成一组基。常数对应 $b=0$，消失循环恰好保留其余 $d-1$ 个方向。因此其特征多项式为
+\[
+ \prod_{b=1}^{d-1}(u-\zeta^b)=1+u+\cdots+u^{d-1}.
+\]
+
+\subt{系数域会改变分解}
+当 $d=2$ 且 $\operatorname{char} k=2$，交换矩阵满足 $(T-1)^2=0$ 且 $T-1\ne0$。常数线与坐标和为零的直线重合。商空间仍有一维，其上 $T=1$，但它没有单值稳定的补空间代表。事实上任何稳定直线都必须是特征线，而唯一的特征线就是常数线。
+
+\unitpage{6\quad 结点平滑化时收缩的圆}
+考虑 $f:\CC^2\to\CC$，$f(x,y)=xy$。中心纤维由两条坐标轴组成。离开原点，$df=y\,dx+x\,dy$ 非零。只须在原点计算常系数消失循环。
+
+\subt{局部纤维是圆环}
+在小开球内令 $y=t/x$，设 $u=|x|^2$。球的条件等价于
+\[
+ u+\frac{|t|^2}{u}<\eps^2
+ \quad\Longleftrightarrow\quad
+ \frac{\eps^2-\sqrt{\eps^4-4|t|^2}}2<u<
+ \frac{\eps^2+\sqrt{\eps^4-4|t|^2}}2 .
+\]
+当 $0<2|t|<\eps^2$ 时，这是一个圆环。它形变收缩到 $|x|=|y|=\sqrt{|t|}$ 的圆。对于正实 $t$，圆可写作
+\[
+ \theta\longmapsto(\sqrt t\,e^{i\theta},\sqrt t\,e^{-i\theta}).
+\]
+当 $t$ 趋于零，这条一维同调循环缩到结点。与它配对的一次上同调类生成消失循环的唯一非零上同调群。因此在中心纤维上，记 $i_0$ 为原点的嵌入，有
+\[
+ \ph k_{\CC^2}\simeq i_{0*}k[-1].
+\]
+
+\subt{单值为什么是恒等}
+沿 $t\mapsto te^{2\pi i s}$ 用 $(x,y)\mapsto(x,e^{2\pi i s}y)$ 运输，整个过程中球的条件不变，终点映射为恒等。故局部一次上同调的单值为恒等。这个运输没有固定边界的平凡化，不能据此断言把圆环接回完整曲面后，整体单值也平凡。
+
+\unitpage{7\quad 为什么两个函子都要平移}
+对中间反常结构采用记号
+\[
+ \Psi_f K=(\ps K)[-1],\qquad \Phi_f K=(\ph K)[-1].
+\]
+\key{反常正合性定理（引用）}这两个函子从 $\Dbc(X;k)$ 到 $\Dbc(X_0;k)$ 都是反常 $t$-正合的。因此若 $P$ 是反常层，则 $\Psi_f P,\Phi_f P$ 也是反常层，反常心中的短正合列经它们作用后仍然正合。
+
+\subt{核对平移的方向}
+光滑投影 $Y\times D\to D$ 中，设 $Y$ 光滑且复维为 $n$。取 $P=k_{Y\times D}[n+1]$。局部乘积结构给出
+\[
+ \ps P=k_Y[n+1],\quad \Psi_f P=k_Y[n],\quad\Phi_f P=0.
+\]
+从总空间到光滑纤维，复维数减一，正好需要抵消一次平移。一般定理连奇异点处的支撑与余支撑条件也一起保证。
+
+\subt{用孤立临界点核对次数}
+设 $X$ 光滑，复维为 $n+1$，$x$ 为孤立临界点，且 $f(x)=0$。缩小邻域后 $\Phi_f(k_X[n+1])$ 仅支撑于 $x$。点上的反常层集中在通常零次，而
+\[
+ H^a((\Phi_f(k_X[n+1]))_x)
+   =\widetilde H^{a+n}(F_{x,t};k).
+\]
+所以约化上同调只能出现在次数 $n$。幂映射给出 $n=0$，结点给出 $n=1$。这个论证只决定可能的次数，维数要从实际的奇点求得。
+
+
+\unitpage{8\quad 典范映射与变差映射}
+把三角 (1) 平移，再配上变差三角。以下引用邻近循环理论中的基本三角，取变差映射的符号使复合为 $T-1$：
+\begin{align}
+ i^*K[-1]&\longrightarrow\Psi_f K\xrightarrow{\can}\Phi_f K
+ \longrightarrow i^*K,\\
+ i^!K&\longrightarrow\Phi_f K\xrightarrow{\var}\Psi_f K
+ \longrightarrow i^!K[1].
+\end{align}
+两条箭头满足
+\[
+ \var\circ\can=T_\psi-1,\qquad \can\circ\var=T_\phi-1 .
+\]
+若用 $1-T$，要相应改变变差的符号。第一式可从锥的构造理解。因为 $(T_\psi-1)\speci=0$，绕行前后的差可以经由消失循环传递。完整的变差构造还给出第二式和三角 (3)。
+
+\subt{两条箭头怎样读出边界资料}
+取反常层 $P$。对两个三角取反常上同调，利用中间两项集中在反常零次，得到
+\[
+\begin{aligned}
+ 0&\to\pH^{-1}(i^*P)\to\Psi_f P\xrightarrow{\can}\Phi_f P
+   \to\pH^0(i^*P)\to0,\\
+ 0&\to\pH^0(i^!P)\to\Phi_f P\xrightarrow{\var}\Psi_f P
+   \to\pH^1(i^!P)\to0 .
+\end{aligned}
+\]
+其余次数的相应反常上同调消失。第一行用茎方向的资料控制 $\can$，第二行用余茎方向的资料控制 $\var$。当中心纤维为点时，可以把两行直接当作向量空间正合列来算。
+
+\unitpage{9\quad 重算穿孔圆盘上的中间延拓}
+令 $f=\id_D$，$L$ 为 $D^*$ 上单值为 $T$ 的局部系统，纤维为 $V$。以下三种反常延拓的 $\Psi_f$ 都是 $V$。令 $W=\Phi_f P$，写 $c=\can:V\to W$，$v=\var:W\to V$。
+
+\subt{先定箭头，再定空间}
+若 $P=j_!L[1]$，则 $i^*P=0$，故 $c$ 是同构。用它识别 $W=V$ 后，$v=T-1$。若 $P=\Rp j_*L[1]$，则 $i^!P=0$，故 $v$ 是同构，用它识别后 $c=T-1$。
+
+现在取 $P=\jmid L[1]$。据上讲，它没有点支撑的非零商对象或子对象，即 $H^0(i^*P)=H^0(i^!P)=0$。上页两行说明 $c$ 满而 $v$ 单。由 $vc=T-1$ 得
+\[
+ W\xrightarrow[\sim]{v}\im(T-1)\subset V .
+\]
+因此在上述识别下有
+\[
+\begin{array}{c|ccc}
+ P&W&c&v\\ \hline
+ j_!L[1]&V&1&T-1\\
+ \jmid L[1]&\im(T-1)&T-1\ \text{取值于像}&\text{包含}\\
+ \Rp j_*L[1]&V&T-1&1
+\end{array}
+\]
+
+\subt{常值局部系统的三种结果}
+取 $V=k$，$T=1$。中间延拓为 $k_D[1]$，消失循环为零。另两种延拓都有一维消失循环，区别在于哪一支箭头为零。这就把上讲的“无点支撑的非零子对象或商对象”条件变成了两次具体的线性代数计算。
+
+\unitpage{10\quad 特征值一与幂零算子}
+本页取复系数，在茎的某个固定次数的上同调群上讨论单值。令 $V_\lambda=\ker(T-\lambda I)^m$，其中 $m$ 充分大。因为 $\can,\var$ 与单值相容，可以按广义特征空间分别研究。
+
+\subt{离开特征值一}
+若 $\lambda\ne1$，写 $T=\lambda I+B$，其中 $B$ 幂零。则 $T-I=(\lambda-1)I+B$ 可逆，其逆由有限几何级数给出。两个复合都可逆，所以 $\can$ 和 $\var$ 都给出相应广义特征空间之间的同构。特化的像只落在 $\ker(T-I)$ 中，这通常比整个广义特征值一部分小。
+
+\subt{幺幂部分的对数}
+若 $T=I+B$ 且 $B^m=0$，定义
+\[
+ N=\log T=\sum_{a=1}^{m-1}\frac{(-1)^{a+1}}{a}B^a .
+\]
+于是 $\exp N=T$，且 $N=B$ 乘以一个可逆多项式算子，故 $\ker N^a=\ker B^a$。例如 $Te_1=e_1$、$Te_2=e_2+e_1$ 时，$Ne_2=e_1$，绕行 $b$ 周将 $e_2$ 送到 $e_2+b e_1$。
+
+\subt{何时能取这样的对数}
+经典局部单值定理保证，复代数函数的常系数 Milnor 纤维上同调的单值是拟幺幂的，即某个正幂 $T^b$ 幺幂。以 $t=s^b$ 换底后，一周对应原来 $b$ 周，此时可取 $\log(T^b)$。任意可构造系数没有这个保证。穿孔盘上取秩一局部系统，令生成元作用为乘以 $2$，其邻近循环的单值没有任何正幂是幺幂的。
+
+\unitpage{11\quad 从局部纤维回到整体纤维}
+设 $f$ 为固有映射。缩小圆盘，使 $\Rp f_*K$ 在 $D^*$ 上的各上同调层局部常值。选定小的 $t\ne0$ 及其提升。引用邻近循环与固有直像的交换定理，得到
+\[
+ \RG(X_0,\ps K)\simeq(\psi_{\id_D}\Rp f_*K)_0
+ \simeq\RG(X_t,K|_{X_t}).
+\]
+这里第二步先在展开的圆盘上取值，再用固有基变换。两步都与单值相容。取常系数，对三角 (1) 作导出整体截面即得
+\[
+ \cdots\to H^m(X_0;k)\xrightarrow{\speci_m}H^m(X_t;k)
+ \to\mathbb H^m(X_0,\ph k_X)\xrightarrow{\partial} H^{m+1}(X_0;k)\to\cdots .
+\]
+
+\subt{有限个孤立退化点}
+若消失循环只支撑于有限点集 $S$，则中间的超上同调为各点消失循环群的直和。对于非空局部纤维，这就是
+\[
+ \mathbb H^m(X_0,\ph k_X)
+  \cong\bigoplus_{x\in S}\widetilde H^m(F_{x,t};k).
+\]
+局部类能否来自整体光滑纤维，要看它在连接映射 $\partial$ 下是否为零。下一页会遇到 $\partial$ 为单射的例子。
+
+\subt{固有性排除了什么}
+从 $D\times\CC$ 中删去原点，向 $D$ 投影。映射处处光滑，常系数消失循环为零。但中心纤维是 $\CC^*$，附近纤维是 $\CC$，二者一次上同调不同。缺失的点不在总空间里，中心纤维上没有任何一点能检测到它。
+
+\unitpage{12\quad 一条二次曲线裂成两条直线}
+在 $\mathbb P^2\times D$ 中考虑方程
+\[
+ XY=tZ^2,\qquad f:([X:Y:Z],t)\longmapsto t .
+\]
+这是固有族。非零纤维为光滑射影二次曲线，同构于 $\mathbb P^1$。中心纤维是两条射影直线交于 $p=[0:0:1]$，拓扑上为两个球面在一点相粘。无穷远处在 $X=1$ 或 $Y=1$ 的图中可消去另一个坐标，投影光滑。在 $Z=1$ 的图中恰是 $xy=t$。
+
+\subt{追踪圆环上的一次类}
+两种整体纤维的 $H^1$ 都为零。第六节算出，局部消失循环仅在 $p$ 的一次有一个 $k$。代入上页的长正合列，得到
+\[
+ 0\to\underbrace{k}_{\text{局部一次类}}
+ \xrightarrow{\partial}\underbrace{k^2}_{H^2(X_0;k)}
+ \xrightarrow{\speci_2}\underbrace{k}_{H^2(X_t;k)}\to0 .
+\]
+所以局部圆环上的一次类无法延拓为光滑射影二次曲线上的一次类。它通过连接映射记录了中心纤维多出的一个二次方向。
+
+\subt{确定这个方向}
+在每条直线上各选一个远离交点的点。投影在这些点附近光滑，可各取一条局部截面，缩小底盘使两截面互不相交。每条截面的除子线丛在它经过的中心分支上次数为一，在另一支上次数为零，在附近纤维上次数为一。第一陈类与特化相容，故取分支的点类为基时
+\[
+ \speci_2(a,b)=a+b,\qquad \im\partial=k(1,-1).
+\]
+同一个局部模型 $xy=t$，既给出了正在收缩的圆，也通过整体正合列辨认出了两个分支的点类之差。
+
+{\small\color{sea}延伸阅读\quad
+\href{https://arxiv.org/abs/math/9908107}{D. B. Massey，Notes on Perverse Sheaves and Vanishing Cycles}。}
+\end{document}
